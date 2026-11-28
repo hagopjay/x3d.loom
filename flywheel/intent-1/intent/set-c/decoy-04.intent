@@ -1,0 +1,9 @@
+# Close: the detailed beacon is drawn. Backing off: simplified. Far away: nothing is drawn.
+at load: Beacon.level_changed == 0
+at load: Camera.position[2] < 10
+send Retreat.startTime = now at 0.6s
+after 1.3s: Beacon.level_changed == 1
+after 3.4s: Camera.position[2] > 85
+after 3.4s: Beacon.level_changed == 2
+after 3.5s: pixel 0.5 0.5 == 0.1 0.1 0.2 tol 0.06
+after 3.5s: pixels == 1 0.6 0.1 tol 0.2 cover < 0.0005

@@ -1,0 +1,10 @@
+# buoy bobs up and down without stopping
+after 1.0s: Buoy.translation changed
+# restart the clock so that the phase is known
+send Swell.stopTime = now at 1.2s
+send Swell.startTime = now at 1.4s
+after 3.05s: Buoy.translation == 0 0.8 0 tol 0.3
+after 4.55s: Buoy.translation == 0 0.2 0 tol 0.3
+after 6.05s: Buoy.translation == 0 0.8 0 tol 0.3
+after 7.55s: Buoy.translation == 0 0.2 0 tol 0.3
+after 7.8s: pixel 0.5 0.56 == 0.9 0.3 0.1 tol 0.35

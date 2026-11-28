@@ -1,0 +1,10 @@
+# lift beside its shaft at x=5 rides up 2 m and back down, over and over
+after 1.0s: Lift.translation changed
+# restart the clock so that the phase is known
+send LiftClock.stopTime = now at 1.2s
+send LiftClock.startTime = now at 1.4s
+after 3.55s: Lift.translation == 5 2 0 tol 0.9
+after 5.55s: Lift.translation == 5 0 0 tol 0.9
+after 7.55s: Lift.translation == 5 2 0 tol 0.9
+after 9.55s: Lift.translation == 5 0 0 tol 0.9
+after 9.8s: pixels == 0.9 0.6 0.1 tol 0.3 cover > 0.001

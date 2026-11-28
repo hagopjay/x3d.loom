@@ -1,0 +1,8 @@
+# Up close the globe is the smooth sphere, round against the dark.
+at load: count(LOD) == 1
+after 1.0s: Globe.level_changed == 0
+after 1.5s: pixel 0.5 0.5 == 0.2 0.5 0.9 tol 0.15
+after 1.5s: pixel 0.62 0.34 == 0.1 0.1 0.15 tol 0.06
+after 1.5s: pixel 0.38 0.66 == 0.1 0.1 0.15 tol 0.06
+after 1.5s: pixels != 0.1 0.1 0.15 tol 0.06 cover > 0.07
+after 1.5s: pixels != 0.1 0.1 0.15 tol 0.06 cover < 0.125

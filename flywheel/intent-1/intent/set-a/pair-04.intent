@@ -1,0 +1,8 @@
+# arriving at the gatehouse (20 m east) slides the door up out of the way
+after 0.8s: Door.translation == 0 1.5 0
+after 0.8s: Doorway.isActive == false
+send AtGate.set_bind = true at 1.0s
+after 4.5s: AtGate.isBound == true
+after 4.5s: Doorway.isActive == true
+after 4.5s: Door.translation == 0 4.5 0 tol 0.05
+after 4.5s: pixels == 0.45 0.3 0.15 tol 0.2 cover < 0.01

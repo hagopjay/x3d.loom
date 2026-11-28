@@ -1,0 +1,8 @@
+# white words "Exit this way", centred on the axis in front of the visitor
+at load: Sign.string == "Exit this way"
+after 3.0s: pixels == 1 1 1 cover > 0.008
+after 3.0s: pixel 0.25 0.46 != 0 0 0 tol 0.3
+after 3.0s: pixel 0.7 0.46 != 0 0 0 tol 0.3
+after 3.0s: pixel 0.8 0.46 != 0 0 0 tol 0.3
+after 3.0s: pixel 0.12 0.46 == 0 0 0 tol 0.05
+after 3.0s: pixel 0.88 0.46 == 0 0 0 tol 0.05

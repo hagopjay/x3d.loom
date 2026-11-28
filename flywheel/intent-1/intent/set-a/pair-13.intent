@@ -1,0 +1,9 @@
+# barrier arm swings slowly up through a quarter turn, taking three seconds
+at load: Arm.rotation[3] < 0.01
+click 0.274 0.575 at 1.0s
+after 2.5s: Arm.rotation[3] > 0.05
+after 2.5s: Arm.rotation[3] < 1.0
+after 3.2s: Arm.rotation[3] < 1.4
+after 5.4s: Arm.rotation == 0 0 1 1.5708 tol 0.02
+after 5.5s: pixel 0.299 0.232 == 0.9 0.1 0.1 tol 0.3
+after 5.5s: pixel 0.5 0.5 == 0 0 0

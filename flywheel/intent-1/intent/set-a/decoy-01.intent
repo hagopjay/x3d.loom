@@ -1,0 +1,12 @@
+# lead ball slides from side to side changing colour; the second ball copies every move
+after 1.0s: Leader.translation changed
+# restart the clock so that the phase is known
+send Clock.stopTime = now at 1.2s
+send Clock.startTime = now at 1.4s
+after 3.05s: Leader.translation[0] > 0
+after 3.05s: Follower.translation[0] > 0
+after 3.05s: LeadPaint.diffuseColor[2] > 0.5
+after 4.55s: Leader.translation[0] < 0
+after 4.55s: Follower.translation[0] < 0
+after 4.55s: LeadPaint.diffuseColor[0] > 0.5
+after 4.8s: pixels != 0 0 0 cover > 0.012

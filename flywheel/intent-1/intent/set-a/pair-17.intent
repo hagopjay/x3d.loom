@@ -1,0 +1,9 @@
+# gate rises for 1.5 s, and only once it has finished does the cart roll through, taking 1 s
+click 0.5 0.862 at 1.0s
+after 2.0s: Gate.translation[1] > 0.1
+after 2.0s: Cart.translation == -4 0 0
+after 3.4s: Gate.translation == 0 2.5 0 tol 0.05
+after 3.4s: Cart.translation[0] > -3.9
+after 3.4s: Cart.translation[0] < 3.9
+after 4.6s: Cart.translation == 4 0 0 tol 0.05
+after 4.6s: Gate.translation == 0 2.5 0 tol 0.05

@@ -1,0 +1,8 @@
+# Each case lit only by its own lamp: left ball warm, right ball cool, dark between.
+at load: count(DirectionalLight) == 2
+after 1.5s: pixel 0.27 0.55 == 0.78 0.55 0.31 tol 0.15
+after 1.5s: pixel 0.73 0.55 == 0.31 0.55 0.78 tol 0.15
+after 1.5s: pixel 0.27 0.55 brighter than pixel 0.5 0.6
+after 1.5s: pixel 0.73 0.55 brighter than pixel 0.5 0.6
+after 1.5s: pixel 0.27 0.75 == 0 0 0 tol 0.08
+after 1.5s: pixel 0.5 0.6 == 0.03 0.03 0.03 tol 0.06

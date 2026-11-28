@@ -1,0 +1,9 @@
+# Posts fade into the mist one after another; the fifth is all but gone.
+at load: count(Fog) == 1
+at load: count(Transform) == 5
+after 1.5s: pixel 0.415 0.532 brighter than pixel 0.565 0.564
+after 1.5s: pixel 0.366 0.522 brighter than pixel 0.415 0.532
+after 1.5s: pixel 0.342 0.516 brighter than pixel 0.366 0.522
+after 1.5s: pixel 0.3 0.4 brighter than pixel 0.342 0.516
+after 1.5s: pixel 0.327 0.512 == 0.8 0.8 0.85 tol 0.06
+after 1.5s: pixel 0.565 0.564 != 0.8 0.8 0.85 tol 0.2

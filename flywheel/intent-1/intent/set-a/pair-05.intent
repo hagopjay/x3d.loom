@@ -1,0 +1,9 @@
+# one second after the plunger is pressed the rocket lifts off and climbs for two seconds
+at load: Rocket.translation == 0 0 0
+click 0.694 0.802 at 1.0s
+after 1.5s: Rocket.translation == 0 0 0
+after 3.3s: Rocket.translation[1] > 1.0
+after 3.3s: Rocket.translation[1] < 7.5
+after 5.0s: Rocket.translation == 0 8 0 tol 0.05
+after 5.1s: pixel 0.5 0.11 brighter than pixel 0.3 0.11
+after 5.1s: pixel 0.5 0.80 == 0 0 0

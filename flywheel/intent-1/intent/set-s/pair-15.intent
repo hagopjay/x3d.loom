@@ -1,0 +1,8 @@
+# Each of the five marks is a dot big enough to fill a five-pixel patch.
+at load: count(PointSet) == 1
+after 2s: pixel 0.319 0.621 == 1 0.9 0.2 tol 0.2
+after 2s: pixel 0.4095 0.379 == 1 0.9 0.2 tol 0.2
+after 2s: pixel 0.5 0.5 == 1 0.9 0.2 tol 0.2
+after 2s: pixel 0.5905 0.379 == 1 0.9 0.2 tol 0.2
+after 2s: pixel 0.681 0.621 == 1 0.9 0.2 tol 0.2
+after 2s: pixels == 1 0.9 0.2 tol 0.2 cover > 0.0006

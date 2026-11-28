@@ -1,0 +1,10 @@
+# green button switches the work lamp on, red button switches it off
+at load: WorkLamp.on == true
+click 0.613 0.56 at 1.0s
+after 1.5s: WorkLamp.on == false
+click 0.387 0.56 at 2.0s
+after 2.5s: WorkLamp.on == true
+after 2.6s: pixels != 0 0 0 cover > 0.035
+click 0.613 0.56 at 20.0s
+after 20.5s: WorkLamp.on == false
+after 20.6s: pixels != 0 0 0 cover < 0.02

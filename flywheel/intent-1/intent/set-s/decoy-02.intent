@@ -1,0 +1,7 @@
+# Two sheets, each face one flat colour, both sides drawn.
+at load: count(Shape) == 2
+after 2s: pixel 0.35 0.55 == 0 0 1
+after 2s: pixel 0.25 0.45 == 0 0 1
+after 2s: pixel 0.68 0.48 == 1 0.8 0
+after 2s: pixel 0.75 0.44 == 1 0.8 0
+after 2s: pixels != 0 0 0 cover > 0.12

@@ -1,0 +1,9 @@
+# 3 by 4 terrain with a ridge along the middle
+at load: Terrain.xDimension == 3
+at load: Terrain.zDimension == 4
+at load: Terrain.height.length == 12
+at load: Terrain.height[4] > 1.1
+at load: Terrain.height[3] < 0.1
+after 3.0s: pixel 0.5 0.442 != 0 0 0 tol 0.05
+after 3.0s: pixel 0.386 0.541 != 0 0 0 tol 0.05
+after 3.0s: pixel 0.614 0.541 != 0 0 0 tol 0.05

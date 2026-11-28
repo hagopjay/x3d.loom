@@ -72,6 +72,16 @@ repeats of court 3: the new kernel names 18 of those and 5 of the 21 that are ne
 expectations four held. The set is now seen and is a regression set from here on. The next court should give its
 authors the list of mistakes already planted and take its headline from new mistakes only.
 
+## Intent 1 (28 November 2026): blind stated intent caught 43 of 45, a golden picture 24
+
+Blind writers saw only the corrected court 5 scenes and their sentence of purpose, and wrote at most eight testable
+claims each in grammar v1 (fields, node counts, pixels, real clicks, drags and keys). Played three times in X_ITE
+16.8.0, the claims held on all 96 legal files and failed on 43 of the 45 new mistakes the frozen kernel missed (court
+5's author-written intent: 13). A golden picture of the corrected scene caught 24 of those 45, all also caught by
+intent; intent's own gain is 19, 11 of them in the behaviour set. Because the writers saw the right answer, this
+measures regression-test power; the next test gives the writer the faulty scene. See
+[`intent-1/RESULTS.md`](intent-1/RESULTS.md), LOOM failure modes 602 to 605.
+
 ## Blind court 5 (28 November 2026): 20 of 56 for both kernels, and what did move
 
 [`court-5/RESULTS.md`](court-5/RESULTS.md). Sixty new mistakes by three blind authors (behaviour, structure and

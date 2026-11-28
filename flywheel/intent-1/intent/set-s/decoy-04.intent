@@ -1,0 +1,9 @@
+# Five pillars form the screen, one Collision group stands in for them with an unseen box.
+at load: count(Collision) == 1
+at load: count(Cylinder) == 3
+at load: count(Cone) == 2
+at load: count(Box) == 2
+at load: Pillar.translation == -2 1.5 0
+after 2s: pixel 0.5 0.5 brighter than pixel 0.5 0.15
+after 2s: pixel 0.32 0.5 brighter than pixel 0.5 0.15
+after 2s: pixel 0.36 0.4 == 0 0 0

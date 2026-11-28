@@ -1,0 +1,8 @@
+# magnet can be dragged; a new drag carries on from where it was left
+after 0.8s: Magnet.translation == 0 0 0
+drag 0.5 0.5 to 0.68 0.5 at 1.0s
+after 1.7s: Magnet.translation == 2 0 0 tol 0.3
+drag 0.68 0.5 to 0.68 0.38 at 2.0s
+after 2.7s: Magnet.translation == 2 1 0 tol 0.3
+after 2.7s: pixel 0.68 0.38 == 0.8 0.1 0.1 tol 0.3
+after 2.7s: pixel 0.5 0.5 == 0.9 0.9 0.9 tol 0.3

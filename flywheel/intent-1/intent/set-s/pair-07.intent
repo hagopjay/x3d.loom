@@ -1,0 +1,8 @@
+# Touched, the ball glides once from the left mark to the right mark and stays.
+at load: Ball.translation == -3 0 0
+click 0.274 0.651 at 1.0s
+after 2.1s: Ball.translation[0] > -2.5
+after 2.1s: Ball.translation[0] < 2.5
+after 4.0s: Ball.translation == 3 3 0 tol 0.05
+after 7.0s: Ball.translation == 3 3 0 tol 0.05
+after 7.0s: Clock.isActive == false

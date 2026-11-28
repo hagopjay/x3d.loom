@@ -1,0 +1,10 @@
+# each press of the cord flips the lamp; letting go does nothing
+at load: CeilingLamp.on == false
+click 0.613 0.5 at 1.0s
+after 1.5s: CeilingLamp.on == true
+click 0.613 0.5 at 2.0s
+after 2.5s: CeilingLamp.on == false
+after 2.6s: pixel 0.5 0.664 == 0.1 0.1 0.1
+click 0.613 0.5 at 20.0s
+after 20.5s: CeilingLamp.on == true
+after 20.6s: pixel 0.5 0.664 == 0.8 0.8 0.8 tol 0.25

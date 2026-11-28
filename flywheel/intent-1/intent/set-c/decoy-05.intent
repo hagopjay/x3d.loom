@@ -1,0 +1,9 @@
+# Crisp grey checker, eight cells across (2 by 2 tile four times), beside a red and a green stroke.
+at load: count(IndexedLineSet) == 1
+after 1.5s: pixel 0.19 0.345 == 0.25 0.25 0.25 tol 0.1
+after 1.5s: pixel 0.223 0.345 == 1 1 1 tol 0.1
+after 1.5s: pixel 0.19 0.39 == 1 1 1 tol 0.1
+after 1.5s: pixel 0.385 0.655 == 1 1 1 tol 0.1
+after 1.5s: pixel 0.418 0.655 == 0.25 0.25 0.25 tol 0.1
+after 1.5s: pixels == 1 0 0 tol 0.3 cover > 0.0003
+after 1.5s: pixels == 0 1 0 tol 0.3 cover > 0.0003

@@ -1,0 +1,8 @@
+# The lantern reaches and lights all three pillars five metres away.
+at load: Lantern.on == true
+at load: Lantern.location == 0 3 0 tol 0.2
+at load: Lantern.radius > 5.5
+after 1.5s: pixel 0.196 0.528 brighter than pixel 0.35 0.84
+after 1.5s: pixel 0.804 0.528 brighter than pixel 0.35 0.84
+after 1.5s: pixel 0.51 0.49 brighter than pixel 0.35 0.84
+after 1.5s: pixel 0.35 0.84 == 0.02 0.02 0.05 tol 0.06

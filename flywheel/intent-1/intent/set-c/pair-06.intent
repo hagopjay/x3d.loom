@@ -1,0 +1,9 @@
+# Brick picture repeats four times each way: mortar lines every eighth of the wall, brick in between.
+at load: Bricks.repeatS == true
+at load: Bricks.repeatT == true
+after 1.5s: pixel 0.45 0.25 == 0.67 0.24 0.16 tol 0.2
+after 1.5s: pixel 0.45 0.2992 brighter than pixel 0.45 0.25
+after 1.5s: pixel 0.45 0.1967 brighter than pixel 0.45 0.25
+after 1.5s: pixel 0.3495 0.351 brighter than pixel 0.388 0.351
+after 1.5s: pixels == 0.67 0.24 0.16 tol 0.15 cover > 0.3
+after 1.5s: pixel 0.5 0.96 == 0.3 0.4 0.5 tol 0.1

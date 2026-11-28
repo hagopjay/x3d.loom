@@ -1,0 +1,6 @@
+# After start-up a yellow crate and a cyan ball stand on the shelf.
+after 1s: Shelf.children.length == 2
+after 2s: pixel 0.345 0.586 == 1 1 0 tol 0.25
+after 2s: pixel 0.655 0.586 == 0 1 1 tol 0.3
+after 2s: pixel 0.5 0.712 == 0.5 0.35 0.2 tol 0.2
+after 2s: count(Sphere) == 1

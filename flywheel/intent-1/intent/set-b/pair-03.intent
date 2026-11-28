@@ -1,0 +1,8 @@
+# two red posts, one shared paint
+after 3.0s: pixel 0.324 0.5 == 0.9 0.1 0.1 tol 0.3
+after 3.0s: pixel 0.676 0.5 == 0.9 0.1 0.1 tol 0.3
+at load: count(Shape) == 2
+at load: count(Appearance) == 1
+at load: count(Material) == 1
+at load: RedPaint.material != NULL
+after 3.0s: pixel 0.5 0.5 == 0 0 0 tol 0.05

@@ -1,0 +1,6 @@
+# bracket with two metadata facts in one set
+at load: BracketShape.metadata != NULL
+at load: count(MetadataSet) == 1
+at load: count(MetadataString) == 1
+at load: count(MetadataFloat) == 1
+after 3.0s: pixel 0.5 0.5 == 0.7 0.7 0.75 tol 0.2

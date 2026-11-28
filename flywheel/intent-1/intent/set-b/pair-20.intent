@@ -1,0 +1,9 @@
+# 60 m red block at the given place, seen from 400 m straight above
+at load: Marker.geoCoords == 48.8584 2.2945 0 tol 0.0001
+after 3.0s: pixel 0.5 0.5 == 1 0 0
+after 3.0s: pixel 0.5 0.44 == 1 0 0
+after 3.0s: pixel 0.545 0.5 == 1 0 0
+after 3.0s: pixel 0.5 0.34 == 0 0 0 tol 0.05
+after 3.0s: pixel 0.4 0.5 == 0 0 0 tol 0.05
+after 3.0s: pixels == 1 0 0 cover > 0.015
+after 3.0s: pixels == 1 0 0 cover < 0.05

@@ -1,0 +1,12 @@
+# wheel turns only while the lever is held, and stands still otherwise
+after 0.4s: Wheel.rotation unchanged
+after 0.4s: Motor.isActive == false
+# give the idle motor a known starting phase
+send Motor.startTime = now at 0.6s
+click 0.5 0.5 at 1.0s
+after 1.6s: Wheel.rotation changed
+after 1.6s: Motor.isActive == false
+after 1.6s: Wheel.rotation == 0 0 1 2.1 tol 1.2
+after 2.5s: Wheel.rotation == 0 0 1 2.1 tol 1.2
+after 4.5s: Wheel.rotation == 0 0 1 2.1 tol 1.2
+after 4.6s: pixel 0.217 0.5 == 0.3 0.6 0.8 tol 0.3

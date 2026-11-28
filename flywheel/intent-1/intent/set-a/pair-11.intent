@@ -1,0 +1,14 @@
+# blades of the fan loaded from its own file spin continuously
+after 1.0s: Spin.value_changed changed
+after 1.0s: count(Inline) == 1
+# slow the clock to one turn in 128 s and freeze it twice, so the blades can be caught on screen
+send FanClock.stopTime = now at 1.2s
+send FanClock.cycleInterval = 128 at 1.3s
+send FanClock.startTime = now at 1.4s
+send FanClock.pauseTime = now at 17.4s
+after 17.6s: pixel 0.566 0.370 == 0.8 0.8 0.9 tol 0.3
+after 17.6s: pixel 0.594 0.458 == 0 0 0
+send FanClock.resumeTime = now at 45.0s
+send FanClock.pauseTime = now at 61.0s
+after 61.2s: pixel 0.594 0.458 == 0.8 0.8 0.9 tol 0.3
+after 61.2s: pixel 0.566 0.370 == 0 0 0

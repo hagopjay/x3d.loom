@@ -1,0 +1,9 @@
+# The camera flies to the tower; on arrival the fine tower (stone body, red roof) is shown.
+at load: Camera.position[2] > 50
+send Approach.startTime = now at 0.6s
+after 1.6s: Camera.position changed
+after 3.2s: Camera.position == 100 2 6 tol 0.2
+after 3.2s: TowerDetail.level_changed == 0
+after 3.3s: pixel 0.5 0.4 == 0.7 0.2 0.15 tol 0.25
+after 3.3s: pixel 0.5 0.7 == 0.7 0.65 0.6 tol 0.2
+after 3.3s: pixel 0.15 0.5 == 0.6 0.75 0.9 tol 0.1
