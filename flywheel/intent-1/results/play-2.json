@@ -1,0 +1,7348 @@
+{
+ "engine": "X_ITE 16.8.0",
+ "chromium": "158.0.8127.36",
+ "viewport": [
+  640,
+  480
+ ],
+ "play_version": 1,
+ "intent_from": "files",
+ "files": {
+  "a/decoy-01.x3d": {
+   "intent_lines": 10,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "after 1.0s: Leader.translation changed",
+     "at_start": "-1.651999 0 0",
+     "seen": "-0.2640009 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.05s: Leader.translation[0] > 0",
+     "at_start": "-1.651999 0 0",
+     "seen": "2.42 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.05s: Follower.translation[0] > 0",
+     "seen": "2.288 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.05s: LeadPaint.diffuseColor[2] > 0.5",
+     "seen": "0.2626667 0 1",
+     "holds": true
+    },
+    {
+     "line": "after 4.55s: Leader.translation[0] < 0",
+     "at_start": "-1.651999 0 0",
+     "seen": "-2.424 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 4.55s: Follower.translation[0] < 0",
+     "seen": "-2.356 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 4.55s: LeadPaint.diffuseColor[0] > 0.5",
+     "seen": "1 0 0.2146667",
+     "holds": true
+    },
+    {
+     "line": "after 4.8s: pixels != 0 0 0 cover > 0.012",
+     "seen": "0.0237",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "sent": 2,
+   "result": "all hold"
+  },
+  "a/decoy-02.x3d": {
+   "intent_lines": 6,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "after 1.0s: Rotor.rotation changed",
+     "at_start": "0 1 0 3.99594228983374",
+     "seen": "0 1 0 4.31007404367001",
+     "holds": true
+    },
+    {
+     "line": "after 1.0s: RotorClock.isActive == true",
+     "seen": "true",
+     "holds": true
+    },
+    {
+     "line": "after 1.0s: RotorClock.cycleInterval == 0.5",
+     "seen": "0.5",
+     "holds": true
+    },
+    {
+     "line": "after 1.0s: Rotor.rotation[1] > 0.99",
+     "at_start": "0 1 0 3.99594228983374",
+     "seen": "0 1 0 4.54886019736595",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: RotorClock.isActive == true",
+     "seen": "true",
+     "holds": true
+    },
+    {
+     "line": "after 3.1s: pixels != 0 0 0 cover > 0.002",
+     "seen": "0.0178",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "all hold"
+  },
+  "a/decoy-03.x3d": {
+   "intent_lines": 9,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: CeilingLamp.on == false",
+     "seen": "false",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: CeilingLamp.on == true",
+     "seen": "true",
+     "holds": true
+    },
+    {
+     "line": "after 2.5s: CeilingLamp.on == false",
+     "seen": "false",
+     "holds": true
+    },
+    {
+     "line": "after 2.6s: pixel 0.5 0.664 == 0.1 0.1 0.1",
+     "seen": "0.098 0.098 0.098",
+     "holds": true
+    },
+    {
+     "line": "after 20.5s: CeilingLamp.on == true",
+     "seen": "true",
+     "holds": true
+    },
+    {
+     "line": "after 20.6s: pixel 0.5 0.664 == 0.8 0.8 0.8 tol 0.25",
+     "seen": "0.798 0.798 0.798",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "sent": 3,
+   "result": "all hold"
+  },
+  "a/decoy-04.x3d": {
+   "intent_lines": 9,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: Frames.whichChoice == -1",
+     "seen": "-1",
+     "holds": true
+    },
+    {
+     "line": "after 0.8s: Frames.whichChoice == -1",
+     "seen": "-1",
+     "holds": true
+    },
+    {
+     "line": "after 1.69s: Frames.whichChoice == 0",
+     "seen": "0",
+     "holds": true
+    },
+    {
+     "line": "after 2.49s: Frames.whichChoice == 1",
+     "seen": "1",
+     "holds": true
+    },
+    {
+     "line": "after 3.29s: Frames.whichChoice == 2",
+     "seen": "2",
+     "holds": true
+    },
+    {
+     "line": "after 4.09s: Frames.whichChoice == 1",
+     "seen": "1",
+     "holds": true
+    },
+    {
+     "line": "after 6.0s: Frames.whichChoice == 0",
+     "seen": "0",
+     "holds": true
+    },
+    {
+     "line": "after 6.1s: pixel 0.5 0.5 == 0.9 0.3 0.3 tol 0.3",
+     "seen": "0.902 0.298 0.298",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "sent": 1,
+   "result": "all hold"
+  },
+  "a/decoy-05.x3d": {
+   "intent_lines": 8,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: Bar.scale == 1 1 1",
+     "seen": "1 1 1",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: Bar.scale == 1 2 1",
+     "seen": "1 2 1",
+     "holds": true
+    },
+    {
+     "line": "after 4.5s: Bar.scale[1] > 1.2",
+     "seen": "1 1.7475 1",
+     "holds": true
+    },
+    {
+     "line": "after 4.5s: Bar.scale[1] < 2.4",
+     "seen": "1 1.7475 1",
+     "holds": true
+    },
+    {
+     "line": "after 8.0s: Bar.scale == 1 3 1 tol 0.05",
+     "seen": "1 3 1",
+     "holds": true
+    },
+    {
+     "line": "after 8.1s: pixel 0.5 0.349 == 0.2 0.8 0.3 tol 0.3",
+     "seen": "0.2 0.8 0.298",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "sent": 2,
+   "result": "all hold"
+  },
+  "a/fault-01.x3d": {
+   "intent_lines": 8,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "after 1.0s: Lift.translation changed",
+     "at_start": "0 0.9220002 0",
+     "seen": "0 0.079 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.55s: Lift.translation == 5 2 0 tol 0.9",
+     "at_start": "0 0.9220002 0",
+     "seen": "0 1.865 0",
+     "holds": false
+    },
+    {
+     "line": "after 5.55s: Lift.translation == 5 0 0 tol 0.9",
+     "at_start": "0 0.9220002 0",
+     "seen": "0 0.135 0",
+     "holds": false
+    },
+    {
+     "line": "after 7.55s: Lift.translation == 5 2 0 tol 0.9",
+     "at_start": "0 0.9220002 0",
+     "seen": "0 1.865 0",
+     "holds": false
+    },
+    {
+     "line": "after 9.55s: Lift.translation == 5 0 0 tol 0.9",
+     "at_start": "0 0.9220002 0",
+     "seen": "0 0.09599996 0",
+     "holds": false
+    },
+    {
+     "line": "after 9.8s: pixels == 0.9 0.6 0.1 tol 0.3 cover > 0.001",
+     "seen": "0.0034",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "sent": 2,
+   "result": "fails"
+  },
+  "a/fault-02.x3d": {
+   "intent_lines": 7,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: Flag.translation == 0 0 0",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 2.2s: Flag.translation[1] > 0.3",
+     "seen": "0 0 0",
+     "holds": false
+    },
+    {
+     "line": "after 2.2s: Flag.translation[1] < 3.5",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 4.2s: Flag.translation == 0 4 0 tol 0.05",
+     "seen": "0 0 0",
+     "holds": false
+    },
+    {
+     "line": "after 4.3s: pixel 0.5 0.259 == 0.8 0.1 0.1 tol 0.3",
+     "seen": "0 0 0",
+     "holds": false
+    },
+    {
+     "line": "after 4.3s: pixel 0.5 0.741 == 0 0 0",
+     "seen": "0.8 0.102 0.102",
+     "holds": false
+    }
+   ],
+   "console_errors": 0,
+   "sent": 1,
+   "result": "fails"
+  },
+  "a/fault-03.x3d": {
+   "intent_lines": 9,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: Signal.whichChoice == 0",
+     "seen": "0",
+     "holds": true
+    },
+    {
+     "line": "after 1.85s: Signal.whichChoice == 0",
+     "seen": "0",
+     "holds": true
+    },
+    {
+     "line": "after 2.85s: Signal.whichChoice == 1",
+     "seen": "1",
+     "holds": true
+    },
+    {
+     "line": "after 3.85s: Signal.whichChoice == 2",
+     "seen": "1",
+     "holds": false
+    },
+    {
+     "line": "after 5.0s: Signal.whichChoice == 2",
+     "seen": "2",
+     "holds": true
+    },
+    {
+     "line": "after 5.1s: pixel 0.5 0.701 == 0 0.8 0.2 tol 0.3",
+     "seen": "0 0.788 0.197",
+     "holds": true
+    },
+    {
+     "line": "after 5.1s: pixel 0.5 0.299 == 0 0 0",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 5.1s: pixel 0.5 0.5 == 0 0 0",
+     "seen": "0 0 0",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "sent": 1,
+   "result": "fails"
+  },
+  "a/fault-04.x3d": {
+   "intent_lines": 7,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "after 0.8s: Door.translation == 0 1.5 0",
+     "seen": "0 1.5 0",
+     "holds": true
+    },
+    {
+     "line": "after 0.8s: Doorway.isActive == false",
+     "seen": "false",
+     "holds": true
+    },
+    {
+     "line": "after 4.5s: AtGate.isBound == true",
+     "seen": "true",
+     "holds": true
+    },
+    {
+     "line": "after 4.5s: Doorway.isActive == true",
+     "seen": "false",
+     "holds": false
+    },
+    {
+     "line": "after 4.5s: Door.translation == 0 4.5 0 tol 0.05",
+     "seen": "0 1.5 0",
+     "holds": false
+    },
+    {
+     "line": "after 4.5s: pixels == 0.45 0.3 0.15 tol 0.2 cover < 0.01",
+     "seen": "0.9251",
+     "holds": false
+    }
+   ],
+   "console_errors": 0,
+   "sent": 1,
+   "result": "fails"
+  },
+  "a/fault-05.x3d": {
+   "intent_lines": 8,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: Rocket.translation == 0 0 0",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: Rocket.translation == 0 0 0",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.3s: Rocket.translation[1] > 1.0",
+     "seen": "0 0 0",
+     "holds": false
+    },
+    {
+     "line": "after 3.3s: Rocket.translation[1] < 7.5",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 5.0s: Rocket.translation == 0 8 0 tol 0.05",
+     "seen": "0 0 0",
+     "holds": false
+    },
+    {
+     "line": "after 5.1s: pixel 0.5 0.11 brighter than pixel 0.3 0.11",
+     "seen": "0.000 against 0.000",
+     "holds": false
+    },
+    {
+     "line": "after 5.1s: pixel 0.5 0.80 == 0 0 0",
+     "seen": "0.867 0.867 0.914",
+     "holds": false
+    }
+   ],
+   "console_errors": 0,
+   "sent": 1,
+   "result": "fails"
+  },
+  "a/fault-06.x3d": {
+   "intent_lines": 9,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "after 1.0s: Head.rotation changed",
+     "at_start": "0 0 1 0",
+     "seen": "0 0 1 0",
+     "holds": false
+    },
+    {
+     "line": "after 2.55s: Head.rotation == 0 1 0 1.5708 tol 1.2",
+     "at_start": "0 0 1 0",
+     "seen": "0 1 0 1.78442867116928",
+     "holds": true
+    },
+    {
+     "line": "after 3.55s: Head.rotation == 0 1 0 3.1416 tol 1.2",
+     "at_start": "0 0 1 0",
+     "seen": "0 1 0 3.35522867116928",
+     "holds": true
+    },
+    {
+     "line": "after 4.55s: Head.rotation == 0 1 0 4.7124 tol 1.2",
+     "at_start": "0 0 1 0",
+     "seen": "0 1 0 4.92602867116928",
+     "holds": true
+    },
+    {
+     "line": "after 6.55s: Head.rotation == 0 1 0 1.5708 tol 1.2",
+     "at_start": "0 0 1 0",
+     "seen": "0 1 0 1.80956152210236",
+     "holds": true
+    },
+    {
+     "line": "after 6.7s: Head.translation == 0 1.7 0",
+     "seen": "0 1.7 0",
+     "holds": true
+    },
+    {
+     "line": "after 6.8s: pixel 0.5 0.394 == 1 0.8 0.1 tol 0.4",
+     "seen": "0.651 0.522 0.067",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "sent": 2,
+   "result": "fails"
+  },
+  "a/fault-07.x3d": {
+   "intent_lines": 8,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "after 1.0s: Buoy.translation changed",
+     "at_start": "0 0.2 0",
+     "seen": "0 0.2 0",
+     "holds": false
+    },
+    {
+     "line": "after 3.05s: Buoy.translation == 0 0.8 0 tol 0.3",
+     "at_start": "0 0.2 0",
+     "seen": "0 0.2 0",
+     "holds": false
+    },
+    {
+     "line": "after 4.55s: Buoy.translation == 0 0.2 0 tol 0.3",
+     "at_start": "0 0.2 0",
+     "seen": "0 0.2 0",
+     "holds": true
+    },
+    {
+     "line": "after 6.05s: Buoy.translation == 0 0.8 0 tol 0.3",
+     "at_start": "0 0.2 0",
+     "seen": "0 0.2 0",
+     "holds": false
+    },
+    {
+     "line": "after 7.55s: Buoy.translation == 0 0.2 0 tol 0.3",
+     "at_start": "0 0.2 0",
+     "seen": "0 0.2 0",
+     "holds": true
+    },
+    {
+     "line": "after 7.8s: pixel 0.5 0.56 == 0.9 0.3 0.1 tol 0.35",
+     "seen": "0.59 0.197 0.066",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "sent": 2,
+   "result": "fails"
+  },
+  "a/fault-08.x3d": {
+   "intent_lines": 8,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: HallLamp.intensity == 1",
+     "seen": "0",
+     "holds": false
+    },
+    {
+     "line": "after 0.8s: HallLamp.intensity == 1",
+     "seen": "0",
+     "holds": false
+    },
+    {
+     "line": "after 2.3s: HallLamp.intensity < 0.92",
+     "seen": "0.12512263669574214",
+     "holds": true
+    },
+    {
+     "line": "after 2.3s: HallLamp.intensity > 0.22",
+     "seen": "0.12830129124171724",
+     "holds": false
+    },
+    {
+     "line": "after 4.5s: HallLamp.intensity == 0.2 tol 0.03",
+     "seen": "0.2",
+     "holds": true
+    },
+    {
+     "line": "after 4.6s: pixel 0.5 0.75 == 0.16 0.16 0.15 tol 0.1",
+     "seen": "0.161 0.161 0.149",
+     "holds": true
+    },
+    {
+     "line": "after 4.6s: pixel 0.5 0.75 brighter than pixel 0.5 0.2",
+     "seen": "0.160 against 0.000",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "sent": 1,
+   "result": "fails"
+  },
+  "a/fault-09.x3d": {
+   "intent_lines": 9,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: CabinetLamp.on == false",
+     "seen": "false",
+     "holds": true
+    },
+    {
+     "line": "at load: DrawerGlow.on == false",
+     "seen": "false",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: DrawerGlow.on == true",
+     "seen": "true",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: CabinetLamp.on == false",
+     "seen": "false",
+     "holds": true
+    },
+    {
+     "line": "after 2.5s: DrawerGlow.on == false",
+     "seen": "false",
+     "holds": true
+    },
+    {
+     "line": "after 2.5s: CabinetLamp.on == false",
+     "seen": "false",
+     "holds": true
+    },
+    {
+     "line": "after 2.6s: pixel 0.5 0.28 == 0.5 0.35 0.2 tol 0.3",
+     "seen": "0.502 0.349 0.2",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "sent": 2,
+   "result": "all hold"
+  },
+  "a/fault-10.x3d": {
+   "intent_lines": 9,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: WorkLamp.on == true",
+     "seen": "true",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: WorkLamp.on == false",
+     "seen": "true",
+     "holds": false
+    },
+    {
+     "line": "after 2.5s: WorkLamp.on == true",
+     "seen": "true",
+     "holds": true
+    },
+    {
+     "line": "after 2.6s: pixels != 0 0 0 cover > 0.035",
+     "seen": "0.0524",
+     "holds": true
+    },
+    {
+     "line": "after 20.5s: WorkLamp.on == false",
+     "seen": "true",
+     "holds": false
+    },
+    {
+     "line": "after 20.6s: pixels != 0 0 0 cover < 0.02",
+     "seen": "0.0524",
+     "holds": false
+    }
+   ],
+   "console_errors": 0,
+   "sent": 3,
+   "result": "fails"
+  },
+  "a/fault-11.x3d": {
+   "intent_lines": 12,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "after 1.0s: Spin.value_changed changed",
+     "at_start": "0 0 1 5.23390675048828",
+     "seen": "0 0 1 5.29045444793701",
+     "holds": true
+    },
+    {
+     "line": "after 1.0s: count(Inline) == 1",
+     "seen": "1",
+     "holds": true
+    },
+    {
+     "line": "after 17.6s: pixel 0.566 0.370 == 0.8 0.8 0.9 tol 0.3",
+     "seen": "0 0 0",
+     "holds": false
+    },
+    {
+     "line": "after 17.6s: pixel 0.594 0.458 == 0 0 0",
+     "seen": "0.8 0.8 0.902",
+     "holds": false
+    },
+    {
+     "line": "after 61.2s: pixel 0.594 0.458 == 0.8 0.8 0.9 tol 0.3",
+     "seen": "0.8 0.8 0.902",
+     "holds": true
+    },
+    {
+     "line": "after 61.2s: pixel 0.566 0.370 == 0 0 0",
+     "seen": "0 0 0",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "sent": 6,
+   "result": "fails"
+  },
+  "a/fault-12.x3d": {
+   "intent_lines": 10,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "after 1.0s: Marker.translation changed",
+     "at_start": "-2 0.3 1.588959",
+     "seen": "2 0.3 -0.6522655",
+     "holds": true
+    },
+    {
+     "line": "after 2.0s: Marker.translation == 2 0.3 0 tol 2.05",
+     "at_start": "-2 0.3 1.588959",
+     "seen": "2 0.3 0.2148214",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: Marker.translation == 0 0.3 -2 tol 2.05",
+     "at_start": "-2 0.3 1.588959",
+     "seen": "1.220755 0.3 -2",
+     "holds": true
+    },
+    {
+     "line": "after 4.0s: Marker.translation == -2 0.3 0 tol 2.05",
+     "at_start": "-2 0.3 1.588959",
+     "seen": "-1.757648 0.3 -2",
+     "holds": true
+    },
+    {
+     "line": "after 5.0s: Marker.translation == 0 0.3 2 tol 2.05",
+     "at_start": "-2 0.3 1.588959",
+     "seen": "-2 0.3 0.8088814",
+     "holds": true
+    },
+    {
+     "line": "after 6.0s: Marker.translation == 2 0.3 0 tol 2.05",
+     "at_start": "-2 0.3 1.588959",
+     "seen": "2 0.3 0.1668165",
+     "holds": true
+    },
+    {
+     "line": "after 6.0s: Marker.translation[1] > 0.25",
+     "at_start": "-2 0.3 1.588959",
+     "seen": "2 0.3 0.1068105",
+     "holds": true
+    },
+    {
+     "line": "after 6.3s: pixels == 1 0.9 0.1 tol 0.45 cover > 0.0008",
+     "seen": "0.0016",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "sent": 2,
+   "result": "all hold"
+  },
+  "a/fault-13.x3d": {
+   "intent_lines": 8,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: Arm.rotation[3] < 0.01",
+     "seen": "0 0 1 0",
+     "holds": true
+    },
+    {
+     "line": "after 2.5s: Arm.rotation[3] > 0.05",
+     "seen": "0 0 1 1.5708",
+     "holds": true
+    },
+    {
+     "line": "after 2.5s: Arm.rotation[3] < 1.0",
+     "seen": "0 0 1 1.5708",
+     "holds": false
+    },
+    {
+     "line": "after 3.2s: Arm.rotation[3] < 1.4",
+     "seen": "0 0 1 1.5708",
+     "holds": false
+    },
+    {
+     "line": "after 5.4s: Arm.rotation == 0 0 1 1.5708 tol 0.02",
+     "seen": "0 0 1 1.5708",
+     "holds": true
+    },
+    {
+     "line": "after 5.5s: pixel 0.299 0.232 == 0.9 0.1 0.1 tol 0.3",
+     "seen": "0.902 0.102 0.102",
+     "holds": true
+    },
+    {
+     "line": "after 5.5s: pixel 0.5 0.5 == 0 0 0",
+     "seen": "0 0 0",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "sent": 1,
+   "result": "fails"
+  },
+  "a/fault-14.x3d": {
+   "intent_lines": 10,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "after 1.0s: Shuttle.translation changed",
+     "at_start": "1.386 0 0",
+     "seen": "2.596 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 2.9s: WarningLamp.on == true",
+     "seen": "true",
+     "holds": true
+    },
+    {
+     "line": "after 2.9s: Shuttle.translation == -1.2 0 0 tol 1.5",
+     "at_start": "1.386 0 0",
+     "seen": "-0.8199997 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 4.4s: Shuttle.translation == -0.9 0 0 tol 1.4",
+     "at_start": "1.386 0 0",
+     "seen": "-0.8199997 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 5.1s: WarningLamp.on == false",
+     "seen": "true",
+     "holds": false
+    },
+    {
+     "line": "after 6.7s: Shuttle.translation[0] > 0.6",
+     "at_start": "1.386 0 0",
+     "seen": "-0.8199997 0 0",
+     "holds": false
+    }
+   ],
+   "console_errors": 0,
+   "sent": 4,
+   "result": "fails"
+  },
+  "a/fault-15.x3d": {
+   "intent_lines": 10,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "after 0.4s: Wheel.rotation unchanged",
+     "at_start": "0 0 1 0",
+     "seen": "0 0 1 0",
+     "holds": true
+    },
+    {
+     "line": "after 0.4s: Motor.isActive == false",
+     "seen": "false",
+     "holds": true
+    },
+    {
+     "line": "after 1.6s: Wheel.rotation changed",
+     "at_start": "0 0 1 0",
+     "seen": "0 0 1 0",
+     "holds": false
+    },
+    {
+     "line": "after 1.6s: Motor.isActive == false",
+     "seen": "false",
+     "holds": true
+    },
+    {
+     "line": "after 1.6s: Wheel.rotation == 0 0 1 2.1 tol 1.2",
+     "at_start": "0 0 1 0",
+     "seen": "0 0 1 0",
+     "holds": false
+    },
+    {
+     "line": "after 2.5s: Wheel.rotation == 0 0 1 2.1 tol 1.2",
+     "at_start": "0 0 1 0",
+     "seen": "0 0 1 0",
+     "holds": false
+    },
+    {
+     "line": "after 4.5s: Wheel.rotation == 0 0 1 2.1 tol 1.2",
+     "at_start": "0 0 1 0",
+     "seen": "0 0 1 0",
+     "holds": false
+    },
+    {
+     "line": "after 4.6s: pixel 0.217 0.5 == 0.3 0.6 0.8 tol 0.3",
+     "seen": "0.298 0.6 0.8",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "sent": 2,
+   "result": "fails"
+  },
+  "a/fault-16.x3d": {
+   "intent_lines": 7,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: Overview.isBound == true",
+     "seen": "true",
+     "holds": true
+    },
+    {
+     "line": "at load: ReadingLight.on == false",
+     "seen": "false",
+     "holds": true
+    },
+    {
+     "line": "after 5.0s: CloseUp.isBound == true",
+     "seen": "true",
+     "holds": true
+    },
+    {
+     "line": "after 5.0s: ReadingLight.on == true",
+     "seen": "false",
+     "holds": false
+    },
+    {
+     "line": "after 5.1s: pixel 0.5 0.5 == 0.9 0.85 0.4 tol 0.35",
+     "seen": "0 0 0",
+     "holds": false
+    },
+    {
+     "line": "after 5.1s: pixels == 0.8 0.7 0.3 tol 0.35 cover > 0.08",
+     "seen": "0.0067",
+     "holds": false
+    }
+   ],
+   "console_errors": 0,
+   "sent": 1,
+   "result": "fails"
+  },
+  "a/fault-17.x3d": {
+   "intent_lines": 8,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "after 2.0s: Gate.translation[1] > 0.1",
+     "seen": "0 1.341667 0",
+     "holds": true
+    },
+    {
+     "line": "after 2.0s: Cart.translation == -4 0 0",
+     "seen": "2.568001 0 0",
+     "holds": false
+    },
+    {
+     "line": "after 3.4s: Gate.translation == 0 2.5 0 tol 0.05",
+     "seen": "0 2.5 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.4s: Cart.translation[0] > -3.9",
+     "seen": "4 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.4s: Cart.translation[0] < 3.9",
+     "seen": "4 0 0",
+     "holds": false
+    },
+    {
+     "line": "after 4.6s: Cart.translation == 4 0 0 tol 0.05",
+     "seen": "4 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 4.6s: Gate.translation == 0 2.5 0 tol 0.05",
+     "seen": "0 2.5 0",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "sent": 1,
+   "result": "fails"
+  },
+  "a/fault-18.x3d": {
+   "intent_lines": 8,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "after 0.8s: Crate.translation == -3 0 0",
+     "seen": "-3 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: Crate.translation == -2 0 0",
+     "seen": "-3 0 0",
+     "holds": false
+    },
+    {
+     "line": "after 2.5s: Crate.translation == -1 0 0",
+     "seen": "-3 0 0",
+     "holds": false
+    },
+    {
+     "line": "after 3.5s: Crate.translation == 0 0 0",
+     "seen": "-3 0 0",
+     "holds": false
+    },
+    {
+     "line": "after 3.6s: pixel 0.5 0.62 == 0.6 0.4 0.2 tol 0.3",
+     "seen": "0 0 0",
+     "holds": false
+    }
+   ],
+   "console_errors": 6,
+   "sent": 3,
+   "result": "fails"
+  },
+  "a/fault-19.x3d": {
+   "intent_lines": 7,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "after 0.8s: Magnet.translation == 0 0 0",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 1.7s: Magnet.translation == 2 0 0 tol 0.3",
+     "seen": "1.964925 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 2.7s: Magnet.translation == 2 1 0 tol 0.3",
+     "seen": "2.220446e-16 0.9910056 0",
+     "holds": false
+    },
+    {
+     "line": "after 2.7s: pixel 0.68 0.38 == 0.8 0.1 0.1 tol 0.3",
+     "seen": "0.902 0.902 0.902",
+     "holds": false
+    },
+    {
+     "line": "after 2.7s: pixel 0.5 0.5 == 0.9 0.9 0.9 tol 0.3",
+     "seen": "0.902 0.902 0.902",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "sent": 2,
+   "result": "fails"
+  },
+  "a/fault-20.x3d": {
+   "intent_lines": 7,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "after 2.3s: PartReady.isLoaded == true",
+     "seen": "false",
+     "holds": false
+    },
+    {
+     "line": "after 2.3s: Turntable.rotation == 0 1 0 1.8 tol 0.6",
+     "seen": "0 0 1 0",
+     "holds": false
+    },
+    {
+     "line": "after 6.3s: Turntable.rotation[3] > 4.2",
+     "seen": "0 0 1 0",
+     "holds": false
+    },
+    {
+     "line": "after 6.3s: TableClock.isActive == true",
+     "seen": "false",
+     "holds": false
+    },
+    {
+     "line": "after 9.6s: TableClock.isActive == false",
+     "seen": "false",
+     "holds": true
+    },
+    {
+     "line": "after 9.6s: Turntable.rotation[3] > 6.2",
+     "seen": "0 0 1 0",
+     "holds": false
+    },
+    {
+     "line": "after 9.7s: pixel 0.5 0.70 == 0.8 0.5 0.2 tol 0.3",
+     "seen": "0.69 0.431 0.173",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "fails"
+  },
+  "a/twin-01.x3d": {
+   "intent_lines": 8,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "after 1.0s: Lift.translation changed",
+     "at_start": "5 0.655 0",
+     "seen": "5 1.656 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.55s: Lift.translation == 5 2 0 tol 0.9",
+     "at_start": "5 0.655 0",
+     "seen": "5 1.866 0",
+     "holds": true
+    },
+    {
+     "line": "after 5.55s: Lift.translation == 5 0 0 tol 0.9",
+     "at_start": "5 0.655 0",
+     "seen": "5 0.1339998 0",
+     "holds": true
+    },
+    {
+     "line": "after 7.55s: Lift.translation == 5 2 0 tol 0.9",
+     "at_start": "5 0.655 0",
+     "seen": "5 1.866 0",
+     "holds": true
+    },
+    {
+     "line": "after 9.55s: Lift.translation == 5 0 0 tol 0.9",
+     "at_start": "5 0.655 0",
+     "seen": "5 0.151 0",
+     "holds": true
+    },
+    {
+     "line": "after 9.8s: pixels == 0.9 0.6 0.1 tol 0.3 cover > 0.001",
+     "seen": "0.0033",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "sent": 2,
+   "result": "all hold"
+  },
+  "a/twin-02.x3d": {
+   "intent_lines": 7,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: Flag.translation == 0 0 0",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 2.2s: Flag.translation[1] > 0.3",
+     "seen": "0 2.02 0",
+     "holds": true
+    },
+    {
+     "line": "after 2.2s: Flag.translation[1] < 3.5",
+     "seen": "0 2.05 0",
+     "holds": true
+    },
+    {
+     "line": "after 4.2s: Flag.translation == 0 4 0 tol 0.05",
+     "seen": "0 4 0",
+     "holds": true
+    },
+    {
+     "line": "after 4.3s: pixel 0.5 0.259 == 0.8 0.1 0.1 tol 0.3",
+     "seen": "0.8 0.102 0.102",
+     "holds": true
+    },
+    {
+     "line": "after 4.3s: pixel 0.5 0.741 == 0 0 0",
+     "seen": "0 0 0",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "sent": 1,
+   "result": "all hold"
+  },
+  "a/twin-03.x3d": {
+   "intent_lines": 9,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: Signal.whichChoice == 0",
+     "seen": "0",
+     "holds": true
+    },
+    {
+     "line": "after 1.85s: Signal.whichChoice == 0",
+     "seen": "0",
+     "holds": true
+    },
+    {
+     "line": "after 2.85s: Signal.whichChoice == 1",
+     "seen": "1",
+     "holds": true
+    },
+    {
+     "line": "after 3.85s: Signal.whichChoice == 2",
+     "seen": "2",
+     "holds": true
+    },
+    {
+     "line": "after 5.0s: Signal.whichChoice == 2",
+     "seen": "2",
+     "holds": true
+    },
+    {
+     "line": "after 5.1s: pixel 0.5 0.701 == 0 0.8 0.2 tol 0.3",
+     "seen": "0 0.788 0.197",
+     "holds": true
+    },
+    {
+     "line": "after 5.1s: pixel 0.5 0.299 == 0 0 0",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 5.1s: pixel 0.5 0.5 == 0 0 0",
+     "seen": "0 0 0",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "sent": 1,
+   "result": "all hold"
+  },
+  "a/twin-04.x3d": {
+   "intent_lines": 7,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "after 0.8s: Door.translation == 0 1.5 0",
+     "seen": "0 1.5 0",
+     "holds": true
+    },
+    {
+     "line": "after 0.8s: Doorway.isActive == false",
+     "seen": "false",
+     "holds": true
+    },
+    {
+     "line": "after 4.5s: AtGate.isBound == true",
+     "seen": "true",
+     "holds": true
+    },
+    {
+     "line": "after 4.5s: Doorway.isActive == true",
+     "seen": "true",
+     "holds": true
+    },
+    {
+     "line": "after 4.5s: Door.translation == 0 4.5 0 tol 0.05",
+     "seen": "0 4.5 0",
+     "holds": true
+    },
+    {
+     "line": "after 4.5s: pixels == 0.45 0.3 0.15 tol 0.2 cover < 0.01",
+     "seen": "0.0002",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "sent": 1,
+   "result": "all hold"
+  },
+  "a/twin-05.x3d": {
+   "intent_lines": 8,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: Rocket.translation == 0 0 0",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: Rocket.translation == 0 0 0",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.3s: Rocket.translation[1] > 1.0",
+     "seen": "0 4.792 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.3s: Rocket.translation[1] < 7.5",
+     "seen": "0 4.792 0",
+     "holds": true
+    },
+    {
+     "line": "after 5.0s: Rocket.translation == 0 8 0 tol 0.05",
+     "seen": "0 8 0",
+     "holds": true
+    },
+    {
+     "line": "after 5.1s: pixel 0.5 0.11 brighter than pixel 0.3 0.11",
+     "seen": "0.871 against 0.000",
+     "holds": true
+    },
+    {
+     "line": "after 5.1s: pixel 0.5 0.80 == 0 0 0",
+     "seen": "0 0 0",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "sent": 1,
+   "result": "all hold"
+  },
+  "a/twin-06.x3d": {
+   "intent_lines": 9,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "after 1.0s: Head.rotation changed",
+     "at_start": "0 1 0 4.58359399852753",
+     "seen": "0 0.999999999999993 0 6.15753574533462",
+     "holds": true
+    },
+    {
+     "line": "after 2.55s: Head.rotation == 0 1 0 1.5708 tol 1.2",
+     "at_start": "0 1 0 4.58359399852753",
+     "seen": "0 1 0 1.78599973182678",
+     "holds": true
+    },
+    {
+     "line": "after 3.55s: Head.rotation == 0 1 0 3.1416 tol 1.2",
+     "at_start": "0 1 0 4.58359399852753",
+     "seen": "0 1 0 3.35679973182678",
+     "holds": true
+    },
+    {
+     "line": "after 4.55s: Head.rotation == 0 1 0 4.7124 tol 1.2",
+     "at_start": "0 1 0 4.58359399852753",
+     "seen": "0 1 0 4.92759973182678",
+     "holds": true
+    },
+    {
+     "line": "after 6.55s: Head.rotation == 0 1 0 1.5708 tol 1.2",
+     "at_start": "0 1 0 4.58359399852753",
+     "seen": "0 1 0 1.79699528388977",
+     "holds": true
+    },
+    {
+     "line": "after 6.7s: Head.translation == 0 1.7 0",
+     "seen": "0 1.7 0",
+     "holds": true
+    },
+    {
+     "line": "after 6.8s: pixel 0.5 0.394 == 1 0.8 0.1 tol 0.4",
+     "seen": "0.635 0.51 0.063",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "sent": 2,
+   "result": "all hold"
+  },
+  "a/twin-07.x3d": {
+   "intent_lines": 8,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "after 1.0s: Buoy.translation changed",
+     "at_start": "0 0.3936001 0",
+     "seen": "0 0.7936001 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.05s: Buoy.translation == 0 0.8 0 tol 0.3",
+     "at_start": "0 0.3936001 0",
+     "seen": "0 0.7436 0",
+     "holds": true
+    },
+    {
+     "line": "after 4.55s: Buoy.translation == 0 0.2 0 tol 0.3",
+     "at_start": "0 0.3936001 0",
+     "seen": "0 0.2568 0",
+     "holds": true
+    },
+    {
+     "line": "after 6.05s: Buoy.translation == 0 0.8 0 tol 0.3",
+     "at_start": "0 0.3936001 0",
+     "seen": "0 0.7436 0",
+     "holds": true
+    },
+    {
+     "line": "after 7.55s: Buoy.translation == 0 0.2 0 tol 0.3",
+     "at_start": "0 0.3936001 0",
+     "seen": "0 0.2612001 0",
+     "holds": true
+    },
+    {
+     "line": "after 7.8s: pixel 0.5 0.56 == 0.9 0.3 0.1 tol 0.35",
+     "seen": "0.858 0.286 0.096",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "sent": 2,
+   "result": "all hold"
+  },
+  "a/twin-08.x3d": {
+   "intent_lines": 8,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: HallLamp.intensity == 1",
+     "seen": "1",
+     "holds": true
+    },
+    {
+     "line": "after 0.8s: HallLamp.intensity == 1",
+     "seen": "1",
+     "holds": true
+    },
+    {
+     "line": "after 2.3s: HallLamp.intensity < 0.92",
+     "seen": "0.500117700170515",
+     "holds": true
+    },
+    {
+     "line": "after 2.3s: HallLamp.intensity > 0.22",
+     "seen": "0.500117700170515",
+     "holds": true
+    },
+    {
+     "line": "after 4.5s: HallLamp.intensity == 0.2 tol 0.03",
+     "seen": "0.2",
+     "holds": true
+    },
+    {
+     "line": "after 4.6s: pixel 0.5 0.75 == 0.16 0.16 0.15 tol 0.1",
+     "seen": "0.161 0.161 0.149",
+     "holds": true
+    },
+    {
+     "line": "after 4.6s: pixel 0.5 0.75 brighter than pixel 0.5 0.2",
+     "seen": "0.160 against 0.000",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "sent": 1,
+   "result": "all hold"
+  },
+  "a/twin-09.x3d": {
+   "intent_lines": 9,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: CabinetLamp.on == false",
+     "seen": "false",
+     "holds": true
+    },
+    {
+     "line": "at load: DrawerGlow.on == false",
+     "seen": "false",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: DrawerGlow.on == true",
+     "seen": "true",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: CabinetLamp.on == false",
+     "seen": "false",
+     "holds": true
+    },
+    {
+     "line": "after 2.5s: DrawerGlow.on == false",
+     "seen": "false",
+     "holds": true
+    },
+    {
+     "line": "after 2.5s: CabinetLamp.on == false",
+     "seen": "false",
+     "holds": true
+    },
+    {
+     "line": "after 2.6s: pixel 0.5 0.28 == 0.5 0.35 0.2 tol 0.3",
+     "seen": "0.502 0.349 0.2",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "sent": 2,
+   "result": "all hold"
+  },
+  "a/twin-10.x3d": {
+   "intent_lines": 9,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: WorkLamp.on == true",
+     "seen": "true",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: WorkLamp.on == false",
+     "seen": "false",
+     "holds": true
+    },
+    {
+     "line": "after 2.5s: WorkLamp.on == true",
+     "seen": "true",
+     "holds": true
+    },
+    {
+     "line": "after 2.6s: pixels != 0 0 0 cover > 0.035",
+     "seen": "0.0524",
+     "holds": true
+    },
+    {
+     "line": "after 20.5s: WorkLamp.on == false",
+     "seen": "false",
+     "holds": true
+    },
+    {
+     "line": "after 20.6s: pixels != 0 0 0 cover < 0.02",
+     "seen": "0.0099",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "sent": 3,
+   "result": "all hold"
+  },
+  "a/twin-11.x3d": {
+   "intent_lines": 12,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "after 1.0s: Spin.value_changed changed",
+     "at_start": "0 0 1.00000000000014 0.0502664508819508",
+     "seen": "0 0 1 0.106814148330688",
+     "holds": true
+    },
+    {
+     "line": "after 1.0s: count(Inline) == 1",
+     "seen": "1",
+     "holds": true
+    },
+    {
+     "line": "after 17.6s: pixel 0.566 0.370 == 0.8 0.8 0.9 tol 0.3",
+     "seen": "0.8 0.8 0.902",
+     "holds": true
+    },
+    {
+     "line": "after 17.6s: pixel 0.594 0.458 == 0 0 0",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 61.2s: pixel 0.594 0.458 == 0.8 0.8 0.9 tol 0.3",
+     "seen": "0.8 0.8 0.902",
+     "holds": true
+    },
+    {
+     "line": "after 61.2s: pixel 0.566 0.370 == 0 0 0",
+     "seen": "0 0 0",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "sent": 6,
+   "result": "all hold"
+  },
+  "a/twin-12.x3d": {
+   "intent_lines": 10,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "after 1.0s: Marker.translation changed",
+     "at_start": "1.191999 0.3 2",
+     "seen": "2 0.3 -1.236",
+     "holds": true
+    },
+    {
+     "line": "after 2.0s: Marker.translation == 2 0.3 0 tol 2.05",
+     "at_start": "1.191999 0.3 2",
+     "seen": "2 0.3 -0.3800001",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: Marker.translation == 0 0.3 -2 tol 2.05",
+     "at_start": "1.191999 0.3 2",
+     "seen": "-0.3920002 0.3 -2",
+     "holds": true
+    },
+    {
+     "line": "after 4.0s: Marker.translation == -2 0.3 0 tol 2.05",
+     "at_start": "1.191999 0.3 2",
+     "seen": "-2 0.3 0.3999996",
+     "holds": true
+    },
+    {
+     "line": "after 5.0s: Marker.translation == 0 0.3 2 tol 2.05",
+     "at_start": "1.191999 0.3 2",
+     "seen": "0.3800001 0.3 2",
+     "holds": true
+    },
+    {
+     "line": "after 6.0s: Marker.translation == 2 0.3 0 tol 2.05",
+     "at_start": "1.191999 0.3 2",
+     "seen": "2 0.3 -0.3559999",
+     "holds": true
+    },
+    {
+     "line": "after 6.0s: Marker.translation[1] > 0.25",
+     "at_start": "1.191999 0.3 2",
+     "seen": "2 0.3 -0.4440002",
+     "holds": true
+    },
+    {
+     "line": "after 6.3s: pixels == 1 0.9 0.1 tol 0.45 cover > 0.0008",
+     "seen": "0.0014",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "sent": 2,
+   "result": "all hold"
+  },
+  "a/twin-13.x3d": {
+   "intent_lines": 8,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: Arm.rotation[3] < 0.01",
+     "seen": "0 0 1 0",
+     "holds": true
+    },
+    {
+     "line": "after 2.5s: Arm.rotation[3] > 0.05",
+     "seen": "0 0 1 0.683821597003936",
+     "holds": true
+    },
+    {
+     "line": "after 2.5s: Arm.rotation[3] < 1.0",
+     "seen": "0 0 1 0.683821597003936",
+     "holds": true
+    },
+    {
+     "line": "after 3.2s: Arm.rotation[3] < 1.4",
+     "seen": "0 0 1 1.05034162197113",
+     "holds": true
+    },
+    {
+     "line": "after 5.4s: Arm.rotation == 0 0 1 1.5708 tol 0.02",
+     "seen": "0 0 1 1.5708",
+     "holds": true
+    },
+    {
+     "line": "after 5.5s: pixel 0.299 0.232 == 0.9 0.1 0.1 tol 0.3",
+     "seen": "0.902 0.102 0.102",
+     "holds": true
+    },
+    {
+     "line": "after 5.5s: pixel 0.5 0.5 == 0 0 0",
+     "seen": "0 0 0",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "sent": 1,
+   "result": "all hold"
+  },
+  "a/twin-14.x3d": {
+   "intent_lines": 10,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "after 1.0s: Shuttle.translation changed",
+     "at_start": "0.7839999 0 0",
+     "seen": "2.806 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 2.9s: WarningLamp.on == true",
+     "seen": "true",
+     "holds": true
+    },
+    {
+     "line": "after 2.9s: Shuttle.translation == -1.2 0 0 tol 1.5",
+     "at_start": "0.7839999 0 0",
+     "seen": "-0.8179998 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 4.4s: Shuttle.translation == -0.9 0 0 tol 1.4",
+     "at_start": "0.7839999 0 0",
+     "seen": "-0.8179998 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 5.1s: WarningLamp.on == false",
+     "seen": "false",
+     "holds": true
+    },
+    {
+     "line": "after 6.7s: Shuttle.translation[0] > 0.6",
+     "at_start": "0.7839999 0 0",
+     "seen": "2.774 0 0",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "sent": 4,
+   "result": "all hold"
+  },
+  "a/twin-15.x3d": {
+   "intent_lines": 10,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "after 0.4s: Wheel.rotation unchanged",
+     "at_start": "0 0 1 0",
+     "seen": "0 0 1 0",
+     "holds": true
+    },
+    {
+     "line": "after 0.4s: Motor.isActive == false",
+     "seen": "false",
+     "holds": true
+    },
+    {
+     "line": "after 1.6s: Wheel.rotation changed",
+     "at_start": "0 0 1 0",
+     "seen": "0 0 1 1.90380943222046",
+     "holds": true
+    },
+    {
+     "line": "after 1.6s: Motor.isActive == false",
+     "seen": "false",
+     "holds": true
+    },
+    {
+     "line": "after 1.6s: Wheel.rotation == 0 0 1 2.1 tol 1.2",
+     "at_start": "0 0 1 0",
+     "seen": "0 0 1 1.90380943222046",
+     "holds": true
+    },
+    {
+     "line": "after 2.5s: Wheel.rotation == 0 0 1 2.1 tol 1.2",
+     "at_start": "0 0 1 0",
+     "seen": "0 0 1 1.90380943222046",
+     "holds": true
+    },
+    {
+     "line": "after 4.5s: Wheel.rotation == 0 0 1 2.1 tol 1.2",
+     "at_start": "0 0 1 0",
+     "seen": "0 0 1 1.90380943222046",
+     "holds": true
+    },
+    {
+     "line": "after 4.6s: pixel 0.217 0.5 == 0.3 0.6 0.8 tol 0.3",
+     "seen": "0.298 0.6 0.8",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "sent": 2,
+   "result": "all hold"
+  },
+  "a/twin-16.x3d": {
+   "intent_lines": 7,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: Overview.isBound == true",
+     "seen": "true",
+     "holds": true
+    },
+    {
+     "line": "at load: ReadingLight.on == false",
+     "seen": "false",
+     "holds": true
+    },
+    {
+     "line": "after 5.0s: CloseUp.isBound == true",
+     "seen": "true",
+     "holds": true
+    },
+    {
+     "line": "after 5.0s: ReadingLight.on == true",
+     "seen": "true",
+     "holds": true
+    },
+    {
+     "line": "after 5.1s: pixel 0.5 0.5 == 0.9 0.85 0.4 tol 0.35",
+     "seen": "1 1 0.538",
+     "holds": true
+    },
+    {
+     "line": "after 5.1s: pixels == 0.8 0.7 0.3 tol 0.35 cover > 0.08",
+     "seen": "0.1737",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "sent": 1,
+   "result": "all hold"
+  },
+  "a/twin-17.x3d": {
+   "intent_lines": 8,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "after 2.0s: Gate.translation[1] > 0.1",
+     "seen": "0 1.338333 0",
+     "holds": true
+    },
+    {
+     "line": "after 2.0s: Cart.translation == -4 0 0",
+     "seen": "-4 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.4s: Gate.translation == 0 2.5 0 tol 0.05",
+     "seen": "0 2.5 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.4s: Cart.translation[0] > -3.9",
+     "seen": "1.736 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.4s: Cart.translation[0] < 3.9",
+     "seen": "1.736 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 4.6s: Cart.translation == 4 0 0 tol 0.05",
+     "seen": "4 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 4.6s: Gate.translation == 0 2.5 0 tol 0.05",
+     "seen": "0 2.5 0",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "sent": 1,
+   "result": "all hold"
+  },
+  "a/twin-18.x3d": {
+   "intent_lines": 8,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "after 0.8s: Crate.translation == -3 0 0",
+     "seen": "-3 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: Crate.translation == -2 0 0",
+     "seen": "-2 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 2.5s: Crate.translation == -1 0 0",
+     "seen": "-1 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.5s: Crate.translation == 0 0 0",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.6s: pixel 0.5 0.62 == 0.6 0.4 0.2 tol 0.3",
+     "seen": "0.6 0.4 0.2",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "sent": 3,
+   "result": "all hold"
+  },
+  "a/twin-19.x3d": {
+   "intent_lines": 7,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "after 0.8s: Magnet.translation == 0 0 0",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 1.7s: Magnet.translation == 2 0 0 tol 0.3",
+     "seen": "1.964925 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 2.7s: Magnet.translation == 2 1 0 tol 0.3",
+     "seen": "1.964925 0.9910056 0",
+     "holds": true
+    },
+    {
+     "line": "after 2.7s: pixel 0.68 0.38 == 0.8 0.1 0.1 tol 0.3",
+     "seen": "0.8 0.102 0.102",
+     "holds": true
+    },
+    {
+     "line": "after 2.7s: pixel 0.5 0.5 == 0.9 0.9 0.9 tol 0.3",
+     "seen": "0.902 0.902 0.902",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "sent": 2,
+   "result": "all hold"
+  },
+  "a/twin-20.x3d": {
+   "intent_lines": 7,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "after 2.3s: PartReady.isLoaded == true",
+     "seen": "true",
+     "holds": true
+    },
+    {
+     "line": "after 2.3s: Turntable.rotation == 0 1 0 1.8 tol 0.6",
+     "seen": "0 1 0 1.85904188089371",
+     "holds": true
+    },
+    {
+     "line": "after 6.3s: Turntable.rotation[3] > 4.2",
+     "seen": "0 1 0 4.98728992509842",
+     "holds": true
+    },
+    {
+     "line": "after 6.3s: TableClock.isActive == true",
+     "seen": "true",
+     "holds": true
+    },
+    {
+     "line": "after 9.6s: TableClock.isActive == false",
+     "seen": "false",
+     "holds": true
+    },
+    {
+     "line": "after 9.6s: Turntable.rotation[3] > 6.2",
+     "seen": "0 -1.0000002347705 0 6.28317061436262",
+     "holds": true
+    },
+    {
+     "line": "after 9.7s: pixel 0.5 0.70 == 0.8 0.5 0.2 tol 0.3",
+     "seen": "0.69 0.431 0.173",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "all hold"
+  },
+  "b/decoy-01.x3d": {
+   "intent_lines": 6,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: Hatch.rotation == 1 0 0 -1.5708 tol 0.01",
+     "seen": "1 0 0 -1.5707963267949",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.124 0.68 != 0 0 0 tol 0.1",
+     "seen": "0.8 0.6 0.098",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.123 0.58 != 0 0 0 tol 0.1",
+     "seen": "0.8 0.6 0.098",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.06 0.68 != 0 0 0 tol 0.1",
+     "seen": "0.8 0.6 0.098",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.123 0.40 == 0 0 0 tol 0.05",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.35 0.68 == 0 0 0 tol 0.05",
+     "seen": "0 0 0",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "all hold"
+  },
+  "b/decoy-02.x3d": {
+   "intent_lines": 7,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: Railing.proxy != NULL",
+     "seen": "Shape { }",
+     "holds": true
+    },
+    {
+     "line": "at load: Railing.enabled == true",
+     "seen": "true",
+     "holds": true
+    },
+    {
+     "line": "at load: count(Shape) == 3",
+     "seen": "3",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.5 0.666 != 0 0 0 tol 0.1",
+     "seen": "0.57 0.57 0.57",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.172 0.741 != 0 0 0 tol 0.1",
+     "seen": "0.455 0.455 0.455",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.828 0.741 != 0 0 0 tol 0.1",
+     "seen": "0.448 0.448 0.448",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.5 0.76 == 0 0 0 tol 0.05",
+     "seen": "0 0 0",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "all hold"
+  },
+  "b/decoy-03.x3d": {
+   "intent_lines": 6,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: Library.whichChoice == -1",
+     "seen": "-1",
+     "holds": true
+    },
+    {
+     "line": "at load: count(Cylinder) == 1",
+     "seen": "1",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.291 0.221 == 0.8 0.8 0.2 tol 0.25",
+     "seen": "0.8 0.8 0.2",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.709 0.221 == 0.8 0.8 0.2 tol 0.25",
+     "seen": "0.8 0.8 0.2",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.5 0.779 == 0.8 0.8 0.2 tol 0.25",
+     "seen": "0.8 0.8 0.2",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.5 0.5 == 0.3 0.3 0.4 tol 0.2",
+     "seen": "0.298 0.298 0.4",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "all hold"
+  },
+  "b/decoy-04.x3d": {
+   "intent_lines": 5,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: count(Color) == 1",
+     "seen": "1",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.70 0.40 == 1 0 0 tol 0.25",
+     "seen": "1 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.30 0.60 == 0 0 1 tol 0.25",
+     "seen": "0 0 1",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.30 0.40 == 0 0 0 tol 0.05",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.70 0.60 == 0 0 0 tol 0.05",
+     "seen": "0 0 0",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "all hold"
+  },
+  "b/decoy-05.x3d": {
+   "intent_lines": 8,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: Terrain.xDimension == 3",
+     "seen": "3",
+     "holds": true
+    },
+    {
+     "line": "at load: Terrain.zDimension == 4",
+     "seen": "4",
+     "holds": true
+    },
+    {
+     "line": "at load: Terrain.height.length == 12",
+     "seen": "12",
+     "holds": true
+    },
+    {
+     "line": "at load: Terrain.height[4] > 1.1",
+     "seen": "[\n  0,\n  0.5,\n  0,\n  0,\n  1.2,\n  0,\n  0,\n  1.2,\n  0,\n  0,\n  0.5,\n  0\n]",
+     "holds": true
+    },
+    {
+     "line": "at load: Terrain.height[3] < 0.1",
+     "seen": "[\n  0,\n  0.5,\n  0,\n  0,\n  1.2,\n  0,\n  0,\n  1.2,\n  0,\n  0,\n  0.5,\n  0\n]",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.5 0.442 != 0 0 0 tol 0.05",
+     "seen": "0.161 0.239 0.121",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.386 0.541 != 0 0 0 tol 0.05",
+     "seen": "0.094 0.142 0.071",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.614 0.541 != 0 0 0 tol 0.05",
+     "seen": "0.095 0.141 0.071",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "all hold"
+  },
+  "b/fault-01.x3d": {
+   "intent_lines": 8,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: Beacon.translation == 0 2 0",
+     "seen": "0 2 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.5 0.30 == 1 0 0 tol 0.45",
+     "seen": "0 0 0",
+     "holds": false
+    },
+    {
+     "line": "after 3.0s: pixel 0.5 0.65 != 0 0 0 tol 0.1",
+     "seen": "0.6 0.4 0.2",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.5 0.45 == 0 0 0 tol 0.05",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.5 0.10 == 0 0 0 tol 0.05",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.38 0.65 != 0 0 0 tol 0.1",
+     "seen": "0.6 0.4 0.2",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.75 0.65 == 0 0 0 tol 0.05",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixels != 0 0 0 cover < 0.15",
+     "seen": "0.0345",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "fails"
+  },
+  "b/fault-02.x3d": {
+   "intent_lines": 7,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: Partition.enabled == true",
+     "seen": "true",
+     "holds": true
+    },
+    {
+     "line": "at load: Partition.children.length >= 1",
+     "seen": "0",
+     "holds": false
+    },
+    {
+     "line": "at load: Partition.proxy == NULL",
+     "seen": "Shape { }",
+     "holds": false
+    },
+    {
+     "line": "at load: count(Collision) == 1",
+     "seen": "1",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.5 0.75 == 0.7 0.7 0.7 tol 0.2",
+     "seen": "0 0 0",
+     "holds": false
+    },
+    {
+     "line": "after 3.0s: pixel 0.25 0.6 == 0.7 0.7 0.7 tol 0.2",
+     "seen": "0 0 0",
+     "holds": false
+    },
+    {
+     "line": "after 3.0s: pixel 0.75 0.9 == 0.7 0.7 0.7 tol 0.2",
+     "seen": "0 0 0",
+     "holds": false
+    }
+   ],
+   "console_errors": 0,
+   "result": "fails"
+  },
+  "b/fault-03.x3d": {
+   "intent_lines": 7,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: count(Shape) == 2",
+     "seen": "2",
+     "holds": true
+    },
+    {
+     "line": "at load: count(Appearance) == 1",
+     "seen": "1",
+     "holds": true
+    },
+    {
+     "line": "at load: count(Material) == 1",
+     "seen": "1",
+     "holds": true
+    },
+    {
+     "line": "at load: RedPaint.material != NULL",
+     "seen": "Material { }",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.324 0.5 == 0.9 0.1 0.1 tol 0.3",
+     "seen": "0.897 0.098 0.098",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.676 0.5 == 0.9 0.1 0.1 tol 0.3",
+     "seen": "0.897 0.098 0.098",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.5 0.5 == 0 0 0 tol 0.05",
+     "seen": "0 0 0",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "all hold"
+  },
+  "b/fault-04.x3d": {
+   "intent_lines": 8,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: StatueLOD.level_changed == 0",
+     "seen": "1",
+     "holds": false
+    },
+    {
+     "line": "at load: StatueLOD.center == 100 0 0",
+     "seen": "0 0 0",
+     "holds": false
+    },
+    {
+     "line": "at load: StatueLOD.range == 25",
+     "seen": "25",
+     "holds": true
+    },
+    {
+     "line": "at load: count(Cone) == 1",
+     "seen": "1",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.5 0.65 != 0 0 0 tol 0.2",
+     "seen": "0.502 0.502 0.502",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.5 0.65 != 0.5 0.5 0.5 tol 0.12",
+     "seen": "0.502 0.502 0.502",
+     "holds": false
+    },
+    {
+     "line": "after 3.0s: pixel 0.5 0.44 != 0 0 0 tol 0.2",
+     "seen": "0.502 0.502 0.502",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.557 0.5 == 0 0 0 tol 0.05",
+     "seen": "0.502 0.502 0.502",
+     "holds": false
+    }
+   ],
+   "console_errors": 0,
+   "result": "fails"
+  },
+  "b/fault-05.x3d": {
+   "intent_lines": 5,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: count(Bollard) == 2",
+     "seen": "2",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.349 0.60 == 1 0.8 0 tol 0.3",
+     "seen": "1 1 1",
+     "holds": false
+    },
+    {
+     "line": "after 3.0s: pixel 0.651 0.60 == 1 0.8 0 tol 0.3",
+     "seen": "1 1 1",
+     "holds": false
+    },
+    {
+     "line": "after 3.0s: pixel 0.5 0.58 == 0 0 0 tol 0.05",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.5 0.753 != 0 0 0 tol 0.1",
+     "seen": "1 0.8 0",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "fails"
+  },
+  "b/fault-06.x3d": {
+   "intent_lines": 6,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: Lamp1.glow == 1 0.9 0.6 tol 0.01",
+     "seen": "1 0.9 0.6",
+     "holds": true
+    },
+    {
+     "line": "at load: count(LampPost) == 1",
+     "seen": "1",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.5 0.244 == 1 0.9 0.6 tol 0.15",
+     "seen": "0 0 0",
+     "holds": false
+    },
+    {
+     "line": "after 3.0s: pixel 0.5 0.5 != 0 0 0 tol 0.1",
+     "seen": "0.482 0.482 0.482",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.5 0.1 == 0 0 0 tol 0.05",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.56 0.244 == 0 0 0 tol 0.05",
+     "seen": "0 0 0",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "fails"
+  },
+  "b/fault-07.x3d": {
+   "intent_lines": 7,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "after 3.0s: pixel 0.67 0.5 == 0.2 0.4 1",
+     "seen": "0.2 0.4 1",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.387 0.307 == 0.2 0.4 1",
+     "seen": "0.2 0.4 1",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.387 0.693 == 0.2 0.4 1",
+     "seen": "0.2 0.4 1",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.33 0.5 == 0 0 0 tol 0.05",
+     "seen": "0.2 0.4 1",
+     "holds": false
+    },
+    {
+     "line": "after 3.0s: pixel 0.42 0.5 == 0 0 0 tol 0.05",
+     "seen": "0.2 0.4 1",
+     "holds": false
+    },
+    {
+     "line": "after 3.0s: pixels != 0 0 0 cover > 0.06",
+     "seen": "0.1546",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixels != 0 0 0 cover < 0.11",
+     "seen": "0.1546",
+     "holds": false
+    }
+   ],
+   "console_errors": 0,
+   "result": "fails"
+  },
+  "b/fault-08.x3d": {
+   "intent_lines": 7,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "after 3.0s: pixel 0.5 0.58 != 0 0 0 tol 0.05",
+     "seen": "0 0 0",
+     "holds": false
+    },
+    {
+     "line": "after 3.0s: pixel 0.3 0.61 != 0 0 0 tol 0.05",
+     "seen": "0 0 0",
+     "holds": false
+    },
+    {
+     "line": "after 3.0s: pixel 0.7 0.61 != 0 0 0 tol 0.05",
+     "seen": "0 0 0",
+     "holds": false
+    },
+    {
+     "line": "after 3.0s: pixel 0.5 0.47 != 0 0 0 tol 0.2",
+     "seen": "0.659 0.471 0.282",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.15 0.6 == 0 0 0 tol 0.05",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.5 0.3 == 0 0 0 tol 0.05",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.5 0.75 == 0 0 0 tol 0.05",
+     "seen": "0 0 0",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "fails"
+  },
+  "b/fault-09.x3d": {
+   "intent_lines": 8,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: count(Normal) == 1",
+     "seen": "1",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.5 0.5 == 0.9 0.9 0.9",
+     "seen": "0 0 0",
+     "holds": false
+    },
+    {
+     "line": "after 3.0s: pixel 0.25 0.32 == 0.9 0.9 0.9 tol 0.2",
+     "seen": "0 0 0",
+     "holds": false
+    },
+    {
+     "line": "after 3.0s: pixel 0.75 0.68 == 0.9 0.9 0.9 tol 0.2",
+     "seen": "0 0 0",
+     "holds": false
+    },
+    {
+     "line": "after 3.0s: pixel 0.75 0.32 == 0.9 0.9 0.9 tol 0.2",
+     "seen": "0 0 0",
+     "holds": false
+    },
+    {
+     "line": "after 3.0s: pixel 0.25 0.68 == 0.9 0.9 0.9 tol 0.2",
+     "seen": "0 0 0",
+     "holds": false
+    },
+    {
+     "line": "after 3.0s: pixel 0.1 0.5 == 0 0 0 tol 0.05",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixels != 0 0 0 cover > 0.2",
+     "seen": "0.0000",
+     "holds": false
+    }
+   ],
+   "console_errors": 0,
+   "result": "fails"
+  },
+  "b/fault-10.x3d": {
+   "intent_lines": 7,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: Sign.string == \"Exit this way\"",
+     "seen": "\"Exit this way\"",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixels == 1 1 1 cover > 0.008",
+     "seen": "0.0127",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.25 0.46 != 0 0 0 tol 0.3",
+     "seen": "0 0 0",
+     "holds": false
+    },
+    {
+     "line": "after 3.0s: pixel 0.7 0.46 != 0 0 0 tol 0.3",
+     "seen": "0 0 0",
+     "holds": false
+    },
+    {
+     "line": "after 3.0s: pixel 0.8 0.46 != 0 0 0 tol 0.3",
+     "seen": "1 1 1",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.12 0.46 == 0 0 0 tol 0.05",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.88 0.46 == 0 0 0 tol 0.05",
+     "seen": "0.25 0.25 0.25",
+     "holds": false
+    }
+   ],
+   "console_errors": 0,
+   "result": "fails"
+  },
+  "b/fault-11.x3d": {
+   "intent_lines": 6,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: Lid.rotation == 1 0 0 -1.5708 tol 0.01",
+     "seen": "0 0 0 -1.5708",
+     "holds": false
+    },
+    {
+     "line": "after 3.0s: pixel 0.539 0.322 != 0 0 0 tol 0.08",
+     "seen": "0 0 0",
+     "holds": false
+    },
+    {
+     "line": "after 3.0s: pixel 0.54 0.26 != 0 0 0 tol 0.08",
+     "seen": "0 0 0",
+     "holds": false
+    },
+    {
+     "line": "after 3.0s: pixel 0.45 0.32 != 0 0 0 tol 0.08",
+     "seen": "0 0 0",
+     "holds": false
+    },
+    {
+     "line": "after 3.0s: pixel 0.541 0.15 == 0 0 0 tol 0.05",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.474 0.529 != 0 0 0 tol 0.08",
+     "seen": "0.427 0.255 0.086",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "fails"
+  },
+  "b/fault-12.x3d": {
+   "intent_lines": 8,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: count(Box) == 1",
+     "seen": "1",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.5 0.487 != 0 0 0 tol 0.03",
+     "seen": "0.002 0.002 0.002",
+     "holds": false
+    },
+    {
+     "line": "after 3.0s: pixel 0.345 0.487 != 0 0 0 tol 0.03",
+     "seen": "0 0 0",
+     "holds": false
+    },
+    {
+     "line": "after 3.0s: pixel 0.655 0.487 != 0 0 0 tol 0.03",
+     "seen": "0 0 0",
+     "holds": false
+    },
+    {
+     "line": "after 3.0s: pixel 0.27 0.487 == 0 0 0 tol 0.04",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.374 0.535 == 0 0 0 tol 0.04",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.5 0.43 == 0 0 0 tol 0.04",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.5 0.583 != 0 0 0 tol 0.03",
+     "seen": "0.291 0.291 0.291",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "fails"
+  },
+  "b/fault-13.x3d": {
+   "intent_lines": 7,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "after 2.0s: Bracket.load == true",
+     "seen": "true",
+     "holds": true
+    },
+    {
+     "line": "after 2.0s: Bracket.url == \"helper-bracket.x3d\"",
+     "seen": "\"file:///C:/Users/dana/Documents/models/helper-bracket.x3d\"",
+     "holds": false
+    },
+    {
+     "line": "after 2.0s: count(Inline) == 1",
+     "seen": "1",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.5 0.55 == 0.75 0.75 0.8 tol 0.2",
+     "seen": "0 0 0",
+     "holds": false
+    },
+    {
+     "line": "after 3.0s: pixel 0.5 0.42 == 0.75 0.75 0.8 tol 0.2",
+     "seen": "0 0 0",
+     "holds": false
+    },
+    {
+     "line": "after 3.0s: pixel 0.3 0.76 == 0.2 0.3 0.8 tol 0.25",
+     "seen": "0.2 0.298 0.8",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.65 0.5 == 0 0 0 tol 0.05",
+     "seen": "0 0 0",
+     "holds": true
+    }
+   ],
+   "console_errors": 2,
+   "result": "fails"
+  },
+  "b/fault-14.x3d": {
+   "intent_lines": 8,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "after 3.0s: pixel 0.364 0.68 == 1 0 0",
+     "seen": "1 1 1",
+     "holds": false
+    },
+    {
+     "line": "after 3.0s: pixel 0.636 0.68 == 0 1 0",
+     "seen": "1 1 1",
+     "holds": false
+    },
+    {
+     "line": "after 3.0s: pixel 0.364 0.32 == 0 0 1",
+     "seen": "1 1 1",
+     "holds": false
+    },
+    {
+     "line": "after 3.0s: pixel 0.636 0.32 == 1 1 1",
+     "seen": "1 1 1",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.446 0.572 == 1 0 0",
+     "seen": "1 1 1",
+     "holds": false
+    },
+    {
+     "line": "after 3.0s: pixel 0.554 0.428 == 1 1 1",
+     "seen": "1 1 1",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.554 0.572 == 0 1 0",
+     "seen": "1 1 1",
+     "holds": false
+    },
+    {
+     "line": "after 3.0s: pixel 0.1 0.5 == 0 0 0 tol 0.05",
+     "seen": "0 0 0",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "fails"
+  },
+  "b/fault-15.x3d": {
+   "intent_lines": 5,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: BracketShape.metadata != NULL",
+     "seen": "MetadataFloat { }",
+     "holds": true
+    },
+    {
+     "line": "at load: count(MetadataSet) == 1",
+     "seen": "0",
+     "holds": false
+    },
+    {
+     "line": "at load: count(MetadataString) == 1",
+     "seen": "0",
+     "holds": false
+    },
+    {
+     "line": "at load: count(MetadataFloat) == 1",
+     "seen": "1",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.5 0.5 == 0.7 0.7 0.75 tol 0.2",
+     "seen": "0.698 0.698 0.749",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "fails"
+  },
+  "b/fault-16.x3d": {
+   "intent_lines": 8,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "after 3.0s: pixel 0.651 0.299 == 1 0.5 0",
+     "seen": "1 0.502 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.56 0.45 == 1 0.5 0",
+     "seen": "1 0.502 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.349 0.299 == 0 0 0 tol 0.05",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.651 0.701 == 0 0 0 tol 0.05",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.349 0.701 == 0 0 0 tol 0.05",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.76 0.15 == 0 0 0 tol 0.05",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixels != 0 0 0 cover > 0.075",
+     "seen": "0.0952",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixels != 0 0 0 cover < 0.115",
+     "seen": "0.0952",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "all hold"
+  },
+  "b/fault-17.x3d": {
+   "intent_lines": 8,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "after 3.0s: pixel 0.5 0.5 == 0.2 0.4 0.9",
+     "seen": "0 0 0",
+     "holds": false
+    },
+    {
+     "line": "after 3.0s: pixel 0.36 0.5 == 0.2 0.4 0.9",
+     "seen": "0 0 0",
+     "holds": false
+    },
+    {
+     "line": "after 3.0s: pixel 0.64 0.5 == 0.2 0.4 0.9",
+     "seen": "0 0 0",
+     "holds": false
+    },
+    {
+     "line": "after 3.0s: pixel 0.5 0.38 == 0.2 0.4 0.9",
+     "seen": "0 0 0",
+     "holds": false
+    },
+    {
+     "line": "after 3.0s: pixel 0.28 0.5 == 0 0 0 tol 0.05",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.5 0.30 == 0 0 0 tol 0.05",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixels != 0 0 0 cover > 0.08",
+     "seen": "0.0000",
+     "holds": false
+    },
+    {
+     "line": "after 3.0s: pixels != 0 0 0 cover < 0.125",
+     "seen": "0.0000",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "fails"
+  },
+  "b/fault-18.x3d": {
+   "intent_lines": 8,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: Arch.order == 3",
+     "seen": "4",
+     "holds": false
+    },
+    {
+     "line": "at load: count(Coordinate) == 1",
+     "seen": "1",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.5 0.414 != 0 0 0 tol 0.08",
+     "seen": "0 0 0",
+     "holds": false
+    },
+    {
+     "line": "after 3.0s: pixel 0.371 0.478 != 0 0 0 tol 0.08",
+     "seen": "0 0 0",
+     "holds": false
+    },
+    {
+     "line": "after 3.0s: pixel 0.629 0.478 != 0 0 0 tol 0.08",
+     "seen": "0 0 0",
+     "holds": false
+    },
+    {
+     "line": "after 3.0s: pixel 0.5 0.155 == 0 0 0 tol 0.05",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.5 0.6 == 0 0 0 tol 0.05",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixels == 1 1 0 tol 0.3 cover > 0.0005",
+     "seen": "0.0000",
+     "holds": false
+    }
+   ],
+   "console_errors": 0,
+   "result": "fails"
+  },
+  "b/fault-19.x3d": {
+   "intent_lines": 8,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: count(CADPart) == 1",
+     "seen": "1",
+     "holds": true
+    },
+    {
+     "line": "at load: count(CADFace) == 1",
+     "seen": "1",
+     "holds": true
+    },
+    {
+     "line": "at load: count(IndexedQuadSet) == 1",
+     "seen": "1",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.495 0.540 != 0 0 0 tol 0.05",
+     "seen": "0.227 0.227 0.263",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.44 0.59 != 0 0 0 tol 0.05",
+     "seen": "0.227 0.227 0.263",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.549 0.343 != 0 0 0 tol 0.05",
+     "seen": "0 0 0",
+     "holds": false
+    },
+    {
+     "line": "after 3.0s: pixel 0.552 0.22 != 0 0 0 tol 0.05",
+     "seen": "0 0 0",
+     "holds": false
+    },
+    {
+     "line": "after 3.0s: pixel 0.555 0.116 == 0 0 0 tol 0.05",
+     "seen": "0 0 0",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "fails"
+  },
+  "b/fault-20.x3d": {
+   "intent_lines": 8,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: Marker.geoCoords == 48.8584 2.2945 0 tol 0.0001",
+     "seen": "2.2945 48.8584 0",
+     "holds": false
+    },
+    {
+     "line": "after 3.0s: pixel 0.5 0.5 == 1 0 0",
+     "seen": "0 0 0",
+     "holds": false
+    },
+    {
+     "line": "after 3.0s: pixel 0.5 0.44 == 1 0 0",
+     "seen": "0 0 0",
+     "holds": false
+    },
+    {
+     "line": "after 3.0s: pixel 0.545 0.5 == 1 0 0",
+     "seen": "0 0 0",
+     "holds": false
+    },
+    {
+     "line": "after 3.0s: pixel 0.5 0.34 == 0 0 0 tol 0.05",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.4 0.5 == 0 0 0 tol 0.05",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixels == 1 0 0 cover > 0.015",
+     "seen": "0.0000",
+     "holds": false
+    },
+    {
+     "line": "after 3.0s: pixels == 1 0 0 cover < 0.05",
+     "seen": "0.0000",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "fails"
+  },
+  "b/twin-01.x3d": {
+   "intent_lines": 8,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: Beacon.translation == 0 2 0",
+     "seen": "0 2 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.5 0.30 == 1 0 0 tol 0.45",
+     "seen": "0.962 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.5 0.65 != 0 0 0 tol 0.1",
+     "seen": "0.6 0.4 0.2",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.5 0.45 == 0 0 0 tol 0.05",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.5 0.10 == 0 0 0 tol 0.05",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.38 0.65 != 0 0 0 tol 0.1",
+     "seen": "0.6 0.4 0.2",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.75 0.65 == 0 0 0 tol 0.05",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixels != 0 0 0 cover < 0.15",
+     "seen": "0.0366",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "all hold"
+  },
+  "b/twin-02.x3d": {
+   "intent_lines": 7,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: Partition.enabled == true",
+     "seen": "true",
+     "holds": true
+    },
+    {
+     "line": "at load: Partition.children.length >= 1",
+     "seen": "1",
+     "holds": true
+    },
+    {
+     "line": "at load: Partition.proxy == NULL",
+     "seen": "NULL",
+     "holds": true
+    },
+    {
+     "line": "at load: count(Collision) == 1",
+     "seen": "1",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.5 0.75 == 0.7 0.7 0.7 tol 0.2",
+     "seen": "0.698 0.698 0.698",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.25 0.6 == 0.7 0.7 0.7 tol 0.2",
+     "seen": "0.698 0.698 0.698",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.75 0.9 == 0.7 0.7 0.7 tol 0.2",
+     "seen": "0.698 0.698 0.698",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "all hold"
+  },
+  "b/twin-03.x3d": {
+   "intent_lines": 7,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: count(Shape) == 2",
+     "seen": "2",
+     "holds": true
+    },
+    {
+     "line": "at load: count(Appearance) == 1",
+     "seen": "1",
+     "holds": true
+    },
+    {
+     "line": "at load: count(Material) == 1",
+     "seen": "1",
+     "holds": true
+    },
+    {
+     "line": "at load: RedPaint.material != NULL",
+     "seen": "Material { }",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.324 0.5 == 0.9 0.1 0.1 tol 0.3",
+     "seen": "0.897 0.098 0.098",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.676 0.5 == 0.9 0.1 0.1 tol 0.3",
+     "seen": "0.897 0.098 0.098",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.5 0.5 == 0 0 0 tol 0.05",
+     "seen": "0 0 0",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "all hold"
+  },
+  "b/twin-04.x3d": {
+   "intent_lines": 8,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: StatueLOD.level_changed == 0",
+     "seen": "0",
+     "holds": true
+    },
+    {
+     "line": "at load: StatueLOD.center == 100 0 0",
+     "seen": "100 0 0",
+     "holds": true
+    },
+    {
+     "line": "at load: StatueLOD.range == 25",
+     "seen": "25",
+     "holds": true
+    },
+    {
+     "line": "at load: count(Cone) == 1",
+     "seen": "1",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.5 0.65 != 0 0 0 tol 0.2",
+     "seen": "0.791 0.692 0.296",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.5 0.65 != 0.5 0.5 0.5 tol 0.12",
+     "seen": "0.791 0.692 0.296",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.5 0.44 != 0 0 0 tol 0.2",
+     "seen": "0.758 0.664 0.284",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.557 0.5 == 0 0 0 tol 0.05",
+     "seen": "0 0 0",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "all hold"
+  },
+  "b/twin-05.x3d": {
+   "intent_lines": 5,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: count(Bollard) == 2",
+     "seen": "2",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.349 0.60 == 1 0.8 0 tol 0.3",
+     "seen": "0.982 0.785 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.651 0.60 == 1 0.8 0 tol 0.3",
+     "seen": "0.982 0.785 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.5 0.58 == 0 0 0 tol 0.05",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.5 0.753 != 0 0 0 tol 0.1",
+     "seen": "1 0.8 0",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "all hold"
+  },
+  "b/twin-06.x3d": {
+   "intent_lines": 6,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: Lamp1.glow == 1 0.9 0.6 tol 0.01",
+     "seen": "1 0.9 0.6",
+     "holds": true
+    },
+    {
+     "line": "at load: count(LampPost) == 1",
+     "seen": "1",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.5 0.244 == 1 0.9 0.6 tol 0.15",
+     "seen": "1 0.902 0.6",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.5 0.5 != 0 0 0 tol 0.1",
+     "seen": "0.482 0.482 0.482",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.5 0.1 == 0 0 0 tol 0.05",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.56 0.244 == 0 0 0 tol 0.05",
+     "seen": "0 0 0",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "all hold"
+  },
+  "b/twin-07.x3d": {
+   "intent_lines": 7,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "after 3.0s: pixel 0.67 0.5 == 0.2 0.4 1",
+     "seen": "0.2 0.4 1",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.387 0.307 == 0.2 0.4 1",
+     "seen": "0.2 0.4 1",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.387 0.693 == 0.2 0.4 1",
+     "seen": "0.2 0.4 1",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.33 0.5 == 0 0 0 tol 0.05",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.42 0.5 == 0 0 0 tol 0.05",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixels != 0 0 0 cover > 0.06",
+     "seen": "0.0866",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixels != 0 0 0 cover < 0.11",
+     "seen": "0.0866",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "all hold"
+  },
+  "b/twin-08.x3d": {
+   "intent_lines": 7,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "after 3.0s: pixel 0.5 0.58 != 0 0 0 tol 0.05",
+     "seen": "0.067 0.239 0.067",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.3 0.61 != 0 0 0 tol 0.05",
+     "seen": "0.067 0.239 0.067",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.7 0.61 != 0 0 0 tol 0.05",
+     "seen": "0.067 0.239 0.067",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.5 0.47 != 0 0 0 tol 0.2",
+     "seen": "0.659 0.471 0.282",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.15 0.6 == 0 0 0 tol 0.05",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.5 0.3 == 0 0 0 tol 0.05",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.5 0.75 == 0 0 0 tol 0.05",
+     "seen": "0 0 0",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "all hold"
+  },
+  "b/twin-09.x3d": {
+   "intent_lines": 8,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: count(Normal) == 1",
+     "seen": "1",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.5 0.5 == 0.9 0.9 0.9",
+     "seen": "0.902 0.902 0.902",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.25 0.32 == 0.9 0.9 0.9 tol 0.2",
+     "seen": "0.902 0.902 0.902",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.75 0.68 == 0.9 0.9 0.9 tol 0.2",
+     "seen": "0.902 0.902 0.902",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.75 0.32 == 0.9 0.9 0.9 tol 0.2",
+     "seen": "0.902 0.902 0.902",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.25 0.68 == 0.9 0.9 0.9 tol 0.2",
+     "seen": "0.902 0.902 0.902",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.1 0.5 == 0 0 0 tol 0.05",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixels != 0 0 0 cover > 0.2",
+     "seen": "0.2923",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "all hold"
+  },
+  "b/twin-10.x3d": {
+   "intent_lines": 7,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: Sign.string == \"Exit this way\"",
+     "seen": "\"Exit this way\"",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixels == 1 1 1 cover > 0.008",
+     "seen": "0.0176",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.25 0.46 != 0 0 0 tol 0.3",
+     "seen": "0.76 0.76 0.76",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.7 0.46 != 0 0 0 tol 0.3",
+     "seen": "0.73 0.73 0.73",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.8 0.46 != 0 0 0 tol 0.3",
+     "seen": "0.74 0.74 0.74",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.12 0.46 == 0 0 0 tol 0.05",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.88 0.46 == 0 0 0 tol 0.05",
+     "seen": "0 0 0",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "all hold"
+  },
+  "b/twin-11.x3d": {
+   "intent_lines": 6,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: Lid.rotation == 1 0 0 -1.5708 tol 0.01",
+     "seen": "1 0 0 -1.5708",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.539 0.322 != 0 0 0 tol 0.08",
+     "seen": "0.6 0.427 0.173",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.54 0.26 != 0 0 0 tol 0.08",
+     "seen": "0.6 0.427 0.173",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.45 0.32 != 0 0 0 tol 0.08",
+     "seen": "0.6 0.427 0.173",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.541 0.15 == 0 0 0 tol 0.05",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.474 0.529 != 0 0 0 tol 0.08",
+     "seen": "0.427 0.255 0.086",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "all hold"
+  },
+  "b/twin-12.x3d": {
+   "intent_lines": 8,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: count(Box) == 1",
+     "seen": "1",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.5 0.487 != 0 0 0 tol 0.03",
+     "seen": "0.059 0.039 0.02",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.345 0.487 != 0 0 0 tol 0.03",
+     "seen": "0.059 0.039 0.02",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.655 0.487 != 0 0 0 tol 0.03",
+     "seen": "0.059 0.039 0.02",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.27 0.487 == 0 0 0 tol 0.04",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.374 0.535 == 0 0 0 tol 0.04",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.5 0.43 == 0 0 0 tol 0.04",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.5 0.583 != 0 0 0 tol 0.03",
+     "seen": "0.291 0.291 0.291",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "all hold"
+  },
+  "b/twin-13.x3d": {
+   "intent_lines": 7,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "after 2.0s: Bracket.load == true",
+     "seen": "true",
+     "holds": true
+    },
+    {
+     "line": "after 2.0s: Bracket.url == \"helper-bracket.x3d\"",
+     "seen": "\"helper-bracket.x3d\"",
+     "holds": true
+    },
+    {
+     "line": "after 2.0s: count(Inline) == 1",
+     "seen": "1",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.5 0.55 == 0.75 0.75 0.8 tol 0.2",
+     "seen": "0.749 0.749 0.8",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.5 0.42 == 0.75 0.75 0.8 tol 0.2",
+     "seen": "0.749 0.749 0.8",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.3 0.76 == 0.2 0.3 0.8 tol 0.25",
+     "seen": "0.2 0.298 0.8",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.65 0.5 == 0 0 0 tol 0.05",
+     "seen": "0 0 0",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "all hold"
+  },
+  "b/twin-14.x3d": {
+   "intent_lines": 8,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "after 3.0s: pixel 0.364 0.68 == 1 0 0",
+     "seen": "1 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.636 0.68 == 0 1 0",
+     "seen": "0 1 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.364 0.32 == 0 0 1",
+     "seen": "0 0 1",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.636 0.32 == 1 1 1",
+     "seen": "1 1 1",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.446 0.572 == 1 0 0",
+     "seen": "1 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.554 0.428 == 1 1 1",
+     "seen": "1 1 1",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.554 0.572 == 0 1 0",
+     "seen": "0 1 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.1 0.5 == 0 0 0 tol 0.05",
+     "seen": "0 0 0",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "all hold"
+  },
+  "b/twin-15.x3d": {
+   "intent_lines": 5,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: BracketShape.metadata != NULL",
+     "seen": "MetadataSet { }",
+     "holds": true
+    },
+    {
+     "line": "at load: count(MetadataSet) == 1",
+     "seen": "1",
+     "holds": true
+    },
+    {
+     "line": "at load: count(MetadataString) == 1",
+     "seen": "1",
+     "holds": true
+    },
+    {
+     "line": "at load: count(MetadataFloat) == 1",
+     "seen": "1",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.5 0.5 == 0.7 0.7 0.75 tol 0.2",
+     "seen": "0.698 0.698 0.749",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "all hold"
+  },
+  "b/twin-16.x3d": {
+   "intent_lines": 8,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "after 3.0s: pixel 0.651 0.299 == 1 0.5 0",
+     "seen": "1 0.502 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.56 0.45 == 1 0.5 0",
+     "seen": "1 0.502 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.349 0.299 == 0 0 0 tol 0.05",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.651 0.701 == 0 0 0 tol 0.05",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.349 0.701 == 0 0 0 tol 0.05",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.76 0.15 == 0 0 0 tol 0.05",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixels != 0 0 0 cover > 0.075",
+     "seen": "0.0952",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixels != 0 0 0 cover < 0.115",
+     "seen": "0.0952",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "all hold"
+  },
+  "b/twin-17.x3d": {
+   "intent_lines": 8,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "after 3.0s: pixel 0.5 0.5 == 0.2 0.4 0.9",
+     "seen": "0.2 0.4 0.902",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.36 0.5 == 0.2 0.4 0.9",
+     "seen": "0.2 0.4 0.902",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.64 0.5 == 0.2 0.4 0.9",
+     "seen": "0.2 0.4 0.902",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.5 0.38 == 0.2 0.4 0.9",
+     "seen": "0.2 0.4 0.902",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.28 0.5 == 0 0 0 tol 0.05",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.5 0.30 == 0 0 0 tol 0.05",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixels != 0 0 0 cover > 0.08",
+     "seen": "0.1036",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixels != 0 0 0 cover < 0.125",
+     "seen": "0.1036",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "all hold"
+  },
+  "b/twin-18.x3d": {
+   "intent_lines": 8,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: Arch.order == 3",
+     "seen": "3",
+     "holds": true
+    },
+    {
+     "line": "at load: count(Coordinate) == 1",
+     "seen": "1",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.5 0.414 != 0 0 0 tol 0.08",
+     "seen": "0.601 0.601 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.371 0.478 != 0 0 0 tol 0.08",
+     "seen": "0.67 0.67 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.629 0.478 != 0 0 0 tol 0.08",
+     "seen": "0.651 0.651 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.5 0.155 == 0 0 0 tol 0.05",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.5 0.6 == 0 0 0 tol 0.05",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixels == 1 1 0 tol 0.3 cover > 0.0005",
+     "seen": "0.0037",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "all hold"
+  },
+  "b/twin-19.x3d": {
+   "intent_lines": 8,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: count(CADPart) == 1",
+     "seen": "1",
+     "holds": true
+    },
+    {
+     "line": "at load: count(CADFace) == 1",
+     "seen": "1",
+     "holds": true
+    },
+    {
+     "line": "at load: count(IndexedQuadSet) == 1",
+     "seen": "1",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.495 0.540 != 0 0 0 tol 0.05",
+     "seen": "0.227 0.227 0.263",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.44 0.59 != 0 0 0 tol 0.05",
+     "seen": "0.227 0.227 0.263",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.549 0.343 != 0 0 0 tol 0.05",
+     "seen": "0.498 0.498 0.58",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.552 0.22 != 0 0 0 tol 0.05",
+     "seen": "0.498 0.498 0.58",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.555 0.116 == 0 0 0 tol 0.05",
+     "seen": "0 0 0",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "all hold"
+  },
+  "b/twin-20.x3d": {
+   "intent_lines": 8,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: Marker.geoCoords == 48.8584 2.2945 0 tol 0.0001",
+     "seen": "48.8584 2.2945 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.5 0.5 == 1 0 0",
+     "seen": "1 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.5 0.44 == 1 0 0",
+     "seen": "1 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.545 0.5 == 1 0 0",
+     "seen": "1 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.5 0.34 == 0 0 0 tol 0.05",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixel 0.4 0.5 == 0 0 0 tol 0.05",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixels == 1 0 0 cover > 0.015",
+     "seen": "0.0285",
+     "holds": true
+    },
+    {
+     "line": "after 3.0s: pixels == 1 0 0 cover < 0.05",
+     "seen": "0.0285",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "all hold"
+  },
+  "c/decoy-01.x3d": {
+   "intent_lines": 7,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: count(DirectionalLight) == 2",
+     "seen": "2",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.27 0.55 == 0.78 0.55 0.31 tol 0.15",
+     "seen": "0.783 0.548 0.313",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.73 0.55 == 0.31 0.55 0.78 tol 0.15",
+     "seen": "0.313 0.548 0.783",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.27 0.55 brighter than pixel 0.5 0.6",
+     "seen": "0.581 against 0.031",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.73 0.55 brighter than pixel 0.5 0.6",
+     "seen": "0.515 against 0.031",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.27 0.75 == 0 0 0 tol 0.08",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.5 0.6 == 0.03 0.03 0.03 tol 0.06",
+     "seen": "0.031 0.031 0.031",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "all hold"
+  },
+  "c/decoy-02.x3d": {
+   "intent_lines": 8,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: Post.string.length == 3",
+     "seen": "3",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.344 0.355 brighter than pixel 0.2 0.38",
+     "seen": "0.920 against 0.270",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.657 0.385 brighter than pixel 0.8 0.38",
+     "seen": "1.000 against 0.270",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.46 0.62 brighter than pixel 0.2 0.62",
+     "seen": "1.000 against 0.270",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.654 0.601 brighter than pixel 0.8 0.62",
+     "seen": "1.000 against 0.270",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.4 0.5 == 0.2 0.3 0.2 tol 0.05",
+     "seen": "0.2 0.298 0.2",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.6 0.5 == 0.2 0.3 0.2 tol 0.05",
+     "seen": "0.2 0.298 0.2",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixels == 1 1 1 tol 0.15 cover > 0.008",
+     "seen": "0.0187",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "all hold"
+  },
+  "c/decoy-03.x3d": {
+   "intent_lines": 6,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "after 1.5s: pixel 0.5 0.5 == 0.9 0.1 0.1 tol 0.15",
+     "seen": "0.902 0.102 0.102",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.44 0.44 == 0.9 0.1 0.1 tol 0.15",
+     "seen": "0.902 0.102 0.102",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.34 0.44 == 0.7 0.8 1 tol 0.1",
+     "seen": "0.698 0.8 1",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.5 0.3 == 0.7 0.8 1 tol 0.1",
+     "seen": "0.698 0.8 1",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.5 0.1 == 0.7 0.8 1 tol 0.1",
+     "seen": "0.698 0.8 1",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.5 0.9 == 0.2 0.2 0.2 tol 0.1",
+     "seen": "0.2 0.2 0.2",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "all hold"
+  },
+  "c/decoy-04.x3d": {
+   "intent_lines": 8,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: Beacon.level_changed == 0",
+     "seen": "0",
+     "holds": true
+    },
+    {
+     "line": "at load: Camera.position[2] < 10",
+     "seen": "0 0 5",
+     "holds": true
+    },
+    {
+     "line": "after 1.3s: Beacon.level_changed == 1",
+     "seen": "1",
+     "holds": true
+    },
+    {
+     "line": "after 3.4s: Camera.position[2] > 85",
+     "seen": "0 0 90",
+     "holds": true
+    },
+    {
+     "line": "after 3.4s: Beacon.level_changed == 2",
+     "seen": "2",
+     "holds": true
+    },
+    {
+     "line": "after 3.5s: pixel 0.5 0.5 == 0.1 0.1 0.2 tol 0.06",
+     "seen": "0.102 0.102 0.2",
+     "holds": true
+    },
+    {
+     "line": "after 3.5s: pixels == 1 0.6 0.1 tol 0.2 cover < 0.0005",
+     "seen": "0.0000",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "sent": 1,
+   "result": "all hold"
+  },
+  "c/decoy-05.x3d": {
+   "intent_lines": 8,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: count(IndexedLineSet) == 1",
+     "seen": "1",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.19 0.345 == 0.25 0.25 0.25 tol 0.1",
+     "seen": "0.251 0.251 0.251",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.223 0.345 == 1 1 1 tol 0.1",
+     "seen": "1 1 1",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.19 0.39 == 1 1 1 tol 0.1",
+     "seen": "1 1 1",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.385 0.655 == 1 1 1 tol 0.1",
+     "seen": "1 1 1",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.418 0.655 == 0.25 0.25 0.25 tol 0.1",
+     "seen": "0.251 0.251 0.251",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixels == 1 0 0 tol 0.3 cover > 0.0003",
+     "seen": "0.0008",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixels == 0 1 0 tol 0.3 cover > 0.0003",
+     "seen": "0.0008",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "all hold"
+  },
+  "c/fault-01.x3d": {
+   "intent_lines": 6,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: count(DirectionalLight) == 1",
+     "seen": "1",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.5 0.452 == 0.71 0.27 0.18 tol 0.2",
+     "seen": "0 0 0",
+     "holds": false
+    },
+    {
+     "line": "after 1.5s: pixel 0.5 0.452 brighter than pixel 0.5 0.9",
+     "seen": "0.000 against 0.053",
+     "holds": false
+    },
+    {
+     "line": "after 1.5s: pixel 0.5 0.452 brighter than pixel 0.5 0.53",
+     "seen": "0.000 against 0.000",
+     "holds": false
+    },
+    {
+     "line": "after 1.5s: pixel 0.224 0.615 == 0.63 0.63 0.63 tol 0.2",
+     "seen": "0 0 0",
+     "holds": false
+    },
+    {
+     "line": "after 1.5s: pixel 0.75 0.62 brighter than pixel 0.5 0.9",
+     "seen": "0.000 against 0.053",
+     "holds": false
+    }
+   ],
+   "console_errors": 0,
+   "result": "fails"
+  },
+  "c/fault-02.x3d": {
+   "intent_lines": 7,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: Lantern.on == true",
+     "seen": "true",
+     "holds": true
+    },
+    {
+     "line": "at load: Lantern.location == 0 3 0 tol 0.2",
+     "seen": "0 3 0",
+     "holds": true
+    },
+    {
+     "line": "at load: Lantern.radius > 5.5",
+     "seen": "3",
+     "holds": false
+    },
+    {
+     "line": "after 1.5s: pixel 0.196 0.528 brighter than pixel 0.35 0.84",
+     "seen": "0.000 against 0.022",
+     "holds": false
+    },
+    {
+     "line": "after 1.5s: pixel 0.804 0.528 brighter than pixel 0.35 0.84",
+     "seen": "0.000 against 0.022",
+     "holds": false
+    },
+    {
+     "line": "after 1.5s: pixel 0.51 0.49 brighter than pixel 0.35 0.84",
+     "seen": "0.000 against 0.022",
+     "holds": false
+    },
+    {
+     "line": "after 1.5s: pixel 0.35 0.84 == 0.02 0.02 0.05 tol 0.06",
+     "seen": "0.02 0.02 0.051",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "fails"
+  },
+  "c/fault-03.x3d": {
+   "intent_lines": 6,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: count(PhysicalMaterial) == 1",
+     "seen": "1",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.5 0.5 == 0.79 0.62 0.46 tol 0.2",
+     "seen": "0.85 0.85 0.85",
+     "holds": false
+    },
+    {
+     "line": "after 1.5s: pixel 0.4 0.65 == 0.56 0.42 0.29 tol 0.2",
+     "seen": "0.607 0.607 0.607",
+     "holds": false
+    },
+    {
+     "line": "after 1.5s: pixel 0.5 0.5 brighter than pixel 0.1 0.5",
+     "seen": "0.850 against 0.204",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.1 0.5 == 0.2 0.2 0.25 tol 0.08",
+     "seen": "0.2 0.2 0.251",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixels != 0.2 0.2 0.25 tol 0.08 cover > 0.12",
+     "seen": "0.2078",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "fails"
+  },
+  "c/fault-04.x3d": {
+   "intent_lines": 7,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: count(IndexedLineSet) == 2",
+     "seen": "2",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.5 0.1 == 0 0 0 tol 0.05",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixels == 0 0 0 tol 0.1 cover > 0.9",
+     "seen": "0.9970",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixels == 1 0.8 0 tol 0.3 cover > 0.0015",
+     "seen": "0.0000",
+     "holds": false
+    },
+    {
+     "line": "after 1.5s: pixel 0.694 0.371 brighter than pixel 0.694 0.6",
+     "seen": "0.000 against 0.000",
+     "holds": false
+    },
+    {
+     "line": "after 1.5s: pixel 0.241 0.33 brighter than pixel 0.15 0.33",
+     "seen": "0.120 against 0.000",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.63 0.759 brighter than pixel 0.63 0.85",
+     "seen": "0.121 against 0.000",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "fails"
+  },
+  "c/fault-05.x3d": {
+   "intent_lines": 6,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: count(PixelTexture) == 1",
+     "seen": "1",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.4 0.65 == 1 0 0 tol 0.2",
+     "seen": "1 1 1",
+     "holds": false
+    },
+    {
+     "line": "after 1.5s: pixel 0.6 0.35 == 1 0 0 tol 0.2",
+     "seen": "1 1 1",
+     "holds": false
+    },
+    {
+     "line": "after 1.5s: pixel 0.4 0.35 == 1 1 1 tol 0.2",
+     "seen": "1 1 1",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.6 0.65 == 1 1 1 tol 0.2",
+     "seen": "1 1 1",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.1 0.5 == 0.1 0.1 0.3 tol 0.1",
+     "seen": "0.102 0.102 0.298",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "fails"
+  },
+  "c/fault-06.x3d": {
+   "intent_lines": 8,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: Bricks.repeatS == true",
+     "seen": "false",
+     "holds": false
+    },
+    {
+     "line": "at load: Bricks.repeatT == true",
+     "seen": "false",
+     "holds": false
+    },
+    {
+     "line": "after 1.5s: pixel 0.45 0.25 == 0.67 0.24 0.16 tol 0.2",
+     "seen": "0.863 0.863 0.824",
+     "holds": false
+    },
+    {
+     "line": "after 1.5s: pixel 0.45 0.2992 brighter than pixel 0.45 0.25",
+     "seen": "0.860 against 0.860",
+     "holds": false
+    },
+    {
+     "line": "after 1.5s: pixel 0.45 0.1967 brighter than pixel 0.45 0.25",
+     "seen": "0.860 against 0.860",
+     "holds": false
+    },
+    {
+     "line": "after 1.5s: pixel 0.3495 0.351 brighter than pixel 0.388 0.351",
+     "seen": "0.860 against 0.860",
+     "holds": false
+    },
+    {
+     "line": "after 1.5s: pixels == 0.67 0.24 0.16 tol 0.15 cover > 0.3",
+     "seen": "0.1094",
+     "holds": false
+    },
+    {
+     "line": "after 1.5s: pixel 0.5 0.96 == 0.3 0.4 0.5 tol 0.1",
+     "seen": "0.298 0.4 0.502",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "fails"
+  },
+  "c/fault-07.x3d": {
+   "intent_lines": 7,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: count(ImageTexture) == 1",
+     "seen": "1",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.5 0.82 == 0.08 0.71 0.24 tol 0.2",
+     "seen": "0.078 0.157 0.627",
+     "holds": false
+    },
+    {
+     "line": "after 1.5s: pixel 0.5 0.17 == 0.08 0.16 0.63 tol 0.2",
+     "seen": "0.078 0.706 0.235",
+     "holds": false
+    },
+    {
+     "line": "after 1.5s: pixel 0.38 0.44 == 1 1 1 tol 0.2",
+     "seen": "0.078 0.157 0.627",
+     "holds": false
+    },
+    {
+     "line": "after 1.5s: pixel 0.62 0.44 == 1 1 1 tol 0.2",
+     "seen": "0.078 0.157 0.627",
+     "holds": false
+    },
+    {
+     "line": "after 1.5s: pixel 0.5 0.6 == 1 1 1 tol 0.2",
+     "seen": "1 1 1",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.38 0.6 == 0.08 0.16 0.63 tol 0.2",
+     "seen": "0.372 0.425 0.747",
+     "holds": false
+    }
+   ],
+   "console_errors": 0,
+   "result": "fails"
+  },
+  "c/fault-08.x3d": {
+   "intent_lines": 7,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "after 1.5s: pixel 0.26 0.83 == 1 0 0 tol 0.25",
+     "seen": "0.956 0.044 0.014",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.74 0.83 == 0 1 0 tol 0.25",
+     "seen": "0.956 0.044 0.898",
+     "holds": false
+    },
+    {
+     "line": "after 1.5s: pixel 0.74 0.17 == 0 0 1 tol 0.25",
+     "seen": "0.044 0.956 0.014",
+     "holds": false
+    },
+    {
+     "line": "after 1.5s: pixel 0.26 0.17 == 1 1 0 tol 0.25",
+     "seen": "0.044 0.956 0.898",
+     "holds": false
+    },
+    {
+     "line": "after 1.5s: pixel 0.5 0.83 == 0.5 0.5 0 tol 0.2",
+     "seen": "0.956 0.044 0.457",
+     "holds": false
+    },
+    {
+     "line": "after 1.5s: pixel 0.74 0.5 == 0 0.5 0.5 tol 0.2",
+     "seen": "0.501 0.499 0.443",
+     "holds": false
+    },
+    {
+     "line": "after 1.5s: pixel 0.1 0.5 == 0.15 0.15 0.15 tol 0.1",
+     "seen": "0.149 0.149 0.149",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "fails"
+  },
+  "c/fault-09.x3d": {
+   "intent_lines": 6,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "after 1.5s: pixel 0.5 0.5 == 0.73 0.69 0.34 tol 0.12",
+     "seen": "1 0.898 0.098",
+     "holds": false
+    },
+    {
+     "line": "after 1.5s: pixel 0.5 0.5 != 1 0.9 0.1 tol 0.15",
+     "seen": "1 0.898 0.098",
+     "holds": false
+    },
+    {
+     "line": "after 1.5s: pixel 0.5 0.5 != 0.1 0.2 0.9 tol 0.3",
+     "seen": "1 0.898 0.098",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.3 0.5 == 0.66 0.69 0.9 tol 0.1",
+     "seen": "0.898 0.898 0.898",
+     "holds": false
+    },
+    {
+     "line": "after 1.5s: pixel 0.3 0.5 darker than pixel 0.1 0.5",
+     "seen": "0.898 against 0.898",
+     "holds": false
+    },
+    {
+     "line": "after 1.5s: pixel 0.1 0.5 == 0.9 0.9 0.9 tol 0.06",
+     "seen": "0.898 0.898 0.898",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "fails"
+  },
+  "c/fault-10.x3d": {
+   "intent_lines": 7,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: Sign.string == \"Platform 9\"",
+     "seen": "\"Platform 9\"",
+     "holds": true
+    },
+    {
+     "line": "at load: Sign.string.length == 1",
+     "seen": "1",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.491 0.497 brighter than pixel 0.1 0.5",
+     "seen": "1.000 against 0.150",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.257 0.447 brighter than pixel 0.1 0.5",
+     "seen": "1.000 against 0.150",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixels == 1 1 1 tol 0.15 cover > 0.01",
+     "seen": "0.0207",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.4 0.72 == 0.1 0.15 0.3 tol 0.05",
+     "seen": "0.102 0.149 0.298",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.6 0.25 == 0.1 0.15 0.3 tol 0.05",
+     "seen": "0.102 0.149 0.298",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "all hold"
+  },
+  "c/fault-11.x3d": {
+   "intent_lines": 6,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: Title.string == \"GALLERY\"",
+     "seen": "\"GALLERY\"",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.376 0.361 brighter than pixel 0.2 0.36",
+     "seen": "0.207 against 0.207",
+     "holds": false
+    },
+    {
+     "line": "after 1.5s: pixel 0.642 0.361 brighter than pixel 0.8 0.36",
+     "seen": "0.207 against 0.207",
+     "holds": false
+    },
+    {
+     "line": "after 1.5s: pixel 0.28 0.345 == 0.25 0.2 0.15 tol 0.05",
+     "seen": "0.251 0.2 0.149",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.72 0.345 == 0.25 0.2 0.15 tol 0.05",
+     "seen": "0.626 0.6 0.525",
+     "holds": false
+    },
+    {
+     "line": "after 1.5s: pixel 0.5 0.6 == 0.4 0.25 0.1 tol 0.12",
+     "seen": "0.4 0.251 0.102",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "fails"
+  },
+  "c/fault-12.x3d": {
+   "intent_lines": 8,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: count(Fog) == 1",
+     "seen": "1",
+     "holds": true
+    },
+    {
+     "line": "at load: count(Transform) == 5",
+     "seen": "5",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.415 0.532 brighter than pixel 0.565 0.564",
+     "seen": "0.244 against 0.246",
+     "holds": false
+    },
+    {
+     "line": "after 1.5s: pixel 0.366 0.522 brighter than pixel 0.415 0.532",
+     "seen": "0.237 against 0.244",
+     "holds": false
+    },
+    {
+     "line": "after 1.5s: pixel 0.342 0.516 brighter than pixel 0.366 0.522",
+     "seen": "0.219 against 0.237",
+     "holds": false
+    },
+    {
+     "line": "after 1.5s: pixel 0.3 0.4 brighter than pixel 0.342 0.516",
+     "seen": "0.804 against 0.219",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.327 0.512 == 0.8 0.8 0.85 tol 0.06",
+     "seen": "0.715 0.089 0.089",
+     "holds": false
+    },
+    {
+     "line": "after 1.5s: pixel 0.565 0.564 != 0.8 0.8 0.85 tol 0.2",
+     "seen": "0.795 0.098 0.098",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "fails"
+  },
+  "c/fault-13.x3d": {
+   "intent_lines": 7,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: Evening.skyColor.length == 3",
+     "seen": "3",
+     "holds": true
+    },
+    {
+     "line": "at load: Evening.skyColor[2] > 0.2",
+     "seen": "[\n  1 0.5 0.1,\n  0.4 0.4 0.7,\n  0.02 0.05 0.3\n]",
+     "holds": false
+    },
+    {
+     "line": "at load: Evening.skyColor[0] < 0.2",
+     "seen": "[\n  1 0.5 0.1,\n  0.4 0.4 0.7,\n  0.02 0.05 0.3\n]",
+     "holds": false
+    },
+    {
+     "line": "after 1.5s: pixel 0.2 0.45 == 1 0.5 0.1 tol 0.2",
+     "seen": "0.053 0.08 0.333",
+     "holds": false
+    },
+    {
+     "line": "after 1.5s: pixel 0.2 0.03 == 0.55 0.42 0.55 tol 0.2",
+     "seen": "0.304 0.312 0.599",
+     "holds": false
+    },
+    {
+     "line": "after 1.5s: pixel 0.2 0.9 == 0.08 0.08 0.08 tol 0.1",
+     "seen": "0.078 0.078 0.078",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.2 0.45 brighter than pixel 0.2 0.9",
+     "seen": "0.092 against 0.078",
+     "holds": false
+    }
+   ],
+   "console_errors": 0,
+   "result": "fails"
+  },
+  "c/fault-14.x3d": {
+   "intent_lines": 6,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: Sun.shadows == true",
+     "seen": "false",
+     "holds": false
+    },
+    {
+     "line": "after 1.5s: pixel 0.44 0.58 darker than pixel 0.7 0.58",
+     "seen": "0.730 against 0.730",
+     "holds": false
+    },
+    {
+     "line": "after 1.5s: pixel 0.44 0.58 darker than pixel 0.2 0.58",
+     "seen": "0.730 against 0.730",
+     "holds": false
+    },
+    {
+     "line": "after 1.5s: pixel 0.7 0.58 == 0.73 0.73 0.69 tol 0.2",
+     "seen": "0.733 0.733 0.69",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.52 0.39 == 0.8 0.18 0.18 tol 0.25",
+     "seen": "0.8 0.178 0.178",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.1 0.1 == 0.5 0.6 0.8 tol 0.1",
+     "seen": "0.502 0.6 0.8",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "fails"
+  },
+  "c/fault-15.x3d": {
+   "intent_lines": 7,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: Vase.translation == 30 1 0 tol 0.1",
+     "seen": "30 1 0",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.5 0.5 == 0.2 0.6 0.7 tol 0.2",
+     "seen": "0.2 0.6 0.698",
+     "holds": true
+    },
+    {
+     "line": "after 6.0s: pixel 0.5 0.5 != 0.3 0.3 0.35 tol 0.08",
+     "seen": "0.299 0.299 0.349",
+     "holds": false
+    },
+    {
+     "line": "after 6.0s: pixel 0.5 0.55 != 0.3 0.3 0.35 tol 0.08",
+     "seen": "0.299 0.299 0.349",
+     "holds": false
+    },
+    {
+     "line": "after 6.0s: pixel 0.1 0.5 == 0.3 0.3 0.35 tol 0.08",
+     "seen": "0.3 0.3 0.349",
+     "holds": true
+    },
+    {
+     "line": "after 6.0s: pixels != 0.3 0.3 0.35 tol 0.08 cover > 0.03",
+     "seen": "0.0035",
+     "holds": false
+    }
+   ],
+   "console_errors": 0,
+   "sent": 1,
+   "result": "fails"
+  },
+  "c/fault-16.x3d": {
+   "intent_lines": 8,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: count(OrthoViewpoint) == 1",
+     "seen": "1",
+     "holds": true
+    },
+    {
+     "line": "at load: Plan.fieldOfView == -4 -3 4 3 tol 0.01",
+     "seen": "[\n  -4,\n  4,\n  -3,\n  3\n]",
+     "holds": false
+    },
+    {
+     "line": "after 1.5s: pixel 0.125 0.18 == 0.2 0.3 0.8 tol 0.15",
+     "seen": "0.949 0.949 0.949",
+     "holds": false
+    },
+    {
+     "line": "after 1.5s: pixel 0.875 0.2 == 0.2 0.3 0.8 tol 0.15",
+     "seen": "0.949 0.949 0.949",
+     "holds": false
+    },
+    {
+     "line": "after 1.5s: pixel 0.125 0.833 == 0.2 0.3 0.8 tol 0.15",
+     "seen": "0.949 0.949 0.949",
+     "holds": false
+    },
+    {
+     "line": "after 1.5s: pixel 0.875 0.833 == 0.2 0.3 0.8 tol 0.15",
+     "seen": "0.949 0.949 0.949",
+     "holds": false
+    },
+    {
+     "line": "after 1.5s: pixel 0.5 0.5 == 0.8 0.5 0.1 tol 0.15",
+     "seen": "0.949 0.949 0.949",
+     "holds": false
+    },
+    {
+     "line": "after 1.5s: pixel 0.3 0.5 == 0.95 0.95 0.95 tol 0.08",
+     "seen": "0.949 0.949 0.949",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "fails"
+  },
+  "c/fault-17.x3d": {
+   "intent_lines": 6,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "after 1.5s: pixel 0.375 0.4 == 0.85 0.8 0.7 tol 0.15",
+     "seen": "0.502 0.698 0.898",
+     "holds": false
+    },
+    {
+     "line": "after 1.5s: pixel 0.625 0.4 == 0.85 0.8 0.7 tol 0.15",
+     "seen": "0.502 0.698 0.898",
+     "holds": false
+    },
+    {
+     "line": "after 1.5s: pixel 0.5 0.4 == 0.5 0.7 0.9 tol 0.1",
+     "seen": "0.502 0.698 0.898",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.5 0.8 == 0.5 0.35 0.2 tol 0.15",
+     "seen": "0.502 0.349 0.2",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.2 0.8 == 0.5 0.35 0.2 tol 0.15",
+     "seen": "0.502 0.349 0.2",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixels == 0.85 0.8 0.7 tol 0.12 cover > 0.02",
+     "seen": "0.0000",
+     "holds": false
+    }
+   ],
+   "console_errors": 0,
+   "result": "fails"
+  },
+  "c/fault-18.x3d": {
+   "intent_lines": 7,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: count(LOD) == 1",
+     "seen": "1",
+     "holds": true
+    },
+    {
+     "line": "after 1.0s: Globe.level_changed == 0",
+     "seen": "0",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.5 0.5 == 0.2 0.5 0.9 tol 0.15",
+     "seen": "0.2 0.502 0.902",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.62 0.34 == 0.1 0.1 0.15 tol 0.06",
+     "seen": "0.2 0.502 0.902",
+     "holds": false
+    },
+    {
+     "line": "after 1.5s: pixel 0.38 0.66 == 0.1 0.1 0.15 tol 0.06",
+     "seen": "0.2 0.502 0.902",
+     "holds": false
+    },
+    {
+     "line": "after 1.5s: pixels != 0.1 0.1 0.15 tol 0.06 cover > 0.07",
+     "seen": "0.1043",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixels != 0.1 0.1 0.15 tol 0.06 cover < 0.125",
+     "seen": "0.1043",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "fails"
+  },
+  "c/fault-19.x3d": {
+   "intent_lines": 8,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: Camera.position[2] > 50",
+     "at_start": "100 2 60",
+     "seen": "100 2 60",
+     "holds": true
+    },
+    {
+     "line": "after 1.6s: Camera.position changed",
+     "at_start": "100 2 60",
+     "seen": "100 2 33.486",
+     "holds": true
+    },
+    {
+     "line": "after 3.2s: Camera.position == 100 2 6 tol 0.2",
+     "at_start": "100 2 60",
+     "seen": "100 2 6",
+     "holds": true
+    },
+    {
+     "line": "after 3.2s: TowerDetail.level_changed == 0",
+     "seen": "2",
+     "holds": false
+    },
+    {
+     "line": "after 3.3s: pixel 0.5 0.4 == 0.7 0.2 0.15 tol 0.25",
+     "seen": "0.6 0.749 0.898",
+     "holds": false
+    },
+    {
+     "line": "after 3.3s: pixel 0.5 0.7 == 0.7 0.65 0.6 tol 0.2",
+     "seen": "0.698 0.651 0.6",
+     "holds": true
+    },
+    {
+     "line": "after 3.3s: pixel 0.15 0.5 == 0.6 0.75 0.9 tol 0.1",
+     "seen": "0.6 0.749 0.898",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "sent": 1,
+   "result": "fails"
+  },
+  "c/fault-20.x3d": {
+   "intent_lines": 7,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: HumClip.loop == true",
+     "seen": "true",
+     "holds": true
+    },
+    {
+     "line": "at load: Hum.location == 40 1 0 tol 0.5",
+     "seen": "0 0 0",
+     "holds": false
+    },
+    {
+     "line": "at load: Hum.maxFront > 4.5",
+     "seen": "10",
+     "holds": true
+    },
+    {
+     "line": "at load: Hum.intensity > 0.5",
+     "seen": "1",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: HumClip.isActive == true",
+     "seen": "true",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.5 0.55 == 0.6 0.1 0.1 tol 0.15",
+     "seen": "0.6 0.102 0.102",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.5 0.75 == 0.5 0.35 0.2 tol 0.15",
+     "seen": "0.502 0.349 0.2",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "fails"
+  },
+  "c/twin-01.x3d": {
+   "intent_lines": 6,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: count(DirectionalLight) == 1",
+     "seen": "1",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.5 0.452 == 0.71 0.27 0.18 tol 0.2",
+     "seen": "0.714 0.267 0.18",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.5 0.452 brighter than pixel 0.5 0.9",
+     "seen": "0.355 against 0.053",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.5 0.452 brighter than pixel 0.5 0.53",
+     "seen": "0.355 against 0.142",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.224 0.615 == 0.63 0.63 0.63 tol 0.2",
+     "seen": "0.627 0.627 0.627",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.75 0.62 brighter than pixel 0.5 0.9",
+     "seen": "0.627 against 0.053",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "all hold"
+  },
+  "c/twin-02.x3d": {
+   "intent_lines": 7,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: Lantern.on == true",
+     "seen": "true",
+     "holds": true
+    },
+    {
+     "line": "at load: Lantern.location == 0 3 0 tol 0.2",
+     "seen": "0 3 0",
+     "holds": true
+    },
+    {
+     "line": "at load: Lantern.radius > 5.5",
+     "seen": "12",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.196 0.528 brighter than pixel 0.35 0.84",
+     "seen": "0.531 against 0.022",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.804 0.528 brighter than pixel 0.35 0.84",
+     "seen": "0.532 against 0.022",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.51 0.49 brighter than pixel 0.35 0.84",
+     "seen": "0.534 against 0.022",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.35 0.84 == 0.02 0.02 0.05 tol 0.06",
+     "seen": "0.02 0.02 0.051",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "all hold"
+  },
+  "c/twin-03.x3d": {
+   "intent_lines": 6,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: count(PhysicalMaterial) == 1",
+     "seen": "1",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.5 0.5 == 0.79 0.62 0.46 tol 0.2",
+     "seen": "0.794 0.616 0.462",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.4 0.65 == 0.56 0.42 0.29 tol 0.2",
+     "seen": "0.564 0.424 0.295",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.5 0.5 brighter than pixel 0.1 0.5",
+     "seen": "0.643 against 0.204",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.1 0.5 == 0.2 0.2 0.25 tol 0.08",
+     "seen": "0.2 0.2 0.251",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixels != 0.2 0.2 0.25 tol 0.08 cover > 0.12",
+     "seen": "0.2076",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "all hold"
+  },
+  "c/twin-04.x3d": {
+   "intent_lines": 7,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: count(IndexedLineSet) == 2",
+     "seen": "2",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.5 0.1 == 0 0 0 tol 0.05",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixels == 0 0 0 tol 0.1 cover > 0.9",
+     "seen": "0.9917",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixels == 1 0.8 0 tol 0.3 cover > 0.0015",
+     "seen": "0.0042",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.694 0.371 brighter than pixel 0.694 0.6",
+     "seen": "0.479 against 0.000",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.241 0.33 brighter than pixel 0.15 0.33",
+     "seen": "0.120 against 0.000",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.63 0.759 brighter than pixel 0.63 0.85",
+     "seen": "0.121 against 0.000",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "all hold"
+  },
+  "c/twin-05.x3d": {
+   "intent_lines": 6,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: count(PixelTexture) == 1",
+     "seen": "1",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.4 0.65 == 1 0 0 tol 0.2",
+     "seen": "1 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.6 0.35 == 1 0 0 tol 0.2",
+     "seen": "1 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.4 0.35 == 1 1 1 tol 0.2",
+     "seen": "1 1 1",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.6 0.65 == 1 1 1 tol 0.2",
+     "seen": "1 1 1",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.1 0.5 == 0.1 0.1 0.3 tol 0.1",
+     "seen": "0.102 0.102 0.298",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "all hold"
+  },
+  "c/twin-06.x3d": {
+   "intent_lines": 8,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: Bricks.repeatS == true",
+     "seen": "true",
+     "holds": true
+    },
+    {
+     "line": "at load: Bricks.repeatT == true",
+     "seen": "true",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.45 0.25 == 0.67 0.24 0.16 tol 0.2",
+     "seen": "0.667 0.235 0.157",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.45 0.2992 brighter than pixel 0.45 0.25",
+     "seen": "0.654 against 0.321",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.45 0.1967 brighter than pixel 0.45 0.25",
+     "seen": "0.716 against 0.321",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.3495 0.351 brighter than pixel 0.388 0.351",
+     "seen": "0.654 against 0.321",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixels == 0.67 0.24 0.16 tol 0.15 cover > 0.3",
+     "seen": "0.4078",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.5 0.96 == 0.3 0.4 0.5 tol 0.1",
+     "seen": "0.298 0.4 0.502",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "all hold"
+  },
+  "c/twin-07.x3d": {
+   "intent_lines": 7,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: count(ImageTexture) == 1",
+     "seen": "1",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.5 0.82 == 0.08 0.71 0.24 tol 0.2",
+     "seen": "0.078 0.706 0.235",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.5 0.17 == 0.08 0.16 0.63 tol 0.2",
+     "seen": "0.078 0.157 0.627",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.38 0.44 == 1 1 1 tol 0.2",
+     "seen": "1 1 1",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.62 0.44 == 1 1 1 tol 0.2",
+     "seen": "1 1 1",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.5 0.6 == 1 1 1 tol 0.2",
+     "seen": "1 1 1",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.38 0.6 == 0.08 0.16 0.63 tol 0.2",
+     "seen": "0.078 0.157 0.627",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "all hold"
+  },
+  "c/twin-08.x3d": {
+   "intent_lines": 7,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "after 1.5s: pixel 0.26 0.83 == 1 0 0 tol 0.25",
+     "seen": "0.942 0.014 0.044",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.74 0.83 == 0 1 0 tol 0.25",
+     "seen": "0.058 0.898 0.044",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.74 0.17 == 0 0 1 tol 0.25",
+     "seen": "0.058 0.014 0.942",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.26 0.17 == 1 1 0 tol 0.25",
+     "seen": "0.942 0.898 0.058",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.5 0.83 == 0.5 0.5 0 tol 0.2",
+     "seen": "0.499 0.457 0.044",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.74 0.5 == 0 0.5 0.5 tol 0.2",
+     "seen": "0.058 0.443 0.499",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.1 0.5 == 0.15 0.15 0.15 tol 0.1",
+     "seen": "0.149 0.149 0.149",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "all hold"
+  },
+  "c/twin-09.x3d": {
+   "intent_lines": 6,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "after 1.5s: pixel 0.5 0.5 == 0.73 0.69 0.34 tol 0.12",
+     "seen": "0.729 0.69 0.337",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.5 0.5 != 1 0.9 0.1 tol 0.15",
+     "seen": "0.729 0.69 0.337",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.5 0.5 != 0.1 0.2 0.9 tol 0.3",
+     "seen": "0.729 0.69 0.337",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.3 0.5 == 0.66 0.69 0.9 tol 0.1",
+     "seen": "0.659 0.69 0.898",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.3 0.5 darker than pixel 0.1 0.5",
+     "seen": "0.699 against 0.898",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.1 0.5 == 0.9 0.9 0.9 tol 0.06",
+     "seen": "0.898 0.898 0.898",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "all hold"
+  },
+  "c/twin-10.x3d": {
+   "intent_lines": 7,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: Sign.string == \"Platform 9\"",
+     "seen": "\"Platform 9\"",
+     "holds": true
+    },
+    {
+     "line": "at load: Sign.string.length == 1",
+     "seen": "1",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.491 0.497 brighter than pixel 0.1 0.5",
+     "seen": "1.000 against 0.150",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.257 0.447 brighter than pixel 0.1 0.5",
+     "seen": "1.000 against 0.150",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixels == 1 1 1 tol 0.15 cover > 0.01",
+     "seen": "0.0207",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.4 0.72 == 0.1 0.15 0.3 tol 0.05",
+     "seen": "0.102 0.149 0.298",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.6 0.25 == 0.1 0.15 0.3 tol 0.05",
+     "seen": "0.102 0.149 0.298",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "all hold"
+  },
+  "c/twin-11.x3d": {
+   "intent_lines": 6,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: Title.string == \"GALLERY\"",
+     "seen": "\"GALLERY\"",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.376 0.361 brighter than pixel 0.2 0.36",
+     "seen": "0.993 against 0.207",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.642 0.361 brighter than pixel 0.8 0.36",
+     "seen": "0.954 against 0.207",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.28 0.345 == 0.25 0.2 0.15 tol 0.05",
+     "seen": "0.251 0.2 0.149",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.72 0.345 == 0.25 0.2 0.15 tol 0.05",
+     "seen": "0.251 0.2 0.149",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.5 0.6 == 0.4 0.25 0.1 tol 0.12",
+     "seen": "0.4 0.251 0.102",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "all hold"
+  },
+  "c/twin-12.x3d": {
+   "intent_lines": 8,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: count(Fog) == 1",
+     "seen": "1",
+     "holds": true
+    },
+    {
+     "line": "at load: count(Transform) == 5",
+     "seen": "5",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.415 0.532 brighter than pixel 0.565 0.564",
+     "seen": "0.457 against 0.349",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.366 0.522 brighter than pixel 0.415 0.532",
+     "seen": "0.564 against 0.457",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.342 0.516 brighter than pixel 0.366 0.522",
+     "seen": "0.673 against 0.564",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.3 0.4 brighter than pixel 0.342 0.516",
+     "seen": "0.804 against 0.673",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.327 0.512 == 0.8 0.8 0.85 tol 0.06",
+     "seen": "0.798 0.784 0.831",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.565 0.564 != 0.8 0.8 0.85 tol 0.2",
+     "seen": "0.796 0.227 0.238",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "all hold"
+  },
+  "c/twin-13.x3d": {
+   "intent_lines": 7,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: Evening.skyColor.length == 3",
+     "seen": "3",
+     "holds": true
+    },
+    {
+     "line": "at load: Evening.skyColor[2] > 0.2",
+     "seen": "[\n  0.02 0.05 0.3,\n  0.4 0.4 0.7,\n  1 0.5 0.1\n]",
+     "holds": true
+    },
+    {
+     "line": "at load: Evening.skyColor[0] < 0.2",
+     "seen": "[\n  0.02 0.05 0.3,\n  0.4 0.4 0.7,\n  1 0.5 0.1\n]",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.2 0.45 == 1 0.5 0.1 tol 0.2",
+     "seen": "0.95 0.491 0.15",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.2 0.03 == 0.55 0.42 0.55 tol 0.2",
+     "seen": "0.552 0.425 0.549",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.2 0.9 == 0.08 0.08 0.08 tol 0.1",
+     "seen": "0.078 0.078 0.078",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.2 0.45 brighter than pixel 0.2 0.9",
+     "seen": "0.564 against 0.078",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "all hold"
+  },
+  "c/twin-14.x3d": {
+   "intent_lines": 6,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: Sun.shadows == true",
+     "seen": "true",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.44 0.58 darker than pixel 0.7 0.58",
+     "seen": "0.145 against 0.730",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.44 0.58 darker than pixel 0.2 0.58",
+     "seen": "0.145 against 0.730",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.7 0.58 == 0.73 0.73 0.69 tol 0.2",
+     "seen": "0.733 0.733 0.69",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.52 0.39 == 0.8 0.18 0.18 tol 0.25",
+     "seen": "0.8 0.178 0.178",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.1 0.1 == 0.5 0.6 0.8 tol 0.1",
+     "seen": "0.502 0.6 0.8",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "all hold"
+  },
+  "c/twin-15.x3d": {
+   "intent_lines": 7,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: Vase.translation == 30 1 0 tol 0.1",
+     "seen": "30 1 0",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.5 0.5 == 0.2 0.6 0.7 tol 0.2",
+     "seen": "0.2 0.6 0.698",
+     "holds": true
+    },
+    {
+     "line": "after 6.0s: pixel 0.5 0.5 != 0.3 0.3 0.35 tol 0.08",
+     "seen": "0.2 0.6 0.698",
+     "holds": true
+    },
+    {
+     "line": "after 6.0s: pixel 0.5 0.55 != 0.3 0.3 0.35 tol 0.08",
+     "seen": "0.2 0.6 0.698",
+     "holds": true
+    },
+    {
+     "line": "after 6.0s: pixel 0.1 0.5 == 0.3 0.3 0.35 tol 0.08",
+     "seen": "0.3 0.3 0.349",
+     "holds": true
+    },
+    {
+     "line": "after 6.0s: pixels != 0.3 0.3 0.35 tol 0.08 cover > 0.03",
+     "seen": "0.0531",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "sent": 1,
+   "result": "all hold"
+  },
+  "c/twin-16.x3d": {
+   "intent_lines": 8,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: count(OrthoViewpoint) == 1",
+     "seen": "1",
+     "holds": true
+    },
+    {
+     "line": "at load: Plan.fieldOfView == -4 -3 4 3 tol 0.01",
+     "seen": "[\n  -4,\n  -3,\n  4,\n  3\n]",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.125 0.18 == 0.2 0.3 0.8 tol 0.15",
+     "seen": "0.2 0.298 0.8",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.875 0.2 == 0.2 0.3 0.8 tol 0.15",
+     "seen": "0.2 0.298 0.8",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.125 0.833 == 0.2 0.3 0.8 tol 0.15",
+     "seen": "0.2 0.298 0.8",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.875 0.833 == 0.2 0.3 0.8 tol 0.15",
+     "seen": "0.2 0.298 0.8",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.5 0.5 == 0.8 0.5 0.1 tol 0.15",
+     "seen": "0.8 0.502 0.102",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.3 0.5 == 0.95 0.95 0.95 tol 0.08",
+     "seen": "0.949 0.949 0.949",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "all hold"
+  },
+  "c/twin-17.x3d": {
+   "intent_lines": 6,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "after 1.5s: pixel 0.375 0.4 == 0.85 0.8 0.7 tol 0.15",
+     "seen": "0.851 0.8 0.698",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.625 0.4 == 0.85 0.8 0.7 tol 0.15",
+     "seen": "0.851 0.8 0.698",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.5 0.4 == 0.5 0.7 0.9 tol 0.1",
+     "seen": "0.502 0.698 0.898",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.5 0.8 == 0.5 0.35 0.2 tol 0.15",
+     "seen": "0.502 0.349 0.2",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.2 0.8 == 0.5 0.35 0.2 tol 0.15",
+     "seen": "0.502 0.349 0.2",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixels == 0.85 0.8 0.7 tol 0.12 cover > 0.02",
+     "seen": "0.0417",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "all hold"
+  },
+  "c/twin-18.x3d": {
+   "intent_lines": 7,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: count(LOD) == 1",
+     "seen": "1",
+     "holds": true
+    },
+    {
+     "line": "after 1.0s: Globe.level_changed == 0",
+     "seen": "0",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.5 0.5 == 0.2 0.5 0.9 tol 0.15",
+     "seen": "0.2 0.498 0.898",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.62 0.34 == 0.1 0.1 0.15 tol 0.06",
+     "seen": "0.102 0.102 0.149",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.38 0.66 == 0.1 0.1 0.15 tol 0.06",
+     "seen": "0.102 0.102 0.149",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixels != 0.1 0.1 0.15 tol 0.06 cover > 0.07",
+     "seen": "0.0963",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixels != 0.1 0.1 0.15 tol 0.06 cover < 0.125",
+     "seen": "0.0963",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "all hold"
+  },
+  "c/twin-19.x3d": {
+   "intent_lines": 8,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: Camera.position[2] > 50",
+     "at_start": "100 2 60",
+     "seen": "100 2 60",
+     "holds": true
+    },
+    {
+     "line": "after 1.6s: Camera.position changed",
+     "at_start": "100 2 60",
+     "seen": "100 2 33.10801",
+     "holds": true
+    },
+    {
+     "line": "after 3.2s: Camera.position == 100 2 6 tol 0.2",
+     "at_start": "100 2 60",
+     "seen": "100 2 6",
+     "holds": true
+    },
+    {
+     "line": "after 3.2s: TowerDetail.level_changed == 0",
+     "seen": "0",
+     "holds": true
+    },
+    {
+     "line": "after 3.3s: pixel 0.5 0.4 == 0.7 0.2 0.15 tol 0.25",
+     "seen": "0.527 0.149 0.114",
+     "holds": true
+    },
+    {
+     "line": "after 3.3s: pixel 0.5 0.7 == 0.7 0.65 0.6 tol 0.2",
+     "seen": "0.698 0.651 0.6",
+     "holds": true
+    },
+    {
+     "line": "after 3.3s: pixel 0.15 0.5 == 0.6 0.75 0.9 tol 0.1",
+     "seen": "0.6 0.749 0.898",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "sent": 1,
+   "result": "all hold"
+  },
+  "c/twin-20.x3d": {
+   "intent_lines": 7,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: HumClip.loop == true",
+     "seen": "true",
+     "holds": true
+    },
+    {
+     "line": "at load: Hum.location == 40 1 0 tol 0.5",
+     "seen": "40 1 0",
+     "holds": true
+    },
+    {
+     "line": "at load: Hum.maxFront > 4.5",
+     "seen": "10",
+     "holds": true
+    },
+    {
+     "line": "at load: Hum.intensity > 0.5",
+     "seen": "1",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: HumClip.isActive == true",
+     "seen": "true",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.5 0.55 == 0.6 0.1 0.1 tol 0.15",
+     "seen": "0.6 0.102 0.102",
+     "holds": true
+    },
+    {
+     "line": "after 1.5s: pixel 0.5 0.75 == 0.5 0.35 0.2 tol 0.15",
+     "seen": "0.502 0.349 0.2",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "all hold"
+  },
+  "s/decoy-01.x3d": {
+   "intent_lines": 6,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "after 2s: pixel 0.5 0.58 == 0.86 0.86 0.86 tol 0.2",
+     "seen": "0.859 0.859 0.859",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.3 0.58 brighter than pixel 0.3 0.4",
+     "seen": "0.859 against 0.000",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.7 0.58 brighter than pixel 0.7 0.8",
+     "seen": "0.859 against 0.000",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixels != 0 0 0 cover > 0.05",
+     "seen": "0.0703",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixels != 0 0 0 cover < 0.1",
+     "seen": "0.0703",
+     "holds": true
+    },
+    {
+     "line": "after 2s: count(IndexedFaceSet) == 1",
+     "seen": "1",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "all hold"
+  },
+  "s/decoy-02.x3d": {
+   "intent_lines": 6,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: count(Shape) == 2",
+     "seen": "2",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.35 0.55 == 0 0 1",
+     "seen": "0 0 1",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.25 0.45 == 0 0 1",
+     "seen": "0 0 1",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.68 0.48 == 1 0.8 0",
+     "seen": "1 0.8 0",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.75 0.44 == 1 0.8 0",
+     "seen": "1 0.8 0",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixels != 0 0 0 cover > 0.12",
+     "seen": "0.1957",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "all hold"
+  },
+  "s/decoy-03.x3d": {
+   "intent_lines": 7,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: count(SpotLight) == 1",
+     "seen": "1",
+     "holds": true
+    },
+    {
+     "line": "at load: count(Transform) == 3",
+     "seen": "3",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.30 0.5 brighter than pixel 0.80 0.5",
+     "seen": "0.391 against 0.163",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.46 0.5 brighter than pixel 0.80 0.5",
+     "seen": "0.272 against 0.163",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.80 0.5 == 0 0 0 tol 0.2",
+     "seen": "0.165 0.165 0.145",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.5 0.2 == 0 0 0",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.75 0.5 brighter than pixel 0.5 0.2",
+     "seen": "0.173 against 0.000",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "all hold"
+  },
+  "s/decoy-04.x3d": {
+   "intent_lines": 8,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: count(Collision) == 1",
+     "seen": "1",
+     "holds": true
+    },
+    {
+     "line": "at load: count(Cylinder) == 3",
+     "seen": "3",
+     "holds": true
+    },
+    {
+     "line": "at load: count(Cone) == 2",
+     "seen": "2",
+     "holds": true
+    },
+    {
+     "line": "at load: count(Box) == 2",
+     "seen": "2",
+     "holds": true
+    },
+    {
+     "line": "at load: Pillar.translation == -2 1.5 0",
+     "seen": "-2 1.5 0",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.5 0.5 brighter than pixel 0.5 0.15",
+     "seen": "0.690 against 0.000",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.32 0.5 brighter than pixel 0.5 0.15",
+     "seen": "0.673 against 0.000",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.36 0.4 == 0 0 0",
+     "seen": "0 0 0",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "all hold"
+  },
+  "s/decoy-05.x3d": {
+   "intent_lines": 7,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: count(PixelTexture) == 1",
+     "seen": "1",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.36 0.39 == 1 1 0 tol 0.3",
+     "seen": "0.878 0.878 0",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.54 0.39 == 1 0 0 tol 0.3",
+     "seen": "0.878 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.36 0.64 == 1 0 0 tol 0.3",
+     "seen": "0.878 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.54 0.64 == 1 1 0 tol 0.3",
+     "seen": "0.878 0.878 0",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixels == 1 1 0 tol 0.3 cover > 0.05",
+     "seen": "0.0840",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixels == 1 0 0 tol 0.3 cover > 0.05",
+     "seen": "0.0865",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "all hold"
+  },
+  "s/fault-01.x3d": {
+   "intent_lines": 5,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "after 2s: pixel 0.5 0.5 == 0.05 0.15 0.4",
+     "seen": "0 0 0",
+     "holds": false
+    },
+    {
+     "line": "after 2s: pixel 0.5 0.42 == 0.05 0.15 0.4",
+     "seen": "0 0 0",
+     "holds": false
+    },
+    {
+     "line": "after 2s: pixel 0.34 0.55 == 0.08 0.25 0.66 tol 0.2",
+     "seen": "0 0 0",
+     "holds": false
+    },
+    {
+     "line": "after 2s: pixel 0.33 0.5 brighter than pixel 0.8 0.5",
+     "seen": "0.000 against 0.000",
+     "holds": false
+    },
+    {
+     "line": "after 2s: pixels != 0 0 0 tol 0.1 cover > 0.047",
+     "seen": "0.0000",
+     "holds": false
+    }
+   ],
+   "console_errors": 0,
+   "result": "fails"
+  },
+  "s/fault-02.x3d": {
+   "intent_lines": 6,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: count(Inline) == 1",
+     "seen": "0",
+     "holds": false
+    },
+    {
+     "line": "after 2s: pixel 0.241 0.67 == 0.4 0.4 0.4 tol 0.2",
+     "seen": "0.477 0.477 0.477",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.55 0.5 == 0.9 0.6 0.9 tol 0.3",
+     "seen": "0 0 0",
+     "holds": false
+    },
+    {
+     "line": "after 2s: pixel 0.55 0.67 == 0.9 0.6 0.9 tol 0.3",
+     "seen": "0 0 0",
+     "holds": false
+    },
+    {
+     "line": "after 2s: pixel 0.65 0.67 == 0.9 0.6 0.9 tol 0.3",
+     "seen": "0 0 0",
+     "holds": false
+    },
+    {
+     "line": "after 2s: pixel 0.65 0.5 == 0 0 0",
+     "seen": "0 0 0",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "fails"
+  },
+  "s/fault-03.x3d": {
+   "intent_lines": 6,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "after 2s: pixel 0.39 0.35 == 1 1 0.9 tol 0.2",
+     "seen": "0 0 0",
+     "holds": false
+    },
+    {
+     "line": "after 2s: pixel 0.61 0.35 == 1 1 0.9 tol 0.2",
+     "seen": "0 0 0",
+     "holds": false
+    },
+    {
+     "line": "after 2s: pixel 0.61 0.65 == 1 1 0.9 tol 0.2",
+     "seen": "0 0 0",
+     "holds": false
+    },
+    {
+     "line": "after 2s: pixel 0.39 0.65 == 0 0 0",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixels != 0 0 0 cover > 0.18",
+     "seen": "0.0000",
+     "holds": false
+    },
+    {
+     "line": "after 2s: pixels != 0 0 0 cover < 0.24",
+     "seen": "0.0000",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "fails"
+  },
+  "s/fault-04.x3d": {
+   "intent_lines": 8,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "after 2s: pixel 0.5 0.35 == 0.3 0.3 1 tol 0.3",
+     "seen": "0 0 0",
+     "holds": false
+    },
+    {
+     "line": "after 2s: pixel 0.5 0.5 == 0.3 0.3 1 tol 0.3",
+     "seen": "0 0 0",
+     "holds": false
+    },
+    {
+     "line": "after 2s: pixel 0.5 0.65 == 0.3 0.3 1 tol 0.3",
+     "seen": "0 0 0",
+     "holds": false
+    },
+    {
+     "line": "after 2s: pixel 0.465 0.31 == 0.3 0.3 1 tol 0.3",
+     "seen": "0 0 0",
+     "holds": false
+    },
+    {
+     "line": "after 2s: pixel 0.535 0.69 == 0.3 0.3 1 tol 0.3",
+     "seen": "0 0 0",
+     "holds": false
+    },
+    {
+     "line": "after 2s: pixel 0.62 0.5 == 0 0 0",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixels != 0 0 0 cover > 0.045",
+     "seen": "0.0000",
+     "holds": false
+    },
+    {
+     "line": "after 2s: pixels != 0 0 0 cover < 0.07",
+     "seen": "0.0000",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "fails"
+  },
+  "s/fault-05.x3d": {
+   "intent_lines": 8,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "after 2s: pixel 0.5 0.3 == 0 0 0.8 tol 0.3",
+     "seen": "0 0 0.8",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.3 0.5 == 0.8 0 0 tol 0.3",
+     "seen": "0.8 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.7 0.5 == 0.8 0.8 0 tol 0.3",
+     "seen": "0 0 0.8",
+     "holds": false
+    },
+    {
+     "line": "after 2s: pixel 0.5 0.7 == 0 0.8 0 tol 0.3",
+     "seen": "0 0 0.8",
+     "holds": false
+    },
+    {
+     "line": "after 2s: pixel 0.5 0.44 == 0 0 0.8 tol 0.3",
+     "seen": "0 0 0.8",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.44 0.5 == 0.8 0 0 tol 0.3",
+     "seen": "0 0 0.8",
+     "holds": false
+    },
+    {
+     "line": "after 2s: pixel 0.56 0.5 == 0.8 0.8 0 tol 0.3",
+     "seen": "0 0 0.8",
+     "holds": false
+    },
+    {
+     "line": "after 2s: pixel 0.5 0.56 == 0 0.8 0 tol 0.3",
+     "seen": "0 0 0.8",
+     "holds": false
+    }
+   ],
+   "console_errors": 0,
+   "result": "fails"
+  },
+  "s/fault-06.x3d": {
+   "intent_lines": 10,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "after 1.5s: Planet.rotation[3] > 0.3",
+     "seen": "0 1 0 0.623293354911804",
+     "holds": true
+    },
+    {
+     "line": "after 3.4s: Clock.isPaused == true",
+     "seen": "false",
+     "holds": false
+    },
+    {
+     "line": "after 4.5s: Planet.rotation[3] > 0.9",
+     "seen": "0 1 0 1.32952508045197",
+     "holds": true
+    },
+    {
+     "line": "after 4.5s: Planet.rotation[3] < 2.0",
+     "seen": "0 1 0 1.32952508045197",
+     "holds": true
+    },
+    {
+     "line": "after 8.0s: Clock.isPaused == false",
+     "seen": "false",
+     "holds": true
+    },
+    {
+     "line": "after 8.0s: Planet.rotation[3] > 2.4",
+     "seen": "0 1 0 1.32952508045197",
+     "holds": false
+    },
+    {
+     "line": "after 8.0s: Planet.rotation[3] < 4.0",
+     "seen": "0 1 0 1.32952508045197",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "sent": 3,
+   "result": "fails"
+  },
+  "s/fault-07.x3d": {
+   "intent_lines": 7,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: Ball.translation == -3 0 0",
+     "seen": "-0.7560003 1.122 0",
+     "holds": false
+    },
+    {
+     "line": "after 2.1s: Ball.translation[0] > -2.5",
+     "seen": "-1.356 0.8219998 0",
+     "holds": true
+    },
+    {
+     "line": "after 2.1s: Ball.translation[0] < 2.5",
+     "seen": "-1.305 0.8475001 0",
+     "holds": true
+    },
+    {
+     "line": "after 4.0s: Ball.translation == 3 3 0 tol 0.05",
+     "seen": "-1.656 0.6719999 0",
+     "holds": false
+    },
+    {
+     "line": "after 7.0s: Ball.translation == 3 3 0 tol 0.05",
+     "seen": "1.344 2.172 0",
+     "holds": false
+    },
+    {
+     "line": "after 7.0s: Clock.isActive == false",
+     "seen": "true",
+     "holds": false
+    }
+   ],
+   "console_errors": 0,
+   "sent": 1,
+   "result": "fails"
+  },
+  "s/fault-08.x3d": {
+   "intent_lines": 11,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "after 2.9s: LampArm.rotation[3] > 1.0",
+     "seen": "0 1 0 1.7655793138504",
+     "holds": true
+    },
+    {
+     "line": "after 2.9s: LampArm.rotation[3] < 2.6",
+     "seen": "0 1 0 1.78338167190552",
+     "holds": true
+    },
+    {
+     "line": "after 4.4s: LampArm.rotation[3] > 2.6",
+     "seen": "0 1 0 3.3363793138504",
+     "holds": true
+    },
+    {
+     "line": "after 4.4s: LampArm.rotation[3] < 4.4",
+     "seen": "0 1 0 3.35313454780579",
+     "holds": true
+    },
+    {
+     "line": "after 6.6s: pixel 0.653 0.5 brighter than pixel 0.347 0.5",
+     "seen": "0.000 against 0.000",
+     "holds": false
+    },
+    {
+     "line": "after 21.75s: pixel 0.347 0.5 brighter than pixel 0.653 0.5",
+     "seen": "0.000 against 0.000",
+     "holds": false
+    },
+    {
+     "line": "after 34.9s: pixel 0.5 0.5 == 1 1 1 tol 0.45",
+     "seen": "0 0 0",
+     "holds": false
+    },
+    {
+     "line": "after 43.6s: pixel 0.5 0.5 == 0 0 0",
+     "seen": "0 0 0",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "sent": 3,
+   "result": "fails"
+  },
+  "s/fault-09.x3d": {
+   "intent_lines": 6,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: Rope.point == 0 0 0 0.5 0 0",
+     "seen": "[\n  0 0 0,\n  0.5 0 0\n]",
+     "holds": true
+    },
+    {
+     "line": "after 2.5s: Rope.point == 0 0 0 2 1 0",
+     "seen": "NaN NaN NaN",
+     "holds": false
+    },
+    {
+     "line": "after 2.5s: Rope.point.length == 2",
+     "seen": "1",
+     "holds": false
+    },
+    {
+     "line": "after 3s: pixel 0.5 0.5 != 0 0 0 tol 0.1",
+     "seen": "0 0 0",
+     "holds": false
+    },
+    {
+     "line": "after 3s: pixel 0.65 0.4 brighter than pixel 0.65 0.7",
+     "seen": "0.651 against 0.000",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "sent": 1,
+   "result": "fails"
+  },
+  "s/fault-10.x3d": {
+   "intent_lines": 5,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "after 1s: Shelf.children.length == 2",
+     "seen": "1",
+     "holds": false
+    },
+    {
+     "line": "after 2s: pixel 0.345 0.586 == 1 1 0 tol 0.25",
+     "seen": "0 0 0",
+     "holds": false
+    },
+    {
+     "line": "after 2s: pixel 0.655 0.586 == 0 1 1 tol 0.3",
+     "seen": "0 0.983 0.983",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.5 0.712 == 0.5 0.35 0.2 tol 0.2",
+     "seen": "0.502 0.349 0.2",
+     "holds": true
+    },
+    {
+     "line": "after 2s: count(Sphere) == 1",
+     "seen": "1",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "fails"
+  },
+  "s/fault-11.x3d": {
+   "intent_lines": 5,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "after 2s: pixel 0.2285 0.319 == 1 0 0 tol 0.4",
+     "seen": "0.942 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.4095 0.319 == 0 1 0 tol 0.4",
+     "seen": "0 0 0",
+     "holds": false
+    },
+    {
+     "line": "after 2s: pixel 0.2285 0.681 == 1 0 0 tol 0.4",
+     "seen": "0.943 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.4095 0.681 == 0 1 0 tol 0.4",
+     "seen": "0 0 0",
+     "holds": false
+    },
+    {
+     "line": "after 2s: pixel 0.59 0.319 == 0 0 0",
+     "seen": "0 0 0",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "fails"
+  },
+  "s/fault-12.x3d": {
+   "intent_lines": 8,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "after 2s: pixel 0.645 0.5 == 0.8 0.6 0.3",
+     "seen": "0.8 0.6 0.298",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.254 0.331 == 0.8 0.6 0.3",
+     "seen": "0.8 0.6 0.298",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.706 0.703 == 0.8 0.6 0.3",
+     "seen": "0.8 0.6 0.298",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.761 0.345 == 0.8 0.6 0.3",
+     "seen": "0.8 0.6 0.298",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.391 0.476 == 0 0 0",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.826 0.5 == 0 0 0",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixels == 0.8 0.6 0.3 cover > 0.12",
+     "seen": "0.1438",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixels == 0.8 0.6 0.3 cover < 0.155",
+     "seen": "0.1438",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "all hold"
+  },
+  "s/fault-13.x3d": {
+   "intent_lines": 8,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "after 2s: pixel 0.5 0.42 == 0.9 0.9 0.9 tol 0.3",
+     "seen": "0 0 0",
+     "holds": false
+    },
+    {
+     "line": "after 2s: pixel 0.5 0.62 == 0.9 0.9 0.9 tol 0.3",
+     "seen": "0.043 0.088 0.043",
+     "holds": false
+    },
+    {
+     "line": "after 2s: pixel 0.5 0.33 == 0 0 0",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.36 0.5 == 0 0 0",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.64 0.5 == 0 0 0",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.75 0.66 brighter than pixel 0.75 0.3",
+     "seen": "0.054 against 0.000",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixels == 0.9 0.9 0.9 tol 0.3 cover > 0.04",
+     "seen": "0.0235",
+     "holds": false
+    },
+    {
+     "line": "after 2s: pixels == 0.9 0.9 0.9 tol 0.3 cover < 0.09",
+     "seen": "0.0235",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "fails"
+  },
+  "s/fault-14.x3d": {
+   "intent_lines": 6,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: count(Shape) == 2",
+     "seen": "2",
+     "holds": true
+    },
+    {
+     "line": "at load: count(Cylinder) == 2",
+     "seen": "2",
+     "holds": true
+    },
+    {
+     "line": "at load: count(Appearance) == 1",
+     "seen": "1",
+     "holds": true
+    },
+    {
+     "line": "at load: count(Material) == 1",
+     "seen": "1",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.371 0.5 == 0.1 0.6 0.2 tol 0.2",
+     "seen": "0.098 0.59 0.197",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.629 0.5 == 0.1 0.6 0.2 tol 0.2",
+     "seen": "0.098 0.59 0.197",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "all hold"
+  },
+  "s/fault-15.x3d": {
+   "intent_lines": 7,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: count(PointSet) == 1",
+     "seen": "1",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.319 0.621 == 1 0.9 0.2 tol 0.2",
+     "seen": "0.04 0.036 0.008",
+     "holds": false
+    },
+    {
+     "line": "after 2s: pixel 0.4095 0.379 == 1 0.9 0.2 tol 0.2",
+     "seen": "0.04 0.036 0.008",
+     "holds": false
+    },
+    {
+     "line": "after 2s: pixel 0.5 0.5 == 1 0.9 0.2 tol 0.2",
+     "seen": "0.04 0.036 0.008",
+     "holds": false
+    },
+    {
+     "line": "after 2s: pixel 0.5905 0.379 == 1 0.9 0.2 tol 0.2",
+     "seen": "0.04 0.036 0.008",
+     "holds": false
+    },
+    {
+     "line": "after 2s: pixel 0.681 0.621 == 1 0.9 0.2 tol 0.2",
+     "seen": "0.04 0.036 0.008",
+     "holds": false
+    },
+    {
+     "line": "after 2s: pixels == 1 0.9 0.2 tol 0.2 cover > 0.0006",
+     "seen": "0.0000",
+     "holds": false
+    }
+   ],
+   "console_errors": 0,
+   "result": "fails"
+  },
+  "s/fault-16.x3d": {
+   "intent_lines": 7,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: count(DirectionalLight) == 1",
+     "seen": "1",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.25 0.48 == 0.05 0.05 0.05 tol 0.1",
+     "seen": "0.047 0.047 0.047",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.72 0.48 == 0.05 0.05 0.05 tol 0.1",
+     "seen": "0.376 0.565 1",
+     "holds": false
+    },
+    {
+     "line": "after 2s: pixel 0.6 0.44 == 0.05 0.05 0.05 tol 0.1",
+     "seen": "0.502 0.69 1",
+     "holds": false
+    },
+    {
+     "line": "after 2s: pixel 0.72 0.48 != 0 0 0 tol 0.05",
+     "seen": "0.376 0.565 1",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.25 0.48 brighter than pixel 0.5 0.9",
+     "seen": "0.047 against 0.000",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixels != 0 0 0 tol 0.2 cover < 0.02",
+     "seen": "0.0795",
+     "holds": false
+    }
+   ],
+   "console_errors": 0,
+   "result": "fails"
+  },
+  "s/twin-01.x3d": {
+   "intent_lines": 5,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "after 2s: pixel 0.5 0.5 == 0.05 0.15 0.4",
+     "seen": "0.051 0.149 0.4",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.5 0.42 == 0.05 0.15 0.4",
+     "seen": "0.051 0.149 0.4",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.34 0.55 == 0.08 0.25 0.66 tol 0.2",
+     "seen": "0.082 0.251 0.663",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.33 0.5 brighter than pixel 0.8 0.5",
+     "seen": "0.245 against 0.000",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixels != 0 0 0 tol 0.1 cover > 0.047",
+     "seen": "0.0547",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "all hold"
+  },
+  "s/twin-02.x3d": {
+   "intent_lines": 6,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: count(Inline) == 1",
+     "seen": "1",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.241 0.67 == 0.4 0.4 0.4 tol 0.2",
+     "seen": "0.477 0.477 0.477",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.55 0.5 == 0.9 0.6 0.9 tol 0.3",
+     "seen": "1 0.795 1",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.55 0.67 == 0.9 0.6 0.9 tol 0.3",
+     "seen": "1 0.758 1",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.65 0.67 == 0.9 0.6 0.9 tol 0.3",
+     "seen": "1 0.717 1",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.65 0.5 == 0 0 0",
+     "seen": "0 0 0",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "all hold"
+  },
+  "s/twin-03.x3d": {
+   "intent_lines": 6,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "after 2s: pixel 0.39 0.35 == 1 1 0.9 tol 0.2",
+     "seen": "1 1 0.902",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.61 0.35 == 1 1 0.9 tol 0.2",
+     "seen": "1 1 0.902",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.61 0.65 == 1 1 0.9 tol 0.2",
+     "seen": "1 1 0.902",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.39 0.65 == 0 0 0",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixels != 0 0 0 cover > 0.18",
+     "seen": "0.2053",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixels != 0 0 0 cover < 0.24",
+     "seen": "0.2053",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "all hold"
+  },
+  "s/twin-04.x3d": {
+   "intent_lines": 8,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "after 2s: pixel 0.5 0.35 == 0.3 0.3 1 tol 0.3",
+     "seen": "0.476 0.476 1",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.5 0.5 == 0.3 0.3 1 tol 0.3",
+     "seen": "0.498 0.498 1",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.5 0.65 == 0.3 0.3 1 tol 0.3",
+     "seen": "0.476 0.476 1",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.465 0.31 == 0.3 0.3 1 tol 0.3",
+     "seen": "0.46 0.46 1",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.535 0.69 == 0.3 0.3 1 tol 0.3",
+     "seen": "0.46 0.46 1",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.62 0.5 == 0 0 0",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixels != 0 0 0 cover > 0.045",
+     "seen": "0.0525",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixels != 0 0 0 cover < 0.07",
+     "seen": "0.0525",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "all hold"
+  },
+  "s/twin-05.x3d": {
+   "intent_lines": 8,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "after 2s: pixel 0.5 0.3 == 0 0 0.8 tol 0.3",
+     "seen": "0 0 0.8",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.3 0.5 == 0.8 0 0 tol 0.3",
+     "seen": "0.8 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.7 0.5 == 0.8 0.8 0 tol 0.3",
+     "seen": "0.8 0.8 0",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.5 0.7 == 0 0.8 0 tol 0.3",
+     "seen": "0 0.8 0",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.5 0.44 == 0 0 0.8 tol 0.3",
+     "seen": "0 0 0.8",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.44 0.5 == 0.8 0 0 tol 0.3",
+     "seen": "0.8 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.56 0.5 == 0.8 0.8 0 tol 0.3",
+     "seen": "0.8 0.8 0",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.5 0.56 == 0 0.8 0 tol 0.3",
+     "seen": "0 0.8 0",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "all hold"
+  },
+  "s/twin-06.x3d": {
+   "intent_lines": 10,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "after 1.5s: Planet.rotation[3] > 0.3",
+     "seen": "0 1 0 0.625178328094482",
+     "holds": true
+    },
+    {
+     "line": "after 3.4s: Clock.isPaused == true",
+     "seen": "true",
+     "holds": true
+    },
+    {
+     "line": "after 4.5s: Planet.rotation[3] > 0.9",
+     "seen": "0 1 0 1.32701183280945",
+     "holds": true
+    },
+    {
+     "line": "after 4.5s: Planet.rotation[3] < 2.0",
+     "seen": "0 1 0 1.32701183280945",
+     "holds": true
+    },
+    {
+     "line": "after 8.0s: Clock.isPaused == false",
+     "seen": "false",
+     "holds": true
+    },
+    {
+     "line": "after 8.0s: Planet.rotation[3] > 2.4",
+     "seen": "0 1 0 3.1780424653244",
+     "holds": true
+    },
+    {
+     "line": "after 8.0s: Planet.rotation[3] < 4.0",
+     "seen": "0 1 0 3.18998057888031",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "sent": 3,
+   "result": "all hold"
+  },
+  "s/twin-07.x3d": {
+   "intent_lines": 7,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: Ball.translation == -3 0 0",
+     "seen": "-3 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 2.1s: Ball.translation[0] > -2.5",
+     "seen": "-0.2969999 1.3515 0",
+     "holds": true
+    },
+    {
+     "line": "after 2.1s: Ball.translation[0] < 2.5",
+     "seen": "-0.2969999 1.3515 0",
+     "holds": true
+    },
+    {
+     "line": "after 4.0s: Ball.translation == 3 3 0 tol 0.05",
+     "seen": "3 3 0",
+     "holds": true
+    },
+    {
+     "line": "after 7.0s: Ball.translation == 3 3 0 tol 0.05",
+     "seen": "3 3 0",
+     "holds": true
+    },
+    {
+     "line": "after 7.0s: Clock.isActive == false",
+     "seen": "false",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "sent": 1,
+   "result": "all hold"
+  },
+  "s/twin-08.x3d": {
+   "intent_lines": 11,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "after 2.9s: LampArm.rotation[3] > 1.0",
+     "seen": "0 1 0 1.76243769187927",
+     "holds": true
+    },
+    {
+     "line": "after 2.9s: LampArm.rotation[3] < 2.6",
+     "seen": "0 1 0 1.78547592010498",
+     "holds": true
+    },
+    {
+     "line": "after 4.4s: LampArm.rotation[3] > 2.6",
+     "seen": "0 1 0 3.33533194007874",
+     "holds": true
+    },
+    {
+     "line": "after 4.4s: LampArm.rotation[3] < 4.4",
+     "seen": "0 1 0 3.35313429813385",
+     "holds": true
+    },
+    {
+     "line": "after 6.6s: pixel 0.653 0.5 brighter than pixel 0.347 0.5",
+     "seen": "0.987 against 0.000",
+     "holds": true
+    },
+    {
+     "line": "after 21.75s: pixel 0.347 0.5 brighter than pixel 0.653 0.5",
+     "seen": "0.526 against 0.000",
+     "holds": true
+    },
+    {
+     "line": "after 34.9s: pixel 0.5 0.5 == 1 1 1 tol 0.45",
+     "seen": "0.69 0.69 0.69",
+     "holds": true
+    },
+    {
+     "line": "after 43.6s: pixel 0.5 0.5 == 0 0 0",
+     "seen": "0 0 0",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "sent": 3,
+   "result": "all hold"
+  },
+  "s/twin-09.x3d": {
+   "intent_lines": 6,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: Rope.point == 0 0 0 0.5 0 0",
+     "seen": "[\n  0 0 0,\n  0.5 0 0\n]",
+     "holds": true
+    },
+    {
+     "line": "after 2.5s: Rope.point == 0 0 0 2 1 0",
+     "seen": "[\n  0 0 0,\n  2 1 0\n]",
+     "holds": true
+    },
+    {
+     "line": "after 2.5s: Rope.point.length == 2",
+     "seen": "2",
+     "holds": true
+    },
+    {
+     "line": "after 3s: pixel 0.5 0.5 != 0 0 0 tol 0.1",
+     "seen": "0.3 0.24 0.06",
+     "holds": true
+    },
+    {
+     "line": "after 3s: pixel 0.65 0.4 brighter than pixel 0.65 0.7",
+     "seen": "0.651 against 0.000",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "sent": 1,
+   "result": "all hold"
+  },
+  "s/twin-10.x3d": {
+   "intent_lines": 5,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "after 1s: Shelf.children.length == 2",
+     "seen": "2",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.345 0.586 == 1 1 0 tol 0.25",
+     "seen": "1 1 0",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.655 0.586 == 0 1 1 tol 0.3",
+     "seen": "0 0.983 0.983",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.5 0.712 == 0.5 0.35 0.2 tol 0.2",
+     "seen": "0.502 0.349 0.2",
+     "holds": true
+    },
+    {
+     "line": "after 2s: count(Sphere) == 1",
+     "seen": "1",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "all hold"
+  },
+  "s/twin-11.x3d": {
+   "intent_lines": 5,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "after 2s: pixel 0.2285 0.319 == 1 0 0 tol 0.4",
+     "seen": "0.942 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.4095 0.319 == 0 1 0 tol 0.4",
+     "seen": "0 0.979 0",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.2285 0.681 == 1 0 0 tol 0.4",
+     "seen": "0.943 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.4095 0.681 == 0 1 0 tol 0.4",
+     "seen": "0 0.979 0",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.59 0.319 == 0 0 0",
+     "seen": "0 0 0",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "all hold"
+  },
+  "s/twin-12.x3d": {
+   "intent_lines": 8,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "after 2s: pixel 0.645 0.5 == 0.8 0.6 0.3",
+     "seen": "0.8 0.6 0.298",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.254 0.331 == 0.8 0.6 0.3",
+     "seen": "0.8 0.6 0.298",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.706 0.703 == 0.8 0.6 0.3",
+     "seen": "0.8 0.6 0.298",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.761 0.345 == 0.8 0.6 0.3",
+     "seen": "0.8 0.6 0.298",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.391 0.476 == 0 0 0",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.826 0.5 == 0 0 0",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixels == 0.8 0.6 0.3 cover > 0.12",
+     "seen": "0.1367",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixels == 0.8 0.6 0.3 cover < 0.155",
+     "seen": "0.1367",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "all hold"
+  },
+  "s/twin-13.x3d": {
+   "intent_lines": 8,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "after 2s: pixel 0.5 0.42 == 0.9 0.9 0.9 tol 0.3",
+     "seen": "0.894 0.894 0.894",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.5 0.62 == 0.9 0.9 0.9 tol 0.3",
+     "seen": "0.894 0.894 0.894",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.5 0.33 == 0 0 0",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.36 0.5 == 0 0 0",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.64 0.5 == 0 0 0",
+     "seen": "0 0 0",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.75 0.66 brighter than pixel 0.75 0.3",
+     "seen": "0.054 against 0.000",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixels == 0.9 0.9 0.9 tol 0.3 cover > 0.04",
+     "seen": "0.0521",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixels == 0.9 0.9 0.9 tol 0.3 cover < 0.09",
+     "seen": "0.0521",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "all hold"
+  },
+  "s/twin-14.x3d": {
+   "intent_lines": 6,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: count(Shape) == 2",
+     "seen": "2",
+     "holds": true
+    },
+    {
+     "line": "at load: count(Cylinder) == 2",
+     "seen": "2",
+     "holds": true
+    },
+    {
+     "line": "at load: count(Appearance) == 1",
+     "seen": "1",
+     "holds": true
+    },
+    {
+     "line": "at load: count(Material) == 1",
+     "seen": "1",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.371 0.5 == 0.1 0.6 0.2 tol 0.2",
+     "seen": "0.098 0.59 0.197",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.629 0.5 == 0.1 0.6 0.2 tol 0.2",
+     "seen": "0.098 0.59 0.197",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "all hold"
+  },
+  "s/twin-15.x3d": {
+   "intent_lines": 7,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: count(PointSet) == 1",
+     "seen": "1",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.319 0.621 == 1 0.9 0.2 tol 0.2",
+     "seen": "1 0.902 0.2",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.4095 0.379 == 1 0.9 0.2 tol 0.2",
+     "seen": "1 0.902 0.2",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.5 0.5 == 1 0.9 0.2 tol 0.2",
+     "seen": "1 0.902 0.2",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.5905 0.379 == 1 0.9 0.2 tol 0.2",
+     "seen": "1 0.902 0.2",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.681 0.621 == 1 0.9 0.2 tol 0.2",
+     "seen": "1 0.902 0.2",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixels == 1 0.9 0.2 tol 0.2 cover > 0.0006",
+     "seen": "0.0017",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "all hold"
+  },
+  "s/twin-16.x3d": {
+   "intent_lines": 7,
+   "not_understood": [],
+   "assertions": [
+    {
+     "line": "at load: count(DirectionalLight) == 1",
+     "seen": "1",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.25 0.48 == 0.05 0.05 0.05 tol 0.1",
+     "seen": "0.047 0.047 0.047",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.72 0.48 == 0.05 0.05 0.05 tol 0.1",
+     "seen": "0.03 0.042 0.078",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.6 0.44 == 0.05 0.05 0.05 tol 0.1",
+     "seen": "0.039 0.051 0.078",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.72 0.48 != 0 0 0 tol 0.05",
+     "seen": "0.03 0.042 0.078",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixel 0.25 0.48 brighter than pixel 0.5 0.9",
+     "seen": "0.047 against 0.000",
+     "holds": true
+    },
+    {
+     "line": "after 2s: pixels != 0 0 0 tol 0.2 cover < 0.02",
+     "seen": "0.0000",
+     "holds": true
+    }
+   ],
+   "console_errors": 0,
+   "result": "all hold"
+  }
+ }
+}

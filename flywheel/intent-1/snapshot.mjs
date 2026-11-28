@@ -14,7 +14,7 @@ const [xite, sets, outDir] = args.filter((a, i) => !a.startsWith('--') && !args[
 const wait = +opt('--wait', '3.0'), tag = opt('--tag', '1');
 const W = 640, H = 480;
 const PAGE = `<!doctype html><meta charset="utf-8"><style>html,body{margin:0}</style><script src="/kit/x_ite.min.js"></script><x3d-canvas style="display:block;width:${W}px;height:${H}px"></x3d-canvas>`;
-const TYPES = { '.js': 'text/javascript', '.x3d': 'model/x3d+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.wav': 'audio/wav', '.wasm': 'application/wasm' };
+const TYPES = { '.js': 'text/javascript', '.x3d': 'model/x3d+xml', '.css': 'text/css', '.html': 'text/html', '.png': 'image/png', '.jpg': 'image/jpeg', '.json': 'application/json', '.wasm': 'application/wasm', '.wav': 'audio/wav' };
 const server = http.createServer((req, res) => {
   const u = decodeURIComponent(req.url.split('?')[0]);
   if (u === '/page.html') { res.writeHead(200, { 'content-type': 'text/html' }); return res.end(PAGE); }
@@ -30,7 +30,7 @@ fs.mkdirSync(outDir, { recursive: true });
 const browser = await chromium.launch();
 for (const folder of fs.readdirSync(sets).filter((d) => /^set-[a-z]$/.test(d)).sort()) {
   for (const name of fs.readdirSync(path.join(sets, folder)).filter((f) => /^(fault|twin|decoy)-\d+\.x3d$/.test(f)).sort()) {
-    const page = await browser.newPage({ viewport: { width: W, height: H } });
+    const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
     try {
       await page.goto(`${base}/page.html`);
       await page.waitForFunction(() => window.X3D && X3D.getBrowser());

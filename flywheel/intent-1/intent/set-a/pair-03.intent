@@ -1,0 +1,10 @@
+# started by its button: red, then amber, then green, a second each
+at load: Signal.whichChoice == 0
+click 0.802 0.5 at 1.0s
+after 1.85s: Signal.whichChoice == 0
+after 2.85s: Signal.whichChoice == 1
+after 3.85s: Signal.whichChoice == 2
+after 5.0s: Signal.whichChoice == 2
+after 5.1s: pixel 0.5 0.701 == 0 0.8 0.2 tol 0.3
+after 5.1s: pixel 0.5 0.299 == 0 0 0
+after 5.1s: pixel 0.5 0.5 == 0 0 0

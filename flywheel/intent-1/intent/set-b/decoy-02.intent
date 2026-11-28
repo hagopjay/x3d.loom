@@ -1,0 +1,8 @@
+# railing drawn; plain slab is only the invisible collision proxy
+at load: Railing.proxy != NULL
+at load: Railing.enabled == true
+after 3.0s: pixel 0.5 0.666 != 0 0 0 tol 0.1
+after 3.0s: pixel 0.172 0.741 != 0 0 0 tol 0.1
+after 3.0s: pixel 0.828 0.741 != 0 0 0 tol 0.1
+after 3.0s: pixel 0.5 0.76 == 0 0 0 tol 0.05
+at load: count(Shape) == 3

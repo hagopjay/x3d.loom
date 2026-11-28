@@ -1,0 +1,11 @@
+# cabinet lamp is on only while the button is held anywhere on the cabinet; hovering the drawer makes it glow.
+# (the lamp during the hold cannot be sampled: a click blocks the play test until release)
+at load: CabinetLamp.on == false
+at load: DrawerGlow.on == false
+click 0.5 0.5 at 1.0s
+after 1.5s: DrawerGlow.on == true
+after 1.5s: CabinetLamp.on == false
+click 0.5 0.28 at 2.0s
+after 2.5s: DrawerGlow.on == false
+after 2.5s: CabinetLamp.on == false
+after 2.6s: pixel 0.5 0.28 == 0.5 0.35 0.2 tol 0.3

@@ -1,0 +1,7 @@
+# Two posts, one shared green appearance.
+at load: count(Shape) == 2
+at load: count(Cylinder) == 2
+at load: count(Appearance) == 1
+at load: count(Material) == 1
+after 2s: pixel 0.371 0.5 == 0.1 0.6 0.2 tol 0.2
+after 2s: pixel 0.629 0.5 == 0.1 0.6 0.2 tol 0.2

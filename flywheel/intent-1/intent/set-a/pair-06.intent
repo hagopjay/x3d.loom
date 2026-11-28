@@ -1,0 +1,11 @@
+# beacon head turns steadily about its mast from the moment of loading
+after 1.0s: Head.rotation changed
+# restart the clock so that the phase is known
+send BeaconClock.stopTime = now at 1.2s
+send BeaconClock.startTime = now at 1.4s
+after 2.55s: Head.rotation == 0 1 0 1.5708 tol 1.2
+after 3.55s: Head.rotation == 0 1 0 3.1416 tol 1.2
+after 4.55s: Head.rotation == 0 1 0 4.7124 tol 1.2
+after 6.55s: Head.rotation == 0 1 0 1.5708 tol 1.2
+after 6.7s: Head.translation == 0 1.7 0
+after 6.8s: pixel 0.5 0.394 == 1 0.8 0.1 tol 0.4

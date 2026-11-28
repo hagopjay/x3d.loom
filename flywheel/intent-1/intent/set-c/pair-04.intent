@@ -1,0 +1,8 @@
+# Yellow curve and two grey axes on black.
+at load: count(IndexedLineSet) == 2
+after 1.5s: pixel 0.5 0.1 == 0 0 0 tol 0.05
+after 1.5s: pixels == 0 0 0 tol 0.1 cover > 0.9
+after 1.5s: pixels == 1 0.8 0 tol 0.3 cover > 0.0015
+after 1.5s: pixel 0.694 0.371 brighter than pixel 0.694 0.6
+after 1.5s: pixel 0.241 0.33 brighter than pixel 0.15 0.33
+after 1.5s: pixel 0.63 0.759 brighter than pixel 0.63 0.85

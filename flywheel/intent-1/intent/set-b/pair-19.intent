@@ -1,0 +1,9 @@
+# CAD part with one face made of two quad plates: one flat, one standing
+at load: count(CADPart) == 1
+at load: count(CADFace) == 1
+at load: count(IndexedQuadSet) == 1
+after 3.0s: pixel 0.495 0.540 != 0 0 0 tol 0.05
+after 3.0s: pixel 0.44 0.59 != 0 0 0 tol 0.05
+after 3.0s: pixel 0.549 0.343 != 0 0 0 tol 0.05
+after 3.0s: pixel 0.552 0.22 != 0 0 0 tol 0.05
+after 3.0s: pixel 0.555 0.116 == 0 0 0 tol 0.05

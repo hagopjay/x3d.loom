@@ -1,0 +1,12 @@
+# marker glides round and round the four corners of the square track, unbroken
+after 1.0s: Marker.translation changed
+# restart the clock so that the phase is known; each sample is taken mid-side, with room for a late frame
+send Lap.stopTime = now at 1.2s
+send Lap.startTime = now at 1.4s
+after 2.0s: Marker.translation == 2 0.3 0 tol 2.05
+after 3.0s: Marker.translation == 0 0.3 -2 tol 2.05
+after 4.0s: Marker.translation == -2 0.3 0 tol 2.05
+after 5.0s: Marker.translation == 0 0.3 2 tol 2.05
+after 6.0s: Marker.translation == 2 0.3 0 tol 2.05
+after 6.0s: Marker.translation[1] > 0.25
+after 6.3s: pixels == 1 0.9 0.1 tol 0.45 cover > 0.0008

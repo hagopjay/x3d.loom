@@ -1,0 +1,8 @@
+# The crate's front shows a two by two red and yellow chequer.
+at load: count(PixelTexture) == 1
+after 2s: pixel 0.36 0.39 == 1 1 0 tol 0.3
+after 2s: pixel 0.54 0.39 == 1 0 0 tol 0.3
+after 2s: pixel 0.36 0.64 == 1 0 0 tol 0.3
+after 2s: pixel 0.54 0.64 == 1 1 0 tol 0.3
+after 2s: pixels == 1 1 0 tol 0.3 cover > 0.05
+after 2s: pixels == 1 0 0 tol 0.3 cover > 0.05

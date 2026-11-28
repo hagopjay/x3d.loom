@@ -1,0 +1,9 @@
+# NORTH above, SOUTH below, an empty line between, centred on the post.
+at load: Post.string.length == 3
+after 1.5s: pixel 0.344 0.355 brighter than pixel 0.2 0.38
+after 1.5s: pixel 0.657 0.385 brighter than pixel 0.8 0.38
+after 1.5s: pixel 0.46 0.62 brighter than pixel 0.2 0.62
+after 1.5s: pixel 0.654 0.601 brighter than pixel 0.8 0.62
+after 1.5s: pixel 0.4 0.5 == 0.2 0.3 0.2 tol 0.05
+after 1.5s: pixel 0.6 0.5 == 0.2 0.3 0.2 tol 0.05
+after 1.5s: pixels == 1 1 1 tol 0.15 cover > 0.008

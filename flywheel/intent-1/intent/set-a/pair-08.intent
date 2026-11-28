@@ -1,0 +1,9 @@
+# lamp at full strength until the plate is pressed, then fades smoothly to a fifth over two seconds
+at load: HallLamp.intensity == 1
+after 0.8s: HallLamp.intensity == 1
+click 0.299 0.54 at 1.0s
+after 2.3s: HallLamp.intensity < 0.92
+after 2.3s: HallLamp.intensity > 0.22
+after 4.5s: HallLamp.intensity == 0.2 tol 0.03
+after 4.6s: pixel 0.5 0.75 == 0.16 0.16 0.15 tol 0.1
+after 4.6s: pixel 0.5 0.75 brighter than pixel 0.5 0.2

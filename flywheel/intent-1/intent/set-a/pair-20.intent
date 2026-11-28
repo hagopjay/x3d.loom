@@ -1,0 +1,8 @@
+# as soon as the part has loaded the turntable makes one slow full turn
+after 2.3s: PartReady.isLoaded == true
+after 2.3s: Turntable.rotation == 0 1 0 1.8 tol 0.6
+after 6.3s: Turntable.rotation[3] > 4.2
+after 6.3s: TableClock.isActive == true
+after 9.6s: TableClock.isActive == false
+after 9.6s: Turntable.rotation[3] > 6.2
+after 9.7s: pixel 0.5 0.70 == 0.8 0.5 0.2 tol 0.3

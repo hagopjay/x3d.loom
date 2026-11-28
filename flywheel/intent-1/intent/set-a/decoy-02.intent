@@ -1,0 +1,7 @@
+# rotor spins without pause about its vertical axle, two turns a second
+after 1.0s: Rotor.rotation changed
+after 1.0s: RotorClock.isActive == true
+after 1.0s: RotorClock.cycleInterval == 0.5
+after 1.0s: Rotor.rotation[1] > 0.99
+after 3.0s: RotorClock.isActive == true
+after 3.1s: pixels != 0 0 0 cover > 0.002

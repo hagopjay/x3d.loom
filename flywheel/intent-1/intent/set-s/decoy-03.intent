@@ -1,0 +1,8 @@
+# One spotlight in a dark gallery lights along a row of three frames.
+at load: count(SpotLight) == 1
+at load: count(Transform) == 3
+after 2s: pixel 0.30 0.5 brighter than pixel 0.80 0.5
+after 2s: pixel 0.46 0.5 brighter than pixel 0.80 0.5
+after 2s: pixel 0.80 0.5 == 0 0 0 tol 0.2
+after 2s: pixel 0.5 0.2 == 0 0 0
+after 2s: pixel 0.75 0.5 brighter than pixel 0.5 0.2

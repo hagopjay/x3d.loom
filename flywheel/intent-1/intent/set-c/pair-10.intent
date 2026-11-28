@@ -1,0 +1,8 @@
+# The sign reads Platform 9 on a single visible line.
+at load: Sign.string == "Platform 9"
+at load: Sign.string.length == 1
+after 1.5s: pixel 0.491 0.497 brighter than pixel 0.1 0.5
+after 1.5s: pixel 0.257 0.447 brighter than pixel 0.1 0.5
+after 1.5s: pixels == 1 1 1 tol 0.15 cover > 0.01
+after 1.5s: pixel 0.4 0.72 == 0.1 0.15 0.3 tol 0.05
+after 1.5s: pixel 0.6 0.25 == 0.1 0.15 0.3 tol 0.05

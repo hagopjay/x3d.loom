@@ -1,0 +1,7 @@
+# Told to go, the script stretches the rope from the peg to the hook.
+at load: Rope.point == 0 0 0 0.5 0 0
+send Maker.go = now at 1.0s
+after 2.5s: Rope.point == 0 0 0 2 1 0
+after 2.5s: Rope.point.length == 2
+after 3s: pixel 0.5 0.5 != 0 0 0 tol 0.1
+after 3s: pixel 0.65 0.4 brighter than pixel 0.65 0.7

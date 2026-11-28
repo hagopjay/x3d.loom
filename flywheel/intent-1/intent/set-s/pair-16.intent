@@ -1,0 +1,8 @@
+# At night both the rock and the water are dark, the water no brighter than the rock, yet both are there.
+at load: count(DirectionalLight) == 1
+after 2s: pixel 0.25 0.48 == 0.05 0.05 0.05 tol 0.1
+after 2s: pixel 0.72 0.48 == 0.05 0.05 0.05 tol 0.1
+after 2s: pixel 0.6 0.44 == 0.05 0.05 0.05 tol 0.1
+after 2s: pixel 0.72 0.48 != 0 0 0 tol 0.05
+after 2s: pixel 0.25 0.48 brighter than pixel 0.5 0.9
+after 2s: pixels != 0 0 0 tol 0.2 cover < 0.02

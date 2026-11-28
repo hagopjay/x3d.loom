@@ -1,0 +1,12 @@
+# shuttle runs back and forth; red freezes it where it is and lights the lamp; green lets it carry on from there and puts the lamp out
+after 1.0s: Shuttle.translation changed
+# restart the clock so that the phase is known
+send Run.stopTime = now at 1.2s
+send Run.startTime = now at 1.4s
+click 0.409 0.741 at 2.4s
+after 2.9s: WarningLamp.on == true
+after 2.9s: Shuttle.translation == -1.2 0 0 tol 1.5
+after 4.4s: Shuttle.translation == -0.9 0 0 tol 1.4
+click 0.591 0.741 at 4.6s
+after 5.1s: WarningLamp.on == false
+after 6.7s: Shuttle.translation[0] > 0.6

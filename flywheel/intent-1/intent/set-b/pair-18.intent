@@ -1,0 +1,9 @@
+# smooth yellow arch from three control points
+after 3.0s: pixel 0.5 0.414 != 0 0 0 tol 0.08
+after 3.0s: pixel 0.371 0.478 != 0 0 0 tol 0.08
+after 3.0s: pixel 0.629 0.478 != 0 0 0 tol 0.08
+after 3.0s: pixel 0.5 0.155 == 0 0 0 tol 0.05
+after 3.0s: pixel 0.5 0.6 == 0 0 0 tol 0.05
+at load: Arch.order == 3
+at load: count(Coordinate) == 1
+after 3.0s: pixels == 1 1 0 tol 0.3 cover > 0.0005
