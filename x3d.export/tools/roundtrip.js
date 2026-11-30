@@ -7,6 +7,8 @@
 //      (x3d-blender-io docs/IO_SYNC.md: E(I(E(I(F)))) = E(I(F))).
 //   5. X_ITE (the reference) draws A, WALKED and ECHO at 128x128; tools/judge.py grades them with the render
 //      oracle's pre-registered judge (object-pixel MAE: AGREE <= 2, NEAR <= 8, FAR > 8).
+// A failed scene gets fresh pages (a crashed Chromium page cannot navigate again; a dead browser is launched again). A scene whose
+// page crashed is tried once more; the stage and the page are recorded. Exit 2 when a scene crashed both times.
 // usage: CHROME=/usr/bin/google-chrome node tools/roundtrip.js OUTDIR SCENE.x3d...
 //        ENGINE=babylon BABYLON_JS=.../babylon.js (npm pack babylonjs@9.32.0) for the Babylon bridge (WebGPU on SwiftShader, the render oracle's offscreen stub)
 const fs = require('fs'), path = require('path'), http = require('http');
@@ -68,30 +70,55 @@ const tmo = (p, ms, what) => Promise.race([p, new Promise((_, no) => setTimeout(
 (async () => {
   await new Promise((r) => srv.once('listening', r));
   const base = 'http://127.0.0.1:' + srv.address().port;
-  const br = await chromium.launch({ executablePath: process.env.CHROME || undefined, args: ['--enable-unsafe-webgpu', '--use-webgpu-adapter=swiftshader', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--no-sandbox'] });
+  const launch = () => chromium.launch({ executablePath: process.env.CHROME || undefined, args: ['--enable-unsafe-webgpu', '--use-webgpu-adapter=swiftshader', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--no-sandbox'] });
   for (const d of ['A', 'echo', 'walked', 'walked2', 'xite/A', 'xite/echo', 'xite/walked', 'engine/A', 'engine/walked']) fs.mkdirSync(path.join(out, d), { recursive: true });
+  let br = await launch(), three = null, xite = null, stage = 'start', crashed = [];
   const env = { chromium: br.version(), three: req('three/package.json').version, babylon: ENGINE === 'babylon' ? (fs.readFileSync(process.env.BABYLON_JS, 'utf8').match(/Version\(\)\{return"([\d.]+)"/) || [])[1] || '9.32.0' : null, xite: null, rig: { w: W, h: H }, results: {} };
-  const three = await br.newPage({ viewport: { width: W, height: H } }); const errs = []; three.on('pageerror', (e) => errs.push(String(e).slice(0, 200)));
-  if (ENGINE === 'babylon') { await three.addInitScript(STUB); env.engine = 'babylon'; } else env.engine = 'three';
-  await three.goto(base + '/' + ENGINE + '.html'); await three.evaluate(() => window.pageReady);
+  env.engine = ENGINE === 'babylon' ? 'babylon' : 'three';
+  const errs = [];
+  const newPage = async (what) => { const p = await br.newPage({ viewport: { width: W, height: H } }); p.on('crash', () => crashed.push(what)); return p; };
+  const open = async () => {   // both pages new, in a new browser if the old one is gone
+    if (!br.isConnected()) br = await launch(); else for (const p of [three, xite]) if (p) await p.close().catch(() => {});
+    three = await newPage('engine'); three.on('pageerror', (e) => errs.push(String(e).slice(0, 200)));
+    if (ENGINE === 'babylon') await three.addInitScript(STUB);
+    await three.goto(base + '/' + ENGINE + '.html'); await tmo(three.evaluate(() => window.pageReady), 60000, 'engine page');
+    xite = await newPage('X_ITE'); await xite.goto(base + '/xite.html'); await xite.waitForFunction(() => window.X3D && X3D.getBrowser('#c')); env.xite = await xite.evaluate(() => window.info());
+    crashed = [];
+  };
+  await open();
   const eshot = async (file) => { if (ENGINE === 'babylon') { const d = await tmo(three.evaluate(() => window.snap()), 20000, 'engine screenshot'); fs.writeFileSync(file, Buffer.from(d.split(',')[1], 'base64')); } else { await three.waitForTimeout(150); fs.writeFileSync(file, await three.screenshot({ clip: { x: 0, y: 0, width: W, height: H }, type: 'png' })); } };
-  const xite = await br.newPage({ viewport: { width: W, height: H } }); await xite.goto(base + '/xite.html'); await xite.waitForFunction(() => window.X3D && X3D.getBrowser('#c')); env.xite = await xite.evaluate(() => window.info());
   const shot = async (xml, file) => { await tmo(xite.evaluate((x) => window.load(x), xml), 20000, 'xite'); await xite.waitForTimeout(150); fs.writeFileSync(file, await xite.screenshot({ clip: { x: 0, y: 0, width: W, height: H }, type: 'png' })); };
+  const trip = async (name, A, res) => {
+    const at = (s) => { stage = s; };
+    fs.writeFileSync(path.join(out, 'A', name + '.x3d'), A);
+    at('engine load A'); await tmo(three.evaluate((x) => window.load(x), A), 20000, 'three load A'); at('engine shot A'); await eshot(path.join(out, 'engine/A', name + '.png'));
+    at('echo'); const E = await three.evaluate(() => window.echo()); fs.writeFileSync(path.join(out, 'echo', name + '.x3d'), E.xml); res.echo = { nodeTypes: E.nodeTypes, losses: E.losses };
+    at('walk A'); const Wk = await three.evaluate(() => window.walk(true)); fs.writeFileSync(path.join(out, 'walked', name + '.x3d'), Wk.xml); res.walked = { nodeTypes: Wk.nodeTypes, losses: Wk.losses, version: Wk.version };
+    at('engine load walked'); await tmo(three.evaluate((x) => window.load(x), Wk.xml), 20000, 'three load walked'); at('engine shot walked'); await eshot(path.join(out, 'engine/walked', name + '.png'));
+    at('walk walked'); const W2 = await three.evaluate(() => window.walk(true)); fs.writeFileSync(path.join(out, 'walked2', name + '.x3d'), W2.xml);
+    at('diff'); res.convergence = await three.evaluate(([a, b]) => window.xdiff(a, b), [Wk.xml, W2.xml]);
+    for (const [label, xml] of [['A', A], ['echo', E.xml], ['walked', Wk.xml]]) { at('X_ITE ' + label); await shot(xml, path.join(out, 'xite/' + label, name + '.png')); }
+  };
+  const lost = [];
   for (const s of scenes) {
-    const name = path.basename(s, '.x3d'), A = fs.readFileSync(s, 'utf8'), res = (env.results[name] = {}); const t0 = Date.now();
-    try {
-      fs.writeFileSync(path.join(out, 'A', name + '.x3d'), A);
-      await tmo(three.evaluate((x) => window.load(x), A), 20000, 'three load A'); await eshot(path.join(out, 'engine/A', name + '.png'));
-      const E = await three.evaluate(() => window.echo()); fs.writeFileSync(path.join(out, 'echo', name + '.x3d'), E.xml); res.echo = { nodeTypes: E.nodeTypes, losses: E.losses };
-      const Wk = await three.evaluate(() => window.walk(true)); fs.writeFileSync(path.join(out, 'walked', name + '.x3d'), Wk.xml); res.walked = { nodeTypes: Wk.nodeTypes, losses: Wk.losses, version: Wk.version };
-      await tmo(three.evaluate((x) => window.load(x), Wk.xml), 20000, 'three load walked'); await eshot(path.join(out, 'engine/walked', name + '.png'));
-      const W2 = await three.evaluate(() => window.walk(true)); fs.writeFileSync(path.join(out, 'walked2', name + '.x3d'), W2.xml);
-      res.convergence = await three.evaluate(([a, b]) => window.xdiff(a, b), [Wk.xml, W2.xml]);
-      await shot(A, path.join(out, 'xite/A', name + '.png')); await shot(E.xml, path.join(out, 'xite/echo', name + '.png')); await shot(Wk.xml, path.join(out, 'xite/walked', name + '.png'));
-    } catch (e) { res.error = String(e).slice(0, 300); try { await three.goto(base + '/' + ENGINE + '.html'); await tmo(three.evaluate(() => window.pageReady), 60000, 'reload'); await xite.goto(base + '/xite.html'); await xite.waitForFunction(() => window.X3D && X3D.getBrowser('#c')); } catch (e2) { res.error += ' | reload failed: ' + String(e2).slice(0, 80); } }
+    const name = path.basename(s, '.x3d'), A = fs.readFileSync(s, 'utf8'), t0 = Date.now(), crashes = []; let res;
+    for (let attempt = 1; ; attempt++) {
+      res = env.results[name] = {};
+      try { await trip(name, A, res); break; }
+      catch (e) {
+        await new Promise((r) => setTimeout(r, 100));   // the crash event can arrive after the failed call
+        const gone = crashed.length ? crashed.join(' and ') + ' page' : br.isConnected() ? null : 'browser';
+        res.error = ('at ' + stage + (gone ? ' (' + gone + ' crashed)' : '') + ': ' + String(e)).slice(0, 300);
+        if (gone) crashes.push(stage + ' (' + gone + ')');
+        try { await open(); } catch (e2) { res.error += ' | reopen failed: ' + String(e2).slice(0, 80); }
+        if (!gone || attempt === 2) { if (gone) lost.push(name); break; }
+      }
+    }
+    if (crashes.length) res.crashed = crashes;
     res.ms = Date.now() - t0; fs.writeFileSync(path.join(out, 'roundtrip.json'), JSON.stringify(env, null, 1));   // written after every scene, so a stopped run keeps what it measured
-    process.stdout.write(name + (res.error ? ' ERROR ' + res.error.slice(0, 80) : ' conv ' + (res.convergence || []).length) + '\n');
+    process.stdout.write(name + (res.error ? ' ERROR ' + res.error.slice(0, 140) : ' conv ' + (res.convergence || []).length) + (crashes.length ? ' [crashed at ' + crashes.join(', ') + ']' : '') + '\n');
   }
+  if (lost.length) { process.exitCode = 2; process.stdout.write('crashed twice, not measured: ' + lost.join(' ') + '\n'); }
   env.pageErrors = errs.slice(0, 20); fs.writeFileSync(path.join(out, 'roundtrip.json'), JSON.stringify(env, null, 1));
   await br.close(); srv.close();
 })().catch((e) => { console.error(e); process.exit(1); });
