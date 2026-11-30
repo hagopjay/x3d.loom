@@ -5,6 +5,8 @@
        TouchSensor.touchTime -> TimeSensor.startTime      -> event/onSelect(nodeIndex = the TouchSensor's group), endTime = maxTime, or +Inf when looping
      PositionInterpolator -> Transform.translation | scale    channel translation | scale, LINEAR, input = key x cycleInterval
      OrientationInterpolator -> Transform.rotation           channel rotation, LINEAR (slerp), quaternions kept on one hemisphere (shorter arc)
+   Every track covers exactly the cycle: keys outside [0, 1] are never reached by a TimeSensor's fraction, so they are cut and the value
+   X3D has at the cut becomes the end key (clipKeys); keys that stop short of 0 or 1 are padded (FM 616). A glTF clip loops on its last input.
    Pointer tier (KHR_animation_pointer, KHR_node_visibility; the clock and trigger as above):
      ColorInterpolator -> Material.diffuseColor | PhysicalMaterial.baseColor | UnlitMaterial.emissiveColor
                                                        -> /materials/i/pbrMetallicRoughness/baseColorFactor (rgb), LINEAR
@@ -23,6 +25,10 @@
 (function (G) {
   const MAP_NOTE = { TouchSensor: 'only touchTime -> TimeSensor.startTime is mapped' };
   const quat = (a) => { const [x, y, z, t] = a, n = Math.hypot(x, y, z) || 1, s = Math.sin(t / 2); return [x / n * s, y / n * s, z / n * s, Math.cos(t / 2)]; };
+  const axisAngle = (q) => { let [x, y, z, w] = q; const n = Math.hypot(x, y, z, w) || 1; x /= n; y /= n; z /= n; w /= n; if (w < 0) { x = -x; y = -y; z = -z; w = -w; } const s = Math.sqrt(Math.max(0, 1 - w * w)), a = 2 * Math.acos(Math.min(1, w)); return s < 1e-9 ? [0, 0, 1, 0] : [x / s, y / s, z / s, a]; };
+  /* unit quaternions along the shorter arc, as X3D's OrientationInterpolator and glTF's LINEAR rotation sampler both go */
+  const slerp = (a, b, t) => { let d = a.reduce((s, x, i) => s + x * b[i], 0); if (d < 0) { b = b.map((x) => -x); d = -d; } if (d > 1 - 1e-9) return a.map((x, i) => x + (b[i] - x) * t);
+    const th = Math.acos(d), s = Math.sin(th); return a.map((x, i) => (Math.sin((1 - t) * th) * x + Math.sin(t * th) * b[i]) / s); };
   const field = (f) => f.replace(/^set_/, '').replace(/_changed$/, '');
   const groups = (n, a) => { a = a || []; if (!n || typeof n !== 'object') return a; for (const [k, v] of Object.entries(n.f || {})) { if (k === 'children' && Array.isArray(v)) for (const c of v) { if (c && c.type) { a.push([n, c]); groups(c, a); } } } return a; };
 
@@ -41,6 +47,18 @@
   const colorAt = (key, hsv, f) => { const [i, u] = seg(key, f); return u === 0 || i + 1 >= hsv.length ? setHSV(...hsv[i]) : setHSV(...lerpHSV(hsv[i], hsv[i + 1], u)); };
   const linAt = (key, kv, f) => { const [i, u] = seg(key, f); return u === 0 || i + 1 >= kv.length ? kv[i].slice() : kv[i].map((x, k) => x + u * (kv[i + 1][k] - x)); };
   const stepAt = (key, kv, f) => { if (f < key[0]) return kv[0]; let i = 0; while (i < key.length - 1 && f >= key[i + 1]) i++; return kv[i]; };
+  const rotAt = (key, kv, f) => { const [i, u] = seg(key, f); return u === 0 || i + 1 >= kv.length ? kv[i].slice() : axisAngle(slerp(quat(kv[i]), quat(kv[i + 1]), u)); };
+  const rgbAt = (key, kv, f) => colorAt(key, kv.map(getHSV), f);
+  /* the part of a track a fraction in [0, 1] can reach: keys outside are dropped, and a cut segment ends on at(key, kv, 0 | 1).
+     A track already inside the cycle is returned unchanged. */
+  function clipKeys(key, kv, at) {
+    if (!key.some((k) => k < 0 || k > 1)) return { key, kv };
+    const n = Math.min(key.length, kv.length), K = [], V = [], k0 = key.slice(0, n), v0 = kv.slice(0, n);
+    if (k0[0] < 0 && !k0.includes(0)) { K.push(0); V.push(at(k0, v0, 0)); }
+    k0.forEach((k, i) => { if (k >= 0 && k <= 1) { K.push(k); V.push(v0[i]); } });
+    if (k0[n - 1] > 1 && !k0.includes(1)) { K.push(1); V.push(at(k0, v0, 1)); }
+    return { key: K, kv: V };
+  }
   /* a ColorInterpolator as RGB samples whose chords follow X_ITE's HSV path; err = the largest chord deviation, checked at 4 points per chord */
   function sampleColor(key, kv) { const hsv = kv.map(getHSV), F = [], V = []; let err = 0;
     for (let i = 0; i < key.length; i++) { if (i === 0 || key[i] > key[i - 1]) { F.push(key[i]); V.push(colorAt(key, hsv, key[i])); } else { F.push(key[i]); V.push(setHSV(...hsv[i])); }
@@ -73,7 +91,8 @@
           if (!ok) { ledger.push({ route: rid(r2), mapped: false, why: I.type + ' into ' + T.type + '.' + fld + ': no glTF node property' }); continue; }
           if (fld === 'rotation' && T.f.center && T.f.center.some((v) => v !== 0)) { ledger.push({ route: rid(r2), mapped: false, why: 'Transform.center is not zero: a glTF node rotates about its origin' }); continue; }
           if (T.f.scaleOrientation && T.f.scaleOrientation[3]) { ledger.push({ route: rid(r2), mapped: false, why: 'Transform.scaleOrientation has no glTF form' }); continue; }
-          let key = flat(I.f.key), kv = chunk(flat(I.f.keyValue), I.type === 'OrientationInterpolator' ? 4 : 3);
+          const turn = I.type === 'OrientationInterpolator';
+          let { key, kv } = clipKeys(flat(I.f.key), chunk(flat(I.f.keyValue), turn ? 4 : 3), turn ? rotAt : linAt);
           if (key.length && key[0] > 0) { key = [0, ...key]; kv = [kv[0], ...kv]; }   // pad to the whole cycle: X3D holds the first and last values outside the keys, and the
           if (key.length && key[key.length - 1] < 1) { key = [...key, 1]; kv = [...kv, kv[kv.length - 1]]; }   // glTF loop period (the last input) becomes cycleInterval (FM 616)
           chans.push({ target: T, field: fld, key, keyValue: kv, kind: I.type });
@@ -105,8 +124,9 @@
     const out = [], matIn = new Map(), shapesOf = (M) => world.nodes.filter((n) => n.type === 'Shape' && n.f.appearance && n.f.appearance.f && n.f.appearance.f.material === M);
     for (const r of routes.filter((r) => r.from === ts && field(r.fromField) === 'fraction')) {
       const I = r.to; if (!['ColorInterpolator', 'ScalarInterpolator', 'IntegerSequencer', 'BooleanSequencer'].includes(I.type)) continue;
-      let key = flat(I.f.key); const raw = I.type === 'ColorInterpolator' ? chunk(flat(I.f.keyValue), 3) : flat(I.f.keyValue).map((x) => [typeof x === 'boolean' ? +x : x]);
-      if (!key.length || raw.length < key.length) { ledger.push({ route: rid(r), mapped: false, why: I.type + ' with fewer keyValues than keys or no keys' }); continue; }
+      const keys = flat(I.f.key), values = I.type === 'ColorInterpolator' ? chunk(flat(I.f.keyValue), 3) : flat(I.f.keyValue).map((x) => [typeof x === 'boolean' ? +x : x]);
+      if (!keys.length || values.length < keys.length) { ledger.push({ route: rid(r), mapped: false, why: I.type + ' with fewer keyValues than keys or no keys' }); continue; }
+      const { key, kv: raw } = clipKeys(keys, values, I.type === 'ColorInterpolator' ? rgbAt : I.type === 'ScalarInterpolator' ? linAt : stepAt);
       for (const r2 of routes.filter((x) => x.from === I && field(x.fromField) === 'value')) {
         const T = r2.to, fld = field(r2.toField), ids = [rid(r), rid(r2)];
         if (I.type === 'ColorInterpolator' || I.type === 'ScalarInterpolator') {
@@ -303,7 +323,6 @@
         for (let s = 1; s <= n; s++) { F.push(t[j] + (t[j + 1] - t[j]) * s / n); O.push(L(s / n)); } }
       return { F, O };
     };
-    const axisAngle = (q) => { let [x, y, z, w] = q; const n = Math.hypot(x, y, z, w) || 1; x /= n; y /= n; z /= n; w /= n; if (w < 0) { x = -x; y = -y; z = -z; w = -w; } const s = Math.sqrt(Math.max(0, 1 - w * w)), a = 2 * Math.acos(Math.min(1, w)); return s < 1e-9 ? [0, 0, 1, 0] : [x / s, y / s, z / s, a]; };
     gr.nodes.forEach((n, k) => {
       if (op(n) !== 'animation/start') return;
       const e = inv(k), ev = e >= 0 ? gr.nodes[e] : null, eop = ev && op(ev), v = n.values || {};

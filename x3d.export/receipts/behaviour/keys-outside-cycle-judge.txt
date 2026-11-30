@@ -1,0 +1,88 @@
+Keys outside [0, 1]: the same two scenes judged before and after clipKeys, with the 16 earlier behaviour cases (30 Nov 2026).
+Rig: headless Chromium 147.0.7727.15 (SwiftShader), macOS, X_ITE 16.6.0, Babylon 9.32.0, three r187; one judge process per scene (a fresh browser);
+a shared machine. Thresholds and statistic: tools/behaviour_judge.py, unchanged. The judge server needs the files-only fix to run on this rig
+(without it every one of the 18 scenes ended with EISDIR); the runs below used it.
+src/behaviour-gltf.js judged as "after": sha256 5420de3f3d23da036359e33198c0b2c87ab5df50977738c7976f67d452120d74
+compat=vis-meshes: the judge's workaround for Babylon animating node visibility only on a node's own primitives (FM 626).
+
+== before (unclipped keys), as exported: {'AGREE': 16, 'FAR': 11}
+  axes-tumble      T:Tumble.rotation                  AGREE  p95 0.2618 deg shift 0.459 hold -
+  blink-click      T:Lamp.visible                     FAR    p95 0.3441 share of samples shift -0.35 hold 0.0
+  click-loop-spin  T:Spin.rotation                    AGREE  p95 1.0699 deg shift 0.034 hold 0.0
+  click-once-asym  T:Slide.translation                AGREE  p95 0.0026 fraction of R shift 0.013 hold 0.0
+  colour-wrap      T:Paint.baseColorFactor            AGREE  p95 0.0049 colour units shift 0.411 hold -
+  fade-and-tint    T:M.baseColorFactor                AGREE  p95 0.0016 colour units shift 3.038 hold -
+  glow-click       T:Glow.emissiveFactor              AGREE  p95 0.0068 colour units shift 0.006 hold 0
+  grow-saw         T:Grow.scale                       AGREE  p95 0.0057 fraction of R shift 1.055 hold -
+  keys-inside      T:Hold.translation                 AGREE  p95 0.0018 fraction of R shift 0.01 hold 0.0
+  keys-outside-cycle T:Mv.translation                   FAR    p95 0.8544 fraction of R shift 1.516 hold -
+  keys-outside-cycle T:Rt.rotation                      FAR    p95 60.2898 deg shift 0.891 hold -
+  keys-outside-cycle T:x3d_110.whichChoice#0            FAR    p95 0.6199 share of samples shift 0.62 hold -
+  keys-outside-cycle T:x3d_114.whichChoice#1            FAR    p95 0.3895 share of samples shift 5.118 hold -
+  keys-outside-cycle T:x3d_118.whichChoice#2            FAR    p95 0.1486 share of samples shift 2.118 hold -
+  keys-outside-cycle T:Paint.baseColorFactor            FAR    p95 0.9559 colour units shift 1.209 hold -
+  keys-past-one    T:Slide.translation                FAR    p95 0.5555 fraction of R shift 0.621 hold -
+  nested-target    T:Inner.translation                AGREE  p95 0.0054 fraction of R shift 1.994 hold -
+  one-clock-two-targets T:Mv.translation                   AGREE  p95 0.0016 fraction of R shift 1.625 hold -
+  one-clock-two-targets T:Rt.rotation                      AGREE  p95 0.2749 deg shift 1.625 hold -
+  physical-fade    T:P.baseColorFactor                AGREE  p95 0.0026 colour units shift 3.276 hold -
+  shared-material  T:Same.baseColorFactor             AGREE  p95 0.0063 colour units shift 0.063 hold -
+  switch-cycle     T:x3d_186.whichChoice#0            FAR    p95 0.7462 share of samples shift 2.686 hold -
+  switch-cycle     T:x3d_190.whichChoice#1            FAR    p95 0.453 share of samples shift 2.472 hold -
+  switch-cycle     T:x3d_194.whichChoice#2            FAR    p95 0.2542 share of samples shift 1.15 hold -
+  two-buttons      TA:A.translation                   AGREE  p95 0.0022 fraction of R shift 0.013 hold 0.0
+  two-buttons      TB:Bx.rotation                     AGREE  p95 0.3151 deg shift 0.003 hold 0.0
+  unlit-tint       T:U.baseColorFactor                AGREE  p95 0.0052 colour units shift 0.795 hold -
+
+== before (unclipped keys), compat=vis-meshes, scenes with a visibility channel: {'AGREE': 4, 'FAR': 6}
+  blink-click      T:Lamp.visible                     AGREE  p95 0.0 share of samples shift 0.005 hold 0.0
+  switch-cycle     T:x3d_186.whichChoice#0            AGREE  p95 0.0 share of samples shift 0.672 hold -
+  switch-cycle     T:x3d_190.whichChoice#1            AGREE  p95 0.0 share of samples shift 0.675 hold -
+  switch-cycle     T:x3d_194.whichChoice#2            AGREE  p95 0.0 share of samples shift 0.673 hold -
+  keys-outside-cycle T:Mv.translation                   FAR    p95 0.7536 fraction of R shift 3.75 hold -
+  keys-outside-cycle T:Rt.rotation                      FAR    p95 62.865 deg shift 5.168 hold -
+  keys-outside-cycle T:x3d_110.whichChoice#0            FAR    p95 0.2045 share of samples shift 4.842 hold -
+  keys-outside-cycle T:x3d_114.whichChoice#1            FAR    p95 0.2976 share of samples shift 4.96 hold -
+  keys-outside-cycle T:x3d_118.whichChoice#2            FAR    p95 0.199 share of samples shift 4.83 hold -
+  keys-outside-cycle T:Paint.baseColorFactor            FAR    p95 0.8777 colour units shift 5.32 hold -
+
+== after (clipKeys), as exported: {'AGREE': 20, 'FAR': 7}
+  axes-tumble      T:Tumble.rotation                  AGREE  p95 0.3628 deg shift 0.136 hold -
+  blink-click      T:Lamp.visible                     FAR    p95 0.2438 share of samples shift -0.358 hold 0.0
+  click-loop-spin  T:Spin.rotation                    AGREE  p95 0.9798 deg shift 0.022 hold 0.0
+  click-once-asym  T:Slide.translation                AGREE  p95 0.0039 fraction of R shift 0.012 hold 0.0
+  colour-wrap      T:Paint.baseColorFactor            AGREE  p95 0.0063 colour units shift 0.333 hold -
+  fade-and-tint    T:M.baseColorFactor                AGREE  p95 0.0033 colour units shift 3.583 hold -
+  glow-click       T:Glow.emissiveFactor              AGREE  p95 0.0058 colour units shift 0.02 hold 0
+  grow-saw         T:Grow.scale                       AGREE  p95 0.0041 fraction of R shift 1.73 hold -
+  keys-inside      T:Hold.translation                 AGREE  p95 0.0027 fraction of R shift 0.008 hold 0.0
+  keys-outside-cycle T:Mv.translation                   AGREE  p95 0.0016 fraction of R shift 3.615 hold -
+  keys-outside-cycle T:Rt.rotation                      AGREE  p95 0.1222 deg shift 3.616 hold -
+  keys-outside-cycle T:x3d_110.whichChoice#0            FAR    p95 0.6127 share of samples shift 3.58 hold -
+  keys-outside-cycle T:x3d_114.whichChoice#1            FAR    p95 0.3287 share of samples shift 1.968 hold -
+  keys-outside-cycle T:x3d_118.whichChoice#2            FAR    p95 0.222 share of samples shift 3.95 hold -
+  keys-outside-cycle T:Paint.baseColorFactor            AGREE  p95 0.0023 colour units shift 3.615 hold -
+  keys-past-one    T:Slide.translation                AGREE  p95 0.002 fraction of R shift 1.893 hold -
+  nested-target    T:Inner.translation                AGREE  p95 0.0046 fraction of R shift 0.727 hold -
+  one-clock-two-targets T:Mv.translation                   AGREE  p95 0.0009 fraction of R shift 0.63 hold -
+  one-clock-two-targets T:Rt.rotation                      AGREE  p95 0.1598 deg shift 0.63 hold -
+  physical-fade    T:P.baseColorFactor                AGREE  p95 0.0016 colour units shift 3.12 hold -
+  shared-material  T:Same.baseColorFactor             AGREE  p95 0.0098 colour units shift 0.853 hold -
+  switch-cycle     T:x3d_186.whichChoice#0            FAR    p95 0.7271 share of samples shift 2.68 hold -
+  switch-cycle     T:x3d_190.whichChoice#1            FAR    p95 0.4431 share of samples shift 2.28 hold -
+  switch-cycle     T:x3d_194.whichChoice#2            FAR    p95 0.2534 share of samples shift 0.099 hold -
+  two-buttons      TA:A.translation                   AGREE  p95 0.0017 fraction of R shift 0.013 hold 0.0
+  two-buttons      TB:Bx.rotation                     AGREE  p95 0.202 deg shift 0.007 hold 0.0
+  unlit-tint       T:U.baseColorFactor                AGREE  p95 0.0018 colour units shift 1.088 hold -
+
+== after (clipKeys), compat=vis-meshes, scenes with a visibility channel: {'AGREE': 10}
+  blink-click      T:Lamp.visible                     AGREE  p95 0.0 share of samples shift 0.005 hold 0.0
+  switch-cycle     T:x3d_186.whichChoice#0            AGREE  p95 0.0 share of samples shift 0.95 hold -
+  switch-cycle     T:x3d_190.whichChoice#1            AGREE  p95 0.0 share of samples shift 0.95 hold -
+  switch-cycle     T:x3d_194.whichChoice#2            AGREE  p95 0.0 share of samples shift 0.95 hold -
+  keys-outside-cycle T:Mv.translation                   AGREE  p95 0.0015 fraction of R shift 0.105 hold -
+  keys-outside-cycle T:Rt.rotation                      AGREE  p95 0.1326 deg shift 0.105 hold -
+  keys-outside-cycle T:x3d_110.whichChoice#0            AGREE  p95 0.0 share of samples shift 0.1 hold -
+  keys-outside-cycle T:x3d_114.whichChoice#1            AGREE  p95 0.0 share of samples shift 0.1 hold -
+  keys-outside-cycle T:x3d_118.whichChoice#2            AGREE  p95 0.0 share of samples shift 0.09 hold -
+  keys-outside-cycle T:Paint.baseColorFactor            AGREE  p95 0.0025 colour units shift 0.105 hold -

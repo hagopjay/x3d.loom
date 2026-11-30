@@ -88,6 +88,46 @@ test('a clock started by a ROUTE outside the exact tier is not exported, and non
   assert.ok(!m.ledger.some((l) => l.mapped && /^(Clock|P)\./.test(l.route)));
 });
 
+// ---- keys outside [0, 1]: a TimeSensor's fraction never reaches them; the glTF clip must stay [0, cycleInterval] ----
+const near = (got, want, what) => { assert.strictEqual(got.length, want.length, what + ' length ' + got.length); want.forEach((x, i) => assert.ok(Math.abs(got[i] - x) < 1e-6, what + '[' + i + '] ' + got[i] + ' != ' + x)); };
+const track = (g, anim, find) => { const a = g.animations[anim], c = a.channels.find(find), s = a.samplers[c.sampler], R = B.accessorReader(g), t = Array.from(R(s.input)), v = Array.from(R(s.output)), w = v.length / t.length;
+  return { t, first: v.slice(0, w), last: v.slice(-w), v }; };
+const byPath = (path) => (c) => c.target.path === path, byPointer = (re) => (c) => re.test(((c.target.extensions || {}).KHR_animation_pointer || {}).pointer || '');
+test('keys past 1: the segment is cut at fraction 1, taking the value X3D reaches there, and the clip is one cycle long', () => {
+  const w = world(), P = w.nodes.find((n) => n.def === 'P'); P.f = { key: [0, 0.5, 1.5], keyValue: [-3, 0, 0, 0, 1, 0, 3, 0, 0] };
+  const nameOf = (n) => n.def, m = B.fromWorld(w), g = gltf(); B.toGltf(g, m, nameOf);
+  const i = g.animations.findIndex((a) => a.channels.some(byPath('translation'))), p = track(g, i, byPath('translation'));
+  near(p.t, [0, 1, 2], 'time'); near(p.last, [1.5, 0.5, 0], 'value at fraction 1');
+  const start = g.extensions.KHR_interactivity.graphs[0].nodes.find((n) => n.values && n.values.animation && n.values.animation.value[0] === '/animations/' + i);
+  near(start.values.endTime.value, [2], 'a once-only clock ends at cycleInterval');
+  assert.deepStrictEqual(B.sameCanon(B.canon(m, nameOf), B.canon(B.fromGltf(g, B.accessorReader(g)), nameOf)), []);
+});
+test('keys below 0: no negative sampler time; a rotation cut at both ends takes the slerp value there', () => {
+  const w = world(), O = w.nodes.find((n) => n.def === 'O'); O.f = { key: [-0.5, 1.5], keyValue: [[0, 0, 1, 0], [0, 0, 1, 2]] };
+  const g = gltf(); B.toGltf(g, B.fromWorld(w), (n) => n.def);
+  const r = track(g, g.animations.findIndex((a) => a.channels.some(byPath('rotation'))), byPath('rotation'));
+  near(r.t, [0, 3], 'time'); near(r.first, [0, 0, Math.sin(0.25), Math.cos(0.25)], 'at fraction 0'); near(r.last, [0, 0, Math.sin(0.75), Math.cos(0.75)], 'at fraction 1');
+});
+test('keys all past 1: the first value holds for the whole cycle', () => {
+  const w = world(), P = w.nodes.find((n) => n.def === 'P'); P.f = { key: [1.5, 2], keyValue: [4, 5, 6, 7, 8, 9] };
+  const g = gltf(); B.toGltf(g, B.fromWorld(w), (n) => n.def);
+  const p = track(g, g.animations.findIndex((a) => a.channels.some(byPath('translation'))), byPath('translation'));
+  near(p.t, [0, 2], 'time'); near(p.v, [4, 5, 6, 4, 5, 6], 'values');
+});
+test('pointer tier, keys outside the cycle: colour is cut on the HSV path, transparency linearly, a sequencer holds the last key reached', () => {
+  const w = pworld(), at = (d) => w.nodes.find((n) => n.def === d);
+  at('Col').f = { key: [0, 2], keyValue: [[1, 0, 0], [0, 0, 1]] };   // red -> blue goes through magenta: half way at fraction 1
+  at('Tr').f = { key: [-1, 1], keyValue: [0, 0.8] };
+  at('Seq').f = { key: [-0.2, 0.3, 1.4], keyValue: [1, 2, 0] };
+  at('Bs').f = { key: [0.5, 1.5], keyValue: [false, true] };
+  const nameOf = (n) => n.def, m = B.fromWorld(w), g = pgltf(); g.materials[0].pbrMetallicRoughness.baseColorFactor = [1, 0, 0, 0.6];
+  assert.deepStrictEqual(B.toGltf(g, m, nameOf).demoted, []);
+  const c = track(g, 0, byPointer(/materials\/0\/.*baseColorFactor/)); near([c.t[0], c.t[c.t.length - 1]], [0, 4], 'colour time'); near(c.first, [1, 0, 0, 0.6], 'colour at 0'); near(c.last, [1, 0, 1, 0.2], 'colour at 1');
+  const third = track(g, 0, byPointer(/nodes\/4\//)); near(third.t, [0, 1.2, 4], 'sequencer time'); near(third.v, [0, 1, 1], 'child 2 from 0.3 to the end: the choice at 1.4 is never reached');
+  const blink = track(g, 0, byPointer(/nodes\/5\//)); near(blink.t, [0, 2, 4], 'boolean time'); near(blink.v, [0, 0, 0], 'the true at 1.5 is never reached');
+  for (const s of g.animations[0].samplers) { const t = B.accessorReader(g)(s.input); assert.ok(t[0] === 0 && Math.abs(t[t.length - 1] - 4) < 1e-6, 'sampler spans ' + t[0] + '..' + t[t.length - 1]); }
+});
+
 // ---- reverse: glTF KHR_interactivity -> X3D ROUTEs; the composite X3D -> glTF -> X3D -> glTF must keep the canonical behaviour ----
 function irFromGltf(g) {   // what the walker would write: a node per glTF node (DEF = its name), Shapes with Materials named after the glTF material
   const mats = (g.materials || []).map((m) => ({ type: 'Material', def: m.name || null, f: { diffuseColor: ((m.pbrMetallicRoughness || {}).baseColorFactor || [1, 1, 1, 1]).slice(0, 3), emissiveColor: (m.emissiveFactor || [0, 0, 0]).slice(), transparency: 1 - ((m.pbrMetallicRoughness || {}).baseColorFactor || [1, 1, 1, 1])[3] } }));
