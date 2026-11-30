@@ -50,7 +50,9 @@ The Bridge Atlas (28 Nov 2026) had no behaviour lane at all: no tool carried an 
 
 A material is animated only when the exported glTF material holds a value on the X3D track (FM 625). Engine-hidden objects are written `KHR_node_visibility { visible: false }` (FM 624).
 
-Every sampler is padded to the full [0, 1] cycle. Without the padding, Babylon snaps back to the first value at the end of a clip whose first key time is above 0 (FM 617).
+Every sampler covers exactly the [0, 1] cycle:
+- **Keys that stop short** are padded. Without the padding, Babylon snaps back to the first value at the end of a clip whose first key time is above 0 (FM 617).
+- **Keys outside [0, 1]** are cut, because a TimeSensor's fraction never reaches them. The value X3D has at fraction 0 or 1 (linear, slerp, HSV or the last sequencer key reached) becomes the end key. Left in, a key above 1 stretched the clip and so the loop period, and a key below 0 made a negative sampler time, which glTF does not allow. The cut keys are not kept in the glTF, so they do not come back in the reverse direction.
 
 **One documented difference.** An X3D looping TimeSensor with startTime 0 runs on the epoch. A glTF `onStart` animation starts at load. The judge therefore fits the phase, and reports it.
 
@@ -93,7 +95,7 @@ node tools/behaviour_compare.js A/behaviour.json B/behaviour.json      # e.g. th
 | `src/behaviour-gltf.js` | `fromWorld` (reader ROUTEs → clocks + ledger), `toGltf`, `fromGltf`, `canon`, `sameCanon` |
 | `tools/behaviour_roundtrip.js` | X3D → three bridge → GLTFExporter + behaviour graph → `OUT/gltf/*.gltf`, `OUT/behaviour.json` |
 | `tools/behaviour_judge.js`, `tools/behaviour_judge.py` | the recordings and the grades |
-| `tools/make_behaviour_cases.py`, `cases/behaviour/` | 8 scenes for cases the corpus lacked (asymmetric keys, keys inside the cycle, nested targets, one clock to two targets, two buttons, a 20 s period …), all valid against x3d-4.0.xsd |
+| `tools/make_behaviour_cases.py`, `cases/behaviour/` | scenes for cases the corpus lacked (asymmetric keys, keys inside and outside the cycle, nested targets, one clock to two targets, two buttons, the pointer tier …), all valid against x3d-4.0.xsd |
 | `tools/behaviour_compare.js` | canon of two runs, for the Blender path |
 | `tools/behaviour_reverse.js`, `src/interactivity.js`, `tools/interactivity_conformance.js`, `tools/interactivity_xite.js` | the reverse direction and the compile tier ([`INTERACTIVITY.md`](INTERACTIVITY.md)) |
 | `receipts/behaviour/` | `behaviour.json` (mapping, ledgers, convergence), `behaviour-judge.json` / `.txt`, `recordings-summary.json`, `blender-compare.json`, `babylon-end-of-clip-snap-evidence.json` |

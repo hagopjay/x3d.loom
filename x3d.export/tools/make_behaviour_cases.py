@@ -79,4 +79,22 @@ write('shared-material', 'two Shapes USE one Material; one clock recolours both'
   '<Transform translation="1.5 0 0"><Shape><Appearance><Material USE="Same"/></Appearance><Sphere radius="0.8"/></Shape></Transform>\n'
   '<TimeSensor DEF="T" cycleInterval="2" loop="true"/><ColorInterpolator DEF="C" key="0 0.25 1" keyValue="0.1 0.8 0.8, 0.9 0.1 0.5, 0.1 0.8 0.8"/>\n'
   + R('T', 'fraction_changed', 'C', 'set_fraction') + R('C', 'value_changed', 'Same', 'set_diffuseColor'))
+# ---- keys outside [0, 1]: a TimeSensor's fraction never leaves [0, 1], so X3D never reaches them (FM 616's other side) ----
+write('keys-past-one', 'a key at 1.5 is never reached: at fraction 1 the value is half way along the last segment, and the loop restarts there',
+  '<Transform DEF="Slide"><Shape><Appearance><Material diffuseColor="0.2 0.8 0.9"/></Appearance><Box/></Shape></Transform>\n'
+  '<TimeSensor DEF="T" cycleInterval="3" loop="true"/><PositionInterpolator DEF="P" key="0 0.5 1.5" keyValue="-3 0 0 0 1 0 3 0 0"/>\n'
+  + R('T', 'fraction_changed', 'P', 'set_fraction') + R('P', 'value_changed', 'Slide', 'translation'))
+write('keys-outside-cycle', 'keys below 0 and above 1 on one clock: position, rotation, HSV colour and a Switch each start and end part way',
+  '<Transform DEF="Mv" translation="-3 2 0"><Shape><Appearance><Material diffuseColor="0.2 0.9 0.6"/></Appearance><Box/></Shape></Transform>'
+  '<Transform DEF="Rt" translation="3 2 0"><Shape><Appearance><Material diffuseColor="0.9 0.9 0.2"/></Appearance><Box size="2 0.4 0.4"/></Shape></Transform>\n'
+  '<Transform translation="-2 -1.5 0"><Shape><Appearance><Material DEF="Paint" diffuseColor="1 0 0"/></Appearance><Sphere/></Shape></Transform>\n'
+  '<Transform translation="2 -1.5 0"><Switch DEF="Sw" whichChoice="0"><Shape><Appearance><Material diffuseColor="1 0.2 0.2"/></Appearance><Box size="1.5 1.5 1.5"/></Shape>'
+  '<Shape><Appearance><Material diffuseColor="0.2 1 0.2"/></Appearance><Sphere/></Shape><Shape><Appearance><Material diffuseColor="0.2 0.2 1"/></Appearance><Cone/></Shape></Switch></Transform>\n'
+  '<TimeSensor DEF="T" cycleInterval="4" loop="true"/><PositionInterpolator DEF="P" key="-0.5 0.5 1.25" keyValue="-5 2 0 -2 3 0 -1 0 0"/>'
+  '<OrientationInterpolator DEF="O" key="-0.4 0.4 1.6" keyValue="1 0 0 1.5, 0 0 1 0.5, 0 1 0 2.5"/>'
+  '<ColorInterpolator DEF="C" key="-0.5 0.5 1.5" keyValue="1 0 0, 0.6 0 1, 1 0.9 0"/><IntegerSequencer DEF="Q" key="-0.2 0.3 0.7 1.4" keyValue="0 1 2 0"/>\n'
+  + R('T', 'fraction_changed', 'P', 'set_fraction') + R('P', 'value_changed', 'Mv', 'translation')
+  + R('T', 'fraction_changed', 'O', 'set_fraction') + R('O', 'value_changed', 'Rt', 'rotation')
+  + R('T', 'fraction_changed', 'C', 'set_fraction') + R('C', 'value_changed', 'Paint', 'set_diffuseColor')
+  + R('T', 'fraction_changed', 'Q', 'set_fraction') + R('Q', 'value_changed', 'Sw', 'set_whichChoice'))
 print(sorted(p.name for p in D.glob('*.x3d')))
