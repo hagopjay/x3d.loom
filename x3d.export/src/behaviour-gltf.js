@@ -17,8 +17,10 @@
        colour and transparency of one material on one clock become one baseColorFactor channel over the union of their times
      IntegerSequencer -> Switch.whichChoice            -> /nodes/c/extensions/KHR_node_visibility/visible for every child c, STEP
      BooleanSequencer -> X3DBoundedObject.visible      -> /nodes/n/extensions/KHR_node_visibility/visible, STEP
+     A geometry colour node replaces what the material would give (19775-1 11.4.2, 11.4.3): under a Color node the base colour does not
+     move (the factor stays white; transparency still does), under ColorRGBA neither does. A ROUTE no Shape can show goes to the ledger.
      a material is written only when the exported glTF material holds the X3D values (no colour-space or vertex-colour change);
-     otherwise its ROUTEs go back to the ledger with the reason.
+     otherwise its ROUTEs go back to the ledger with the reason, and `held`, what was written, leaves those tracks out.
    Everything else in the ROUTE graph is listed in the ledger with the table's reason, never dropped silently.
    canon() gives one comparable description of the mapped behaviour from either side, so A -> glTF -> A can be checked for
    equality (the behaviour round trip's convergence). Works in the browser (reader world objects) and in Node (plain JSON). */
@@ -68,6 +70,11 @@
         for (let s = 1; s < n; s++) { const f = key[i] + (key[i + 1] - key[i]) * s / n; F.push(f); V.push(P(s / n)); } } }
     for (let j = 0; j + 1 < F.length; j++) for (let q = 1; q <= 4; q++) { const f = F[j] + (F[j + 1] - F[j]) * q / 5; if (F[j + 1] <= F[j]) continue; const lin = V[j].map((x, k) => x + (V[j + 1][k] - x) * q / 5), tru = colorAt(key, hsv, f); err = Math.max(err, ...lin.map((x, k) => Math.abs(x - tru[k]))); }
     return { F, V, err }; }
+  const colourOf = (shape) => { const g = shape.f.geometry, c = g && g.f && g.f.color; return c ? c.type : null; };   // 'Color' | 'ColorRGBA' | null
+  const takes = (prop, shape) => { const c = colourOf(shape); return prop === 'emissive' || !c || (prop === 'alpha' && c !== 'ColorRGBA'); };   // does a change of this material value show on this Shape?
+  /* is v within tol (largest component difference) of a point on the segment a..b? Each component bounds the segment parameter u to an interval; they must meet inside [0, 1] */
+  function onSegment(a, b, v, tol) { let lo = 0, hi = 1; for (let k = 0; k < a.length; k++) { const d = b[k] - a[k], e = v[k] - a[k]; if (Math.abs(d) < 1e-12) { if (Math.abs(e) > tol) return false; continue; }
+    lo = Math.max(lo, (d > 0 ? e - tol : e + tol) / d); hi = Math.min(hi, (d > 0 ? e + tol : e - tol) / d); } return lo <= hi; }
   const MATS = ['Material', 'PhysicalMaterial', 'UnlitMaterial'];
   const BASE = { Material: 'diffuseColor', PhysicalMaterial: 'baseColor', UnlitMaterial: 'emissiveColor' };
   const BOUNDED = ['Transform', 'Group', 'Shape', 'Switch', 'Anchor', 'Billboard', 'Collision', 'LOD', 'StaticGroup', 'CADAssembly', 'CADPart', 'CADLayer', 'CADFace', 'GeoTransform', 'GeoLocation', 'HAnimHumanoid', 'HAnimJoint', 'HAnimSegment', 'HAnimSite', 'ParticleSystem'];
@@ -133,10 +140,11 @@
           const prop = !MATS.includes(T.type) ? null : I.type === 'ScalarInterpolator' ? (fld === 'transparency' ? 'alpha' : null) : fld === BASE[T.type] ? 'base' : fld === 'emissiveColor' && T.type !== 'UnlitMaterial' ? 'emissive' : null;
           if (!prop) { ledger.push({ route: rid(r2), mapped: false, why: I.type + ' into ' + T.type + '.' + fld + ': no glTF material property in the pointer tier' }); continue; }
           const shapes = shapesOf(T); if (!shapes.length) { ledger.push({ route: rid(r2), mapped: false, why: 'the ' + T.type + ' is on no Shape' }); continue; }
-          const m = matIn.get(T) || { mat: T, shapes, base: null, alpha: null, emissive: null, routes: [] }; matIn.set(T, m);
+          if (!shapes.some((s) => takes(prop, s))) { ledger.push({ route: rid(r2), mapped: false, why: 'a ' + [...new Set(shapes.map(colourOf))].join(' / ') + ' node replaces ' + fld + ' on every Shape that wears this ' + T.type + ' (19775-1 11.4.2, 11.4.3): X3D shows no change' }); continue; }
+          const m = matIn.get(T) || { mat: T, shapes, base: null, alpha: null, emissive: null, routes: { base: [], alpha: [], emissive: [] } }; matIn.set(T, m);
           if (m[prop]) { ledger.push({ route: rid(r2), mapped: false, why: 'a second ROUTE into ' + T.type + '.' + fld + ' from one clock' }); continue; }
           if (prop === 'alpha') m.alpha = { F: key.slice(), V: raw.map((v) => [1 - v[0]]), err: 0 }; else { const sc = sampleColor(key, raw); m[prop] = sc; }
-          m.routes.push(...ids); used.add(r); used.add(r2);
+          m.routes[prop].push(...ids); used.add(r); used.add(r2);
         } else if (I.type === 'IntegerSequencer' && T.type === 'Switch' && fld === 'whichChoice') {
           const kids = (T.f.children || []).filter(Boolean);
           kids.forEach((k, i) => { if (k.type === 'Viewpoint' || k.type === 'OrthoViewpoint') return; out.push({ kind: 'vis', node: k, src: { node: T, field: 'whichChoice', eq: i, childVisible: k.f.visible !== false }, F: key.slice(), V: raw.map((v) => [+(v[0] === i && k.f.visible !== false)]), routes: ids }); });
@@ -148,10 +156,14 @@
     }
     for (const m of matIn.values()) {   // baseColorFactor = rgb from the base colour track (or the static value) + alpha from the transparency track (or static)
       const M = m.mat, sb = flat(M.f[BASE[M.type]] || [0.8, 0.8, 0.8]).slice(0, 3), sa = 1 - (M.f.transparency || 0);
-      if (m.base || m.alpha) { const F = [...new Set([...(m.base ? m.base.F : []), ...(m.alpha ? m.alpha.F : [])])].sort((a, b) => a - b);
-        const V = F.map((f) => [...(m.base ? linAt(m.base.F, m.base.V, f) : sb), m.alpha ? linAt(m.alpha.F, m.alpha.V, f)[0] : sa]);
-        out.push({ kind: 'mat', mat: M, shapes: m.shapes, chains: m.shapes.map(chain), prop: 'baseColorFactor', fields: [m.base ? BASE[M.type] : null, m.alpha ? 'transparency' : null].filter(Boolean), F, V, err: m.base ? m.base.err : 0, routes: m.routes }); }
-      if (m.emissive) out.push({ kind: 'mat', mat: M, shapes: m.shapes, chains: m.shapes.map(chain), prop: 'emissiveFactor', fields: ['emissiveColor'], F: m.emissive.F.slice(), V: m.emissive.V, err: m.emissive.err, routes: m.routes });
+      // one baseColorFactor track per way the Shapes take the material: plain ones follow colour and transparency; under a Color node the
+      for (const vertexColours of [false, true]) {   // factor stays white and only transparency moves; under ColorRGBA nothing does
+        const shapes = m.shapes.filter((s) => colourOf(s) === (vertexColours ? 'Color' : null)), base = vertexColours ? null : m.base;
+        if (!shapes.length || !(base || m.alpha)) continue;
+        const F = [...new Set([...(base ? base.F : []), ...(m.alpha ? m.alpha.F : [])])].sort((a, b) => a - b), rgb = vertexColours ? [1, 1, 1] : sb;
+        const V = F.map((f) => [...(base ? linAt(base.F, base.V, f) : rgb), m.alpha ? linAt(m.alpha.F, m.alpha.V, f)[0] : sa]);
+        out.push({ kind: 'mat', mat: M, shapes, chains: shapes.map(chain), prop: 'baseColorFactor', vertexColours, fields: [base ? BASE[M.type] : null, m.alpha ? 'transparency' : null].filter(Boolean), F, V, err: base ? base.err : 0, routes: [...(base ? m.routes.base : []), ...m.routes.alpha] }); }
+      if (m.emissive) out.push({ kind: 'mat', mat: M, shapes: m.shapes, chains: m.shapes.map(chain), prop: 'emissiveFactor', fields: ['emissiveColor'], F: m.emissive.F.slice(), V: m.emissive.V, err: m.emissive.err, routes: m.routes.emissive });
     }
     for (const t of out) { if (t.F[0] > 0) { t.F.unshift(0); t.V.unshift(t.V[0].slice()); } if (t.F[t.F.length - 1] < 1) { t.F.push(1); t.V.push(t.V[t.V.length - 1].slice()); } }   // the whole cycle (FM 617)
     return out;
@@ -171,7 +183,7 @@
       if (minmax) { a.min = [Math.min(...arr)]; a.max = [Math.max(...arr)]; }
       return (gltf.accessors || (gltf.accessors = [])).push(a) - 1;
     };
-    const lost = [], demoted = [], graphNodes = [], decl = [], used = new Set(), types = [{ signature: 'float' }, { signature: 'ref' }, { signature: 'int' }, { signature: 'float3' }];
+    const lost = [], demoted = [], dropped = new Set(), graphNodes = [], decl = [], used = new Set(), types = [{ signature: 'float' }, { signature: 'ref' }, { signature: 'int' }, { signature: 'float3' }];
     const D = (op, ext) => { const k = decl.findIndex((d) => d.op === op); if (k >= 0) return k; const d = { op }; if (ext === 'sel') Object.assign(d, { extension: 'KHR_node_selectability', outputValueSockets: { selectedNode: { type: 1 }, controllerIndex: { type: 2 }, selectionPoint: { type: 3 }, selectionRayOrigin: { type: 3 }, event: { type: 1 } } }); return decl.push(d) - 1; };
     for (const ck of mapped.clocks) {
       const channels = [], samplers = [];
@@ -184,7 +196,7 @@
         channels.push({ sampler: samplers.length - 1, target: { node: ni, path: ch.field } });
       }
       for (const t of ck.ptr || []) {
-        const input = t.F.map((k) => k * ck.cycleInterval), why = (w) => { demoted.push(...t.routes.map((route) => ({ route, why: w }))); };
+        const input = t.F.map((k) => k * ck.cycleInterval), why = (w) => { dropped.add(t); demoted.push(...t.routes.map((route) => ({ route, why: w }))); };
         if (t.kind === 'vis') {
           const ni = idx.get(nameOf(t.node)); if (ni === undefined) { why('no glTF node for ' + nameOf(t.node)); continue; }
           const n = gltf.nodes[ni]; n.extensions = n.extensions || {}; n.extensions.KHR_node_visibility = n.extensions.KHR_node_visibility || { visible: true }; used.add('KHR_node_visibility');
@@ -195,10 +207,10 @@
         const mats = new Set(); for (const ch of (t.chains || t.shapes.map((x) => [x]))) { const hit = ch.find((x) => idx.get(nameOf(x)) !== undefined), ni = hit && idx.get(nameOf(hit)); if (ni === undefined) continue; const walk = (i) => { const n = gltf.nodes[i]; if (n.mesh !== undefined) for (const p of gltf.meshes[n.mesh].primitives) if (p.material !== undefined) mats.add(p.material); for (const c of n.children || []) walk(c); }; walk(ni); }
         if (!mats.size) { why('no glTF material for the Shapes of ' + nameOf(t.mat)); continue; }
         const w = t.prop === 'baseColorFactor' ? 4 : 3, stat = (m) => t.prop === 'baseColorFactor' ? ((m.pbrMetallicRoughness || {}).baseColorFactor || [1, 1, 1, 1]) : (m.emissiveFactor || [0, 0, 0]);
-        const M = t.mat, x3d = t.prop === 'baseColorFactor' ? [...flat(M.f[BASE[M.type]] || [0.8, 0.8, 0.8]).slice(0, 3), 1 - (M.f.transparency || 0)] : flat(M.f.emissiveColor || [0, 0, 0]).slice(0, 3);
+        const M = t.mat, x3d = t.prop === 'baseColorFactor' ? [...(t.vertexColours ? [1, 1, 1] : flat(M.f[BASE[M.type]] || [0.8, 0.8, 0.8]).slice(0, 3)), 1 - (M.f.transparency || 0)] : flat(M.f.emissiveColor || [0, 0, 0]).slice(0, 3);
         // the exported value must be the X3D value or a value on the track: a running loop is exported mid-cycle (FM 625), but vertex
         // colours (white), a texture tint or a colour-space change lie off the track and would make the animation jump at its first frame
-        const onTrack = (v) => { if (x3d.every((x, k) => Math.abs(v[k] - x) <= 2e-3)) return true; for (let j = 0; j + 1 < t.V.length; j++) for (let q = 0; q <= 50; q++) { const u = q / 50; if (t.V[j].every((x, k) => Math.abs(v[k] - (x + (t.V[j + 1][k] - x) * u)) <= 2e-3)) return true; } return t.V.length === 1 && t.V[0].every((x, k) => Math.abs(v[k] - x) <= 2e-3); };
+        const tol = 2e-3 + (t.err || 0), onTrack = (v) => x3d.every((x, k) => Math.abs(v[k] - x) <= 2e-3) || t.V.some((a, j) => onSegment(a, t.V[j + 1] || a, v, tol));
         const bad = [...mats].filter((mi) => !onTrack(stat(gltf.materials[mi])));
         if (bad.length) { why('the exported glTF material holds ' + JSON.stringify(stat(gltf.materials[bad[0]]).map((v) => +v.toFixed(4))) + ', not the X3D ' + JSON.stringify(x3d.map((v) => +v.toFixed(4))) + ' and that value is not on the X3D track (vertex colours, a texture or a colour-space change): an animation would jump'); continue; }
         for (const mi of mats) { const m = gltf.materials[mi]; m.name = nameOf(M);
@@ -227,7 +239,9 @@
       gltf.extensionsUsed = [...new Set([...(gltf.extensionsUsed || []), 'KHR_interactivity', ...(decl.some((d) => d.extension) ? ['KHR_node_selectability'] : [])])];
     }
     if (used.size) gltf.extensionsUsed = [...new Set([...(gltf.extensionsUsed || []), ...used])];
-    return { gltf, lost, demoted };
+    // the mapped behaviour that is in the file: a demoted track is the ledger's business, not a convergence difference
+    const held = { ledger: mapped.ledger, clocks: mapped.clocks.map((ck) => ({ ...ck, ptr: (ck.ptr || []).filter((t) => !dropped.has(t)) })).filter((ck) => ck.chans.length || ck.ptr.length) };
+    return { gltf, lost, demoted, held };
   }
   function b64(bytes) { let s = ''; for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.slice(i, i + 0x8000)); return typeof btoa !== 'undefined' ? btoa(s) : Buffer.from(bytes).toString('base64'); }
 

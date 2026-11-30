@@ -1,0 +1,14 @@
+Pointer-tier guards: a vertex-coloured Shape sharing a Material, and the material scenes the guard changes touch (30 Nov 2026).
+Rig: headless Chromium 147.0.7727.15 (SwiftShader), macOS, X_ITE 16.6.0, Babylon 9.32.0, three r187; one judge process per scene; a shared machine.
+Thresholds and statistic unchanged. One change to what is read: for a ~vc channel (geometry with a Color node) the X_ITE base colour is taken as white.
+src/behaviour-gltf.js judged: sha256 c860aca1469a8e41188223c9da3df7772c3e6100bbbcfa6ebe4c8e88fb2b719a
+
+== {'AGREE': 8}
+  vertex-colour-fade T:M.baseColorFactor                AGREE  p95 0.0022 colour units shift 1.569 hold -
+  vertex-colour-fade T:M.baseColorFactor~vc             AGREE  p95 0.0018 colour units shift 1.569 hold -
+  unlit-tint       T:U.baseColorFactor                AGREE  p95 0.0042 colour units shift 2.311 hold -
+  fade-and-tint    T:M.baseColorFactor                AGREE  p95 0.0029 colour units shift 2.961 hold -
+  shared-material  T:Same.baseColorFactor             AGREE  p95 0.0139 colour units shift 0.755 hold -
+  physical-fade    T:P.baseColorFactor                AGREE  p95 0.0026 colour units shift 0.4 hold -
+  ScalarInterpolator T:M.baseColorFactor                AGREE  p95 0.0012 colour units shift 1.913 hold -
+  colour-wrap      T:Paint.baseColorFactor            AGREE  p95 0.0049 colour units shift 2.368 hold -

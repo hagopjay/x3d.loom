@@ -97,4 +97,9 @@ write('keys-outside-cycle', 'keys below 0 and above 1 on one clock: position, ro
   + R('T', 'fraction_changed', 'O', 'set_fraction') + R('O', 'value_changed', 'Rt', 'rotation')
   + R('T', 'fraction_changed', 'C', 'set_fraction') + R('C', 'value_changed', 'Paint', 'set_diffuseColor')
   + R('T', 'fraction_changed', 'Q', 'set_fraction') + R('Q', 'value_changed', 'Sw', 'set_whichChoice'))
+write('vertex-colour-fade', 'one white Material on a box and on a quad with a Color node: the loop recolours the box only and fades both (the node replaces diffuseColor)',
+  '<Transform translation="-1.7 0 0"><Shape><Appearance><Material DEF="M" diffuseColor="1 1 1"/></Appearance><Box size="2 2 2"/></Shape></Transform>\n'
+  '<Transform translation="1.7 0 0"><Shape><Appearance><Material USE="M"/></Appearance><IndexedFaceSet colorPerVertex="false" coordIndex="0 1 2 3 -1"><Coordinate point="-1 -1 0 1 -1 0 1 1 0 -1 1 0"/><Color color="1 0.5 0"/></IndexedFaceSet></Shape></Transform>\n'
+  '<TimeSensor DEF="T" cycleInterval="3" loop="true"/><ColorInterpolator DEF="C" key="0 0.4 1" keyValue="1 1 1, 0.1 0.3 0.9, 1 1 1"/><ScalarInterpolator DEF="F" key="0 0.7 1" keyValue="0 0.8 0"/>\n'
+  + R('T', 'fraction_changed', 'C', 'set_fraction') + R('T', 'fraction_changed', 'F', 'set_fraction') + R('C', 'value_changed', 'M', 'set_diffuseColor') + R('F', 'value_changed', 'M', 'set_transparency'))
 print(sorted(p.name for p in D.glob('*.x3d')))

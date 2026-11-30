@@ -48,7 +48,9 @@ The Bridge Atlas (28 Nov 2026) had no behaviour lane at all: no tool carried an 
 | IntegerSequencer → Switch.whichChoice | `/nodes/c/extensions/KHR_node_visibility/visible` for every child, STEP, unsigned byte |
 | BooleanSequencer → visible (X3D 4.0) | the same pointer on that node |
 
-A material is animated only when the exported glTF material holds a value on the X3D track (FM 625). Engine-hidden objects are written `KHR_node_visibility { visible: false }` (FM 624).
+A material is animated only when the exported glTF material holds a value on the X3D track (FM 625): any point of a segment, to 0.002 plus the track's resampling error, so a running loop is mapped whatever instant it was captured at. A track that is not written is marked in the ledger and left out of the convergence comparison. Engine-hidden objects are written `KHR_node_visibility { visible: false }` (FM 624).
+
+A geometry colour node replaces what the material would give (19775-1 11.4.2, 11.4.3). Under a `Color` node the base colour factor stays white and only transparency moves; under `ColorRGBA` neither moves. A Material worn by both kinds of Shape gets one track for each.
 
 Every sampler covers exactly the [0, 1] cycle:
 - **Keys that stop short** are padded. Without the padding, Babylon snaps back to the first value at the end of a clip whose first key time is above 0 (FM 617).
