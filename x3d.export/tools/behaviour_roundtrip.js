@@ -34,12 +34,12 @@ window.build = async () => {
   const mapped = B.fromWorld(w), res = B.toGltf(gltf, mapped, nameOf);
   const readAcc = B.accessorReader(gltf);
   for (const d of res.demoted) { const l = mapped.ledger.find((x) => x.route === d.route && x.mapped); if (l) { l.mapped = false; l.why = d.why; } }   // pointer tracks the glTF could not hold go back to the ledger
-  const canA = B.canon(mapped, nameOf), canG = B.canon(B.fromGltf(gltf, readAcc), nameOf);
-  const touch = mapped.clocks.filter((k) => k.trigger.kind === 'select').map((k) => nameOf(k.trigger.node));
+  const held = res.held, canA = B.canon(held, nameOf), canG = B.canon(B.fromGltf(gltf, readAcc), nameOf);
+  const touch = held.clocks.filter((k) => k.trigger.kind === 'select').map((k) => nameOf(k.trigger.node));
   return { gltf: JSON.stringify(gltf), ledger: mapped.ledger, lost: res.lost.concat(texLoss), canon: canA, convergence: B.sameCanon(canA, canG),
-    clocks: mapped.clocks.map((k) => ({ ts: k.ts.def, trigger: k.trigger.kind === 'load' ? 'load' : 'select:' + nameOf(k.trigger.node), loop: k.loop, cycleInterval: k.cycleInterval, chans: k.chans.map((ch) => ({ target: nameOf(ch.target), def: ch.target.def, field: ch.field, kind: ch.kind, key: ch.key, keyValue: ch.keyValue })).concat((k.ptr || []).filter((t) => !t.routes.some((r) => res.demoted.some((d) => d.route === r))).map((t) => t.kind === 'vis'
+    clocks: held.clocks.map((k) => ({ ts: k.ts.def, trigger: k.trigger.kind === 'load' ? 'load' : 'select:' + nameOf(k.trigger.node), loop: k.loop, cycleInterval: k.cycleInterval, chans: k.chans.map((ch) => ({ target: nameOf(ch.target), def: ch.target.def, field: ch.field, kind: ch.kind, key: ch.key, keyValue: ch.keyValue })).concat(k.ptr.map((t) => t.kind === 'vis'
         ? { kind: 'vis', target: nameOf(t.node), def: t.src.node.def, field: t.src.field, eq: t.src.eq, childVisible: t.src.childVisible, key: t.F, keyValue: t.V }
-        : { kind: 'mat', target: nameOf(t.mat), def: t.mat.def, matType: t.mat.type, field: t.prop, fields: t.fields, shape: nameOf(t.shapes[0]), key: t.F, keyValue: t.V, resampleErr: t.err })) })), select: [...new Set(touch)] };
+        : { kind: 'mat', target: nameOf(t.mat), def: t.mat.def, matType: t.mat.type, field: t.prop, fields: t.fields, vertexColours: t.vertexColours || undefined, shape: nameOf(t.shapes[0]), key: t.F, keyValue: t.V, resampleErr: t.err })) })), select: [...new Set(touch)] };
 };</script>`,
 };
 const srv = http.createServer((q, r) => { const u = decodeURIComponent(q.url.split('?')[0]);

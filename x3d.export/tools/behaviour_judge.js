@@ -21,7 +21,7 @@ window.record = (targets, ms, ptr) => new Promise((done) => { const sc = X3D.get
   const pn = (ptr || []).map((p) => [p, sc.getNamedNode(p.def)]);
   const tick = () => { const t = performance.now() - t0; const row = { t }; for (const [n, x] of nodes) { const a = x.translation, r = x.rotation, s = x.scale; row[n] = { translation: [a.x, a.y, a.z], rotation: [r.x, r.y, r.z, r.angle], scale: [s.x, s.y, s.z] }; }
     for (const [p, x] of pn) { let v; if (p.kind === 'vis') v = [p.eq !== undefined && p.eq !== null ? +(x.whichChoice === p.eq && p.childVisible) : +x.visible];
-      else if (p.field === 'emissiveFactor') { const c = x.emissiveColor; v = [c.r, c.g, c.b]; } else { const c = x[BASE[p.matType]]; v = [c.r, c.g, c.b, 1 - x.transparency]; }
+      else if (p.field === 'emissiveFactor') { const c = x.emissiveColor; v = [c.r, c.g, c.b]; } else { const c = p.vertexColours ? { r: 1, g: 1, b: 1 } : x[BASE[p.matType]]; v = [c.r, c.g, c.b, 1 - x.transparency]; }   // under a Color node the material gives no base colour: the factor is white
       row['ptr:' + p.id] = { value: v }; }
     rec.push(row); if (t < ms) requestAnimationFrame(tick); else done(rec); }; requestAnimationFrame(tick); });
 window.__clicks = []; addEventListener('pointerdown', () => window.__clicks.push(performance.now() - window.__t0), true);   /* the input's own time, in this engine's clock */
@@ -107,9 +107,9 @@ function reverseOutputs(g) {   // reverse each sampler's output order (the keyVa
   const recFile = path.join(out, 'recordings' + (COMPAT ? '-compat-' + COMPAT : '') + (CONTROL ? '-' + CONTROL : FLOOR ? '-floor' : '') + '.json');
   for (const [name, s] of Object.entries(run.scenes)) {
     if (only.length && !only.includes(name)) continue; if (!s.clocks || !s.clocks.length) continue;
-    const isPtr = (c) => c.kind === 'mat' || c.kind === 'vis', pid = (c) => c.target + '.' + c.field + (c.eq !== undefined && c.eq !== null ? '#' + c.eq : '');
+    const isPtr = (c) => c.kind === 'mat' || c.kind === 'vis', pid = (c) => c.target + '.' + c.field + (c.eq !== undefined && c.eq !== null ? '#' + c.eq : '') + (c.vertexColours ? '~vc' : '');
     const targets = [...new Set(s.clocks.flatMap((k) => k.chans.filter((c) => !isPtr(c)).map((c) => c.def)))], sel = s.select || [];
-    const ptr = s.clocks.flatMap((k) => k.chans.filter(isPtr).map((c) => ({ id: pid(c), kind: c.kind, def: c.def, field: c.field, eq: c.eq, childVisible: c.childVisible, matType: c.matType, shape: c.shape, target: c.target })));
+    const ptr = s.clocks.flatMap((k) => k.chans.filter(isPtr).map((c) => ({ id: pid(c), kind: c.kind, def: c.def, field: c.field, eq: c.eq, childVisible: c.childVisible, matType: c.matType, vertexColours: c.vertexColours, shape: c.shape, target: c.target })));
     const dur = Math.min(23500, 1000 + 1000 * Math.max(...s.clocks.map((k) => (k.loop ? Math.min(Math.max(2 * k.cycleInterval, k.cycleInterval + 1.5), 22) : k.cycleInterval + (k.trigger === 'load' ? 0 : 0.6)))));
     let g = JSON.parse(fs.readFileSync(path.join(out, 'gltf', name + '.gltf'), 'utf8')); if (COMPAT === 'vis-meshes') g = compatVisMeshes(g); if (CONTROL) { g = control(g, CONTROL); if (CONTROL === 'reverse') g = reverseOutputs(g); }
     const r = (rec.scenes[name] = { targets, ptr: ptr.map((p) => p.id), select: sel, dur });
