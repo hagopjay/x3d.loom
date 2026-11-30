@@ -46,6 +46,7 @@ jobs:
         working-directory: x3d.export
         run: |
           node --test tools/writer.test.js
+          node --test tools/walk.test.js
           node --test tools/behaviour.test.js
           node --test tools/interactivity.test.js
           python tools/gen_catalogue.py ../x3d.mandala/vendor/x3d_mcp/src/validation/schemas/X3dUnifiedObjectModel-4.1.xml --check

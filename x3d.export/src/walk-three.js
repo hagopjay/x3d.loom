@@ -98,6 +98,15 @@
       const col = colorNode(g, mat); if (col) f.color = col;
       return { type: 'IndexedLineSet', f };
     }
+    /* a line wider than a pixel, as the bridge draws it (wideLines): not a THREE line but a mesh of one quad per segment, widened by its
+       shader. Read as triangles the quads have no area. A segment runs from vertex 4i to vertex 4i+2, so its ends are the even vertices. */
+    const isWide = (g, m) => BR && !!(m && m.isShaderMaterial && m.uniforms.width && m.uniforms.diffuse && g.attributes.other && g.attributes.side);
+    function wideGeometry(g, mat) {
+      const ends = new T.BufferGeometry();
+      for (const name of ['position', 'color']) { const a = g.attributes[name]; if (!a) continue; const out = [];
+        for (let v = 0; v < a.count; v += 2) for (let k = 0; k < a.itemSize; k++) out.push(a.getComponent(v, k)); ends.setAttribute(name, new T.Float32BufferAttribute(out, a.itemSize)); }
+      return lineGeometry(ends, { isLineSegments: true }, mat);
+    }
     function pointGeometry(g, mat) {
       const pos = g.attributes.position; if (!pos) return null;
       const f = { coord: { type: 'Coordinate', f: { point: arr(pos, 3) } } }, col = colorNode(g, mat); if (col) f.color = col;
@@ -142,11 +151,12 @@
     function appearance(m, x) {
       if (!m) return null; if (Array.isArray(m)) m = m[0];
       if (matMemo.has(m)) return matMemo.get(m);
-      const tr = m.transparent || m.opacity < 1 ? 1 - m.opacity : 0, a = { type: 'Appearance', f: {} };
-      if (m.isShaderMaterial || m.isRawShaderMaterial) { L('ShaderMaterial: compiled GLSL is not a ComposedShader (L3: carry the source)'); matMemo.set(m, null); return null; }
-      if (m.isLineBasicMaterial || m.isPointsMaterial) {
-        a.f.material = { type: 'UnlitMaterial', f: { emissiveColor: m.vertexColors ? [1, 1, 1] : r3(m.color), transparency: tr } };
-        if (m.isLineBasicMaterial && m.linewidth && m.linewidth !== 1) a.f.lineProperties = { type: 'LineProperties', f: { linewidthScaleFactor: m.linewidth } };
+      const wide = isWide(x.geometry, m), opacity = wide ? m.uniforms.opacity.value : m.opacity, tr = m.transparent || opacity < 1 ? 1 - opacity : 0, a = { type: 'Appearance', f: {} };
+      if (!wide && (m.isShaderMaterial || m.isRawShaderMaterial)) { L('ShaderMaterial: compiled GLSL is not a ComposedShader (L3: carry the source)'); matMemo.set(m, null); return null; }
+      if (wide || m.isLineBasicMaterial || m.isPointsMaterial) {
+        const width = wide ? m.uniforms.width.value : m.isLineBasicMaterial && m.linewidth;
+        a.f.material = { type: 'UnlitMaterial', f: { emissiveColor: m.vertexColors ? [1, 1, 1] : r3(wide ? m.uniforms.diffuse.value : m.color), transparency: tr } };
+        if (width && width !== 1) a.f.lineProperties = { type: 'LineProperties', f: { linewidthScaleFactor: width } };
         if (m.isPointsMaterial && m.size && m.size !== 1 && !m.sizeAttenuation) a.f.pointProperties = { type: 'PointProperties', f: { pointSizeScaleFactor: m.size } };
       } else if (m.isMeshBasicMaterial) {
         a.f.material = { type: 'UnlitMaterial', f: { emissiveColor: r3(m.color), transparency: tr, emissiveTexture: texture(m.map) } };
@@ -175,7 +185,7 @@
     const shapeMemo = new Map();
     function shapes(x) {   // one mesh -> one Shape, or one per draw group
       const g = x.geometry, mats = x.material;
-      const geo = (mat, range) => x.isPoints ? pointGeometry(g, mat) : x.isLine ? lineGeometry(g, x, mat) : triGeometry(g, mat, range);
+      const geo = (mat, range) => x.isPoints ? pointGeometry(g, mat) : isWide(g, mat) ? wideGeometry(g, mat) : x.isLine ? lineGeometry(g, x, mat) : triGeometry(g, mat, range);
       if (Array.isArray(mats) && g.groups && g.groups.length) return g.groups.map((gr) => ({ type: 'Shape', f: { appearance: appearance(mats[gr.materialIndex], x), geometry: geo(mats[gr.materialIndex], gr) } }));
       const key = g.uuid + '|' + (Array.isArray(mats) ? mats[0] : mats).uuid;   // the same geometry and material drawn twice: one Shape, then USE (DEF/USE from sharing, as the add-on does)
       if (shapeMemo.has(key)) return [shapeMemo.get(key)];
