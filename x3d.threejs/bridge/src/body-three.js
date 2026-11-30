@@ -455,7 +455,7 @@ class Body {
       sh.fragmentShader = 'varying float vFogCoord;\n' + sh.fragmentShader.replace('#include <fog_fragment>', '#ifdef USE_FOG\n gl_FragColor.rgb = mix( gl_FragColor.rgb, fogColor, clamp( vFogCoord, 0.0, 1.0 ) );\n#endif'); });
     const mt = texN && texN.type === 'MultiTexture' && this.texCache.get(texN.id);
     if (mt && mt.userData.add) this.addStage(m, mt.userData.add);
-    if (vc) { m.vertexColors = true; if (mat && mat.type === 'Material') this.refreshPhong(m, mat); else if (mat && mat.type === 'PhysicalMaterial') this.refreshPBR(m, mat); else if (mat && mat.type === 'TwoSidedMaterial') this.refreshPhong(m, this.twoSrc(mat, !!back)); }
+    if (vc) { m.vertexColors = true; if (mat && mat.type === 'Material') this.refreshPhong(m, mat); else if (mat && mat.type === 'PhysicalMaterial') this.refreshPBR(m, mat); else if (mat && mat.type === 'TwoSidedMaterial') this.refreshPhong(m, this.twoSrc(mat, !!back)); else if (mat && mat.type === 'UnlitMaterial') this.refreshUnlit(m, mat); }
     if (texN && /^(Image|Generated|Composed)CubeMapTexture$/.test(texN.type)) R.bridge.three.cube.patch(this, m, texN, shape, !!(g.f.texCoord && g.f.texCoord.type === 'TextureCoordinateGenerator'));
     return m;
   }
@@ -469,7 +469,7 @@ class Body {
     m.userData.x3dPhong = mat;
     m.opacity = 1 - f.transparency; m.transparent = m.opacity < 0.999; m.depthWrite = !m.transparent; m.needsUpdate = true;
   }
-  refreshUnlit(m, mat) { const e = mat.f.emissiveColor || [1, 1, 1]; m.color.setRGB(e[0], e[1], e[2]); m.opacity = 1 - (mat.f.transparency || 0); m.transparent = m.opacity < 0.999; m.depthWrite = !m.transparent; m.needsUpdate = true; }
+  refreshUnlit(m, mat) { const e = mat.f.emissiveColor || [1, 1, 1], vc = m.vertexColors; m.color.setRGB(vc ? 1 : e[0], vc ? 1 : e[1], vc ? 1 : e[2]); m.opacity = 1 - (mat.f.transparency || 0); m.transparent = m.opacity < 0.999; m.depthWrite = !m.transparent; m.needsUpdate = true; }   // a Color node replaces emissiveColor (19775-1 12.4.10)
   refreshPBR(m, mat) {
     const f = mat.f, vc = m.vertexColors; m.color.setRGB(vc ? 1 : f.baseColor[0], vc ? 1 : f.baseColor[1], vc ? 1 : f.baseColor[2]); m.metalness = f.metallic; m.roughness = f.roughness; m.emissive.setRGB(f.emissiveColor[0], f.emissiveColor[1], f.emissiveColor[2]);
     m.opacity = 1 - f.transparency; m.transparent = m.opacity < 0.999; m.depthWrite = !m.transparent;
