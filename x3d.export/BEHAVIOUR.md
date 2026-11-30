@@ -55,6 +55,7 @@ A geometry colour node replaces what the material would give (19775-1 11.4.2, 11
 Every sampler covers exactly the [0, 1] cycle:
 - **Keys that stop short** are padded. Without the padding, Babylon snaps back to the first value at the end of a clip whose first key time is above 0 (FM 617).
 - **Keys outside [0, 1]** are cut, because a TimeSensor's fraction never reaches them. The value X3D has at fraction 0 or 1 (linear, slerp, HSV or the last sequencer key reached) becomes the end key. Left in, a key above 1 stretched the clip and so the loop period, and a key below 0 made a negative sampler time, which glTF does not allow. The cut keys are not kept in the glTF, so they do not come back in the reverse direction.
+- **A step** (two equal keys) becomes two sampler times: glTF inputs must strictly increase. The new value stays on the key and the old one ends 1 ms before it (half way back when the key before is closer). Of three or more equal keys only the first and last values are kept; a step at fraction 0 keeps the last. Sequencers (STEP samplers) keep the last value of equal keys.
 
 **One documented difference.** An X3D looping TimeSensor with startTime 0 runs on the epoch. A glTF `onStart` animation starts at load. The judge therefore fits the phase, and reports it.
 

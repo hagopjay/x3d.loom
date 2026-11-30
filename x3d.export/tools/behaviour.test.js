@@ -186,6 +186,61 @@ test('a demotion on one material keeps the other tracks of its clock', () => {
   assert.ok(res.demoted.length); assert.strictEqual(res.held.clocks.length, 1); assert.strictEqual(res.held.clocks[0].ptr.length, 4); assert.deepStrictEqual(roundTrips(res.held, g), []);
 });
 
+// ---- a step written as a doubled key: glTF needs strictly increasing sampler times ----
+// X3D's value at fraction f, written independently of the converter: of equal keys the last one counts
+const x3dAt = (key, kv, f) => { const n = key.length - 1; if (f <= key[0]) return kv[0]; if (f >= key[n]) return kv[n]; let i = 0; while (key[i + 1] <= f) i++; return kv[i].map((x, k) => x + (kv[i + 1][k] - x) * (f - key[i]) / (key[i + 1] - key[i])); };
+// the track must increase strictly, span the cycle, and equal X3D everywhere except within 10 ms of a step
+function holdsSteps(t, v, cycle, key, kv, steps, what) {
+  for (let i = 1; i < t.length; i++) assert.ok(t[i] > t[i - 1], what + ': time ' + i + ' does not increase: ' + t[i - 1] + ', ' + t[i]);
+  assert.ok(t[0] === 0 && Math.abs(t[t.length - 1] - cycle) < 1e-6 * cycle, what + ' spans ' + t[0] + '..' + t[t.length - 1]);
+  const w = v.length / t.length, at = (x) => { let i = 0; while (i < t.length - 2 && x > t[i + 1]) i++; const u = Math.min(1, Math.max(0, (x - t[i]) / (t[i + 1] - t[i]))); return Array.from({ length: w }, (_, k) => v[i * w + k] + (v[(i + 1) * w + k] - v[i * w + k]) * u); };
+  const probes = [...Array(401).keys()].map((n) => n / 400 * cycle).concat(steps.flatMap((s) => [-0.5, -0.011, 0.011, 0.5].map((d) => s * cycle + d)));
+  for (const x of probes) { if (x < 0 || x > cycle || steps.some((s) => Math.abs(x - s * cycle) < 0.01)) continue; const want = x3dAt(key, kv, x / cycle);
+    at(x).forEach((got, k) => assert.ok(Math.abs(got - want[k]) < 0.02, what + ' at ' + x.toFixed(3) + ' s: ' + got + ', X3D ' + want[k])); }
+}
+function stepTrack(key, kv, cycle) {   // one looping PositionInterpolator through the converter
+  const w = world(), P = w.nodes.find((n) => n.def === 'P'), T = w.nodes.find((n) => n.def === 'Clock'); P.f = { key, keyValue: kv.flat() }; T.f.cycleInterval = cycle; T.f.loop = true;
+  const g = gltf(); B.toGltf(g, B.fromWorld(w), (n) => n.def);
+  return track(g, g.animations.findIndex((a) => a.channels.some(byPath('translation'))), byPath('translation'));
+}
+const xs = (...x) => x.map((a) => [a, 0, 0]);
+for (const cycle of [2, 3600]) test('a step between two ramps keeps its jump on a ' + cycle + ' s cycle', () => {
+  const key = [0, 0.5, 0.5, 1], kv = xs(0, 0.2, 0.8, 1), p = stepTrack(key, kv, cycle); holdsSteps(p.t, p.v, cycle, key, kv, [0.5], 'step');
+});
+test('a step at three equal keys shows the first and the last value, never the middle one', () => {
+  const key = [0, 0.5, 0.5, 0.5, 1], kv = xs(0, 0.2, 9, 0.8, 1), p = stepTrack(key, kv, 4); holdsSteps(p.t, p.v, 4, key, kv, [0.5], 'triple'); assert.ok(!p.v.includes(9));
+});
+test('a step doubled at 0, at 1, or just after another key still increases strictly', () => {
+  for (const [key, kv, steps] of [[[0, 0, 1], xs(9, 0.2, 1), [0]], [[0, 1, 1], xs(0, 1, 9), [1]], [[0, 0.4999999, 0.5, 0.5, 1], xs(0, 0.2, 0.2, 0.8, 1), [0.5]]]) {
+    const p = stepTrack(key, kv, 3600); holdsSteps(p.t, p.v, 3600, key, kv, steps, 'edge ' + key); }
+});
+test('a step in colour and in transparency survives resampling and the merge into one baseColorFactor track', () => {
+  const w = pworld(), at = (d) => w.nodes.find((n) => n.def === d);
+  at('Col').f = { key: [0, 0.5, 0.5, 1], keyValue: [[1, 0, 0], [1, 0, 0], [0, 0, 1], [0, 0, 1]] }; at('Tr').f = { key: [0, 0.25, 0.25, 1], keyValue: [0, 0, 0.6, 0.6] };
+  const g = pgltf(); B.toGltf(g, B.fromWorld(w), (n) => n.def); const c = track(g, 0, byPointer(/materials\/0\/.*baseColorFactor/));
+  holdsSteps(c.t, c.v, 4, [0, 0.25, 0.25, 0.5, 0.5, 1], [[1, 0, 0, 1], [1, 0, 0, 1], [1, 0, 0, 0.4], [1, 0, 0, 0.4], [0, 0, 1, 0.4], [0, 0, 1, 0.4]], [0.25, 0.5], 'colour');
+});
+test('a step in a sequencer keeps only the last value of equal keys', () => {
+  const w = pworld(); w.nodes.find((n) => n.def === 'Seq').f = { key: [0, 0.5, 0.5], keyValue: [0, 1, 2] };
+  const g = pgltf(); B.toGltf(g, B.fromWorld(w), (n) => n.def); const bee = track(g, 0, byPointer(/nodes\/3\//));
+  near(bee.t, [0, 2, 4], 'time'); near(bee.v, [0, 0, 0], 'child 1 is never shown');
+});
+test('two tracks of one material whose times differ by less than float32 can tell are merged into one strictly increasing track', () => {
+  const w = pworld(), at = (d) => w.nodes.find((n) => n.def === d), close = 0.5 - 0.001 / 4 + 1e-11;   // next to the time the colour step's first value moves to
+  at('Col').f = { key: [0, 0.5, 0.5, 1], keyValue: [[1, 0, 0], [1, 0, 0], [0, 0, 1], [0, 0, 1]] }; at('Tr').f = { key: [0, close, 1], keyValue: [0, 0.3, 0.6] };
+  at('Seq').f = { key: [0, 0.5, 0.5 + 1e-11], keyValue: [0, 1, 2] };
+  const g = pgltf(); B.toGltf(g, B.fromWorld(w), (n) => n.def);
+  for (const smp of g.animations[0].samplers) { const t = B.accessorReader(g)(smp.input); for (let i = 1; i < t.length; i++) assert.ok(t[i] > t[i - 1], 'time ' + i + ': ' + t[i - 1] + ', ' + t[i]); }
+});
+test('a step read from glTF (STEP sampler) comes back through X3D as a strictly increasing track with the same jumps', () => {
+  const g = gltf(); B.toGltf(g, B.fromWorld(world()), (n) => n.def);
+  const a = g.animations.findIndex((x) => x.channels.some(byPath('rotation'))), smp = g.animations[a].samplers[g.animations[a].channels.find(byPath('rotation')).sampler]; smp.interpolation = 'STEP';
+  const { ir, mats, roots } = irFromGltf(g), rev = B.toX3D(g, B.accessorReader(g), { node: (i) => ir[i], materials: (i) => (mats[i] ? [mats[i]] : []) });
+  const back = gltf(); B.toGltf(back, B.fromWorld(worldOf(roots, rev.nodes, rev.routes)), (n) => n.def);
+  const r = track(back, back.animations.findIndex((x) => x.channels.some(byPath('rotation'))), byPath('rotation'));
+  for (let i = 1; i < r.t.length; i++) assert.ok(r.t[i] > r.t[i - 1], 'time ' + i + ': ' + r.t[i - 1] + ', ' + r.t[i]);
+});
+
 // ---- reverse: glTF KHR_interactivity -> X3D ROUTEs; the composite X3D -> glTF -> X3D -> glTF must keep the canonical behaviour ----
 function irFromGltf(g) {   // what the walker would write: a node per glTF node (DEF = its name), Shapes with Materials named after the glTF material
   const mats = (g.materials || []).map((m) => ({ type: 'Material', def: m.name || null, f: { diffuseColor: ((m.pbrMetallicRoughness || {}).baseColorFactor || [1, 1, 1, 1]).slice(0, 3), emissiveColor: (m.emissiveFactor || [0, 0, 0]).slice(), transparency: 1 - ((m.pbrMetallicRoughness || {}).baseColorFactor || [1, 1, 1, 1])[3] } }));

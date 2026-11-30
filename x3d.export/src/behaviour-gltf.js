@@ -5,6 +5,7 @@
        TouchSensor.touchTime -> TimeSensor.startTime      -> event/onSelect(nodeIndex = the TouchSensor's group), endTime = maxTime, or +Inf when looping
      PositionInterpolator -> Transform.translation | scale    channel translation | scale, LINEAR, input = key x cycleInterval
      OrientationInterpolator -> Transform.rotation           channel rotation, LINEAR (slerp), quaternions kept on one hemisphere (shorter arc)
+   A step (a doubled key) becomes two sampler times 1 ms apart, since glTF inputs must strictly increase (separateKeys).
    Every track covers exactly the cycle: keys outside [0, 1] are never reached by a TimeSensor's fraction, so they are cut and the value
    X3D has at the cut becomes the end key (clipKeys); keys that stop short of 0 or 1 are padded (FM 616). A glTF clip loops on its last input.
    Pointer tier (KHR_animation_pointer, KHR_node_visibility; the clock and trigger as above):
@@ -61,9 +62,28 @@
     if (k0[n - 1] > 1 && !k0.includes(1)) { K.push(1); V.push(at(k0, v0, 1)); }
     return { key: K, kv: V };
   }
+  /* A step is written in X3D as a doubled key, e.g. key 0 0.5 0.5 1: from fraction 0.5 on, the value is that of the LAST equal key.
+     A glTF sampler's input must be strictly increasing as float32 seconds (key x cycle), so keys that land on one such time are taken apart:
+       the last value stays on the key; the first moves STEP_GAP (1 ms, under a frame) before it, or half way back to the key before when
+       that is closer; values between the first and the last are never seen. Where no time is left for the first value (a step at
+       fraction 0, or keys closer than float32 tells apart) it is dropped. Far into a long cycle the gap grows with the float32 spacing. */
+  const STEP_GAP = 0.001, sameTime = (a, b, cycle) => Math.fround(a * cycle) === Math.fround(b * cycle);
+  function separateKeys(key, kv, cycle) {   // LINEAR tracks: key = non-decreasing fractions in [0, 1], kv = one value per key
+    const K = [], V = [];
+    for (let i = 0, j; i < key.length; i = j + 1) {
+      for (j = i; j + 1 < key.length && sameTime(key[j + 1], key[i], cycle);) j++;   // keys i..j share one sampler time
+      const k = key[j], prev = K[K.length - 1];
+      if (j > i && K.length) { const before = Math.max(k - Math.max(STEP_GAP / cycle, k * 2 ** -22), (prev + k) / 2);
+        if (!sameTime(before, prev, cycle) && !sameTime(before, k, cycle)) { K.push(before); V.push(kv[i]); } }
+      K.push(k); V.push(kv[j]);
+    }
+    return { key: K, kv: V };
+  }
+  /* a STEP track (sequencers) holds each value until the next key, so of the keys on one sampler time only the last is ever seen */
+  const lastPerKey = (key, kv, cycle) => { const keep = key.map((k, i) => i).filter((i) => i + 1 === key.length || !sameTime(key[i + 1], key[i], cycle)); return { key: keep.map((i) => key[i]), kv: keep.map((i) => kv[i]) }; };
   /* a ColorInterpolator as RGB samples whose chords follow X_ITE's HSV path; err = the largest chord deviation, checked at 4 points per chord */
   function sampleColor(key, kv) { const hsv = kv.map(getHSV), F = [], V = []; let err = 0;
-    for (let i = 0; i < key.length; i++) { if (i === 0 || key[i] > key[i - 1]) { F.push(key[i]); V.push(colorAt(key, hsv, key[i])); } else { F.push(key[i]); V.push(setHSV(...hsv[i])); }
+    for (let i = 0; i < key.length; i++) { F.push(key[i]); V.push(setHSV(...hsv[i]));   // each key keeps its own value: of two equal keys the first ends the old colour, the second starts the new
       if (i + 1 < key.length && key[i + 1] > key[i]) { const same = kv[i].every((x, k) => Math.abs(x - kv[i + 1][k]) < 1e-9); if (same) continue;
         const P = (u) => setHSV(...lerpHSV(hsv[i], hsv[i + 1], u)), chordErr = (n) => { let e = 0; for (let s = 0; s < n; s++) for (let q = 1; q <= 4; q++) { const u0 = s / n, u1 = (s + 1) / n, a = P(u0), b = P(u1), t = P(u0 + (u1 - u0) * q / 5); e = Math.max(e, ...t.map((x, k) => Math.abs(a[k] + (b[k] - a[k]) * q / 5 - x))); } return e; };
         let n = RESAMPLE; while (n < RESAMPLE_MAX && chordErr(n) > CHORD_TOL) n *= 2;   // as few samples as keep every chord within CHORD_TOL of the HSV path
@@ -102,6 +122,7 @@
           let { key, kv } = clipKeys(flat(I.f.key), chunk(flat(I.f.keyValue), turn ? 4 : 3), turn ? rotAt : linAt);
           if (key.length && key[0] > 0) { key = [0, ...key]; kv = [kv[0], ...kv]; }   // pad to the whole cycle: X3D holds the first and last values outside the keys, and the
           if (key.length && key[key.length - 1] < 1) { key = [...key, 1]; kv = [...kv, kv[kv.length - 1]]; }   // glTF loop period (the last input) becomes cycleInterval (FM 616)
+          ({ key, kv } = separateKeys(key, kv, c));
           chans.push({ target: T, field: fld, key, keyValue: kv, kind: I.type });
           used.add(r); used.add(r2);
         }
@@ -133,7 +154,8 @@
       const I = r.to; if (!['ColorInterpolator', 'ScalarInterpolator', 'IntegerSequencer', 'BooleanSequencer'].includes(I.type)) continue;
       const keys = flat(I.f.key), values = I.type === 'ColorInterpolator' ? chunk(flat(I.f.keyValue), 3) : flat(I.f.keyValue).map((x) => [typeof x === 'boolean' ? +x : x]);
       if (!keys.length || values.length < keys.length) { ledger.push({ route: rid(r), mapped: false, why: I.type + ' with fewer keyValues than keys or no keys' }); continue; }
-      const { key, kv: raw } = clipKeys(keys, values, I.type === 'ColorInterpolator' ? rgbAt : I.type === 'ScalarInterpolator' ? linAt : stepAt);
+      const cut = clipKeys(keys, values, I.type === 'ColorInterpolator' ? rgbAt : I.type === 'ScalarInterpolator' ? linAt : stepAt);
+      const { key, kv: raw } = /Sequencer$/.test(I.type) ? lastPerKey(cut.key, cut.kv, c) : cut;   // interpolator tracks are taken apart below, after any resampling
       for (const r2 of routes.filter((x) => x.from === I && field(x.fromField) === 'value')) {
         const T = r2.to, fld = field(r2.toField), ids = [rid(r), rid(r2)];
         if (I.type === 'ColorInterpolator' || I.type === 'ScalarInterpolator') {
@@ -143,7 +165,8 @@
           if (!shapes.some((s) => takes(prop, s))) { ledger.push({ route: rid(r2), mapped: false, why: 'a ' + [...new Set(shapes.map(colourOf))].join(' / ') + ' node replaces ' + fld + ' on every Shape that wears this ' + T.type + ' (19775-1 11.4.2, 11.4.3): X3D shows no change' }); continue; }
           const m = matIn.get(T) || { mat: T, shapes, base: null, alpha: null, emissive: null, routes: { base: [], alpha: [], emissive: [] } }; matIn.set(T, m);
           if (m[prop]) { ledger.push({ route: rid(r2), mapped: false, why: 'a second ROUTE into ' + T.type + '.' + fld + ' from one clock' }); continue; }
-          if (prop === 'alpha') m.alpha = { F: key.slice(), V: raw.map((v) => [1 - v[0]]), err: 0 }; else { const sc = sampleColor(key, raw); m[prop] = sc; }
+          const sc = prop === 'alpha' ? { F: key, V: raw.map((v) => [1 - v[0]]), err: 0 } : sampleColor(key, raw), apart = separateKeys(sc.F, sc.V, c);   // before two tracks are merged on their times
+          m[prop] = { F: apart.key.slice(), V: apart.kv, err: sc.err };
           m.routes[prop].push(...ids); used.add(r); used.add(r2);
         } else if (I.type === 'IntegerSequencer' && T.type === 'Switch' && fld === 'whichChoice') {
           const kids = (T.f.children || []).filter(Boolean);
@@ -160,7 +183,7 @@
       for (const vertexColours of [false, true]) {   // factor stays white and only transparency moves; under ColorRGBA nothing does
         const shapes = m.shapes.filter((s) => colourOf(s) === (vertexColours ? 'Color' : null)), base = vertexColours ? null : m.base;
         if (!shapes.length || !(base || m.alpha)) continue;
-        const F = [...new Set([...(base ? base.F : []), ...(m.alpha ? m.alpha.F : [])])].sort((a, b) => a - b), rgb = vertexColours ? [1, 1, 1] : sb;
+        const F = [...new Set([...(base ? base.F : []), ...(m.alpha ? m.alpha.F : [])])].sort((a, b) => a - b).filter((f, i, all) => i + 1 === all.length || !sameTime(all[i + 1], f, c)), rgb = vertexColours ? [1, 1, 1] : sb;
         const V = F.map((f) => [...(base ? linAt(base.F, base.V, f) : rgb), m.alpha ? linAt(m.alpha.F, m.alpha.V, f)[0] : sa]);
         out.push({ kind: 'mat', mat: M, shapes, chains: shapes.map(chain), prop: 'baseColorFactor', vertexColours, fields: [base ? BASE[M.type] : null, m.alpha ? 'transparency' : null].filter(Boolean), F, V, err: base ? base.err : 0, routes: [...(base ? m.routes.base : []), ...m.routes.alpha] }); }
       if (m.emissive) out.push({ kind: 'mat', mat: M, shapes: m.shapes, chains: m.shapes.map(chain), prop: 'emissiveFactor', fields: ['emissiveColor'], F: m.emissive.F.slice(), V: m.emissive.V, err: m.emissive.err, routes: m.routes.emissive });

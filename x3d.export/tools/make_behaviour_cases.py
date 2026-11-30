@@ -102,4 +102,18 @@ write('vertex-colour-fade', 'one white Material on a box and on a quad with a Co
   '<Transform translation="1.7 0 0"><Shape><Appearance><Material USE="M"/></Appearance><IndexedFaceSet colorPerVertex="false" coordIndex="0 1 2 3 -1"><Coordinate point="-1 -1 0 1 -1 0 1 1 0 -1 1 0"/><Color color="1 0.5 0"/></IndexedFaceSet></Shape></Transform>\n'
   '<TimeSensor DEF="T" cycleInterval="3" loop="true"/><ColorInterpolator DEF="C" key="0 0.4 1" keyValue="1 1 1, 0.1 0.3 0.9, 1 1 1"/><ScalarInterpolator DEF="F" key="0 0.7 1" keyValue="0 0.8 0"/>\n'
   + R('T', 'fraction_changed', 'C', 'set_fraction') + R('T', 'fraction_changed', 'F', 'set_fraction') + R('C', 'value_changed', 'M', 'set_diffuseColor') + R('F', 'value_changed', 'M', 'set_transparency'))
+write('step-keys', 'doubled keys on one looping clock: a position and a rotation jump between ramps, a colour switches, a material fades and recolours in steps',
+  '<Transform DEF="Mv" translation="-3 2 0"><Shape><Appearance><Material diffuseColor="0.2 0.9 0.6"/></Appearance><Box/></Shape></Transform>'
+  '<Transform DEF="Rt" translation="3 2 0"><Shape><Appearance><Material diffuseColor="0.9 0.9 0.2"/></Appearance><Box size="2 0.4 0.4"/></Shape></Transform>\n'
+  '<Transform translation="-2 -1.5 0"><Shape><Appearance><Material DEF="Paint" diffuseColor="1 0 0"/></Appearance><Sphere/></Shape></Transform>'
+  '<Transform translation="2 -1.5 0"><Shape><Appearance><Material DEF="Fade" diffuseColor="0.1 0.8 0.2"/></Appearance><Sphere/></Shape></Transform>\n'
+  '<TimeSensor DEF="T" cycleInterval="3" loop="true"/><PositionInterpolator DEF="P" key="0 0.3 0.3 0.7 0.7 1" keyValue="-5 2 0 -4 2 0 -2 3 0 -1 3 0 -5 1 0 -5 2 0"/>'
+  '<OrientationInterpolator DEF="O" key="0 0.5 0.5 1" keyValue="0 0 1 0, 0 0 1 0.5, 0 0 1 2.0, 0 0 1 2.5"/>'
+  '<ColorInterpolator DEF="C" key="0 0.4 0.4 1" keyValue="1 0 0, 1 0 0, 0 0 1, 0 0 1"/>'
+  '<ColorInterpolator DEF="D" key="0 0.6 0.6 1" keyValue="0.1 0.8 0.2, 0.1 0.8 0.2, 0.9 0.8 0.1, 0.9 0.8 0.1"/><ScalarInterpolator DEF="F" key="0 0.25 0.25 1" keyValue="0 0 0.7 0.7"/>\n'
+  + R('T', 'fraction_changed', 'P', 'set_fraction') + R('P', 'value_changed', 'Mv', 'translation')
+  + R('T', 'fraction_changed', 'O', 'set_fraction') + R('O', 'value_changed', 'Rt', 'rotation')
+  + R('T', 'fraction_changed', 'C', 'set_fraction') + R('C', 'value_changed', 'Paint', 'set_diffuseColor')
+  + R('T', 'fraction_changed', 'D', 'set_fraction') + R('D', 'value_changed', 'Fade', 'set_diffuseColor')
+  + R('T', 'fraction_changed', 'F', 'set_fraction') + R('F', 'value_changed', 'Fade', 'set_transparency'))
 print(sorted(p.name for p in D.glob('*.x3d')))
