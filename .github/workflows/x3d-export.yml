@@ -46,6 +46,7 @@ jobs:
         working-directory: x3d.export
         run: |
           node --test tools/writer.test.js
+          node --test tools/walk.test.js
           node --test tools/behaviour.test.js
           node --test tools/interactivity.test.js
           python tools/gen_catalogue.py ../x3d.mandala/vendor/x3d_mcp/src/validation/schemas/X3dUnifiedObjectModel-4.1.xml --check
@@ -56,11 +57,13 @@ jobs:
           import json; d = json.load(open('../x3d.render-oracle/scenes-260/index.json'))
           print('\n'.join('../x3d.render-oracle/scenes-260/' + k + '.x3d' for k, x in d.items() if x['kind'] != 'deferred'))
           PY
-          node tools/roundtrip.js /tmp/rt $(cat /tmp/scenes.txt) ../x3d.render-oracle/scenes/lit_*.x3d
+          crashed=0; node tools/roundtrip.js /tmp/rt $(cat /tmp/scenes.txt) ../x3d.render-oracle/scenes/lit_*.x3d || crashed=$?
           python tools/judge.py /tmp/rt > /dev/null
           python tools/score.py /tmp/rt --engine three
           python tools/validate.py /tmp/rt walked
+          exit $crashed   # 2: a scene crashed its page twice (the scores above are still written)
       - name: Change against the committed receipts
+        if: success() || failure()
         working-directory: x3d.export
         run: python tools/delta.py /tmp/rt receipts/three-score.json --markdown "$GITHUB_STEP_SUMMARY"
       - if: always()
@@ -88,9 +91,10 @@ jobs:
         env: { ENGINE: babylon, BABYLON_JS: /tmp/bab/package/babylon.js }
         run: |
           python -c "import json; d=json.load(open('../x3d.render-oracle/scenes-260/index.json')); print('\n'.join('../x3d.render-oracle/scenes-260/'+k+'.x3d' for k,x in d.items() if x['kind']!='deferred'))" > /tmp/scenes.txt
-          node tools/roundtrip.js /tmp/rb $(cat /tmp/scenes.txt) ../x3d.render-oracle/scenes/lit_*.x3d
+          crashed=0; node tools/roundtrip.js /tmp/rb $(cat /tmp/scenes.txt) ../x3d.render-oracle/scenes/lit_*.x3d || crashed=$?
           python tools/judge.py /tmp/rb > /dev/null && python tools/score.py /tmp/rb --engine babylon && python tools/validate.py /tmp/rb walked
           python tools/delta.py /tmp/rb receipts/babylon-score.json --markdown "$GITHUB_STEP_SUMMARY"
+          exit $crashed
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: x3d-export-babylon, path: /tmp/rb, retention-days: 14 }

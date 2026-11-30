@@ -51,7 +51,7 @@ Env: `XITE_DIR` (X_ITE `dist/`), `THREE_DIR` (three `build/`), `CHROMIUM_EXECUTA
 
 | file | what |
 |---|---|
-| `src/body-three.js` | the body: world build, Transform, Switch, Billboard, LOD, ClipPlane, Shape, primitives, IndexedFaceSet (Normal, creaseAngle, per-face colour via `src/nodes/Geometry.js`), the shared bridge `geometry()` and `lines()` / `points()` hooks, LineSegments and Points, Material, UnlitMaterial and PhysicalMaterial (vertex colours replace diffuse), textures, headlight and DirectionalLight, Background, Viewpoint binding and transitions, EXAMINE orbit, frame loop. Same contract with `sai.js` as the Babylon `Body` |
+| `src/body-three.js` | the body: world build, Transform, Switch, Billboard, LOD, ClipPlane, Shape, primitives, IndexedFaceSet (Normal, creaseAngle, per-face colour via `src/nodes/Geometry.js`), the shared bridge `geometry()` and `lines()` / `points()` hooks, LineSegments and Points, Material, UnlitMaterial and PhysicalMaterial (vertex colours replace the diffuse, emissive or base colour), textures, headlight and DirectionalLight, Background, Viewpoint binding and transitions, EXAMINE orbit, frame loop. Same contract with `sai.js` as the Babylon `Body` |
 | `tools/bundle.js` | concatenates reader + kit + nodes + `Geo.geometryData` (lifted from Babylon's `body.js`) + the body + `sai.js` |
 | `tools/run-tests.js` | the Babylon rig's `RUNNER`, `verdict` and `judgeVisual` and `METRICS`, on a three.js page; events specs are hard, scene `compare` numbers are reference bounds |
 | `src/nodes/Geometry.js` | TriangleSet, ElevationGrid (creaseAngle), TriangleStripSet and `BR.ifsExtras` (IndexedFaceSet normals and colours); written as shared-bridge nodes (`BR.node` with a `geometry()` hook) |

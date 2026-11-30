@@ -26,7 +26,8 @@ CORRECTION (29 Nov 2026, after graded runs; thresholds and statistic unchanged, 
 
 POINTER TIER, PRE-REGISTERED (written 29 Nov 2026 before its first graded run; do not tune after):
   colour / opacity (material channels: baseColorFactor = X3D base colour + 1 - transparency, emissiveFactor = emissiveColor),
-    read as engine state (X_ITE: the Material node's fields; Babylon: the mesh material's albedo/emissive colour and alpha)
+    read as engine state (X_ITE: the Material node's fields; Babylon: the mesh material's albedo/emissive colour and alpha).
+    For a Shape whose geometry has a Color node (channel ~vc) the X_ITE base colour is read as white: the node replaces it (added 30 Nov 2026)
     error = largest absolute component difference (colour units on [0, 1]); same p95, AGREE <= 0.02, NEAR <= 0.08
   visibility (KHR_node_visibility from Switch.whichChoice or X3DBoundedObject.visible; X_ITE: whichChoice == i / visible;
     Babylon: the glTF node's isVisible): error = the share of Babylon's samples whose visibility differs from X_ITE's at the
@@ -64,7 +65,7 @@ def err(a, b, rot, R, kind=None):
     if kind == 'mat': return max(abs(x - y) for x, y in zip(a, b))
     if kind == 'vis': return float(round(a[0]) != round(b[0]))
     return q_ang(a, b) if rot else math.dist(a, b) / R
-def pid(ch): return ch['target'] + '.' + ch['field'] + ('#%d' % ch['eq'] if ch.get('eq') is not None else '')
+def pid(ch): return ch['target'] + '.' + ch['field'] + ('#%d' % ch['eq'] if ch.get('eq') is not None else '') + ('~vc' if ch.get('vertexColours') else '')
 def grade(e, rot): return ('AGREE' if e <= (AGD if rot else AG) else 'NEAR' if e <= (NED if rot else NE) else 'FAR')
 
 def judge_channel(rec, clock, ch):
