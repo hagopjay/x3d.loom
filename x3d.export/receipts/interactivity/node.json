@@ -1,0 +1,7411 @@
+{
+ "tests": {
+  "Extras/Loop_in_Loop_Tests": {
+   "subtests": [
+    {
+     "name": "For-Loop in While-Loop-Body (Complete Count equal)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "For-Loop in While-Loop-Body (For-Body count)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      15
+     ],
+     "expected": [
+      15
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "Extras/Matrix_Updates": {
+   "subtests": [
+    {
+     "name": "matrix",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      1,
+      1.9999999999999964,
+      2.999999999999993
+     ],
+     "expected": [
+      1,
+      2,
+      3
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "globalMatrix",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      1,
+      1.9999999999999964,
+      2.999999999999993
+     ],
+     "expected": [
+      1,
+      2,
+      3
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "globalMatrix from Child 1",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      1,
+      1.9999999999999964,
+      2.999999999999993
+     ],
+     "expected": [
+      1,
+      2,
+      3
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "globalMatrix from Child 2",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      0,
+      0.9999999999999964,
+      1.999999999999993
+     ],
+     "expected": [
+      0,
+      1,
+      2
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "globalMatrix from Child 3",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      0,
+      0.9999999999999964,
+      1.999999999999993
+     ],
+     "expected": [
+      0,
+      1,
+      2
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "event/send_and_receive": {
+   "subtests": [
+    {
+     "name": "Without Parameters",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "With Parameters (flow received)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "Default Event Value (Int)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      1
+     ],
+     "expected": [
+      1
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "Default Event Value (Bool)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      false
+     ],
+     "expected": [
+      false
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "Default Event Value (Float)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      1
+     ],
+     "expected": [
+      1
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "Rcv Parameter Int",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      2
+     ],
+     "expected": [
+      2
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "Rcv Parameter Bool",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "Rcv Parameter Float",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      2
+     ],
+     "expected": [
+      2
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "flow/branch": {
+   "subtests": [
+    {
+     "name": "True-Condition true-flow",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "True-Condition false-flow",
+     "pass": false,
+     "class": "unreachable: the variable starts at [true] and every write sets that same value, so [false] cannot occur",
+     "got": [
+      true
+     ],
+     "expected": [
+      false
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "False-Condition true-flow",
+     "pass": false,
+     "class": "unreachable: the variable starts at [true] and every write sets that same value, so [false] cannot occur",
+     "got": [
+      true
+     ],
+     "expected": [
+      false
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "False-Condition false-flow",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "flow/doN": {
+   "subtests": [
+    {
+     "name": "[out] flow",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[out] iteration (5)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      5
+     ],
+     "expected": [
+      5
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[currentCount]",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      5
+     ],
+     "expected": [
+      5
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[reset] flow (N = 2, out/out/out/reset/out/out)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      4
+     ],
+     "expected": [
+      4
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "Max Iteration flow",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      2
+     ],
+     "expected": [
+      2
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "flow/for": {
+   "subtests": [
+    {
+     "name": "[body] flow",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "Loop range (0..10)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      10
+     ],
+     "expected": [
+      10
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[completed] flow",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "Initial index",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      1
+     ],
+     "expected": [
+      1
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[index] when completed",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      10
+     ],
+     "expected": [
+      10
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "flow/multiGate": {
+   "subtests": [
+    {
+     "name": "Loop",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "Random (Check if all out flows are triggered once)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "Order (008, 004, 001) > (001, 004, 008)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "Reset Loop",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "flow/sequence": {
+   "subtests": [
+    {
+     "name": "Sequence Order (0,9,10) > (0,10,9)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "Sequence Order (ccc,aaa,b) > (aaa,b,ccc)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "Sequence Order (b,B,a,A) > (A,B,a,b)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "flow/setDelay_and_cancelDelay": {
+   "subtests": [
+    {
+     "name": "Flow [out]",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      1
+     ],
+     "expected": [
+      1
+     ],
+     "graphSaysPass": null
+    },
+    {
+     "name": "Flow [done]",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "Flow [done] \nin correct delay",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      1.0000000000000013
+     ],
+     "expected": [
+      1
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "Flow [err]",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "setDelay [cancel]",
+     "pass": false,
+     "class": "unreachable: the variable starts at [true] and every write sets that same value, so [false] cannot occur",
+     "got": [
+      true
+     ],
+     "expected": [
+      false
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "cancelDelay triggered",
+     "pass": false,
+     "class": "unreachable: the variable starts at [true] and every write sets that same value, so [false] cannot occur",
+     "got": [
+      true
+     ],
+     "expected": [
+      false
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "cancelDelay \nFlow [out]",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "flow/switch": {
+   "subtests": [
+    {
+     "name": "Selection flow",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "Default flow",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "Empty cases default flow",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "Negate cases flow",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "flow/throttle": {
+   "subtests": [
+    {
+     "name": "[out] flow",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      1
+     ],
+     "expected": [
+      1
+     ],
+     "graphSaysPass": null
+    },
+    {
+     "name": "[lastRemainingTime]",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      1
+     ],
+     "expected": [
+      1
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "Flow Out After Delay",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      2
+     ],
+     "expected": [
+      2
+     ],
+     "graphSaysPass": null
+    },
+    {
+     "name": "SubTest: setDelay",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[err] Flow on -1 Duration",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "Ignore [out] when error",
+     "pass": false,
+     "class": "unreachable: the variable starts at [true] and every write sets that same value, so [false] cannot occur",
+     "got": [
+      true
+     ],
+     "expected": [
+      false
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[reset]",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      3
+     ],
+     "expected": [
+      3
+     ],
+     "graphSaysPass": null
+    }
+   ],
+   "unsupported": []
+  },
+  "flow/waitAll": {
+   "subtests": [
+    {
+     "name": "[completed]",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[remainingInputs] on completed",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      0
+     ],
+     "expected": [
+      0
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[remainingInputs]",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      2
+     ],
+     "expected": [
+      2
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[reset]",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      2
+     ],
+     "expected": [
+      2
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[reset] [completed]",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      1
+     ],
+     "expected": [
+      1
+     ],
+     "graphSaysPass": null
+    }
+   ],
+   "unsupported": []
+  },
+  "flow/while": {
+   "subtests": [
+    {
+     "name": "[body] flow",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[completed] flow",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[body] iteration (2)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      2
+     ],
+     "expected": [
+      2
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[body] flow when false",
+     "pass": false,
+     "class": "unreachable: the variable starts at [true] and every write sets that same value, so [false] cannot occur",
+     "got": [
+      true
+     ],
+     "expected": [
+      false
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[completed] flow when false",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/E": {
+   "subtests": [
+    {
+     "name": "= 2.72",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      2.718281828459045
+     ],
+     "expected": [
+      2.71828175
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/Inf": {
+   "subtests": [
+    {
+     "name": "= Infinity",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      "Infinity"
+     ],
+     "expected": [
+      "Infinity"
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/NaN": {
+   "subtests": [
+    {
+     "name": "= NaN",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      "NaN"
+     ],
+     "expected": [
+      "NaN"
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/Pi": {
+   "subtests": [
+    {
+     "name": "= 3.14",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      3.141592653589793
+     ],
+     "expected": [
+      3.14159274
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/abs": {
+   "subtests": [
+    {
+     "name": "[a] -7.00 = 7.00",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      7
+     ],
+     "expected": [
+      7
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] 7.00 = 7.00",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      7
+     ],
+     "expected": [
+      7
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] 0.00 = 0.00",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      0
+     ],
+     "expected": [
+      0
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] -10 = 10",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      10
+     ],
+     "expected": [
+      10
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/acos": {
+   "subtests": [
+    {
+     "name": "[a] 0.50 = 1.05",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      1.0471975511965979
+     ],
+     "expected": [
+      1.04719758
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (0.50, 0.50) = (1.05, 1.05)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      1.0471975511965979,
+      1.0471975511965979
+     ],
+     "expected": [
+      1.04719758,
+      1.04719758
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (0.50, 0.50, 0.50) = (1.05, 1.05, 1.05)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      1.0471975511965979,
+      1.0471975511965979,
+      1.0471975511965979
+     ],
+     "expected": [
+      1.04719758,
+      1.04719758,
+      1.04719758
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (0.50, 0.50, 0.50, 0.50) = (1.05, 1.05, 1.05, 1.05)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      1.0471975511965979,
+      1.0471975511965979,
+      1.0471975511965979,
+      1.0471975511965979
+     ],
+     "expected": [
+      1.04719758,
+      1.04719758,
+      1.04719758,
+      1.04719758
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/acosh": {
+   "subtests": [
+    {
+     "name": "[a] 1.50 = 0.96",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      0.9624236501192069
+     ],
+     "expected": [
+      0.9624236
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (1.50, 1.50) = (0.96, 0.96)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      0.9624236501192069,
+      0.9624236501192069
+     ],
+     "expected": [
+      0.9624236,
+      0.9624236
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (1.50, 1.50, 1.50) = (0.96, 0.96, 0.96)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      0.9624236501192069,
+      0.9624236501192069,
+      0.9624236501192069
+     ],
+     "expected": [
+      0.9624236,
+      0.9624236,
+      0.9624236
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (1.50, 1.50, 1.50, 1.50) = (0.96, 0.96, 0.96, 0.96)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      0.9624236501192069,
+      0.9624236501192069,
+      0.9624236501192069,
+      0.9624236501192069
+     ],
+     "expected": [
+      0.9624236,
+      0.9624236,
+      0.9624236,
+      0.9624236
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/add": {
+   "subtests": [
+    {
+     "name": "[a] -1.00 [b] 3.00 = 2.00",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      2
+     ],
+     "expected": [
+      2
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] 5 [b] 3 = 8",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      8
+     ],
+     "expected": [
+      8
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/and": {
+   "subtests": [
+    {
+     "name": "[a] True [b] False = False",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      false
+     ],
+     "expected": [
+      false
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] True [b] True = True",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] False [b] False = False",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      false
+     ],
+     "expected": [
+      false
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/asin": {
+   "subtests": [
+    {
+     "name": "[a] 0.50 = 0.52",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      0.5235987755982989
+     ],
+     "expected": [
+      0.5235988
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (0.50, 0.50) = (0.52, 0.52)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      0.5235987755982989,
+      0.5235987755982989
+     ],
+     "expected": [
+      0.5235988,
+      0.5235988
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (0.50, 0.50, 0.50) = (0.52, 0.52, 0.52)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      0.5235987755982989,
+      0.5235987755982989,
+      0.5235987755982989
+     ],
+     "expected": [
+      0.5235988,
+      0.5235988,
+      0.5235988
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (0.50, 0.50, 0.50, 0.50) = (0.52, 0.52, 0.52, 0.52)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      0.5235987755982989,
+      0.5235987755982989,
+      0.5235987755982989,
+      0.5235987755982989
+     ],
+     "expected": [
+      0.5235988,
+      0.5235988,
+      0.5235988,
+      0.5235988
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/asinh": {
+   "subtests": [
+    {
+     "name": "[a] 0.50 = 0.48",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      0.48121182505960347
+     ],
+     "expected": [
+      0.4812118
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (0.50, 0.50) = (0.48, 0.48)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      0.48121182505960347,
+      0.48121182505960347
+     ],
+     "expected": [
+      0.4812118,
+      0.4812118
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (0.50, 0.50, 0.50) = (0.48, 0.48, 0.48)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      0.48121182505960347,
+      0.48121182505960347,
+      0.48121182505960347
+     ],
+     "expected": [
+      0.4812118,
+      0.4812118,
+      0.4812118
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (0.50, 0.50, 0.50, 0.50) = (0.48, 0.48, 0.48, 0.48)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      0.48121182505960347,
+      0.48121182505960347,
+      0.48121182505960347,
+      0.48121182505960347
+     ],
+     "expected": [
+      0.4812118,
+      0.4812118,
+      0.4812118,
+      0.4812118
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/asr": {
+   "subtests": [
+    {
+     "name": "[a] 14 [b] 2 = 3",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      3
+     ],
+     "expected": [
+      3
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/atan": {
+   "subtests": [
+    {
+     "name": "[a] 0.50 = 0.46",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      0.4636476090008061
+     ],
+     "expected": [
+      0.4636476
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (0.50, 0.50) = (0.46, 0.46)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      0.4636476090008061,
+      0.4636476090008061
+     ],
+     "expected": [
+      0.4636476,
+      0.4636476
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (0.50, 0.50, 0.50) = (0.46, 0.46, 0.46)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      0.4636476090008061,
+      0.4636476090008061,
+      0.4636476090008061
+     ],
+     "expected": [
+      0.4636476,
+      0.4636476,
+      0.4636476
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (0.50, 0.50, 0.50, 0.50) = (0.46, 0.46, 0.46, 0.46)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      0.4636476090008061,
+      0.4636476090008061,
+      0.4636476090008061,
+      0.4636476090008061
+     ],
+     "expected": [
+      0.4636476,
+      0.4636476,
+      0.4636476,
+      0.4636476
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/atan2": {
+   "subtests": [
+    {
+     "name": "[a] 0.50 [b] 0.50 = 0.79",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      0.7853981633974483
+     ],
+     "expected": [
+      0.7853982
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (0.50, 0.50) [b] (0.50, 0.50) = (0.79, 0.79)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      0.7853981633974483,
+      0.7853981633974483
+     ],
+     "expected": [
+      0.7853982,
+      0.7853982
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (0.50, 0.50, 0.50) [b] (0.50, 0.50, 0.50) = (0.79, 0.79, 0.79)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      0.7853981633974483,
+      0.7853981633974483,
+      0.7853981633974483
+     ],
+     "expected": [
+      0.7853982,
+      0.7853982,
+      0.7853982
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (0.50, 0.50, 0.50, 0.50) [b] (0.50, 0.50, 0.50, 0.50) = (0.79, 0.79, 0.79, 0.79)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      0.7853981633974483,
+      0.7853981633974483,
+      0.7853981633974483,
+      0.7853981633974483
+     ],
+     "expected": [
+      0.7853982,
+      0.7853982,
+      0.7853982,
+      0.7853982
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/atanh": {
+   "subtests": [
+    {
+     "name": "[a] 0.50 = 0.55",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      0.5493061443340548
+     ],
+     "expected": [
+      0.549306154
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (0.50, 0.50) = (0.55, 0.55)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      0.5493061443340548,
+      0.5493061443340548
+     ],
+     "expected": [
+      0.549306154,
+      0.549306154
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (0.50, 0.50, 0.50) = (0.55, 0.55, 0.55)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      0.5493061443340548,
+      0.5493061443340548,
+      0.5493061443340548
+     ],
+     "expected": [
+      0.549306154,
+      0.549306154,
+      0.549306154
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (0.50, 0.50, 0.50, 0.50) = (0.55, 0.55, 0.55, 0.55)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      0.5493061443340548,
+      0.5493061443340548,
+      0.5493061443340548,
+      0.5493061443340548
+     ],
+     "expected": [
+      0.549306154,
+      0.549306154,
+      0.549306154,
+      0.549306154
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/cbrt": {
+   "subtests": [
+    {
+     "name": "[a] 9769.23 = 21.38",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      21.377332098524118
+     ],
+     "expected": [
+      21.3773346
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (9769.23, 9769.23) = (21.38, 21.38)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      21.377332098524118,
+      21.377332098524118
+     ],
+     "expected": [
+      21.3773346,
+      21.3773346
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (9769.23, 9769.23, 9769.23) = (21.38, 21.38, 21.38)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      21.377332098524118,
+      21.377332098524118,
+      21.377332098524118
+     ],
+     "expected": [
+      21.3773346,
+      21.3773346,
+      21.3773346
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (9769.23, 9769.23, 9769.23, 9769.23) = (21.38, 21.38, 21.38, 21.38)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      21.377332098524118,
+      21.377332098524118,
+      21.377332098524118,
+      21.377332098524118
+     ],
+     "expected": [
+      21.3773346,
+      21.3773346,
+      21.3773346,
+      21.3773346
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/ceil": {
+   "subtests": [
+    {
+     "name": "[a] 757.00 = 758.00",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      758
+     ],
+     "expected": [
+      758
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (757.00, 757.00) = (758.00, 758.00)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      758,
+      758
+     ],
+     "expected": [
+      758,
+      758
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (757.00, 757.00, 757.00) = (758.00, 758.00, 758.00)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      758,
+      758,
+      758
+     ],
+     "expected": [
+      758,
+      758,
+      758
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (757.00, 757.00, 757.00, 757.00) = (758.00, 758.00, 758.00, 758.00)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      758,
+      758,
+      758,
+      758
+     ],
+     "expected": [
+      758,
+      758,
+      758,
+      758
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] [757.0,757.0,757.0,757.0,757.0,757.0,757.0,757.0,757.0,757.0,757.0,757.0,757.0,757.0,757.0,757.0] = [758.0,758.0,758.0,758.0,758.0,758.0,758.0,758.0,758.0,758.0,758.0,758.0,758.0,758.0,758.0,758.0]",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      758,
+      758,
+      758,
+      758,
+      758,
+      758,
+      758,
+      758,
+      758,
+      758,
+      758,
+      758,
+      758,
+      758,
+      758,
+      758
+     ],
+     "expected": [
+      758,
+      758,
+      758,
+      758,
+      758,
+      758,
+      758,
+      758,
+      758,
+      758,
+      758,
+      758,
+      758,
+      758,
+      758,
+      758
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/clamp": {
+   "subtests": [
+    {
+     "name": "[a] 9.00 [b] 2.00 [c] 3.00 = 3.00",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      3
+     ],
+     "expected": [
+      3
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] 9 [b] 2 [c] 3 = 3",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      3
+     ],
+     "expected": [
+      3
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/clz": {
+   "subtests": [
+    {
+     "name": "[a] 20 = 27",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      27
+     ],
+     "expected": [
+      27
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/combine2": {
+   "subtests": [
+    {
+     "name": "[a] 1.00 [b] 2.00 = (1.00, 2.00)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      1,
+      2
+     ],
+     "expected": [
+      1,
+      2
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/combine3": {
+   "subtests": [
+    {
+     "name": "[a] 1.00 [b] 2.00 [c] 3.00 = (1.00, 2.00, 3.00)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      1,
+      2,
+      3
+     ],
+     "expected": [
+      1,
+      2,
+      3
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/combine4": {
+   "subtests": [
+    {
+     "name": "[a] 1.00 [b] 2.00 [c] 3.00 [d] 4.00 = (1.00, 2.00, 3.00, 4.00)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "expected": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/combine4x4": {
+   "subtests": [
+    {
+     "name": "combine4x4",
+     "pass": false,
+     "class": "asset vs ratified spec (line 2344): inputs a, b, c, d are the first column; matrix values are column-major (line 5019). The asset expects the row-major array.",
+     "got": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+     ],
+     "expected": [
+      0,
+      4,
+      8,
+      12,
+      1,
+      5,
+      9,
+      13,
+      2,
+      6,
+      10,
+      14,
+      3,
+      7,
+      11,
+      15
+     ],
+     "graphSaysPass": false
+    }
+   ],
+   "unsupported": []
+  },
+  "math/cos": {
+   "subtests": [
+    {
+     "name": "[a] 4.32 = -0.38",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      -0.3786978757624976
+     ],
+     "expected": [
+      -0.378698
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (4.32, 4.32) = (-0.38, -0.38)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      -0.3786978757624976,
+      -0.3786978757624976
+     ],
+     "expected": [
+      -0.378698,
+      -0.378698
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (4.32, 4.32, 4.32) = (-0.38, -0.38, -0.38)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      -0.3786978757624976,
+      -0.3786978757624976,
+      -0.3786978757624976
+     ],
+     "expected": [
+      -0.378698,
+      -0.378698,
+      -0.378698
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (4.32, 4.32, 4.32, 4.32) = (-0.38, -0.38, -0.38, -0.38)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      -0.3786978757624976,
+      -0.3786978757624976,
+      -0.3786978757624976,
+      -0.3786978757624976
+     ],
+     "expected": [
+      -0.378698,
+      -0.378698,
+      -0.378698,
+      -0.378698
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/cosh": {
+   "subtests": [
+    {
+     "name": "[a] 4.32 = 37.75",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      37.7516159536489
+     ],
+     "expected": [
+      37.75161
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (4.32, 4.32) = (37.75, 37.75)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      37.7516159536489,
+      37.7516159536489
+     ],
+     "expected": [
+      37.75161,
+      37.75161
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (4.32, 4.32, 4.32) = (37.75, 37.75, 37.75)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      37.7516159536489,
+      37.7516159536489,
+      37.7516159536489
+     ],
+     "expected": [
+      37.75161,
+      37.75161,
+      37.75161
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (4.32, 4.32, 4.32, 4.32) = (37.75, 37.75, 37.75, 37.75)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      37.7516159536489,
+      37.7516159536489,
+      37.7516159536489,
+      37.7516159536489
+     ],
+     "expected": [
+      37.75161,
+      37.75161,
+      37.75161,
+      37.75161
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/ctz": {
+   "subtests": [
+    {
+     "name": "[a] 20 = 2",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      2
+     ],
+     "expected": [
+      2
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/deg": {
+   "subtests": [
+    {
+     "name": "[a] 1.10 = 63.00",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      62.99999835237806
+     ],
+     "expected": [
+      62.9999962
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (1.10, 1.10) = (63.00, 63.00)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      62.99999835237806,
+      62.99999835237806
+     ],
+     "expected": [
+      62.9999962,
+      62.9999962
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (1.10, 1.10, 1.10) = (63.00, 63.00, 63.00)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      62.99999835237806,
+      62.99999835237806,
+      62.99999835237806
+     ],
+     "expected": [
+      62.9999962,
+      62.9999962,
+      62.9999962
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/determinant": {
+   "subtests": [
+    {
+     "name": "[a] [1.0,0.0,0.0,1.0,0.0,5.0,0.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0,0.0,1.0] = 5.00",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      5
+     ],
+     "expected": [
+      5
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/div": {
+   "subtests": [
+    {
+     "name": "[a] 8989.32 [b] 2134.23 = 4.21",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      4.211967385019637
+     ],
+     "expected": [
+      4.211968
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] 10 [b] 2 = 5",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      5
+     ],
+     "expected": [
+      5
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/dot": {
+   "subtests": [
+    {
+     "name": "[a] (1.00, 2.00) [b] (3.00, 4.00) = 11.00",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      11
+     ],
+     "expected": [
+      11
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (1.00, 2.00, 3.00) [b] (4.00, 5.00, 6.00) = 32.00",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      32
+     ],
+     "expected": [
+      32
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (1.00, 2.00, 3.00, 4.00) [b] (5.00, 6.00, 7.00, 8.00) = 70.00",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      70
+     ],
+     "expected": [
+      70
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/eq": {
+   "subtests": [
+    {
+     "name": "[a] 1.32 [b] 2.32 = False",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      false
+     ],
+     "expected": [
+      false
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] True [b] False = False",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      false
+     ],
+     "expected": [
+      false
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (4.00, 5.00) [b] (4.00, 5.00) = True",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] 2 [b] 1 = False",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      false
+     ],
+     "expected": [
+      false
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] 2 [b] 2 = True",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] NaN [b] NaN = False",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      false
+     ],
+     "expected": [
+      false
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] NaN [b] 1.00 = False",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      false
+     ],
+     "expected": [
+      false
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] Infinity [b] Infinity = True",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] Infinity [b] -Infinity = False",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      false
+     ],
+     "expected": [
+      false
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] [1.0,0.0,0.0,1.0,0.0,1.0,0.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0,0.0,1.0] [b] [1.0,0.0,0.0,1.0,0.0,1.0,0.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0,0.0,1.0] = True",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/exp": {
+   "subtests": [
+    {
+     "name": "[a] 1.21 = 3.36",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      3.3642329916077602
+     ],
+     "expected": [
+      3.364233
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (1.21, 1.21) = (3.36, 3.36)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      3.3642329916077602,
+      3.3642329916077602
+     ],
+     "expected": [
+      3.364233,
+      3.364233
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (1.21, 1.21, 1.21) = (3.36, 3.36, 3.36)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      3.3642329916077602,
+      3.3642329916077602,
+      3.3642329916077602
+     ],
+     "expected": [
+      3.364233,
+      3.364233,
+      3.364233
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (1.21, 1.21, 1.21, 1.21) = (3.36, 3.36, 3.36, 3.36)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      3.3642329916077602,
+      3.3642329916077602,
+      3.3642329916077602,
+      3.3642329916077602
+     ],
+     "expected": [
+      3.364233,
+      3.364233,
+      3.364233,
+      3.364233
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/extract2": {
+   "subtests": [
+    {
+     "name": "0",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      2
+     ],
+     "expected": [
+      2
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "1",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      4
+     ],
+     "expected": [
+      4
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/extract3": {
+   "subtests": [
+    {
+     "name": "0",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      2
+     ],
+     "expected": [
+      2
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "1",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      4
+     ],
+     "expected": [
+      4
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "2",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      6
+     ],
+     "expected": [
+      6
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/extract4": {
+   "subtests": [
+    {
+     "name": "0",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      2
+     ],
+     "expected": [
+      2
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "1",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      4
+     ],
+     "expected": [
+      4
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "2",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      6
+     ],
+     "expected": [
+      6
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "3",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      8
+     ],
+     "expected": [
+      8
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/extract4x4": {
+   "subtests": [
+    {
+     "name": "0",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      0
+     ],
+     "expected": [
+      0
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "1",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      4
+     ],
+     "expected": [
+      4
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "2",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      8
+     ],
+     "expected": [
+      8
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "3",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      12
+     ],
+     "expected": [
+      12
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "4",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      1
+     ],
+     "expected": [
+      1
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "5",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      5
+     ],
+     "expected": [
+      5
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "6",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      9
+     ],
+     "expected": [
+      9
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "7",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      13
+     ],
+     "expected": [
+      13
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "8",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      2
+     ],
+     "expected": [
+      2
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "9",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      6
+     ],
+     "expected": [
+      6
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "10",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      10
+     ],
+     "expected": [
+      10
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "11",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      14
+     ],
+     "expected": [
+      14
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "12",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      3
+     ],
+     "expected": [
+      3
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "13",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      7
+     ],
+     "expected": [
+      7
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "14",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      11
+     ],
+     "expected": [
+      11
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "15",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      15
+     ],
+     "expected": [
+      15
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/floor": {
+   "subtests": [
+    {
+     "name": "[a] -2323.44 = -2324.00",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      -2324
+     ],
+     "expected": [
+      -2324
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (-2323.44, -2323.44) = (-2324.00, -2324.00)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      -2324,
+      -2324
+     ],
+     "expected": [
+      -2324,
+      -2324
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (-2323.44, -2323.44, -2323.44) = (-2324.00, -2324.00, -2324.00)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      -2324,
+      -2324,
+      -2324
+     ],
+     "expected": [
+      -2324,
+      -2324,
+      -2324
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (-2323.44, -2323.44, -2323.44, -2323.44) = (-2324.00, -2324.00, -2324.00, -2324.00)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      -2324,
+      -2324,
+      -2324,
+      -2324
+     ],
+     "expected": [
+      -2324,
+      -2324,
+      -2324,
+      -2324
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] [-2323.4,-2323.4,-2323.4,-2323.4,-2323.4,-2323.4,-2323.4,-2323.4,-2323.4,-2323.4,-2323.4,-2323.4,-2323.4,-2323.4,-2323.4,-2323.4] = [-2324.0,-2324.0,-2324.0,-2324.0,-2324.0,-2324.0,-2324.0,-2324.0,-2324.0,-2324.0,-2324.0,-2324.0,-2324.0,-2324.0,-2324.0,-2324.0]",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      -2324,
+      -2324,
+      -2324,
+      -2324,
+      -2324,
+      -2324,
+      -2324,
+      -2324,
+      -2324,
+      -2324,
+      -2324,
+      -2324,
+      -2324,
+      -2324,
+      -2324,
+      -2324
+     ],
+     "expected": [
+      -2324,
+      -2324,
+      -2324,
+      -2324,
+      -2324,
+      -2324,
+      -2324,
+      -2324,
+      -2324,
+      -2324,
+      -2324,
+      -2324,
+      -2324,
+      -2324,
+      -2324,
+      -2324
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/fract": {
+   "subtests": [
+    {
+     "name": "[a] -32434.97 = 0.03",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      0.031200000001263106
+     ],
+     "expected": [
+      0.03125
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (-32434.97, -32434.97) = (0.03, 0.03)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      0.031200000001263106,
+      0.031200000001263106
+     ],
+     "expected": [
+      0.03125,
+      0.03125
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (-32434.97, -32434.97, -32434.97) = (0.03, 0.03, 0.03)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      0.031200000001263106,
+      0.031200000001263106,
+      0.031200000001263106
+     ],
+     "expected": [
+      0.03125,
+      0.03125,
+      0.03125
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (-32434.97, -32434.97, -32434.97, -32434.97) = (0.03, 0.03, 0.03, 0.03)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      0.031200000001263106,
+      0.031200000001263106,
+      0.031200000001263106,
+      0.031200000001263106
+     ],
+     "expected": [
+      0.03125,
+      0.03125,
+      0.03125,
+      0.03125
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] [-32435.0,-32435.0,-32435.0,-32435.0,-32435.0,-32435.0,-32435.0,-32435.0,-32435.0,-32435.0,-32435.0,-32435.0,-32435.0,-32435.0,-32435.0,-32435.0] = [0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      0.031200000001263106,
+      0.031200000001263106,
+      0.031200000001263106,
+      0.031200000001263106,
+      0.031200000001263106,
+      0.031200000001263106,
+      0.031200000001263106,
+      0.031200000001263106,
+      0.031200000001263106,
+      0.031200000001263106,
+      0.031200000001263106,
+      0.031200000001263106,
+      0.031200000001263106,
+      0.031200000001263106,
+      0.031200000001263106,
+      0.031200000001263106
+     ],
+     "expected": [
+      0.03125,
+      0.03125,
+      0.03125,
+      0.03125,
+      0.03125,
+      0.03125,
+      0.03125,
+      0.03125,
+      0.03125,
+      0.03125,
+      0.03125,
+      0.03125,
+      0.03125,
+      0.03125,
+      0.03125,
+      0.03125
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/ge": {
+   "subtests": [
+    {
+     "name": "[a] 1.35 [b] 1.35 = True",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] 2 [b] 2 = True",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] 4 [b] 2 = True",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] 1 [b] 2 = False",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      false
+     ],
+     "expected": [
+      false
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/gt": {
+   "subtests": [
+    {
+     "name": "[a] 1.00 [b] 2.00 = False",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      false
+     ],
+     "expected": [
+      false
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] 1 [b] 2 = False",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      false
+     ],
+     "expected": [
+      false
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] 3 [b] 2 = True",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/inverse": {
+   "subtests": [
+    {
+     "name": "[a] [0.0,2.1,0.7,3.0,0.0,2.1,-0.7,1.0,-3.0,0.0,0.0,2.0,0.0,0.0,0.0,1.0] = [0.0,0.0,-0.3,0.7,0.2,0.2,0.0,-0.9,0.7,-0.7,0.0,-1.4,0.0,0.0,0.0,1.0]",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      2.8097905463966007e-8,
+      -2.8097905463966007e-8,
+      -0.33333338666667184,
+      0.6666667171375328,
+      0.23570228229103102,
+      0.2357022592910332,
+      2.8097906140390938e-8,
+      -0.9428091623599386,
+      0.707106827873091,
+      -0.707106827873091,
+      8.429371615619571e-8,
+      -1.4142138243336144,
+      0,
+      0,
+      0,
+      1
+     ],
+     "expected": [
+      2.80979044e-8,
+      -2.80979044e-8,
+      -0.333333373,
+      0.6666667,
+      0.235702276,
+      0.235702261,
+      2.8097908e-8,
+      -0.9428092,
+      0.7071068,
+      -0.7071068,
+      8.429371e-8,
+      -1.41421378,
+      0,
+      0,
+      0,
+      1
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "Invalid:[a] [0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0] ",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      false
+     ],
+     "expected": [
+      false
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "Invalid:[a] [Infinity,-Infinity,0.0,0.0,Infinity,NaN,1.0,0.0,Infinity,0.0,0.0,0.0,0.0,0.0,0.0,0.0] ",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      false
+     ],
+     "expected": [
+      false
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/isInf": {
+   "subtests": [
+    {
+     "name": "[a] Infinity = True",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] -Infinity = True",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/isNaN": {
+   "subtests": [
+    {
+     "name": "[a] NaN = True",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] 1.00 = False",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      false
+     ],
+     "expected": [
+      false
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/le": {
+   "subtests": [
+    {
+     "name": "[a] 1.35 [b] 1.35 = True",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] 4 [b] 4 = True",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] 2 [b] 4 = True",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] 5 [b] 4 = False",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      false
+     ],
+     "expected": [
+      false
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/length": {
+   "subtests": [
+    {
+     "name": "[a] (13.00, 2.00) = 13.15",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      13.152946437965904
+     ],
+     "expected": [
+      13.1529465
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (13.00, 2.00, 15.00) = 19.95",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      19.949937343260004
+     ],
+     "expected": [
+      19.9499378
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (13.00, 2.00, 23.00, 123.00) = 125.82",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      125.82130185306461
+     ],
+     "expected": [
+      125.821304
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/log": {
+   "subtests": [
+    {
+     "name": "[a] 26436.23 = 10.18",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      10.182490863247963
+     ],
+     "expected": [
+      10.1824913
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (26436.23, 26436.23) = (10.18, 10.18)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      10.182490863247963,
+      10.182490863247963
+     ],
+     "expected": [
+      10.1824913,
+      10.1824913
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (26436.23, 26436.23, 26436.23) = (10.18, 10.18, 10.18)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      10.182490863247963,
+      10.182490863247963,
+      10.182490863247963
+     ],
+     "expected": [
+      10.1824913,
+      10.1824913,
+      10.1824913
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (26436.23, 26436.23, 26436.23, 26436.23) = (10.18, 10.18, 10.18, 10.18)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      10.182490863247963,
+      10.182490863247963,
+      10.182490863247963,
+      10.182490863247963
+     ],
+     "expected": [
+      10.1824913,
+      10.1824913,
+      10.1824913,
+      10.1824913
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/log10": {
+   "subtests": [
+    {
+     "name": "[a] 8768.24 = 3.94",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      3.9429124286002812
+     ],
+     "expected": [
+      3.94291234
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (8768.24, 8768.24) = (3.94, 3.94)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      3.9429124286002812,
+      3.9429124286002812
+     ],
+     "expected": [
+      3.94291234,
+      3.94291234
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (8768.24, 8768.24, 8768.24) = (3.94, 3.94, 3.94)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      3.9429124286002812,
+      3.9429124286002812,
+      3.9429124286002812
+     ],
+     "expected": [
+      3.94291234,
+      3.94291234,
+      3.94291234
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (8768.24, 8768.24, 8768.24, 8768.24) = (3.94, 3.94, 3.94, 3.94)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      3.9429124286002812,
+      3.9429124286002812,
+      3.9429124286002812,
+      3.9429124286002812
+     ],
+     "expected": [
+      3.94291234,
+      3.94291234,
+      3.94291234,
+      3.94291234
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/log2": {
+   "subtests": [
+    {
+     "name": "[a] 6443.24 = 12.65",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      12.653571290143777
+     ],
+     "expected": [
+      12.6535711
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (6443.24, 6443.24) = (12.65, 12.65)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      12.653571290143777,
+      12.653571290143777
+     ],
+     "expected": [
+      12.6535711,
+      12.6535711
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (6443.24, 6443.24, 6443.24) = (12.65, 12.65, 12.65)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      12.653571290143777,
+      12.653571290143777,
+      12.653571290143777
+     ],
+     "expected": [
+      12.6535711,
+      12.6535711,
+      12.6535711
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (6443.24, 6443.24, 6443.24, 6443.24) = (12.65, 12.65, 12.65, 12.65)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      12.653571290143777,
+      12.653571290143777,
+      12.653571290143777,
+      12.653571290143777
+     ],
+     "expected": [
+      12.6535711,
+      12.6535711,
+      12.6535711,
+      12.6535711
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/lsl": {
+   "subtests": [
+    {
+     "name": "[a] 20 [b] 2 = 80",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      80
+     ],
+     "expected": [
+      80
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/lt": {
+   "subtests": [
+    {
+     "name": "[a] 1.00 [b] 2.00 = True",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] 1 [b] 2 = True",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] 7 [b] 2 = False",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      false
+     ],
+     "expected": [
+      false
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/matCompose": {
+   "subtests": [
+    {
+     "name": "[translation] (1.00, 1.00, 1.00) [rotation] (0.00, 0.00, 0.00, 1.00) [scale] (1.00, 1.00, 1.00) = [1.0,0.0,0.0,1.0,0.0,1.0,0.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0,0.0,1.0]",
+     "pass": false,
+     "class": "asset vs ratified spec (line 1829): translation is the fourth column, elements 12..14 in column-major order (line 5019); the asset expects it at 3, 7, 11 (row-major).",
+     "got": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1
+     ],
+     "expected": [
+      1,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      1
+     ],
+     "graphSaysPass": false
+    }
+   ],
+   "unsupported": []
+  },
+  "math/matDecompose": {
+   "subtests": [
+    {
+     "name": "Translate",
+     "pass": false,
+     "class": "asset vs ratified spec (line 1884): the ratified operation has outputs translation, rotation, scale and no isValid; the asset's graph reads an isValid socket, so the graph is invalid and is rejected (all four subtests of that graph count as not passed).",
+     "got": [
+      1,
+      2,
+      3
+     ],
+     "expected": [
+      1,
+      2,
+      3
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "Rotate",
+     "pass": false,
+     "class": "asset vs ratified spec (line 1884): the ratified operation has outputs translation, rotation, scale and no isValid; the asset's graph reads an isValid socket, so the graph is invalid and is rejected (all four subtests of that graph count as not passed).",
+     "got": [
+      0.3919038098393093,
+      0.20056214337484146,
+      0.3604233907959568,
+      0.8223631860956989
+     ],
+     "expected": [
+      0.391903818,
+      0.200562149,
+      0.3604234,
+      0.822363138
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "Scale",
+     "pass": false,
+     "class": "asset vs ratified spec (line 1884): the ratified operation has outputs translation, rotation, scale and no isValid; the asset's graph reads an isValid socket, so the graph is invalid and is rejected (all four subtests of that graph count as not passed).",
+     "got": [
+      1.9999999565713675,
+      1.9999999276334215,
+      1.9999999505257318
+     ],
+     "expected": [
+      2,
+      2,
+      2
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "isValid",
+     "pass": false,
+     "class": "asset vs ratified spec (line 1884): the ratified operation has outputs translation, rotation, scale and no isValid; the asset's graph reads an isValid socket, so the graph is invalid and is rejected (all four subtests of that graph count as not passed).",
+     "got": [
+      false
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": false
+    },
+    {
+     "name": "invalid, Translate",
+     "pass": false,
+     "class": "asset vs ratified spec (line 1884): the ratified operation has outputs translation, rotation, scale and no isValid; the asset's graph reads an isValid socket, so the graph is invalid and is rejected (all four subtests of that graph count as not passed).",
+     "got": [
+      -0.0142,
+      -0.0142,
+      -0.0142
+     ],
+     "expected": [
+      0,
+      0,
+      0
+     ],
+     "graphSaysPass": false
+    },
+    {
+     "name": "invalid, Rotate",
+     "pass": false,
+     "class": "asset vs ratified spec (line 1884): the ratified operation has outputs translation, rotation, scale and no isValid; the asset's graph reads an isValid socket, so the graph is invalid and is rejected (all four subtests of that graph count as not passed).",
+     "got": [
+      -0.0142,
+      -0.0142,
+      -0.0142,
+      0
+     ],
+     "expected": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "graphSaysPass": false
+    },
+    {
+     "name": "invalid, Scale",
+     "pass": false,
+     "class": "asset vs ratified spec (line 1884): the ratified operation has outputs translation, rotation, scale and no isValid; the asset's graph reads an isValid socket, so the graph is invalid and is rejected (all four subtests of that graph count as not passed).",
+     "got": [
+      -0.0142,
+      -0.0142,
+      -0.0142
+     ],
+     "expected": [
+      1,
+      1,
+      1
+     ],
+     "graphSaysPass": false
+    },
+    {
+     "name": "invalid. isValid",
+     "pass": false,
+     "class": "asset vs ratified spec (line 1884): the ratified operation has outputs translation, rotation, scale and no isValid; the asset's graph reads an isValid socket, so the graph is invalid and is rejected (all four subtests of that graph count as not passed).",
+     "got": [
+      false
+     ],
+     "expected": [
+      false
+     ],
+     "graphSaysPass": false
+    }
+   ],
+   "unsupported": [],
+   "error": "Error: invalid graph: node 1 (math/matDecompose) has no output value socket \"isValid\""
+  },
+  "math/matMul": {
+   "subtests": [
+    {
+     "name": "[a] [1.0,0.0,0.0,1.0,0.0,1.0,0.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0,0.0,1.0] [b] [1.0,0.0,0.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0] = [1.0,0.0,0.0,2.0,0.0,1.0,0.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0,0.0,1.0]",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      1,
+      0,
+      0,
+      2,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      1
+     ],
+     "expected": [
+      1,
+      0,
+      0,
+      2,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      1
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/max": {
+   "subtests": [
+    {
+     "name": "[a] 4653.23 [b] 91293920.00 = 91293920.00",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      91293920
+     ],
+     "expected": [
+      91293920
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] 5 [b] 10 = 10",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      10
+     ],
+     "expected": [
+      10
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/min": {
+   "subtests": [
+    {
+     "name": "[a] 17.21 [b] -324.23 = -324.23",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      -324.234
+     ],
+     "expected": [
+      -324.234
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] 3 [b] 9 = 3",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      3
+     ],
+     "expected": [
+      3
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/mix": {
+   "subtests": [
+    {
+     "name": "[a] 1.00 [b] 2.00 [c] 2.00 = 3.00",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      3
+     ],
+     "expected": [
+      3
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (1.00, 1.00) [b] (2.00, 2.00) [c] (2.00, 2.00) = (3.00, 3.00)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      3,
+      3
+     ],
+     "expected": [
+      3,
+      3
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (1.00, 1.00, 1.00) [b] (2.00, 2.00, 2.00) [c] (2.00, 2.00, 2.00) = (3.00, 3.00, 3.00)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      3,
+      3,
+      3
+     ],
+     "expected": [
+      3,
+      3,
+      3
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (1.00, 1.00, 1.00, 1.00) [b] (2.00, 2.00, 2.00, 2.00) [c] (2.00, 2.00, 2.00, 2.00) = (3.00, 3.00, 3.00, 3.00)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      3,
+      3,
+      3,
+      3
+     ],
+     "expected": [
+      3,
+      3,
+      3,
+      3
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] [1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0] [b] [2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0] [c] [2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0] = [3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0]",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "expected": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/mul": {
+   "subtests": [
+    {
+     "name": "[a] 345.23 [b] 0.00 = 1.00",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      1.000000015357937
+     ],
+     "expected": [
+      1
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] 2 [b] 3 = 6",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      6
+     ],
+     "expected": [
+      6
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/neg": {
+   "subtests": [
+    {
+     "name": "[a] -8923448.00 = 8923448.00",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      8923448
+     ],
+     "expected": [
+      8923448
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (-8923448.00, -8923448.00) = (8923448.00, 8923448.00)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      8923448,
+      8923448
+     ],
+     "expected": [
+      8923448,
+      8923448
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (-8923448.00, -8923448.00, -8923448.00) = (8923448.00, 8923448.00, 8923448.00)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      8923448,
+      8923448,
+      8923448
+     ],
+     "expected": [
+      8923448,
+      8923448,
+      8923448
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (-8923448.00, -8923448.00, -8923448.00, -8923448.00) = (8923448.00, 8923448.00, 8923448.00, 8923448.00)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      8923448,
+      8923448,
+      8923448,
+      8923448
+     ],
+     "expected": [
+      8923448,
+      8923448,
+      8923448,
+      8923448
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] [-8923448.0,-8923448.0,-8923448.0,-8923448.0,-8923448.0,-8923448.0,-8923448.0,-8923448.0,-8923448.0,-8923448.0,-8923448.0,-8923448.0,-8923448.0,-8923448.0,-8923448.0,-8923448.0] = [8923448.0,8923448.0,8923448.0,8923448.0,8923448.0,8923448.0,8923448.0,8923448.0,8923448.0,8923448.0,8923448.0,8923448.0,8923448.0,8923448.0,8923448.0,8923448.0]",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      8923448,
+      8923448,
+      8923448,
+      8923448,
+      8923448,
+      8923448,
+      8923448,
+      8923448,
+      8923448,
+      8923448,
+      8923448,
+      8923448,
+      8923448,
+      8923448,
+      8923448,
+      8923448
+     ],
+     "expected": [
+      8923448,
+      8923448,
+      8923448,
+      8923448,
+      8923448,
+      8923448,
+      8923448,
+      8923448,
+      8923448,
+      8923448,
+      8923448,
+      8923448,
+      8923448,
+      8923448,
+      8923448,
+      8923448
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/normalize": {
+   "subtests": [
+    {
+     "name": "[a] (1.00, 2.00) = (0.45, 0.89)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      0.4472135954999579,
+      0.8944271909999159
+     ],
+     "expected": [
+      0.4472136,
+      0.8944272
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (1.00, 2.00, 3.00) = (0.27, 0.53, 0.80)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      0.2672612419124244,
+      0.5345224838248488,
+      0.8017837257372733
+     ],
+     "expected": [
+      0.267261237,
+      0.5345225,
+      0.8017837
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (1.00, 2.00, 3.00, 4.00) = (0.18, 0.37, 0.55, 0.73)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      0.18257418583505536,
+      0.3651483716701107,
+      0.5477225575051661,
+      0.7302967433402214
+     ],
+     "expected": [
+      0.182574183,
+      0.365148365,
+      0.5477225,
+      0.730296731
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "Invalid:[a] (0.00, 0.00, 0.00) ",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      false
+     ],
+     "expected": [
+      false
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "Invalid:[a] (NaN, 0.00, 0.00) ",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      false
+     ],
+     "expected": [
+      false
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "Invalid:[a] (Infinity, 0.00, 0.00) ",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      false
+     ],
+     "expected": [
+      false
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/not": {
+   "subtests": [
+    {
+     "name": "[a] True = False",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      false
+     ],
+     "expected": [
+      false
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] False = True",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/or": {
+   "subtests": [
+    {
+     "name": "[a] True [b] False = True",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] False [b] False = False",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      false
+     ],
+     "expected": [
+      false
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] True [b] True = True",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/popcnt": {
+   "subtests": [
+    {
+     "name": "[a] 23 = 4",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      4
+     ],
+     "expected": [
+      4
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/pow": {
+   "subtests": [
+    {
+     "name": "[a] 7.76 [b] 2.35 = 122.25",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      122.25047638342991
+     ],
+     "expected": [
+      122.250481
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (7.76, 7.76) [b] (2.35, 2.35) = (122.25, 122.25)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      122.25047638342991,
+      122.25047638342991
+     ],
+     "expected": [
+      122.250481,
+      122.250481
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (7.76, 7.76, 7.76) [b] (2.35, 2.35, 2.35) = (122.25, 122.25, 122.25)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      122.25047638342991,
+      122.25047638342991,
+      122.25047638342991
+     ],
+     "expected": [
+      122.250481,
+      122.250481,
+      122.250481
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (7.76, 7.76, 7.76, 7.76) [b] (2.35, 2.35, 2.35, 2.35) = (122.25, 122.25, 122.25, 122.25)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      122.25047638342991,
+      122.25047638342991,
+      122.25047638342991,
+      122.25047638342991
+     ],
+     "expected": [
+      122.250481,
+      122.250481,
+      122.250481,
+      122.250481
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/quatAngleBetween": {
+   "subtests": [
+    {
+     "name": "[a] (0.00, 1.00, 0.00, 0.00) [b] (0.00, 0.71, 0.00, 0.71) = 1.57",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      1.570796448686433
+     ],
+     "expected": [
+      1.57079649
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/quatConjugate": {
+   "subtests": [
+    {
+     "name": "[a] (0.00, 1.00, 0.00, 0.00) = (0.00, -1.00, 0.00, 0.00)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      0,
+      -1,
+      0,
+      -4.371139e-8
+     ],
+     "expected": [
+      0,
+      -1,
+      0,
+      -4.371139e-8
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/quatFromAxisAngle": {
+   "subtests": [
+    {
+     "name": "quatFromAxisAngle",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      0,
+      0.7071067964618581,
+      0,
+      0.7071067659112366
+     ],
+     "expected": [
+      0,
+      0.707106769,
+      0,
+      0.707106769
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/quatFromDirections": {
+   "subtests": [
+    {
+     "name": "[a] (1.00, 0.00, 0.00) [b] (0.00, 1.00, 0.00) = (0.00, 0.00, 0.71, 0.71)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      0,
+      0,
+      0.7071067811865476,
+      0.7071067811865476
+     ],
+     "expected": [
+      0,
+      0,
+      0.7071068,
+      0.7071068
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/quatFromUpForward": {
+   "subtests": [
+    {
+     "name": "[forward] (0.00, 0.00, 1.00) [up] (0.00, 1.00, 0.00) = (0.00, 0.00, 0.00, 1.00)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "expected": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[forward] (0.58, 0.58, 0.58) [up] (0.50, 0.71, 0.50) = (-0.28, 0.36, 0.12, 0.88)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      -0.27984814980018785,
+      0.3647051986479429,
+      0.11591689905225536,
+      0.8804762368438374
+     ],
+     "expected": [
+      -0.279848158,
+      0.3647052,
+      0.1159169,
+      0.8804763
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[forward] (0.00, 0.00, -1.00) [up] (0.00, -1.00, 0.00) = (1.00, 0.00, 0.00, 0.00)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "expected": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/quatMul": {
+   "subtests": [
+    {
+     "name": "[a] (0.00, 1.00, 0.00, 0.00) [b] (0.00, 0.71, 0.00, 0.71) = (0.00, 0.71, 0.00, -0.71)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      0,
+      0.7071067380913802,
+      0,
+      -0.7071067999086198
+     ],
+     "expected": [
+      0,
+      0.7071067,
+      0,
+      -0.7071068
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/quatToAxisAngle": {
+   "subtests": [
+    {
+     "name": "Axis",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      0.6888037250311556,
+      0.352504744752075,
+      0.6334742584936853
+     ],
+     "expected": [
+      0.688803852,
+      0.3525048,
+      0.63347435
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "Angle",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      1.2104885525946159
+     ],
+     "expected": [
+      1.21048832
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/rad": {
+   "subtests": [
+    {
+     "name": "[a] 75.00 = 1.31",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      1.3089969389957472
+     ],
+     "expected": [
+      1.30899692
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (75.00, 75.00) = (1.31, 1.31)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      1.3089969389957472,
+      1.3089969389957472
+     ],
+     "expected": [
+      1.30899692,
+      1.30899692
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (75.00, 75.00, 75.00) = (1.31, 1.31, 1.31)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      1.3089969389957472,
+      1.3089969389957472,
+      1.3089969389957472
+     ],
+     "expected": [
+      1.30899692,
+      1.30899692,
+      1.30899692
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (75.00, 75.00, 75.00, 75.00) = (1.31, 1.31, 1.31, 1.31)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      1.3089969389957472,
+      1.3089969389957472,
+      1.3089969389957472,
+      1.3089969389957472
+     ],
+     "expected": [
+      1.30899692,
+      1.30899692,
+      1.30899692,
+      1.30899692
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/random": {
+   "subtests": [
+    {
+     "name": "Random (new number in new flow)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "Random (same number in current flow)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      0
+     ],
+     "expected": [
+      0
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "Monte Carlo 1k(random number distribution)",
+     "pass": false,
+     "class": "statistical: a sampled estimate; the graph's own tolerance check passes",
+     "got": [
+      3.156
+     ],
+     "expected": [
+      3.141592653589793
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "Monte Carlo 10k(random number distribution)",
+     "pass": false,
+     "class": "statistical: a sampled estimate; the graph's own tolerance check passes",
+     "got": [
+      3.1696
+     ],
+     "expected": [
+      3.141592653589793
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/rem": {
+   "subtests": [
+    {
+     "name": "[a] 19.42 [b] 2.23 = 1.55",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      1.5515344000000013
+     ],
+     "expected": [
+      1.55153465
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] 13 [b] 2 = 1",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      1
+     ],
+     "expected": [
+      1
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/rotate2D": {
+   "subtests": [
+    {
+     "name": "[a] (1.00, 2.00) [angle] 0.50 = (-0.08, 2.23)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      -0.08126851531803325,
+      2.2345906623849485
+     ],
+     "expected": [
+      -0.08126869,
+      2.23459077
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (0.00, 1.00) [angle] 0.50 = (-0.48, 0.88)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      -0.479425538604203,
+      0.8775825618903728
+     ],
+     "expected": [
+      -0.4794256,
+      0.87758255
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (1.00, 2.00) [angle] -0.30 = (1.55, 1.62)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      1.546376902448285,
+      1.6151527715898724
+     ],
+     "expected": [
+      1.546377,
+      1.61515272
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/rotate3D": {
+   "subtests": [
+    {
+     "name": "[a] (1.00, 2.00, 3.00) [rotation] (0.00, 1.00, 0.00, 0.00) = (-1.00, 2.00, -3.00)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      -1.0000002622683382,
+      2.000000000000004,
+      -2.999999912577214
+     ],
+     "expected": [
+      -1.00000024,
+      2,
+      -3
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/saturate": {
+   "subtests": [
+    {
+     "name": "[a] -1.50 = 0.00",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      0
+     ],
+     "expected": [
+      0
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (-1.50, -1.50) = (0.00, 0.00)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      0,
+      0
+     ],
+     "expected": [
+      0,
+      0
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (-1.50, -1.50, -1.50) = (0.00, 0.00, 0.00)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      0,
+      0,
+      0
+     ],
+     "expected": [
+      0,
+      0,
+      0
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (-1.50, -1.50, -1.50, -1.50) = (0.00, 0.00, 0.00, 0.00)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "expected": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] [-1.5,-1.5,-1.5,-1.5,-1.5,-1.5,-1.5,-1.5,-1.5,-1.5,-1.5,-1.5,-1.5,-1.5,-1.5,-1.5] = [0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "expected": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/select": {
+   "subtests": [
+    {
+     "name": "When True",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      3
+     ],
+     "expected": [
+      3
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "When False",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      1
+     ],
+     "expected": [
+      1
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/sign": {
+   "subtests": [
+    {
+     "name": "[a] -9.00 = -1.00",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      -1
+     ],
+     "expected": [
+      -1
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] 9.00 = 1.00",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      1
+     ],
+     "expected": [
+      1
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] 9 = 1",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      1
+     ],
+     "expected": [
+      1
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] -9 = -1",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      -1
+     ],
+     "expected": [
+      -1
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/sin": {
+   "subtests": [
+    {
+     "name": "[a] 4.32 = -0.93",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      -0.9255203503397275
+     ],
+     "expected": [
+      -0.9255203
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (4.32, 4.32) = (-0.93, -0.93)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      -0.9255203503397275,
+      -0.9255203503397275
+     ],
+     "expected": [
+      -0.9255203,
+      -0.9255203
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (4.32, 4.32, 4.32) = (-0.93, -0.93, -0.93)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      -0.9255203503397275,
+      -0.9255203503397275,
+      -0.9255203503397275
+     ],
+     "expected": [
+      -0.9255203,
+      -0.9255203,
+      -0.9255203
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (4.32, 4.32, 4.32, 4.32) = (-0.93, -0.93, -0.93, -0.93)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      -0.9255203503397275,
+      -0.9255203503397275,
+      -0.9255203503397275,
+      -0.9255203503397275
+     ],
+     "expected": [
+      -0.9255203,
+      -0.9255203,
+      -0.9255203,
+      -0.9255203
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/sinh": {
+   "subtests": [
+    {
+     "name": "[a] 4.32 = 37.74",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      37.73836916338329
+     ],
+     "expected": [
+      37.7383652
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (4.32, 4.32) = (37.74, 37.74)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      37.73836916338329,
+      37.73836916338329
+     ],
+     "expected": [
+      37.7383652,
+      37.7383652
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (4.32, 4.32, 4.32) = (37.74, 37.74, 37.74)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      37.73836916338329,
+      37.73836916338329,
+      37.73836916338329
+     ],
+     "expected": [
+      37.7383652,
+      37.7383652,
+      37.7383652
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (4.32, 4.32, 4.32, 4.32) = (37.74, 37.74, 37.74, 37.74)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      37.73836916338329,
+      37.73836916338329,
+      37.73836916338329,
+      37.73836916338329
+     ],
+     "expected": [
+      37.7383652,
+      37.7383652,
+      37.7383652,
+      37.7383652
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/sqrt": {
+   "subtests": [
+    {
+     "name": "[a] 4556.23 = 67.50",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      67.49988148137743
+     ],
+     "expected": [
+      67.49988
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (4556.23, 4556.23) = (67.50, 67.50)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      67.49988148137743,
+      67.49988148137743
+     ],
+     "expected": [
+      67.49988,
+      67.49988
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (4556.23, 4556.23, 4556.23) = (67.50, 67.50, 67.50)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      67.49988148137743,
+      67.49988148137743,
+      67.49988148137743
+     ],
+     "expected": [
+      67.49988,
+      67.49988,
+      67.49988
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (4556.23, 4556.23, 4556.23, 4556.23) = (67.50, 67.50, 67.50, 67.50)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      67.49988148137743,
+      67.49988148137743,
+      67.49988148137743,
+      67.49988148137743
+     ],
+     "expected": [
+      67.49988,
+      67.49988,
+      67.49988,
+      67.49988
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/sub": {
+   "subtests": [
+    {
+     "name": "[a] 7.00 [b] 9.00 = -2.00",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      -2
+     ],
+     "expected": [
+      -2
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] 10 [b] 4 = 6",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      6
+     ],
+     "expected": [
+      6
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/switch": {
+   "subtests": [
+    {
+     "name": "Selection",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      22
+     ],
+     "expected": [
+      22
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "Default",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      99
+     ],
+     "expected": [
+      99
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "Negative Cases [-2,-1,0]",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      22
+     ],
+     "expected": [
+      22
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/tan": {
+   "subtests": [
+    {
+     "name": "[a] 4.32 = 2.44",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      2.4439544279888503
+     ],
+     "expected": [
+      2.44395351
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (4.32, 4.32) = (2.44, 2.44)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      2.4439544279888503,
+      2.4439544279888503
+     ],
+     "expected": [
+      2.44395351,
+      2.44395351
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (4.32, 4.32, 4.32) = (2.44, 2.44, 2.44)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      2.4439544279888503,
+      2.4439544279888503,
+      2.4439544279888503
+     ],
+     "expected": [
+      2.44395351,
+      2.44395351,
+      2.44395351
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (4.32, 4.32, 4.32, 4.32) = (2.44, 2.44, 2.44, 2.44)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      2.4439544279888503,
+      2.4439544279888503,
+      2.4439544279888503,
+      2.4439544279888503
+     ],
+     "expected": [
+      2.44395351,
+      2.44395351,
+      2.44395351,
+      2.44395351
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/tanh": {
+   "subtests": [
+    {
+     "name": "[a] 4.32 = 1.00",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      0.9996491066691852
+     ],
+     "expected": [
+      0.9996491
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (4.32, 4.32) = (1.00, 1.00)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      0.9996491066691852,
+      0.9996491066691852
+     ],
+     "expected": [
+      0.9996491,
+      0.9996491
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (4.32, 4.32, 4.32) = (1.00, 1.00, 1.00)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      0.9996491066691852,
+      0.9996491066691852,
+      0.9996491066691852
+     ],
+     "expected": [
+      0.9996491,
+      0.9996491,
+      0.9996491
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (4.32, 4.32, 4.32, 4.32) = (1.00, 1.00, 1.00, 1.00)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      0.9996491066691852,
+      0.9996491066691852,
+      0.9996491066691852,
+      0.9996491066691852
+     ],
+     "expected": [
+      0.9996491,
+      0.9996491,
+      0.9996491,
+      0.9996491
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/transform": {
+   "subtests": [
+    {
+     "name": "[a] (1.00, 2.00, 3.00, 4.00) [b] [1.0,0.0,0.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0] = (5.00, 2.00, 3.00, 4.00)",
+     "pass": false,
+     "class": "asset vs ratified spec (line 1676): a column-major matrix applied to a column vector (M a); the asset expects a M (its matrix read row-major).",
+     "got": [
+      1,
+      2,
+      3,
+      5
+     ],
+     "expected": [
+      5,
+      2,
+      3,
+      4
+     ],
+     "graphSaysPass": false
+    }
+   ],
+   "unsupported": []
+  },
+  "math/transpose": {
+   "subtests": [
+    {
+     "name": "[a] [1.0,0.0,0.0,1.0,0.0,1.0,0.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0,0.0,1.0] = [1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,1.0,1.0,1.0,1.0]",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1
+     ],
+     "expected": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/trunc": {
+   "subtests": [
+    {
+     "name": "[a] 9.23 = 9.00",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      9
+     ],
+     "expected": [
+      9
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (9.23, 9.23) = (9.00, 9.00)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      9,
+      9
+     ],
+     "expected": [
+      9,
+      9
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (9.23, 9.23, 9.23) = (9.00, 9.00, 9.00)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      9,
+      9,
+      9
+     ],
+     "expected": [
+      9,
+      9,
+      9
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] (9.23, 9.23, 9.23, 9.23) = (9.00, 9.00, 9.00, 9.00)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      9,
+      9,
+      9,
+      9
+     ],
+     "expected": [
+      9,
+      9,
+      9,
+      9
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] [9.2,9.2,9.2,9.2,9.2,9.2,9.2,9.2,9.2,9.2,9.2,9.2,9.2,9.2,9.2,9.2] = [9.0,9.0,9.0,9.0,9.0,9.0,9.0,9.0,9.0,9.0,9.0,9.0,9.0,9.0,9.0,9.0]",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+     ],
+     "expected": [
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "math/xor": {
+   "subtests": [
+    {
+     "name": "[a] True [b] False = True",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] False [b] False = False",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      false
+     ],
+     "expected": [
+      false
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[a] True [b] True = False",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      false
+     ],
+     "expected": [
+      false
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "pointer/CoreReadOnlyPointers_GetTests": {
+   "subtests": [
+    {
+     "name": "/animations.length",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      1
+     ],
+     "expected": [
+      1
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "/animations.length isValid",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "/cameras.length",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      1
+     ],
+     "expected": [
+      1
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "/cameras.length isValid",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "/materials.length",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      9
+     ],
+     "expected": [
+      9
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "/materials.length isValid",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "/materials/[]/doubleSided",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "/materials/[]/doubleSided isValid",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "/meshes.length",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      57
+     ],
+     "expected": [
+      57
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "/meshes.length isValid",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "/meshes/0/primitives.length",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      1
+     ],
+     "expected": [
+      1
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "/meshes/0/primitives.length isValid",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "/meshes/0/primitives/0/material",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      0
+     ],
+     "expected": [
+      0
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "/meshes/0/primitives/0/material isValid",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "/nodes/[]/weights.length",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      2
+     ],
+     "expected": [
+      2
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "/nodes/[]/weights.length isValid",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "/meshes/[]/weights.length",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      2
+     ],
+     "expected": [
+      2
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "/meshes/[]/weights.length isValid",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "/nodes.length",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      302
+     ],
+     "expected": [
+      302
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "/nodes.length isValid",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "/nodes/[]/camera",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      0
+     ],
+     "expected": [
+      0
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "/nodes/[]/camera isValid",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "/nodes/0/children.length",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      55
+     ],
+     "expected": [
+      55
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "/nodes/0/children.length isValid",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "/nodes/[]/children/[]",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      1
+     ],
+     "expected": [
+      1
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "/nodes/[]/children/[] isValid",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "/nodes/[]/mesh",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      0
+     ],
+     "expected": [
+      0
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "/nodes/[]/mesh isValid",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "/nodes/1/parent",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      0
+     ],
+     "expected": [
+      0
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "/nodes/1/parent isValid",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "/scene",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      0
+     ],
+     "expected": [
+      0
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "/scene isValid",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "/scenes.length",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      1
+     ],
+     "expected": [
+      1
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "/scenes.length isValid",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "/scenes/0/nodes.length",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      1
+     ],
+     "expected": [
+      1
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "/scenes/0/nodes.length isValid",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "/scenes/0/nodes/0",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      0
+     ],
+     "expected": [
+      0
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "/scenes/0/nodes/0 isValid",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "/nodes/[]/skin",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      0
+     ],
+     "expected": [
+      0
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "/nodes/[]/skin isValid",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "/skins.length",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      1
+     ],
+     "expected": [
+      1
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "/skins.length isValid",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "/skins/0/joints.length",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      2
+     ],
+     "expected": [
+      2
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "/skins/0/joints.length isValid",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "/skins/[]/joints/[]",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      6
+     ],
+     "expected": [
+      6
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "/skins/[]/joints/[] isValid",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "/skins/[]/skeleton",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      0
+     ],
+     "expected": [
+      0
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "/skins/[]/skeleton isValid",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "pointer/set_and_get": {
+   "subtests": [
+    {
+     "name": "/extensions/KHR_lights_punctual/lights/[]/color",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      1,
+      0,
+      0
+     ],
+     "expected": [
+      1,
+      0,
+      0
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "/extensions/KHR_lights_punctual/lights/[]/intensity",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      4
+     ],
+     "expected": [
+      4
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "/extensions/KHR_lights_punctual/lights/[]/range",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      9
+     ],
+     "expected": [
+      9
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "/extensions/KHR_lights_punctual/lights/[]/spot/innerConeAngle",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      2
+     ],
+     "expected": [
+      2
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "/extensions/KHR_lights_punctual/lights/[]/spot/outerConeAngle",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      5
+     ],
+     "expected": [
+      5
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "/alphaCutoff",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      0.5
+     ],
+     "expected": [
+      0.5
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "/emissiveFactor",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      1,
+      0,
+      0
+     ],
+     "expected": [
+      1,
+      0,
+      0
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "/normalTexture/scale",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      0.5
+     ],
+     "expected": [
+      0.5
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "/occlusionTexture/strength",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      0.5
+     ],
+     "expected": [
+      0.5
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "/normalTexture texture offset",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      2,
+      3
+     ],
+     "expected": [
+      2,
+      3
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "/normalTexture texture rotation",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      45
+     ],
+     "expected": [
+      45
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "/normalTexture texture scale",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      2,
+      3
+     ],
+     "expected": [
+      2,
+      3
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "/occlusionTexture texture offset",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      2,
+      3
+     ],
+     "expected": [
+      2,
+      3
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "/occlusionTexture texture rotation",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      45
+     ],
+     "expected": [
+      45
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "/occlusionTexture texture scale",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      2,
+      3
+     ],
+     "expected": [
+      2,
+      3
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "/emissiveTexture texture offset",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      2,
+      3
+     ],
+     "expected": [
+      2,
+      3
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "/emissiveTexture texture rotation",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      45
+     ],
+     "expected": [
+      45
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "/emissiveTexture texture scale",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      2,
+      3
+     ],
+     "expected": [
+      2,
+      3
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "pbrMetallicRoughness/baseColorFactor",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      0,
+      0,
+      1,
+      1
+     ],
+     "expected": [
+      0,
+      0,
+      1,
+      1
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "pbrMetallicRoughness/metallicFactor",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      0.5
+     ],
+     "expected": [
+      0.5
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "pbrMetallicRoughness/roughnessFactor",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      0.5
+     ],
+     "expected": [
+      0.5
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "pbrMetallicRoughness/baseColorTexture texture offset",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      2,
+      3
+     ],
+     "expected": [
+      2,
+      3
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "pbrMetallicRoughness/baseColorTexture texture rotation",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      45
+     ],
+     "expected": [
+      45
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "pbrMetallicRoughness/baseColorTexture texture scale",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      2,
+      3
+     ],
+     "expected": [
+      2,
+      3
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "pbrMetallicRoughness/metallicRoughnessTexture texture offset",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      2,
+      3
+     ],
+     "expected": [
+      2,
+      3
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "pbrMetallicRoughness/metallicRoughnessTexture texture rotation",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      45
+     ],
+     "expected": [
+      45
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "pbrMetallicRoughness/metallicRoughnessTexture texture scale",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      2,
+      3
+     ],
+     "expected": [
+      2,
+      3
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "KHR_materials_anisotropy/anisotropyStrength",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      2
+     ],
+     "expected": [
+      2
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "KHR_materials_anisotropy/anisotropyRotation",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      30
+     ],
+     "expected": [
+      30
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "KHR_materials_anisotropy/anisotropyTexture texture offset",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      2,
+      3
+     ],
+     "expected": [
+      2,
+      3
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "KHR_materials_anisotropy/anisotropyTexture texture rotation",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      45
+     ],
+     "expected": [
+      45
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "KHR_materials_anisotropy/anisotropyTexture texture scale",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      2,
+      3
+     ],
+     "expected": [
+      2,
+      3
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "KHR_materials_clearcoat/clearcoatTexture texture offset",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      2,
+      3
+     ],
+     "expected": [
+      2,
+      3
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "KHR_materials_clearcoat/clearcoatTexture texture rotation",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      45
+     ],
+     "expected": [
+      45
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "KHR_materials_clearcoat/clearcoatTexture texture scale",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      2,
+      3
+     ],
+     "expected": [
+      2,
+      3
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "KHR_materials_clearcoat/clearcoatRoughnessTexture texture offset",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      2,
+      3
+     ],
+     "expected": [
+      2,
+      3
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "KHR_materials_clearcoat/clearcoatRoughnessTexture texture rotation",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      45
+     ],
+     "expected": [
+      45
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "KHR_materials_clearcoat/clearcoatRoughnessTexture texture scale",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      2,
+      3
+     ],
+     "expected": [
+      2,
+      3
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "KHR_materials_dispersion/dispersion",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      2
+     ],
+     "expected": [
+      2
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "KHR_materials_emissive_strength/emissiveStrength",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      2
+     ],
+     "expected": [
+      2
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "KHR_materials_ior/ior",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      3
+     ],
+     "expected": [
+      3
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "KHR_materials_iridescence/iridescenceFactor",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      1.2
+     ],
+     "expected": [
+      1.2
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "KHR_materials_iridescence/iridescenceIor",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      2.3
+     ],
+     "expected": [
+      2.3
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "KHR_materials_iridescence/iridescenceThicknessMinimum",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      0.5
+     ],
+     "expected": [
+      0.5
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "KHR_materials_iridescence/iridescenceThicknessMaximum",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      1.2
+     ],
+     "expected": [
+      1.2
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "KHR_materials_iridescence/iridescenceTexture texture offset",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      2,
+      3
+     ],
+     "expected": [
+      2,
+      3
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "KHR_materials_iridescence/iridescenceTexture texture rotation",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      45
+     ],
+     "expected": [
+      45
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "KHR_materials_iridescence/iridescenceTexture texture scale",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      2,
+      3
+     ],
+     "expected": [
+      2,
+      3
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "KHR_materials_iridescence/iridescenceThicknessTexture texture offset",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      2,
+      3
+     ],
+     "expected": [
+      2,
+      3
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "KHR_materials_iridescence/iridescenceThicknessTexture texture rotation",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      45
+     ],
+     "expected": [
+      45
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "KHR_materials_iridescence/iridescenceThicknessTexture texture scale",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      2,
+      3
+     ],
+     "expected": [
+      2,
+      3
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "KHR_materials_sheen/sheenColorFactor",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      0,
+      0,
+      1
+     ],
+     "expected": [
+      0,
+      0,
+      1
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "KHR_materials_sheen/sheenRoughnessFactor",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      2.3
+     ],
+     "expected": [
+      2.3
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "KHR_materials_sheen/sheenColorTexture texture offset",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      2,
+      3
+     ],
+     "expected": [
+      2,
+      3
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "KHR_materials_sheen/sheenColorTexture texture rotation",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      45
+     ],
+     "expected": [
+      45
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "KHR_materials_sheen/sheenColorTexture texture scale",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      2,
+      3
+     ],
+     "expected": [
+      2,
+      3
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "KHR_materials_sheen/sheenRoughnessTexture texture offset",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      2,
+      3
+     ],
+     "expected": [
+      2,
+      3
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "KHR_materials_sheen/sheenRoughnessTexture texture rotation",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      45
+     ],
+     "expected": [
+      45
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "KHR_materials_sheen/sheenRoughnessTexture texture scale",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      2,
+      3
+     ],
+     "expected": [
+      2,
+      3
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "KHR_materials_specular/specularFactor",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      1.2
+     ],
+     "expected": [
+      1.2
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "KHR_materials_specular/specularColorFactor",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      1,
+      0,
+      0
+     ],
+     "expected": [
+      1,
+      0,
+      0
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "KHR_materials_specular/specularTexture texture offset",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      2,
+      3
+     ],
+     "expected": [
+      2,
+      3
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "KHR_materials_specular/specularTexture texture rotation",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      45
+     ],
+     "expected": [
+      45
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "KHR_materials_specular/specularTexture texture scale",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      2,
+      3
+     ],
+     "expected": [
+      2,
+      3
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "KHR_materials_specular/specularColorTexture texture offset",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      2,
+      3
+     ],
+     "expected": [
+      2,
+      3
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "KHR_materials_specular/specularColorTexture texture rotation",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      45
+     ],
+     "expected": [
+      45
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "KHR_materials_specular/specularColorTexture texture scale",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      2,
+      3
+     ],
+     "expected": [
+      2,
+      3
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "KHR_materials_transmission/transmissionFactor",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      1.2
+     ],
+     "expected": [
+      1.2
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "KHR_materials_transmission/transmissionTexture texture offset",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      2,
+      3
+     ],
+     "expected": [
+      2,
+      3
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "KHR_materials_transmission/transmissionTexture texture rotation",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      45
+     ],
+     "expected": [
+      45
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "KHR_materials_transmission/transmissionTexture texture scale",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      2,
+      3
+     ],
+     "expected": [
+      2,
+      3
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "KHR_materials_volume/thicknessFactor",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      1.2
+     ],
+     "expected": [
+      1.2
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "KHR_materials_volume/attenuationDistance",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      2.2
+     ],
+     "expected": [
+      2.2
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "KHR_materials_volume/attenuationColor",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      1,
+      0,
+      0
+     ],
+     "expected": [
+      1,
+      0,
+      0
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "KHR_materials_volume/thicknessTexture texture offset",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      2,
+      3
+     ],
+     "expected": [
+      2,
+      3
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "KHR_materials_volume/thicknessTexture texture rotation",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      45
+     ],
+     "expected": [
+      45
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "KHR_materials_volume/thicknessTexture texture scale",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      2,
+      3
+     ],
+     "expected": [
+      2,
+      3
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "prerequisites/Tests_required_operations": {
+   "subtests": [
+    {
+     "name": "Flow Checks",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "Value Checks",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      1
+     ],
+     "expected": [
+      1
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "Value Proximity Checks",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      33.2114563
+     ],
+     "expected": [
+      33.2114563
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "Counter Checks",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      2
+     ],
+     "expected": [
+      2
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "Multi Flow Checks",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "Delayed Checks",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "variable/interpolate": {
+   "subtests": [
+    {
+     "name": "Flow [out]",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "Value at 50%",
+     "pass": false,
+     "class": "asset vs ratified spec (line 3813): the easing is g(t) = f_y(f_x^-1(t)); with P1 = P2 = (1, 1) that is the identity, 5.0 at 50 %. The asset expects f_y(t) = 0.875 x 10 = 8.75 (the inverse not applied).",
+     "got": [
+      5.041666666661728
+     ],
+     "expected": [
+      8.75
+     ],
+     "graphSaysPass": false
+    },
+    {
+     "name": "Flow [done]",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "Value at 100%",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      10
+     ],
+     "expected": [
+      10
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[Err] flow (duration -1f",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[Err] flow (duration infinite",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[Err] flow (p1 NaN)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[Err] flow (p2 NaN)",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "variable/setMultiple": {
+   "subtests": [
+    {
+     "name": "[var1]",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      11
+     ],
+     "expected": [
+      11
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[var2]",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      22
+     ],
+     "expected": [
+      22
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "[var3]",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      33
+     ],
+     "expected": [
+      33
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  },
+  "variable/set_and_get": {
+   "subtests": [
+    {
+     "name": "static bool",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "static int",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      1
+     ],
+     "expected": [
+      1
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "static float",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      1
+     ],
+     "expected": [
+      1
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "static float2",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      1,
+      1
+     ],
+     "expected": [
+      1,
+      1
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "static float3",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      1,
+      1,
+      1
+     ],
+     "expected": [
+      1,
+      1,
+      1
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "static float4",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "expected": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "default bool",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      true
+     ],
+     "expected": [
+      true
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "default int",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      1
+     ],
+     "expected": [
+      1
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "default float",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      1
+     ],
+     "expected": [
+      1
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "default float2",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      1,
+      1
+     ],
+     "expected": [
+      1,
+      1
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "default float3",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      1,
+      1,
+      1
+     ],
+     "expected": [
+      1,
+      1,
+      1
+     ],
+     "graphSaysPass": true
+    },
+    {
+     "name": "default float4",
+     "pass": true,
+     "class": "pass",
+     "got": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "expected": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "graphSaysPass": true
+    }
+   ],
+   "unsupported": []
+  }
+ },
+ "totals": {
+  "subtests": 492,
+  "pass": 472,
+  "graphSaysPass": 478,
+  "rejected": 0,
+  "errors": 1,
+  "pass_": 472,
+  "unreachable": 6,
+  "asset vs ratified spec": 12,
+  "statistical": 2,
+  "tests": 108
+ }
+}

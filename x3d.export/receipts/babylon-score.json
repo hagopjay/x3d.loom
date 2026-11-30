@@ -1,0 +1,2704 @@
+{
+ "engine": "babylon",
+ "rig": {
+  "chromium": "153.0.8010.12",
+  "three": "0.187.0",
+  "babylon": "9.32.0",
+  "xite": {
+   "name": "X_ITE",
+   "version": "16.6.0"
+  },
+  "rig": {
+   "w": 128,
+   "h": 128
+  }
+ },
+ "walked": {
+  "equivalent": 62,
+  "not-held": 122,
+  "written": 19,
+  "lost": 27,
+  "not-run": 16,
+  "engine-only": 13,
+  "error": 1
+ },
+ "echo": {
+  "written": 233,
+  "not-run": 16,
+  "dropped": 10,
+  "error": 1
+ },
+ "walked_from_engine_state": 81,
+ "faithful_to_engine": 94,
+ "converged": 227,
+ "scenes": 256,
+ "lit": {
+  "lit_dir_diffuse_colour": {
+   "survive": "AGREE",
+   "mae": 0.389,
+   "engine": "AGREE"
+  },
+  "lit_dir_specular": {
+   "survive": "AGREE",
+   "mae": 0.644,
+   "engine": "AGREE"
+  },
+  "lit_emissive_ambient": {
+   "survive": "AGREE",
+   "mae": 0.261,
+   "engine": "AGREE"
+  },
+  "lit_fog_linear": {
+   "survive": "AGREE",
+   "mae": 0.006,
+   "engine": "AGREE"
+  },
+  "lit_headlight_coloured": {
+   "survive": "AGREE",
+   "mae": 0.712,
+   "engine": "AGREE"
+  },
+  "lit_ifs_smooth": {
+   "survive": "AGREE",
+   "mae": 0.01,
+   "engine": "AGREE"
+  },
+  "lit_physical_direct": {
+   "survive": "AGREE",
+   "mae": 0.29,
+   "engine": "AGREE"
+  },
+  "lit_point_attenuation": {
+   "survive": "AGREE",
+   "mae": 0.424,
+   "engine": "AGREE"
+  },
+  "lit_spot_cone": {
+   "survive": "AGREE",
+   "mae": 0.008,
+   "engine": "AGREE"
+  },
+  "lit_texture_pixel": {
+   "survive": "FAR",
+   "mae": 52.356,
+   "engine": "AGREE"
+  },
+  "lit_transform_nest": {
+   "survive": "AGREE",
+   "mae": 0.128,
+   "engine": "AGREE"
+  },
+  "lit_transparency": {
+   "survive": "AGREE",
+   "mae": 0.621,
+   "engine": "AGREE"
+  }
+ },
+ "nodes": {
+  "AcousticProperties": {
+   "walked": "equivalent",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "AGREE",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "Analyser": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "Anchor": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "AGREE",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "Appearance": {
+   "walked": "written",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "AGREE",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "Arc2D": {
+   "walked": "lost",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "FAR",
+   "engine_grade": "FAR",
+   "echo_grade": "AGREE",
+   "converged": false,
+   "losses": [
+    "ShaderMaterial: shader code is not data (points, lines, glass, volumes, unlit textures in the bridge); written without a material",
+    "ShaderMaterial: no X3D material for it (shader code is not data); written without a material"
+   ]
+  },
+  "ArcClose2D": {
+   "walked": "equivalent",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "AGREE",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "AudioClip": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "AudioDestination": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "Background": {
+   "walked": "lost",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "FAR",
+   "engine_grade": "FAR",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": [
+    "Background: the bridge keeps one clear colour (a mix of sky and ground); gradients are not engine state"
+   ]
+  },
+  "BallJoint": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "Billboard": {
+   "walked": "equivalent",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "AGREE",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "BiquadFilter": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "BlendedVolumeStyle": {
+   "walked": "lost",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "FAR",
+   "engine_grade": "FAR",
+   "echo_grade": "AGREE",
+   "converged": false,
+   "losses": [
+    "ShaderMaterial: shader code is not data (points, lines, glass, volumes, unlit textures in the bridge); written without a material",
+    "ShaderMaterial: no X3D material for it (shader code is not data); written without a material"
+   ]
+  },
+  "BooleanFilter": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "BooleanSequencer": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "BooleanToggle": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "BooleanTrigger": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "BoundaryEnhancementVolumeStyle": {
+   "walked": "lost",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "FAR",
+   "engine_grade": "FAR",
+   "echo_grade": "AGREE",
+   "converged": false,
+   "losses": [
+    "ShaderMaterial: shader code is not data (points, lines, glass, volumes, unlit textures in the bridge); written without a material",
+    "ShaderMaterial: no X3D material for it (shader code is not data); written without a material"
+   ]
+  },
+  "BoundedPhysicsModel": {
+   "walked": "not-run",
+   "echo": "not-run",
+   "kind": "deferred"
+  },
+  "Box": {
+   "walked": "equivalent",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "AGREE",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "BufferAudioSource": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "CADAssembly": {
+   "walked": "equivalent",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "AGREE",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "CADFace": {
+   "walked": "equivalent",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "AGREE",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "CADLayer": {
+   "walked": "equivalent",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "AGREE",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "CADPart": {
+   "walked": "equivalent",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "AGREE",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "CartoonVolumeStyle": {
+   "walked": "lost",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "FAR",
+   "engine_grade": "FAR",
+   "echo_grade": "AGREE",
+   "converged": false,
+   "losses": [
+    "ShaderMaterial: shader code is not data (points, lines, glass, volumes, unlit textures in the bridge); written without a material",
+    "ShaderMaterial: no X3D material for it (shader code is not data); written without a material"
+   ]
+  },
+  "ChannelMerger": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "ChannelSelector": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "ChannelSplitter": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "Circle2D": {
+   "walked": "lost",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "FAR",
+   "engine_grade": "FAR",
+   "echo_grade": "AGREE",
+   "converged": false,
+   "losses": [
+    "ShaderMaterial: shader code is not data (points, lines, glass, volumes, unlit textures in the bridge); written without a material",
+    "ShaderMaterial: no X3D material for it (shader code is not data); written without a material"
+   ]
+  },
+  "ClipPlane": {
+   "walked": "lost",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "FAR",
+   "engine_grade": "FAR",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "CollidableOffset": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "CollidableShape": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "Collision": {
+   "walked": "equivalent",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "AGREE",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "CollisionCollection": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "CollisionSensor": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "CollisionSpace": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "Color": {
+   "walked": "written",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "AGREE",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "ColorChaser": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "ColorDamper": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "ColorInterpolator": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "FAR",
+   "engine_grade": "FAR",
+   "echo_grade": "FAR",
+   "converged": true,
+   "losses": []
+  },
+  "ColorRGBA": {
+   "walked": "engine-only",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "FAR",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "ComposedCubeMapTexture": {
+   "walked": "equivalent",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "AGREE",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "ComposedShader": {
+   "walked": "equivalent",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "AGREE",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "ComposedTexture3D": {
+   "walked": "equivalent",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "AGREE",
+   "engine_grade": "FAR",
+   "echo_grade": "AGREE",
+   "converged": false,
+   "losses": [
+    "ShaderMaterial: shader code is not data (points, lines, glass, volumes, unlit textures in the bridge); written without a material",
+    "ShaderMaterial: no X3D material for it (shader code is not data); written without a material"
+   ]
+  },
+  "ComposedVolumeStyle": {
+   "walked": "lost",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "FAR",
+   "engine_grade": "FAR",
+   "echo_grade": "AGREE",
+   "converged": false,
+   "losses": [
+    "ShaderMaterial: shader code is not data (points, lines, glass, volumes, unlit textures in the bridge); written without a material",
+    "ShaderMaterial: no X3D material for it (shader code is not data); written without a material"
+   ]
+  },
+  "Cone": {
+   "walked": "equivalent",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "AGREE",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "ConeEmitter": {
+   "walked": "not-run",
+   "echo": "not-run",
+   "kind": "deferred"
+  },
+  "Contact": {
+   "walked": "not-held",
+   "echo": "dropped",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "Contour2D": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "ContourPolyline2D": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "Convolver": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "Coordinate": {
+   "walked": "written",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "AGREE",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "CoordinateChaser": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "CoordinateDamper": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "CoordinateDouble": {
+   "walked": "equivalent",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "AGREE",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "CoordinateInterpolator": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "CoordinateInterpolator2D": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "Cylinder": {
+   "walked": "equivalent",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "NEAR",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "CylinderSensor": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "DISEntityManager": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "DISEntityTypeMapping": {
+   "walked": "not-held",
+   "echo": "dropped",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "Delay": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "DirectionalLight": {
+   "walked": "written",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "AGREE",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "Disk2D": {
+   "walked": "equivalent",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "AGREE",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "DoubleAxisHingeJoint": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "DynamicsCompressor": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "EaseInEaseOut": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "EdgeEnhancementVolumeStyle": {
+   "walked": "lost",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "FAR",
+   "engine_grade": "FAR",
+   "echo_grade": "AGREE",
+   "converged": false,
+   "losses": [
+    "ShaderMaterial: shader code is not data (points, lines, glass, volumes, unlit textures in the bridge); written without a material",
+    "ShaderMaterial: no X3D material for it (shader code is not data); written without a material"
+   ]
+  },
+  "ElevationGrid": {
+   "walked": "engine-only",
+   "echo": "dropped",
+   "kind": "visible",
+   "survive": "FAR",
+   "engine_grade": "BLANK",
+   "echo_grade": "FAR",
+   "converged": true,
+   "losses": []
+  },
+  "EspduTransform": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "ExplosionEmitter": {
+   "walked": "not-run",
+   "echo": "not-run",
+   "kind": "deferred"
+  },
+  "Extrusion": {
+   "walked": "equivalent",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "AGREE",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "FillProperties": {
+   "walked": "lost",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "FAR",
+   "engine_grade": "FAR",
+   "echo_grade": "AGREE",
+   "converged": false,
+   "losses": [
+    "ShaderMaterial: shader code is not data (points, lines, glass, volumes, unlit textures in the bridge); written without a material",
+    "ShaderMaterial: no X3D material for it (shader code is not data); written without a material"
+   ]
+  },
+  "FloatVertexAttribute": {
+   "walked": "equivalent",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "AGREE",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "Fog": {
+   "walked": "written",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "AGREE",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "FogCoordinate": {
+   "walked": "equivalent",
+   "echo": "dropped",
+   "kind": "visible",
+   "survive": "AGREE",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "FontStyle": {
+   "walked": "engine-only",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "FAR",
+   "engine_grade": "BLANK",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": [
+    "texture without a url or pixel data (dynamic, video): not written (L2: read back the pixels)"
+   ]
+  },
+  "ForcePhysicsModel": {
+   "walked": "not-run",
+   "echo": "not-run",
+   "kind": "deferred"
+  },
+  "Gain": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "GeneratedCubeMapTexture": {
+   "walked": "engine-only",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "FAR",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "GeoCoordinate": {
+   "walked": "equivalent",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "AGREE",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "GeoElevationGrid": {
+   "walked": "equivalent",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "AGREE",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "GeoLOD": {
+   "walked": "not-run",
+   "echo": "not-run",
+   "kind": "deferred"
+  },
+  "GeoLocation": {
+   "walked": "equivalent",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "AGREE",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": false,
+   "losses": []
+  },
+  "GeoMetadata": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "GeoOrigin": {
+   "walked": "equivalent",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "AGREE",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": false,
+   "losses": []
+  },
+  "GeoPositionInterpolator": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "GeoProximitySensor": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "GeoTouchSensor": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "GeoTransform": {
+   "walked": "equivalent",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "AGREE",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "GeoViewpoint": {
+   "walked": "not-run",
+   "echo": "not-run",
+   "kind": "deferred"
+  },
+  "Group": {
+   "walked": "equivalent",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "AGREE",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "HAnimDisplacer": {
+   "walked": "not-run",
+   "echo": "not-run",
+   "kind": "deferred"
+  },
+  "HAnimHumanoid": {
+   "walked": "equivalent",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "AGREE",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "HAnimJoint": {
+   "walked": "equivalent",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "AGREE",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "HAnimMotion": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "HAnimSegment": {
+   "walked": "equivalent",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "AGREE",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "HAnimSite": {
+   "walked": "equivalent",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "AGREE",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "ImageCubeMapTexture": {
+   "walked": "engine-only",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "FAR",
+   "engine_grade": "BLANK",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "ImageTexture": {
+   "walked": "engine-only",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "FAR",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "ImageTexture3D": {
+   "walked": "equivalent",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "AGREE",
+   "engine_grade": "FAR",
+   "echo_grade": "AGREE",
+   "converged": false,
+   "losses": [
+    "ShaderMaterial: shader code is not data (points, lines, glass, volumes, unlit textures in the bridge); written without a material",
+    "ShaderMaterial: no X3D material for it (shader code is not data); written without a material"
+   ]
+  },
+  "IndexedFaceSet": {
+   "walked": "equivalent",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "AGREE",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "IndexedLineSet": {
+   "walked": "lost",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "FAR",
+   "engine_grade": "FAR",
+   "echo_grade": "AGREE",
+   "converged": false,
+   "losses": [
+    "ShaderMaterial: shader code is not data (points, lines, glass, volumes, unlit textures in the bridge); written without a material",
+    "ShaderMaterial: no X3D material for it (shader code is not data); written without a material"
+   ]
+  },
+  "IndexedQuadSet": {
+   "walked": "equivalent",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "AGREE",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "IndexedTriangleFanSet": {
+   "walked": "equivalent",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "AGREE",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "IndexedTriangleSet": {
+   "walked": "written",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "AGREE",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "IndexedTriangleStripSet": {
+   "walked": "equivalent",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "AGREE",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "Inline": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "IntegerSequencer": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "IntegerTrigger": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "IsoSurfaceVolumeData": {
+   "walked": "lost",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "FAR",
+   "engine_grade": "FAR",
+   "echo_grade": "AGREE",
+   "converged": false,
+   "losses": [
+    "ShaderMaterial: shader code is not data (points, lines, glass, volumes, unlit textures in the bridge); written without a material",
+    "ShaderMaterial: no X3D material for it (shader code is not data); written without a material"
+   ]
+  },
+  "KeySensor": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "LOD": {
+   "walked": "engine-only",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "FAR",
+   "engine_grade": "BLANK",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "Layer": {
+   "walked": "engine-only",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "FAR",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "LayerSet": {
+   "walked": "lost",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "FAR",
+   "engine_grade": "FAR",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "Layout": {
+   "walked": "equivalent",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "NEAR",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "LayoutGroup": {
+   "walked": "not-run",
+   "echo": "not-run",
+   "kind": "deferred"
+  },
+  "LayoutLayer": {
+   "walked": "equivalent",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "NEAR",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "LinePickSensor": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "LineProperties": {
+   "walked": "lost",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "FAR",
+   "engine_grade": "FAR",
+   "echo_grade": "AGREE",
+   "converged": false,
+   "losses": [
+    "ShaderMaterial: shader code is not data (points, lines, glass, volumes, unlit textures in the bridge); written without a material",
+    "ShaderMaterial: no X3D material for it (shader code is not data); written without a material"
+   ]
+  },
+  "LineSet": {
+   "walked": "lost",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "FAR",
+   "engine_grade": "FAR",
+   "echo_grade": "AGREE",
+   "converged": false,
+   "losses": [
+    "ShaderMaterial: shader code is not data (points, lines, glass, volumes, unlit textures in the bridge); written without a material",
+    "ShaderMaterial: no X3D material for it (shader code is not data); written without a material"
+   ]
+  },
+  "ListenerPointSource": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "LoadSensor": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "LocalFog": {
+   "walked": "equivalent",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "AGREE",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "Material": {
+   "walked": "written",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "AGREE",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "Matrix3VertexAttribute": {
+   "walked": "equivalent",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "AGREE",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "Matrix4VertexAttribute": {
+   "walked": "equivalent",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "AGREE",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "MetadataBoolean": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "MetadataDouble": {
+   "walked": "not-held",
+   "echo": "dropped",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "MetadataFloat": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "MetadataInteger": {
+   "walked": "not-held",
+   "echo": "dropped",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "MetadataSet": {
+   "walked": "not-held",
+   "echo": "dropped",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "MetadataString": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "MicrophoneSource": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "MotorJoint": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "MovieTexture": {
+   "walked": "error",
+   "echo": "error",
+   "kind": "visible"
+  },
+  "MultiTexture": {
+   "walked": "lost",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "FAR",
+   "engine_grade": "FAR",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": [
+    "texture without a url or pixel data (dynamic, video): not written (L2: read back the pixels)"
+   ]
+  },
+  "MultiTextureCoordinate": {
+   "walked": "equivalent",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "AGREE",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "MultiTextureTransform": {
+   "walked": "equivalent",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "AGREE",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "NavigationInfo": {
+   "walked": "written",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "AGREE",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "Normal": {
+   "walked": "written",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "AGREE",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "NormalInterpolator": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "NurbsCurve": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "NurbsCurve2D": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "NurbsOrientationInterpolator": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "NurbsPatchSurface": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "NurbsPositionInterpolator": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "NurbsSet": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "NurbsSurfaceInterpolator": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "NurbsSweptSurface": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "NurbsSwungSurface": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "NurbsTextureCoordinate": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "NurbsTrimmedSurface": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "OpacityMapVolumeStyle": {
+   "walked": "lost",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "FAR",
+   "engine_grade": "FAR",
+   "echo_grade": "AGREE",
+   "converged": false,
+   "losses": [
+    "ShaderMaterial: shader code is not data (points, lines, glass, volumes, unlit textures in the bridge); written without a material",
+    "ShaderMaterial: no X3D material for it (shader code is not data); written without a material"
+   ]
+  },
+  "OrientationChaser": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "OrientationDamper": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "OrientationInterpolator": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "FAR",
+   "engine_grade": "FAR",
+   "echo_grade": "FAR",
+   "converged": true,
+   "losses": []
+  },
+  "OrthoViewpoint": {
+   "walked": "written",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "AGREE",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "OscillatorSource": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "PackagedShader": {
+   "walked": "equivalent",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "AGREE",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "ParticleSystem": {
+   "walked": "not-run",
+   "echo": "not-run",
+   "kind": "deferred"
+  },
+  "PeriodicWave": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "PhysicalMaterial": {
+   "walked": "written",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "AGREE",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "PickableGroup": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "PixelTexture": {
+   "walked": "written",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "AGREE",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "PixelTexture3D": {
+   "walked": "equivalent",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "AGREE",
+   "engine_grade": "FAR",
+   "echo_grade": "AGREE",
+   "converged": false,
+   "losses": [
+    "ShaderMaterial: shader code is not data (points, lines, glass, volumes, unlit textures in the bridge); written without a material",
+    "ShaderMaterial: no X3D material for it (shader code is not data); written without a material"
+   ]
+  },
+  "PlaneSensor": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "PointEmitter": {
+   "walked": "not-run",
+   "echo": "not-run",
+   "kind": "deferred"
+  },
+  "PointLight": {
+   "walked": "written",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "AGREE",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": [
+    "PointLight: radius is a per-mesh cull in the bridge, not light data; written as 10000"
+   ]
+  },
+  "PointPickSensor": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "PointProperties": {
+   "walked": "equivalent",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "AGREE",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "PointSet": {
+   "walked": "lost",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "FAR",
+   "engine_grade": "FAR",
+   "echo_grade": "AGREE",
+   "converged": false,
+   "losses": [
+    "ShaderMaterial: shader code is not data (points, lines, glass, volumes, unlit textures in the bridge); written without a material",
+    "ShaderMaterial: no X3D material for it (shader code is not data); written without a material"
+   ]
+  },
+  "Polyline2D": {
+   "walked": "lost",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "FAR",
+   "engine_grade": "FAR",
+   "echo_grade": "AGREE",
+   "converged": false,
+   "losses": [
+    "ShaderMaterial: shader code is not data (points, lines, glass, volumes, unlit textures in the bridge); written without a material",
+    "ShaderMaterial: no X3D material for it (shader code is not data); written without a material"
+   ]
+  },
+  "PolylineEmitter": {
+   "walked": "not-run",
+   "echo": "not-run",
+   "kind": "deferred"
+  },
+  "Polypoint2D": {
+   "walked": "lost",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "FAR",
+   "engine_grade": "FAR",
+   "echo_grade": "AGREE",
+   "converged": false,
+   "losses": [
+    "ShaderMaterial: shader code is not data (points, lines, glass, volumes, unlit textures in the bridge); written without a material",
+    "ShaderMaterial: no X3D material for it (shader code is not data); written without a material"
+   ]
+  },
+  "PositionChaser": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "PositionChaser2D": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "PositionDamper": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "PositionDamper2D": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "PositionInterpolator": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "FAR",
+   "engine_grade": "FAR",
+   "echo_grade": "FAR",
+   "converged": true,
+   "losses": []
+  },
+  "PositionInterpolator2D": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "PrimitivePickSensor": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "ProgramShader": {
+   "walked": "equivalent",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "AGREE",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "ProjectionVolumeStyle": {
+   "walked": "lost",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "FAR",
+   "engine_grade": "FAR",
+   "echo_grade": "AGREE",
+   "converged": false,
+   "losses": [
+    "ShaderMaterial: shader code is not data (points, lines, glass, volumes, unlit textures in the bridge); written without a material",
+    "ShaderMaterial: no X3D material for it (shader code is not data); written without a material"
+   ]
+  },
+  "ProtoInstance": {
+   "walked": "not-held",
+   "echo": "dropped",
+   "kind": "invisible",
+   "survive": "AGREE",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "ProximitySensor": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "QuadSet": {
+   "walked": "equivalent",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "AGREE",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "ReceiverPdu": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "Rectangle2D": {
+   "walked": "equivalent",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "AGREE",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "RigidBody": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "RigidBodyCollection": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "ScalarChaser": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "ScalarDamper": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "ScalarInterpolator": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "FAR",
+   "engine_grade": "FAR",
+   "echo_grade": "FAR",
+   "converged": true,
+   "losses": []
+  },
+  "ScreenFontStyle": {
+   "walked": "not-run",
+   "echo": "not-run",
+   "kind": "deferred"
+  },
+  "ScreenGroup": {
+   "walked": "equivalent",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "AGREE",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "Script": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "SegmentedVolumeData": {
+   "walked": "equivalent",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "AGREE",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": false,
+   "losses": [
+    "ShaderMaterial: shader code is not data (points, lines, glass, volumes, unlit textures in the bridge); written without a material",
+    "ShaderMaterial: no X3D material for it (shader code is not data); written without a material"
+   ]
+  },
+  "ShadedVolumeStyle": {
+   "walked": "lost",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "FAR",
+   "engine_grade": "FAR",
+   "echo_grade": "AGREE",
+   "converged": false,
+   "losses": [
+    "ShaderMaterial: shader code is not data (points, lines, glass, volumes, unlit textures in the bridge); written without a material",
+    "ShaderMaterial: no X3D material for it (shader code is not data); written without a material"
+   ]
+  },
+  "ShaderPart": {
+   "walked": "not-run",
+   "echo": "not-run",
+   "kind": "deferred"
+  },
+  "ShaderProgram": {
+   "walked": "equivalent",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "Shape": {
+   "walked": "written",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "AGREE",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "SignalPdu": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "SilhouetteEnhancementVolumeStyle": {
+   "walked": "lost",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "FAR",
+   "engine_grade": "FAR",
+   "echo_grade": "AGREE",
+   "converged": false,
+   "losses": [
+    "ShaderMaterial: shader code is not data (points, lines, glass, volumes, unlit textures in the bridge); written without a material",
+    "ShaderMaterial: no X3D material for it (shader code is not data); written without a material"
+   ]
+  },
+  "SingleAxisHingeJoint": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "SliderJoint": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "Sound": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "SpatialSound": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "Sphere": {
+   "walked": "equivalent",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "AGREE",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "SphereSensor": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "SplinePositionInterpolator": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "SplinePositionInterpolator2D": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "SplineScalarInterpolator": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "SpotLight": {
+   "walked": "written",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "AGREE",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": [
+    "SpotLight: radius is a per-mesh cull in the bridge, not light data; written as 10000"
+   ]
+  },
+  "SquadOrientationInterpolator": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "StaticGroup": {
+   "walked": "equivalent",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "AGREE",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "StreamAudioDestination": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "StreamAudioSource": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "StringSensor": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "SurfaceEmitter": {
+   "walked": "not-run",
+   "echo": "not-run",
+   "kind": "deferred"
+  },
+  "Switch": {
+   "walked": "equivalent",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "AGREE",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "TexCoordChaser2D": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "TexCoordDamper2D": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "Text": {
+   "walked": "engine-only",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "FAR",
+   "engine_grade": "BLANK",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": [
+    "texture without a url or pixel data (dynamic, video): not written (L2: read back the pixels)"
+   ]
+  },
+  "TextureBackground": {
+   "walked": "lost",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "FAR",
+   "engine_grade": "FAR",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "TextureCoordinate": {
+   "walked": "written",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "AGREE",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "TextureCoordinate3D": {
+   "walked": "lost",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "FAR",
+   "engine_grade": "FAR",
+   "echo_grade": "AGREE",
+   "converged": false,
+   "losses": [
+    "ShaderMaterial: shader code is not data (points, lines, glass, volumes, unlit textures in the bridge); written without a material",
+    "ShaderMaterial: no X3D material for it (shader code is not data); written without a material"
+   ]
+  },
+  "TextureCoordinate4D": {
+   "walked": "equivalent",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "AGREE",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "TextureCoordinateGenerator": {
+   "walked": "equivalent",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "AGREE",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "TextureProjector": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "TextureProjectorParallel": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "TextureProperties": {
+   "walked": "engine-only",
+   "echo": "dropped",
+   "kind": "visible",
+   "survive": "FAR",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "TextureTransform": {
+   "walked": "engine-only",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "FAR",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "TextureTransform3D": {
+   "walked": "equivalent",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "AGREE",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "TextureTransformMatrix3D": {
+   "walked": "equivalent",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "AGREE",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "TimeSensor": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "TimeTrigger": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "ToneMappedVolumeStyle": {
+   "walked": "lost",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "FAR",
+   "engine_grade": "FAR",
+   "echo_grade": "AGREE",
+   "converged": false,
+   "losses": [
+    "ShaderMaterial: shader code is not data (points, lines, glass, volumes, unlit textures in the bridge); written without a material",
+    "ShaderMaterial: no X3D material for it (shader code is not data); written without a material"
+   ]
+  },
+  "TouchSensor": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "Transform": {
+   "walked": "written",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "AGREE",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "TransformSensor": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "TransmitterPdu": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "TriangleFanSet": {
+   "walked": "equivalent",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "AGREE",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "TriangleSet": {
+   "walked": "engine-only",
+   "echo": "dropped",
+   "kind": "visible",
+   "survive": "FAR",
+   "engine_grade": "BLANK",
+   "echo_grade": "FAR",
+   "converged": true,
+   "losses": []
+  },
+  "TriangleSet2D": {
+   "walked": "equivalent",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "AGREE",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "TriangleStripSet": {
+   "walked": "engine-only",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "FAR",
+   "engine_grade": "BLANK",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "TwoSidedMaterial": {
+   "walked": "equivalent",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "AGREE",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "UniversalJoint": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "UnlitMaterial": {
+   "walked": "written",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "AGREE",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "Viewpoint": {
+   "walked": "written",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "AGREE",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "ViewpointGroup": {
+   "walked": "equivalent",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "AGREE",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "Viewport": {
+   "walked": "lost",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "FAR",
+   "engine_grade": "FAR",
+   "echo_grade": "AGREE",
+   "converged": true,
+   "losses": []
+  },
+  "VisibilitySensor": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "VolumeData": {
+   "walked": "equivalent",
+   "echo": "written",
+   "kind": "visible",
+   "survive": "AGREE",
+   "engine_grade": "AGREE",
+   "echo_grade": "AGREE",
+   "converged": false,
+   "losses": [
+    "ShaderMaterial: shader code is not data (points, lines, glass, volumes, unlit textures in the bridge); written without a material",
+    "ShaderMaterial: no X3D material for it (shader code is not data); written without a material"
+   ]
+  },
+  "VolumeEmitter": {
+   "walked": "not-run",
+   "echo": "not-run",
+   "kind": "deferred"
+  },
+  "VolumePickSensor": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "WaveShaper": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  },
+  "WindPhysicsModel": {
+   "walked": "not-run",
+   "echo": "not-run",
+   "kind": "deferred"
+  },
+  "WorldInfo": {
+   "walked": "not-held",
+   "echo": "written",
+   "kind": "invisible",
+   "survive": "BLANK",
+   "engine_grade": "BLANK",
+   "echo_grade": "BLANK",
+   "converged": true,
+   "losses": []
+  }
+ }
+}

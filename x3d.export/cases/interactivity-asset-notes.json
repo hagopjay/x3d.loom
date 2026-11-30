@@ -1,0 +1,10 @@
+{
+ "about": "Subtests of needle-tools/glTF-Interactivity-Sample-Assets (Tests/Interactivity, CC-BY-4.0, commit 5250de2) whose expected value disagrees with the ratified KHR_interactivity text (KhronosGroup/glTF main da88a3b, extensions/2.0/Khronos/KHR_interactivity/Specification.adoc). Each entry names the spec line. tools/interactivity_conformance.js reports these apart from runtime failures; it never changes the runtime to match them. Statistical and unreachable subtests are classified mechanically by the tool itself, not listed here.",
+ "spec": {
+  "math/combine4x4": { "line": 2344, "with": 5019, "why": "inputs a, b, c, d are the first column; matrix values are column-major (line 5019). The asset expects the row-major array." },
+  "math/matCompose": { "line": 1829, "with": 5019, "why": "translation is the fourth column, elements 12..14 in column-major order (line 5019); the asset expects it at 3, 7, 11 (row-major)." },
+  "math/transform": { "line": 1676, "with": 5019, "why": "a column-major matrix applied to a column vector (M a); the asset expects a M (its matrix read row-major)." },
+  "math/matDecompose": { "line": 1884, "why": "the ratified operation has outputs translation, rotation, scale and no isValid; the asset's graph reads an isValid socket, so the graph is invalid and is rejected (all four subtests of that graph count as not passed)." },
+  "variable/interpolate": { "line": 3813, "why": "the easing is g(t) = f_y(f_x^-1(t)); with P1 = P2 = (1, 1) that is the identity, 5.0 at 50 %. The asset expects f_y(t) = 0.875 x 10 = 8.75 (the inverse not applied)." }
+ }
+}

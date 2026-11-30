@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "x3d.export/provenance-record/v1",
+  "title": "X3D provenance record v1 (draft, contract 2 of the Bridge Atlas section 8)",
+  "description": "The one record every tool keeps on an object built from an X3D node: Blender custom property `x3d`, three.js `userData.x3d`, Babylon `metadata.x3d`, the x3d.yjs node map. Standardised from the x3d-blender-io add-on's x3d_* properties. Rule E (edit invalidates the record): a writer uses `authored[field]` only while the engine value still reads back to it (compared after the writer's own formatting, W1/W2 in cases/writer-cases.json); once the object is edited the engine value wins and the field is written from engine state. A writer must also produce the same file with every record stripped, for the fields the engine holds (tools/roundtrip.js checks this; tags are graded off).",
+  "type": "object",
+  "required": ["v", "type"],
+  "properties": {
+    "v": { "const": 1 },
+    "type": { "type": "string", "description": "the X3D node type, from X3DUOM 4.1 (src/catalogue.js)" },
+    "def": { "type": ["string", "null"], "description": "the DEF the file gave the node; reserved before any generated name (writer rule W4)" },
+    "uid": { "type": "string", "description": "stable identity independent of DEF (x3d.yjs keys nodes this way so a DEF rename cannot break a ROUTE); serialised only on request" },
+    "authored": { "type": "object", "additionalProperties": { "type": "string" }, "description": "field name -> the field's text exactly as the file wrote it (doubles and enumerations are not re-rounded or re-quoted)" },
+    "carried": { "type": "array", "items": { "type": "string" }, "description": "child nodes the engine has no use for, as authored XML (the add-on's x3d_carried): written back inside this node's group" },
+    "carriedRoutes": { "type": "array", "items": { "type": "object", "required": ["fromNode", "fromField", "toNode", "toField"] } },
+    "source": { "type": "object", "properties": { "url": { "type": "string" }, "sha256": { "type": "string" } } },
+    "tool": { "type": "string", "description": "who built the object, with version: 'x3d-blender-io 2.9.1', 'x3d.loom three bridge r187'" }
+  },
+  "additionalProperties": false
+}
