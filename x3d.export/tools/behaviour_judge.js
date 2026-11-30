@@ -54,12 +54,13 @@ window.record = (targets, ms, ptr) => new Promise((done) => { const nodes = targ
 window.__clicks = []; addEventListener('pointerdown', () => window.__clicks.push(performance.now() - window.__t0), true);
 window.mark = () => window.__clicks[window.__clicks.length - 1];</script>`,
 };
+const isFile = (f) => fs.existsSync(f) && fs.statSync(f).isFile();   // a folder is a 404: a request for "/" resolves to OUT/A, and reading it threw EISDIR and ended the run
 const srv = http.createServer((q, r) => { const u = decodeURIComponent(q.url.split('?')[0]);
   if (files[u]) { r.writeHead(200, { 'content-type': 'text/html' }); return r.end(files[u]); }
   if (u === '/babylon.js') { r.writeHead(200, { 'content-type': 'text/javascript' }); return r.end(fs.readFileSync(BJ)); }
   if (u === '/loaders.js') { r.writeHead(200, { 'content-type': 'text/javascript' }); return r.end(fs.readFileSync(LJ)); }
-  if (u.startsWith('/x_ite/')) { const f = path.join(XITE, u.slice(7)); if (fs.existsSync(f)) { r.writeHead(200, { 'content-type': f.endsWith('.css') ? 'text/css' : 'text/javascript' }); return r.end(fs.readFileSync(f)); } }
-  const f = path.join(out, 'A', path.basename(u)); if (fs.existsSync(f)) { r.writeHead(200); return r.end(fs.readFileSync(f)); }
+  if (u.startsWith('/x_ite/')) { const f = path.join(XITE, u.slice(7)); if (isFile(f)) { r.writeHead(200, { 'content-type': f.endsWith('.css') ? 'text/css' : 'text/javascript' }); return r.end(fs.readFileSync(f)); } }
+  const f = path.join(out, 'A', path.basename(u)); if (isFile(f)) { r.writeHead(200); return r.end(fs.readFileSync(f)); }
   r.writeHead(404); r.end(); }).listen(0, '127.0.0.1');
 const tmo = (p, ms, w) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error('timeout: ' + w)), ms))]);
 function control(g, kind) {   // planted faults in the glTF, each one a real way a converter goes wrong
