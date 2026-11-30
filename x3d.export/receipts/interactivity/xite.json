@@ -1,0 +1,2520 @@
+{
+ "xite": "16.6.0",
+ "chromium": "153.0.8010.12",
+ "totals": {
+  "subtests": 492,
+  "pass": 472,
+  "errors": 1
+ },
+ "tests": {
+  "Extras/Loop_in_Loop_Tests": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "For-Loop in While-Loop-Body (Complete Count equal)",
+     "pass": true
+    },
+    {
+     "name": "For-Loop in While-Loop-Body (For-Body count)",
+     "pass": true
+    }
+   ]
+  },
+  "Extras/Matrix_Updates": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "matrix",
+     "pass": true
+    },
+    {
+     "name": "globalMatrix",
+     "pass": true
+    },
+    {
+     "name": "globalMatrix from Child 1",
+     "pass": true
+    },
+    {
+     "name": "globalMatrix from Child 2",
+     "pass": true
+    },
+    {
+     "name": "globalMatrix from Child 3",
+     "pass": true
+    }
+   ]
+  },
+  "event/send_and_receive": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "Without Parameters",
+     "pass": true
+    },
+    {
+     "name": "With Parameters (flow received)",
+     "pass": true
+    },
+    {
+     "name": "Default Event Value (Int)",
+     "pass": true
+    },
+    {
+     "name": "Default Event Value (Bool)",
+     "pass": true
+    },
+    {
+     "name": "Default Event Value (Float)",
+     "pass": true
+    },
+    {
+     "name": "Rcv Parameter Int",
+     "pass": true
+    },
+    {
+     "name": "Rcv Parameter Bool",
+     "pass": true
+    },
+    {
+     "name": "Rcv Parameter Float",
+     "pass": true
+    }
+   ]
+  },
+  "flow/branch": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "True-Condition true-flow",
+     "pass": true
+    },
+    {
+     "name": "True-Condition false-flow",
+     "pass": false
+    },
+    {
+     "name": "False-Condition true-flow",
+     "pass": false
+    },
+    {
+     "name": "False-Condition false-flow",
+     "pass": true
+    }
+   ]
+  },
+  "flow/doN": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "[out] flow",
+     "pass": true
+    },
+    {
+     "name": "[out] iteration (5)",
+     "pass": true
+    },
+    {
+     "name": "[currentCount]",
+     "pass": true
+    },
+    {
+     "name": "[reset] flow (N = 2, out/out/out/reset/out/out)",
+     "pass": true
+    },
+    {
+     "name": "Max Iteration flow",
+     "pass": true
+    }
+   ]
+  },
+  "flow/for": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "[body] flow",
+     "pass": true
+    },
+    {
+     "name": "Loop range (0..10)",
+     "pass": true
+    },
+    {
+     "name": "[completed] flow",
+     "pass": true
+    },
+    {
+     "name": "Initial index",
+     "pass": true
+    },
+    {
+     "name": "[index] when completed",
+     "pass": true
+    }
+   ]
+  },
+  "flow/multiGate": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "Loop",
+     "pass": true
+    },
+    {
+     "name": "Random (Check if all out flows are triggered once)",
+     "pass": true
+    },
+    {
+     "name": "Order (008, 004, 001) > (001, 004, 008)",
+     "pass": true
+    },
+    {
+     "name": "Reset Loop",
+     "pass": true
+    }
+   ]
+  },
+  "flow/sequence": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "Sequence Order (0,9,10) > (0,10,9)",
+     "pass": true
+    },
+    {
+     "name": "Sequence Order (ccc,aaa,b) > (aaa,b,ccc)",
+     "pass": true
+    },
+    {
+     "name": "Sequence Order (b,B,a,A) > (A,B,a,b)",
+     "pass": true
+    }
+   ]
+  },
+  "flow/setDelay_and_cancelDelay": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "Flow [out]",
+     "pass": true
+    },
+    {
+     "name": "Flow [done]",
+     "pass": true
+    },
+    {
+     "name": "Flow [done] \nin correct delay",
+     "pass": true
+    },
+    {
+     "name": "Flow [err]",
+     "pass": true
+    },
+    {
+     "name": "setDelay [cancel]",
+     "pass": false
+    },
+    {
+     "name": "cancelDelay triggered",
+     "pass": false
+    },
+    {
+     "name": "cancelDelay \nFlow [out]",
+     "pass": true
+    }
+   ]
+  },
+  "flow/switch": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "Selection flow",
+     "pass": true
+    },
+    {
+     "name": "Default flow",
+     "pass": true
+    },
+    {
+     "name": "Empty cases default flow",
+     "pass": true
+    },
+    {
+     "name": "Negate cases flow",
+     "pass": true
+    }
+   ]
+  },
+  "flow/throttle": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "[out] flow",
+     "pass": true
+    },
+    {
+     "name": "[lastRemainingTime]",
+     "pass": true
+    },
+    {
+     "name": "Flow Out After Delay",
+     "pass": true
+    },
+    {
+     "name": "SubTest: setDelay",
+     "pass": true
+    },
+    {
+     "name": "[err] Flow on -1 Duration",
+     "pass": true
+    },
+    {
+     "name": "Ignore [out] when error",
+     "pass": false
+    },
+    {
+     "name": "[reset]",
+     "pass": true
+    }
+   ]
+  },
+  "flow/waitAll": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "[completed]",
+     "pass": true
+    },
+    {
+     "name": "[remainingInputs] on completed",
+     "pass": true
+    },
+    {
+     "name": "[remainingInputs]",
+     "pass": true
+    },
+    {
+     "name": "[reset]",
+     "pass": true
+    },
+    {
+     "name": "[reset] [completed]",
+     "pass": true
+    }
+   ]
+  },
+  "flow/while": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "[body] flow",
+     "pass": true
+    },
+    {
+     "name": "[completed] flow",
+     "pass": true
+    },
+    {
+     "name": "[body] iteration (2)",
+     "pass": true
+    },
+    {
+     "name": "[body] flow when false",
+     "pass": false
+    },
+    {
+     "name": "[completed] flow when false",
+     "pass": true
+    }
+   ]
+  },
+  "math/E": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "= 2.72",
+     "pass": true
+    }
+   ]
+  },
+  "math/Inf": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "= Infinity",
+     "pass": true
+    }
+   ]
+  },
+  "math/NaN": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "= NaN",
+     "pass": true
+    }
+   ]
+  },
+  "math/Pi": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "= 3.14",
+     "pass": true
+    }
+   ]
+  },
+  "math/abs": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "[a] -7.00 = 7.00",
+     "pass": true
+    },
+    {
+     "name": "[a] 7.00 = 7.00",
+     "pass": true
+    },
+    {
+     "name": "[a] 0.00 = 0.00",
+     "pass": true
+    },
+    {
+     "name": "[a] -10 = 10",
+     "pass": true
+    }
+   ]
+  },
+  "math/acos": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "[a] 0.50 = 1.05",
+     "pass": true
+    },
+    {
+     "name": "[a] (0.50, 0.50) = (1.05, 1.05)",
+     "pass": true
+    },
+    {
+     "name": "[a] (0.50, 0.50, 0.50) = (1.05, 1.05, 1.05)",
+     "pass": true
+    },
+    {
+     "name": "[a] (0.50, 0.50, 0.50, 0.50) = (1.05, 1.05, 1.05, 1.05)",
+     "pass": true
+    }
+   ]
+  },
+  "math/acosh": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "[a] 1.50 = 0.96",
+     "pass": true
+    },
+    {
+     "name": "[a] (1.50, 1.50) = (0.96, 0.96)",
+     "pass": true
+    },
+    {
+     "name": "[a] (1.50, 1.50, 1.50) = (0.96, 0.96, 0.96)",
+     "pass": true
+    },
+    {
+     "name": "[a] (1.50, 1.50, 1.50, 1.50) = (0.96, 0.96, 0.96, 0.96)",
+     "pass": true
+    }
+   ]
+  },
+  "math/add": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "[a] -1.00 [b] 3.00 = 2.00",
+     "pass": true
+    },
+    {
+     "name": "[a] 5 [b] 3 = 8",
+     "pass": true
+    }
+   ]
+  },
+  "math/and": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "[a] True [b] False = False",
+     "pass": true
+    },
+    {
+     "name": "[a] True [b] True = True",
+     "pass": true
+    },
+    {
+     "name": "[a] False [b] False = False",
+     "pass": true
+    }
+   ]
+  },
+  "math/asin": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "[a] 0.50 = 0.52",
+     "pass": true
+    },
+    {
+     "name": "[a] (0.50, 0.50) = (0.52, 0.52)",
+     "pass": true
+    },
+    {
+     "name": "[a] (0.50, 0.50, 0.50) = (0.52, 0.52, 0.52)",
+     "pass": true
+    },
+    {
+     "name": "[a] (0.50, 0.50, 0.50, 0.50) = (0.52, 0.52, 0.52, 0.52)",
+     "pass": true
+    }
+   ]
+  },
+  "math/asinh": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "[a] 0.50 = 0.48",
+     "pass": true
+    },
+    {
+     "name": "[a] (0.50, 0.50) = (0.48, 0.48)",
+     "pass": true
+    },
+    {
+     "name": "[a] (0.50, 0.50, 0.50) = (0.48, 0.48, 0.48)",
+     "pass": true
+    },
+    {
+     "name": "[a] (0.50, 0.50, 0.50, 0.50) = (0.48, 0.48, 0.48, 0.48)",
+     "pass": true
+    }
+   ]
+  },
+  "math/asr": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "[a] 14 [b] 2 = 3",
+     "pass": true
+    }
+   ]
+  },
+  "math/atan": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "[a] 0.50 = 0.46",
+     "pass": true
+    },
+    {
+     "name": "[a] (0.50, 0.50) = (0.46, 0.46)",
+     "pass": true
+    },
+    {
+     "name": "[a] (0.50, 0.50, 0.50) = (0.46, 0.46, 0.46)",
+     "pass": true
+    },
+    {
+     "name": "[a] (0.50, 0.50, 0.50, 0.50) = (0.46, 0.46, 0.46, 0.46)",
+     "pass": true
+    }
+   ]
+  },
+  "math/atan2": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "[a] 0.50 [b] 0.50 = 0.79",
+     "pass": true
+    },
+    {
+     "name": "[a] (0.50, 0.50) [b] (0.50, 0.50) = (0.79, 0.79)",
+     "pass": true
+    },
+    {
+     "name": "[a] (0.50, 0.50, 0.50) [b] (0.50, 0.50, 0.50) = (0.79, 0.79, 0.79)",
+     "pass": true
+    },
+    {
+     "name": "[a] (0.50, 0.50, 0.50, 0.50) [b] (0.50, 0.50, 0.50, 0.50) = (0.79, 0.79, 0.79, 0.79)",
+     "pass": true
+    }
+   ]
+  },
+  "math/atanh": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "[a] 0.50 = 0.55",
+     "pass": true
+    },
+    {
+     "name": "[a] (0.50, 0.50) = (0.55, 0.55)",
+     "pass": true
+    },
+    {
+     "name": "[a] (0.50, 0.50, 0.50) = (0.55, 0.55, 0.55)",
+     "pass": true
+    },
+    {
+     "name": "[a] (0.50, 0.50, 0.50, 0.50) = (0.55, 0.55, 0.55, 0.55)",
+     "pass": true
+    }
+   ]
+  },
+  "math/cbrt": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "[a] 9769.23 = 21.38",
+     "pass": true
+    },
+    {
+     "name": "[a] (9769.23, 9769.23) = (21.38, 21.38)",
+     "pass": true
+    },
+    {
+     "name": "[a] (9769.23, 9769.23, 9769.23) = (21.38, 21.38, 21.38)",
+     "pass": true
+    },
+    {
+     "name": "[a] (9769.23, 9769.23, 9769.23, 9769.23) = (21.38, 21.38, 21.38, 21.38)",
+     "pass": true
+    }
+   ]
+  },
+  "math/ceil": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "[a] 757.00 = 758.00",
+     "pass": true
+    },
+    {
+     "name": "[a] (757.00, 757.00) = (758.00, 758.00)",
+     "pass": true
+    },
+    {
+     "name": "[a] (757.00, 757.00, 757.00) = (758.00, 758.00, 758.00)",
+     "pass": true
+    },
+    {
+     "name": "[a] (757.00, 757.00, 757.00, 757.00) = (758.00, 758.00, 758.00, 758.00)",
+     "pass": true
+    },
+    {
+     "name": "[a] [757.0,757.0,757.0,757.0,757.0,757.0,757.0,757.0,757.0,757.0,757.0,757.0,757.0,757.0,757.0,757.0] = [758.0,758.0,758.0,758.0,758.0,758.0,758.0,758.0,758.0,758.0,758.0,758.0,758.0,758.0,758.0,758.0]",
+     "pass": true
+    }
+   ]
+  },
+  "math/clamp": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "[a] 9.00 [b] 2.00 [c] 3.00 = 3.00",
+     "pass": true
+    },
+    {
+     "name": "[a] 9 [b] 2 [c] 3 = 3",
+     "pass": true
+    }
+   ]
+  },
+  "math/clz": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "[a] 20 = 27",
+     "pass": true
+    }
+   ]
+  },
+  "math/combine2": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "[a] 1.00 [b] 2.00 = (1.00, 2.00)",
+     "pass": true
+    }
+   ]
+  },
+  "math/combine3": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "[a] 1.00 [b] 2.00 [c] 3.00 = (1.00, 2.00, 3.00)",
+     "pass": true
+    }
+   ]
+  },
+  "math/combine4": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "[a] 1.00 [b] 2.00 [c] 3.00 [d] 4.00 = (1.00, 2.00, 3.00, 4.00)",
+     "pass": true
+    }
+   ]
+  },
+  "math/combine4x4": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "combine4x4",
+     "pass": false
+    }
+   ]
+  },
+  "math/cos": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "[a] 4.32 = -0.38",
+     "pass": true
+    },
+    {
+     "name": "[a] (4.32, 4.32) = (-0.38, -0.38)",
+     "pass": true
+    },
+    {
+     "name": "[a] (4.32, 4.32, 4.32) = (-0.38, -0.38, -0.38)",
+     "pass": true
+    },
+    {
+     "name": "[a] (4.32, 4.32, 4.32, 4.32) = (-0.38, -0.38, -0.38, -0.38)",
+     "pass": true
+    }
+   ]
+  },
+  "math/cosh": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "[a] 4.32 = 37.75",
+     "pass": true
+    },
+    {
+     "name": "[a] (4.32, 4.32) = (37.75, 37.75)",
+     "pass": true
+    },
+    {
+     "name": "[a] (4.32, 4.32, 4.32) = (37.75, 37.75, 37.75)",
+     "pass": true
+    },
+    {
+     "name": "[a] (4.32, 4.32, 4.32, 4.32) = (37.75, 37.75, 37.75, 37.75)",
+     "pass": true
+    }
+   ]
+  },
+  "math/ctz": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "[a] 20 = 2",
+     "pass": true
+    }
+   ]
+  },
+  "math/deg": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "[a] 1.10 = 63.00",
+     "pass": true
+    },
+    {
+     "name": "[a] (1.10, 1.10) = (63.00, 63.00)",
+     "pass": true
+    },
+    {
+     "name": "[a] (1.10, 1.10, 1.10) = (63.00, 63.00, 63.00)",
+     "pass": true
+    }
+   ]
+  },
+  "math/determinant": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "[a] [1.0,0.0,0.0,1.0,0.0,5.0,0.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0,0.0,1.0] = 5.00",
+     "pass": true
+    }
+   ]
+  },
+  "math/div": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "[a] 8989.32 [b] 2134.23 = 4.21",
+     "pass": true
+    },
+    {
+     "name": "[a] 10 [b] 2 = 5",
+     "pass": true
+    }
+   ]
+  },
+  "math/dot": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "[a] (1.00, 2.00) [b] (3.00, 4.00) = 11.00",
+     "pass": true
+    },
+    {
+     "name": "[a] (1.00, 2.00, 3.00) [b] (4.00, 5.00, 6.00) = 32.00",
+     "pass": true
+    },
+    {
+     "name": "[a] (1.00, 2.00, 3.00, 4.00) [b] (5.00, 6.00, 7.00, 8.00) = 70.00",
+     "pass": true
+    }
+   ]
+  },
+  "math/eq": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "[a] 1.32 [b] 2.32 = False",
+     "pass": true
+    },
+    {
+     "name": "[a] True [b] False = False",
+     "pass": true
+    },
+    {
+     "name": "[a] (4.00, 5.00) [b] (4.00, 5.00) = True",
+     "pass": true
+    },
+    {
+     "name": "[a] 2 [b] 1 = False",
+     "pass": true
+    },
+    {
+     "name": "[a] 2 [b] 2 = True",
+     "pass": true
+    },
+    {
+     "name": "[a] NaN [b] NaN = False",
+     "pass": true
+    },
+    {
+     "name": "[a] NaN [b] 1.00 = False",
+     "pass": true
+    },
+    {
+     "name": "[a] Infinity [b] Infinity = True",
+     "pass": true
+    },
+    {
+     "name": "[a] Infinity [b] -Infinity = False",
+     "pass": true
+    },
+    {
+     "name": "[a] [1.0,0.0,0.0,1.0,0.0,1.0,0.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0,0.0,1.0] [b] [1.0,0.0,0.0,1.0,0.0,1.0,0.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0,0.0,1.0] = True",
+     "pass": true
+    }
+   ]
+  },
+  "math/exp": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "[a] 1.21 = 3.36",
+     "pass": true
+    },
+    {
+     "name": "[a] (1.21, 1.21) = (3.36, 3.36)",
+     "pass": true
+    },
+    {
+     "name": "[a] (1.21, 1.21, 1.21) = (3.36, 3.36, 3.36)",
+     "pass": true
+    },
+    {
+     "name": "[a] (1.21, 1.21, 1.21, 1.21) = (3.36, 3.36, 3.36, 3.36)",
+     "pass": true
+    }
+   ]
+  },
+  "math/extract2": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "0",
+     "pass": true
+    },
+    {
+     "name": "1",
+     "pass": true
+    }
+   ]
+  },
+  "math/extract3": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "0",
+     "pass": true
+    },
+    {
+     "name": "1",
+     "pass": true
+    },
+    {
+     "name": "2",
+     "pass": true
+    }
+   ]
+  },
+  "math/extract4": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "0",
+     "pass": true
+    },
+    {
+     "name": "1",
+     "pass": true
+    },
+    {
+     "name": "2",
+     "pass": true
+    },
+    {
+     "name": "3",
+     "pass": true
+    }
+   ]
+  },
+  "math/extract4x4": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "0",
+     "pass": true
+    },
+    {
+     "name": "1",
+     "pass": true
+    },
+    {
+     "name": "2",
+     "pass": true
+    },
+    {
+     "name": "3",
+     "pass": true
+    },
+    {
+     "name": "4",
+     "pass": true
+    },
+    {
+     "name": "5",
+     "pass": true
+    },
+    {
+     "name": "6",
+     "pass": true
+    },
+    {
+     "name": "7",
+     "pass": true
+    },
+    {
+     "name": "8",
+     "pass": true
+    },
+    {
+     "name": "9",
+     "pass": true
+    },
+    {
+     "name": "10",
+     "pass": true
+    },
+    {
+     "name": "11",
+     "pass": true
+    },
+    {
+     "name": "12",
+     "pass": true
+    },
+    {
+     "name": "13",
+     "pass": true
+    },
+    {
+     "name": "14",
+     "pass": true
+    },
+    {
+     "name": "15",
+     "pass": true
+    }
+   ]
+  },
+  "math/floor": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "[a] -2323.44 = -2324.00",
+     "pass": true
+    },
+    {
+     "name": "[a] (-2323.44, -2323.44) = (-2324.00, -2324.00)",
+     "pass": true
+    },
+    {
+     "name": "[a] (-2323.44, -2323.44, -2323.44) = (-2324.00, -2324.00, -2324.00)",
+     "pass": true
+    },
+    {
+     "name": "[a] (-2323.44, -2323.44, -2323.44, -2323.44) = (-2324.00, -2324.00, -2324.00, -2324.00)",
+     "pass": true
+    },
+    {
+     "name": "[a] [-2323.4,-2323.4,-2323.4,-2323.4,-2323.4,-2323.4,-2323.4,-2323.4,-2323.4,-2323.4,-2323.4,-2323.4,-2323.4,-2323.4,-2323.4,-2323.4] = [-2324.0,-2324.0,-2324.0,-2324.0,-2324.0,-2324.0,-2324.0,-2324.0,-2324.0,-2324.0,-2324.0,-2324.0,-2324.0,-2324.0,-2324.0,-2324.0]",
+     "pass": true
+    }
+   ]
+  },
+  "math/fract": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "[a] -32434.97 = 0.03",
+     "pass": true
+    },
+    {
+     "name": "[a] (-32434.97, -32434.97) = (0.03, 0.03)",
+     "pass": true
+    },
+    {
+     "name": "[a] (-32434.97, -32434.97, -32434.97) = (0.03, 0.03, 0.03)",
+     "pass": true
+    },
+    {
+     "name": "[a] (-32434.97, -32434.97, -32434.97, -32434.97) = (0.03, 0.03, 0.03, 0.03)",
+     "pass": true
+    },
+    {
+     "name": "[a] [-32435.0,-32435.0,-32435.0,-32435.0,-32435.0,-32435.0,-32435.0,-32435.0,-32435.0,-32435.0,-32435.0,-32435.0,-32435.0,-32435.0,-32435.0,-32435.0] = [0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]",
+     "pass": true
+    }
+   ]
+  },
+  "math/ge": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "[a] 1.35 [b] 1.35 = True",
+     "pass": true
+    },
+    {
+     "name": "[a] 2 [b] 2 = True",
+     "pass": true
+    },
+    {
+     "name": "[a] 4 [b] 2 = True",
+     "pass": true
+    },
+    {
+     "name": "[a] 1 [b] 2 = False",
+     "pass": true
+    }
+   ]
+  },
+  "math/gt": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "[a] 1.00 [b] 2.00 = False",
+     "pass": true
+    },
+    {
+     "name": "[a] 1 [b] 2 = False",
+     "pass": true
+    },
+    {
+     "name": "[a] 3 [b] 2 = True",
+     "pass": true
+    }
+   ]
+  },
+  "math/inverse": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "[a] [0.0,2.1,0.7,3.0,0.0,2.1,-0.7,1.0,-3.0,0.0,0.0,2.0,0.0,0.0,0.0,1.0] = [0.0,0.0,-0.3,0.7,0.2,0.2,0.0,-0.9,0.7,-0.7,0.0,-1.4,0.0,0.0,0.0,1.0]",
+     "pass": true
+    },
+    {
+     "name": "Invalid:[a] [0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0] ",
+     "pass": true
+    },
+    {
+     "name": "Invalid:[a] [Infinity,-Infinity,0.0,0.0,Infinity,NaN,1.0,0.0,Infinity,0.0,0.0,0.0,0.0,0.0,0.0,0.0] ",
+     "pass": true
+    }
+   ]
+  },
+  "math/isInf": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "[a] Infinity = True",
+     "pass": true
+    },
+    {
+     "name": "[a] -Infinity = True",
+     "pass": true
+    }
+   ]
+  },
+  "math/isNaN": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "[a] NaN = True",
+     "pass": true
+    },
+    {
+     "name": "[a] 1.00 = False",
+     "pass": true
+    }
+   ]
+  },
+  "math/le": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "[a] 1.35 [b] 1.35 = True",
+     "pass": true
+    },
+    {
+     "name": "[a] 4 [b] 4 = True",
+     "pass": true
+    },
+    {
+     "name": "[a] 2 [b] 4 = True",
+     "pass": true
+    },
+    {
+     "name": "[a] 5 [b] 4 = False",
+     "pass": true
+    }
+   ]
+  },
+  "math/length": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "[a] (13.00, 2.00) = 13.15",
+     "pass": true
+    },
+    {
+     "name": "[a] (13.00, 2.00, 15.00) = 19.95",
+     "pass": true
+    },
+    {
+     "name": "[a] (13.00, 2.00, 23.00, 123.00) = 125.82",
+     "pass": true
+    }
+   ]
+  },
+  "math/log": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "[a] 26436.23 = 10.18",
+     "pass": true
+    },
+    {
+     "name": "[a] (26436.23, 26436.23) = (10.18, 10.18)",
+     "pass": true
+    },
+    {
+     "name": "[a] (26436.23, 26436.23, 26436.23) = (10.18, 10.18, 10.18)",
+     "pass": true
+    },
+    {
+     "name": "[a] (26436.23, 26436.23, 26436.23, 26436.23) = (10.18, 10.18, 10.18, 10.18)",
+     "pass": true
+    }
+   ]
+  },
+  "math/log10": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "[a] 8768.24 = 3.94",
+     "pass": true
+    },
+    {
+     "name": "[a] (8768.24, 8768.24) = (3.94, 3.94)",
+     "pass": true
+    },
+    {
+     "name": "[a] (8768.24, 8768.24, 8768.24) = (3.94, 3.94, 3.94)",
+     "pass": true
+    },
+    {
+     "name": "[a] (8768.24, 8768.24, 8768.24, 8768.24) = (3.94, 3.94, 3.94, 3.94)",
+     "pass": true
+    }
+   ]
+  },
+  "math/log2": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "[a] 6443.24 = 12.65",
+     "pass": true
+    },
+    {
+     "name": "[a] (6443.24, 6443.24) = (12.65, 12.65)",
+     "pass": true
+    },
+    {
+     "name": "[a] (6443.24, 6443.24, 6443.24) = (12.65, 12.65, 12.65)",
+     "pass": true
+    },
+    {
+     "name": "[a] (6443.24, 6443.24, 6443.24, 6443.24) = (12.65, 12.65, 12.65, 12.65)",
+     "pass": true
+    }
+   ]
+  },
+  "math/lsl": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "[a] 20 [b] 2 = 80",
+     "pass": true
+    }
+   ]
+  },
+  "math/lt": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "[a] 1.00 [b] 2.00 = True",
+     "pass": true
+    },
+    {
+     "name": "[a] 1 [b] 2 = True",
+     "pass": true
+    },
+    {
+     "name": "[a] 7 [b] 2 = False",
+     "pass": true
+    }
+   ]
+  },
+  "math/matCompose": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "[translation] (1.00, 1.00, 1.00) [rotation] (0.00, 0.00, 0.00, 1.00) [scale] (1.00, 1.00, 1.00) = [1.0,0.0,0.0,1.0,0.0,1.0,0.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0,0.0,1.0]",
+     "pass": false
+    }
+   ]
+  },
+  "math/matDecompose": {
+   "error": "Error: invalid graph: node 1 (math/matDecompose) has no output value socket \"isValid\"",
+   "subtests": [
+    {
+     "name": "Translate",
+     "pass": false
+    },
+    {
+     "name": "Rotate",
+     "pass": false
+    },
+    {
+     "name": "Scale",
+     "pass": false
+    },
+    {
+     "name": "isValid",
+     "pass": false
+    },
+    {
+     "name": "invalid, Translate",
+     "pass": false
+    },
+    {
+     "name": "invalid, Rotate",
+     "pass": false
+    },
+    {
+     "name": "invalid, Scale",
+     "pass": false
+    },
+    {
+     "name": "invalid. isValid",
+     "pass": false
+    }
+   ]
+  },
+  "math/matMul": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "[a] [1.0,0.0,0.0,1.0,0.0,1.0,0.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0,0.0,1.0] [b] [1.0,0.0,0.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0] = [1.0,0.0,0.0,2.0,0.0,1.0,0.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0,0.0,1.0]",
+     "pass": true
+    }
+   ]
+  },
+  "math/max": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "[a] 4653.23 [b] 91293920.00 = 91293920.00",
+     "pass": true
+    },
+    {
+     "name": "[a] 5 [b] 10 = 10",
+     "pass": true
+    }
+   ]
+  },
+  "math/min": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "[a] 17.21 [b] -324.23 = -324.23",
+     "pass": true
+    },
+    {
+     "name": "[a] 3 [b] 9 = 3",
+     "pass": true
+    }
+   ]
+  },
+  "math/mix": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "[a] 1.00 [b] 2.00 [c] 2.00 = 3.00",
+     "pass": true
+    },
+    {
+     "name": "[a] (1.00, 1.00) [b] (2.00, 2.00) [c] (2.00, 2.00) = (3.00, 3.00)",
+     "pass": true
+    },
+    {
+     "name": "[a] (1.00, 1.00, 1.00) [b] (2.00, 2.00, 2.00) [c] (2.00, 2.00, 2.00) = (3.00, 3.00, 3.00)",
+     "pass": true
+    },
+    {
+     "name": "[a] (1.00, 1.00, 1.00, 1.00) [b] (2.00, 2.00, 2.00, 2.00) [c] (2.00, 2.00, 2.00, 2.00) = (3.00, 3.00, 3.00, 3.00)",
+     "pass": true
+    },
+    {
+     "name": "[a] [1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0] [b] [2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0] [c] [2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0] = [3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0]",
+     "pass": true
+    }
+   ]
+  },
+  "math/mul": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "[a] 345.23 [b] 0.00 = 1.00",
+     "pass": true
+    },
+    {
+     "name": "[a] 2 [b] 3 = 6",
+     "pass": true
+    }
+   ]
+  },
+  "math/neg": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "[a] -8923448.00 = 8923448.00",
+     "pass": true
+    },
+    {
+     "name": "[a] (-8923448.00, -8923448.00) = (8923448.00, 8923448.00)",
+     "pass": true
+    },
+    {
+     "name": "[a] (-8923448.00, -8923448.00, -8923448.00) = (8923448.00, 8923448.00, 8923448.00)",
+     "pass": true
+    },
+    {
+     "name": "[a] (-8923448.00, -8923448.00, -8923448.00, -8923448.00) = (8923448.00, 8923448.00, 8923448.00, 8923448.00)",
+     "pass": true
+    },
+    {
+     "name": "[a] [-8923448.0,-8923448.0,-8923448.0,-8923448.0,-8923448.0,-8923448.0,-8923448.0,-8923448.0,-8923448.0,-8923448.0,-8923448.0,-8923448.0,-8923448.0,-8923448.0,-8923448.0,-8923448.0] = [8923448.0,8923448.0,8923448.0,8923448.0,8923448.0,8923448.0,8923448.0,8923448.0,8923448.0,8923448.0,8923448.0,8923448.0,8923448.0,8923448.0,8923448.0,8923448.0]",
+     "pass": true
+    }
+   ]
+  },
+  "math/normalize": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "[a] (1.00, 2.00) = (0.45, 0.89)",
+     "pass": true
+    },
+    {
+     "name": "[a] (1.00, 2.00, 3.00) = (0.27, 0.53, 0.80)",
+     "pass": true
+    },
+    {
+     "name": "[a] (1.00, 2.00, 3.00, 4.00) = (0.18, 0.37, 0.55, 0.73)",
+     "pass": true
+    },
+    {
+     "name": "Invalid:[a] (0.00, 0.00, 0.00) ",
+     "pass": true
+    },
+    {
+     "name": "Invalid:[a] (NaN, 0.00, 0.00) ",
+     "pass": true
+    },
+    {
+     "name": "Invalid:[a] (Infinity, 0.00, 0.00) ",
+     "pass": true
+    }
+   ]
+  },
+  "math/not": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "[a] True = False",
+     "pass": true
+    },
+    {
+     "name": "[a] False = True",
+     "pass": true
+    }
+   ]
+  },
+  "math/or": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "[a] True [b] False = True",
+     "pass": true
+    },
+    {
+     "name": "[a] False [b] False = False",
+     "pass": true
+    },
+    {
+     "name": "[a] True [b] True = True",
+     "pass": true
+    }
+   ]
+  },
+  "math/popcnt": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "[a] 23 = 4",
+     "pass": true
+    }
+   ]
+  },
+  "math/pow": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "[a] 7.76 [b] 2.35 = 122.25",
+     "pass": true
+    },
+    {
+     "name": "[a] (7.76, 7.76) [b] (2.35, 2.35) = (122.25, 122.25)",
+     "pass": true
+    },
+    {
+     "name": "[a] (7.76, 7.76, 7.76) [b] (2.35, 2.35, 2.35) = (122.25, 122.25, 122.25)",
+     "pass": true
+    },
+    {
+     "name": "[a] (7.76, 7.76, 7.76, 7.76) [b] (2.35, 2.35, 2.35, 2.35) = (122.25, 122.25, 122.25, 122.25)",
+     "pass": true
+    }
+   ]
+  },
+  "math/quatAngleBetween": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "[a] (0.00, 1.00, 0.00, 0.00) [b] (0.00, 0.71, 0.00, 0.71) = 1.57",
+     "pass": true
+    }
+   ]
+  },
+  "math/quatConjugate": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "[a] (0.00, 1.00, 0.00, 0.00) = (0.00, -1.00, 0.00, 0.00)",
+     "pass": true
+    }
+   ]
+  },
+  "math/quatFromAxisAngle": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "quatFromAxisAngle",
+     "pass": true
+    }
+   ]
+  },
+  "math/quatFromDirections": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "[a] (1.00, 0.00, 0.00) [b] (0.00, 1.00, 0.00) = (0.00, 0.00, 0.71, 0.71)",
+     "pass": true
+    }
+   ]
+  },
+  "math/quatFromUpForward": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "[forward] (0.00, 0.00, 1.00) [up] (0.00, 1.00, 0.00) = (0.00, 0.00, 0.00, 1.00)",
+     "pass": true
+    },
+    {
+     "name": "[forward] (0.58, 0.58, 0.58) [up] (0.50, 0.71, 0.50) = (-0.28, 0.36, 0.12, 0.88)",
+     "pass": true
+    },
+    {
+     "name": "[forward] (0.00, 0.00, -1.00) [up] (0.00, -1.00, 0.00) = (1.00, 0.00, 0.00, 0.00)",
+     "pass": true
+    }
+   ]
+  },
+  "math/quatMul": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "[a] (0.00, 1.00, 0.00, 0.00) [b] (0.00, 0.71, 0.00, 0.71) = (0.00, 0.71, 0.00, -0.71)",
+     "pass": true
+    }
+   ]
+  },
+  "math/quatToAxisAngle": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "Axis",
+     "pass": true
+    },
+    {
+     "name": "Angle",
+     "pass": true
+    }
+   ]
+  },
+  "math/rad": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "[a] 75.00 = 1.31",
+     "pass": true
+    },
+    {
+     "name": "[a] (75.00, 75.00) = (1.31, 1.31)",
+     "pass": true
+    },
+    {
+     "name": "[a] (75.00, 75.00, 75.00) = (1.31, 1.31, 1.31)",
+     "pass": true
+    },
+    {
+     "name": "[a] (75.00, 75.00, 75.00, 75.00) = (1.31, 1.31, 1.31, 1.31)",
+     "pass": true
+    }
+   ]
+  },
+  "math/random": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "Random (new number in new flow)",
+     "pass": true
+    },
+    {
+     "name": "Random (same number in current flow)",
+     "pass": true
+    },
+    {
+     "name": "Monte Carlo 1k(random number distribution)",
+     "pass": false
+    },
+    {
+     "name": "Monte Carlo 10k(random number distribution)",
+     "pass": false
+    }
+   ]
+  },
+  "math/rem": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "[a] 19.42 [b] 2.23 = 1.55",
+     "pass": true
+    },
+    {
+     "name": "[a] 13 [b] 2 = 1",
+     "pass": true
+    }
+   ]
+  },
+  "math/rotate2D": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "[a] (1.00, 2.00) [angle] 0.50 = (-0.08, 2.23)",
+     "pass": true
+    },
+    {
+     "name": "[a] (0.00, 1.00) [angle] 0.50 = (-0.48, 0.88)",
+     "pass": true
+    },
+    {
+     "name": "[a] (1.00, 2.00) [angle] -0.30 = (1.55, 1.62)",
+     "pass": true
+    }
+   ]
+  },
+  "math/rotate3D": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "[a] (1.00, 2.00, 3.00) [rotation] (0.00, 1.00, 0.00, 0.00) = (-1.00, 2.00, -3.00)",
+     "pass": true
+    }
+   ]
+  },
+  "math/saturate": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "[a] -1.50 = 0.00",
+     "pass": true
+    },
+    {
+     "name": "[a] (-1.50, -1.50) = (0.00, 0.00)",
+     "pass": true
+    },
+    {
+     "name": "[a] (-1.50, -1.50, -1.50) = (0.00, 0.00, 0.00)",
+     "pass": true
+    },
+    {
+     "name": "[a] (-1.50, -1.50, -1.50, -1.50) = (0.00, 0.00, 0.00, 0.00)",
+     "pass": true
+    },
+    {
+     "name": "[a] [-1.5,-1.5,-1.5,-1.5,-1.5,-1.5,-1.5,-1.5,-1.5,-1.5,-1.5,-1.5,-1.5,-1.5,-1.5,-1.5] = [0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]",
+     "pass": true
+    }
+   ]
+  },
+  "math/select": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "When True",
+     "pass": true
+    },
+    {
+     "name": "When False",
+     "pass": true
+    }
+   ]
+  },
+  "math/sign": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "[a] -9.00 = -1.00",
+     "pass": true
+    },
+    {
+     "name": "[a] 9.00 = 1.00",
+     "pass": true
+    },
+    {
+     "name": "[a] 9 = 1",
+     "pass": true
+    },
+    {
+     "name": "[a] -9 = -1",
+     "pass": true
+    }
+   ]
+  },
+  "math/sin": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "[a] 4.32 = -0.93",
+     "pass": true
+    },
+    {
+     "name": "[a] (4.32, 4.32) = (-0.93, -0.93)",
+     "pass": true
+    },
+    {
+     "name": "[a] (4.32, 4.32, 4.32) = (-0.93, -0.93, -0.93)",
+     "pass": true
+    },
+    {
+     "name": "[a] (4.32, 4.32, 4.32, 4.32) = (-0.93, -0.93, -0.93, -0.93)",
+     "pass": true
+    }
+   ]
+  },
+  "math/sinh": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "[a] 4.32 = 37.74",
+     "pass": true
+    },
+    {
+     "name": "[a] (4.32, 4.32) = (37.74, 37.74)",
+     "pass": true
+    },
+    {
+     "name": "[a] (4.32, 4.32, 4.32) = (37.74, 37.74, 37.74)",
+     "pass": true
+    },
+    {
+     "name": "[a] (4.32, 4.32, 4.32, 4.32) = (37.74, 37.74, 37.74, 37.74)",
+     "pass": true
+    }
+   ]
+  },
+  "math/sqrt": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "[a] 4556.23 = 67.50",
+     "pass": true
+    },
+    {
+     "name": "[a] (4556.23, 4556.23) = (67.50, 67.50)",
+     "pass": true
+    },
+    {
+     "name": "[a] (4556.23, 4556.23, 4556.23) = (67.50, 67.50, 67.50)",
+     "pass": true
+    },
+    {
+     "name": "[a] (4556.23, 4556.23, 4556.23, 4556.23) = (67.50, 67.50, 67.50, 67.50)",
+     "pass": true
+    }
+   ]
+  },
+  "math/sub": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "[a] 7.00 [b] 9.00 = -2.00",
+     "pass": true
+    },
+    {
+     "name": "[a] 10 [b] 4 = 6",
+     "pass": true
+    }
+   ]
+  },
+  "math/switch": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "Selection",
+     "pass": true
+    },
+    {
+     "name": "Default",
+     "pass": true
+    },
+    {
+     "name": "Negative Cases [-2,-1,0]",
+     "pass": true
+    }
+   ]
+  },
+  "math/tan": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "[a] 4.32 = 2.44",
+     "pass": true
+    },
+    {
+     "name": "[a] (4.32, 4.32) = (2.44, 2.44)",
+     "pass": true
+    },
+    {
+     "name": "[a] (4.32, 4.32, 4.32) = (2.44, 2.44, 2.44)",
+     "pass": true
+    },
+    {
+     "name": "[a] (4.32, 4.32, 4.32, 4.32) = (2.44, 2.44, 2.44, 2.44)",
+     "pass": true
+    }
+   ]
+  },
+  "math/tanh": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "[a] 4.32 = 1.00",
+     "pass": true
+    },
+    {
+     "name": "[a] (4.32, 4.32) = (1.00, 1.00)",
+     "pass": true
+    },
+    {
+     "name": "[a] (4.32, 4.32, 4.32) = (1.00, 1.00, 1.00)",
+     "pass": true
+    },
+    {
+     "name": "[a] (4.32, 4.32, 4.32, 4.32) = (1.00, 1.00, 1.00, 1.00)",
+     "pass": true
+    }
+   ]
+  },
+  "math/transform": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "[a] (1.00, 2.00, 3.00, 4.00) [b] [1.0,0.0,0.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0] = (5.00, 2.00, 3.00, 4.00)",
+     "pass": false
+    }
+   ]
+  },
+  "math/transpose": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "[a] [1.0,0.0,0.0,1.0,0.0,1.0,0.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0,0.0,1.0] = [1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,1.0,1.0,1.0,1.0]",
+     "pass": true
+    }
+   ]
+  },
+  "math/trunc": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "[a] 9.23 = 9.00",
+     "pass": true
+    },
+    {
+     "name": "[a] (9.23, 9.23) = (9.00, 9.00)",
+     "pass": true
+    },
+    {
+     "name": "[a] (9.23, 9.23, 9.23) = (9.00, 9.00, 9.00)",
+     "pass": true
+    },
+    {
+     "name": "[a] (9.23, 9.23, 9.23, 9.23) = (9.00, 9.00, 9.00, 9.00)",
+     "pass": true
+    },
+    {
+     "name": "[a] [9.2,9.2,9.2,9.2,9.2,9.2,9.2,9.2,9.2,9.2,9.2,9.2,9.2,9.2,9.2,9.2] = [9.0,9.0,9.0,9.0,9.0,9.0,9.0,9.0,9.0,9.0,9.0,9.0,9.0,9.0,9.0,9.0]",
+     "pass": true
+    }
+   ]
+  },
+  "math/xor": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "[a] True [b] False = True",
+     "pass": true
+    },
+    {
+     "name": "[a] False [b] False = False",
+     "pass": true
+    },
+    {
+     "name": "[a] True [b] True = False",
+     "pass": true
+    }
+   ]
+  },
+  "pointer/CoreReadOnlyPointers_GetTests": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "/animations.length",
+     "pass": true
+    },
+    {
+     "name": "/animations.length isValid",
+     "pass": true
+    },
+    {
+     "name": "/cameras.length",
+     "pass": true
+    },
+    {
+     "name": "/cameras.length isValid",
+     "pass": true
+    },
+    {
+     "name": "/materials.length",
+     "pass": true
+    },
+    {
+     "name": "/materials.length isValid",
+     "pass": true
+    },
+    {
+     "name": "/materials/[]/doubleSided",
+     "pass": true
+    },
+    {
+     "name": "/materials/[]/doubleSided isValid",
+     "pass": true
+    },
+    {
+     "name": "/meshes.length",
+     "pass": true
+    },
+    {
+     "name": "/meshes.length isValid",
+     "pass": true
+    },
+    {
+     "name": "/meshes/0/primitives.length",
+     "pass": true
+    },
+    {
+     "name": "/meshes/0/primitives.length isValid",
+     "pass": true
+    },
+    {
+     "name": "/meshes/0/primitives/0/material",
+     "pass": true
+    },
+    {
+     "name": "/meshes/0/primitives/0/material isValid",
+     "pass": true
+    },
+    {
+     "name": "/nodes/[]/weights.length",
+     "pass": true
+    },
+    {
+     "name": "/nodes/[]/weights.length isValid",
+     "pass": true
+    },
+    {
+     "name": "/meshes/[]/weights.length",
+     "pass": true
+    },
+    {
+     "name": "/meshes/[]/weights.length isValid",
+     "pass": true
+    },
+    {
+     "name": "/nodes.length",
+     "pass": true
+    },
+    {
+     "name": "/nodes.length isValid",
+     "pass": true
+    },
+    {
+     "name": "/nodes/[]/camera",
+     "pass": true
+    },
+    {
+     "name": "/nodes/[]/camera isValid",
+     "pass": true
+    },
+    {
+     "name": "/nodes/0/children.length",
+     "pass": true
+    },
+    {
+     "name": "/nodes/0/children.length isValid",
+     "pass": true
+    },
+    {
+     "name": "/nodes/[]/children/[]",
+     "pass": true
+    },
+    {
+     "name": "/nodes/[]/children/[] isValid",
+     "pass": true
+    },
+    {
+     "name": "/nodes/[]/mesh",
+     "pass": true
+    },
+    {
+     "name": "/nodes/[]/mesh isValid",
+     "pass": true
+    },
+    {
+     "name": "/nodes/1/parent",
+     "pass": true
+    },
+    {
+     "name": "/nodes/1/parent isValid",
+     "pass": true
+    },
+    {
+     "name": "/scene",
+     "pass": true
+    },
+    {
+     "name": "/scene isValid",
+     "pass": true
+    },
+    {
+     "name": "/scenes.length",
+     "pass": true
+    },
+    {
+     "name": "/scenes.length isValid",
+     "pass": true
+    },
+    {
+     "name": "/scenes/0/nodes.length",
+     "pass": true
+    },
+    {
+     "name": "/scenes/0/nodes.length isValid",
+     "pass": true
+    },
+    {
+     "name": "/scenes/0/nodes/0",
+     "pass": true
+    },
+    {
+     "name": "/scenes/0/nodes/0 isValid",
+     "pass": true
+    },
+    {
+     "name": "/nodes/[]/skin",
+     "pass": true
+    },
+    {
+     "name": "/nodes/[]/skin isValid",
+     "pass": true
+    },
+    {
+     "name": "/skins.length",
+     "pass": true
+    },
+    {
+     "name": "/skins.length isValid",
+     "pass": true
+    },
+    {
+     "name": "/skins/0/joints.length",
+     "pass": true
+    },
+    {
+     "name": "/skins/0/joints.length isValid",
+     "pass": true
+    },
+    {
+     "name": "/skins/[]/joints/[]",
+     "pass": true
+    },
+    {
+     "name": "/skins/[]/joints/[] isValid",
+     "pass": true
+    },
+    {
+     "name": "/skins/[]/skeleton",
+     "pass": true
+    },
+    {
+     "name": "/skins/[]/skeleton isValid",
+     "pass": true
+    }
+   ]
+  },
+  "pointer/set_and_get": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "/extensions/KHR_lights_punctual/lights/[]/color",
+     "pass": true
+    },
+    {
+     "name": "/extensions/KHR_lights_punctual/lights/[]/intensity",
+     "pass": true
+    },
+    {
+     "name": "/extensions/KHR_lights_punctual/lights/[]/range",
+     "pass": true
+    },
+    {
+     "name": "/extensions/KHR_lights_punctual/lights/[]/spot/innerConeAngle",
+     "pass": true
+    },
+    {
+     "name": "/extensions/KHR_lights_punctual/lights/[]/spot/outerConeAngle",
+     "pass": true
+    },
+    {
+     "name": "/alphaCutoff",
+     "pass": true
+    },
+    {
+     "name": "/emissiveFactor",
+     "pass": true
+    },
+    {
+     "name": "/normalTexture/scale",
+     "pass": true
+    },
+    {
+     "name": "/occlusionTexture/strength",
+     "pass": true
+    },
+    {
+     "name": "/normalTexture texture offset",
+     "pass": true
+    },
+    {
+     "name": "/normalTexture texture rotation",
+     "pass": true
+    },
+    {
+     "name": "/normalTexture texture scale",
+     "pass": true
+    },
+    {
+     "name": "/occlusionTexture texture offset",
+     "pass": true
+    },
+    {
+     "name": "/occlusionTexture texture rotation",
+     "pass": true
+    },
+    {
+     "name": "/occlusionTexture texture scale",
+     "pass": true
+    },
+    {
+     "name": "/emissiveTexture texture offset",
+     "pass": true
+    },
+    {
+     "name": "/emissiveTexture texture rotation",
+     "pass": true
+    },
+    {
+     "name": "/emissiveTexture texture scale",
+     "pass": true
+    },
+    {
+     "name": "pbrMetallicRoughness/baseColorFactor",
+     "pass": true
+    },
+    {
+     "name": "pbrMetallicRoughness/metallicFactor",
+     "pass": true
+    },
+    {
+     "name": "pbrMetallicRoughness/roughnessFactor",
+     "pass": true
+    },
+    {
+     "name": "pbrMetallicRoughness/baseColorTexture texture offset",
+     "pass": true
+    },
+    {
+     "name": "pbrMetallicRoughness/baseColorTexture texture rotation",
+     "pass": true
+    },
+    {
+     "name": "pbrMetallicRoughness/baseColorTexture texture scale",
+     "pass": true
+    },
+    {
+     "name": "pbrMetallicRoughness/metallicRoughnessTexture texture offset",
+     "pass": true
+    },
+    {
+     "name": "pbrMetallicRoughness/metallicRoughnessTexture texture rotation",
+     "pass": true
+    },
+    {
+     "name": "pbrMetallicRoughness/metallicRoughnessTexture texture scale",
+     "pass": true
+    },
+    {
+     "name": "KHR_materials_anisotropy/anisotropyStrength",
+     "pass": true
+    },
+    {
+     "name": "KHR_materials_anisotropy/anisotropyRotation",
+     "pass": true
+    },
+    {
+     "name": "KHR_materials_anisotropy/anisotropyTexture texture offset",
+     "pass": true
+    },
+    {
+     "name": "KHR_materials_anisotropy/anisotropyTexture texture rotation",
+     "pass": true
+    },
+    {
+     "name": "KHR_materials_anisotropy/anisotropyTexture texture scale",
+     "pass": true
+    },
+    {
+     "name": "KHR_materials_clearcoat/clearcoatTexture texture offset",
+     "pass": true
+    },
+    {
+     "name": "KHR_materials_clearcoat/clearcoatTexture texture rotation",
+     "pass": true
+    },
+    {
+     "name": "KHR_materials_clearcoat/clearcoatTexture texture scale",
+     "pass": true
+    },
+    {
+     "name": "KHR_materials_clearcoat/clearcoatRoughnessTexture texture offset",
+     "pass": true
+    },
+    {
+     "name": "KHR_materials_clearcoat/clearcoatRoughnessTexture texture rotation",
+     "pass": true
+    },
+    {
+     "name": "KHR_materials_clearcoat/clearcoatRoughnessTexture texture scale",
+     "pass": true
+    },
+    {
+     "name": "KHR_materials_dispersion/dispersion",
+     "pass": true
+    },
+    {
+     "name": "KHR_materials_emissive_strength/emissiveStrength",
+     "pass": true
+    },
+    {
+     "name": "KHR_materials_ior/ior",
+     "pass": true
+    },
+    {
+     "name": "KHR_materials_iridescence/iridescenceFactor",
+     "pass": true
+    },
+    {
+     "name": "KHR_materials_iridescence/iridescenceIor",
+     "pass": true
+    },
+    {
+     "name": "KHR_materials_iridescence/iridescenceThicknessMinimum",
+     "pass": true
+    },
+    {
+     "name": "KHR_materials_iridescence/iridescenceThicknessMaximum",
+     "pass": true
+    },
+    {
+     "name": "KHR_materials_iridescence/iridescenceTexture texture offset",
+     "pass": true
+    },
+    {
+     "name": "KHR_materials_iridescence/iridescenceTexture texture rotation",
+     "pass": true
+    },
+    {
+     "name": "KHR_materials_iridescence/iridescenceTexture texture scale",
+     "pass": true
+    },
+    {
+     "name": "KHR_materials_iridescence/iridescenceThicknessTexture texture offset",
+     "pass": true
+    },
+    {
+     "name": "KHR_materials_iridescence/iridescenceThicknessTexture texture rotation",
+     "pass": true
+    },
+    {
+     "name": "KHR_materials_iridescence/iridescenceThicknessTexture texture scale",
+     "pass": true
+    },
+    {
+     "name": "KHR_materials_sheen/sheenColorFactor",
+     "pass": true
+    },
+    {
+     "name": "KHR_materials_sheen/sheenRoughnessFactor",
+     "pass": true
+    },
+    {
+     "name": "KHR_materials_sheen/sheenColorTexture texture offset",
+     "pass": true
+    },
+    {
+     "name": "KHR_materials_sheen/sheenColorTexture texture rotation",
+     "pass": true
+    },
+    {
+     "name": "KHR_materials_sheen/sheenColorTexture texture scale",
+     "pass": true
+    },
+    {
+     "name": "KHR_materials_sheen/sheenRoughnessTexture texture offset",
+     "pass": true
+    },
+    {
+     "name": "KHR_materials_sheen/sheenRoughnessTexture texture rotation",
+     "pass": true
+    },
+    {
+     "name": "KHR_materials_sheen/sheenRoughnessTexture texture scale",
+     "pass": true
+    },
+    {
+     "name": "KHR_materials_specular/specularFactor",
+     "pass": true
+    },
+    {
+     "name": "KHR_materials_specular/specularColorFactor",
+     "pass": true
+    },
+    {
+     "name": "KHR_materials_specular/specularTexture texture offset",
+     "pass": true
+    },
+    {
+     "name": "KHR_materials_specular/specularTexture texture rotation",
+     "pass": true
+    },
+    {
+     "name": "KHR_materials_specular/specularTexture texture scale",
+     "pass": true
+    },
+    {
+     "name": "KHR_materials_specular/specularColorTexture texture offset",
+     "pass": true
+    },
+    {
+     "name": "KHR_materials_specular/specularColorTexture texture rotation",
+     "pass": true
+    },
+    {
+     "name": "KHR_materials_specular/specularColorTexture texture scale",
+     "pass": true
+    },
+    {
+     "name": "KHR_materials_transmission/transmissionFactor",
+     "pass": true
+    },
+    {
+     "name": "KHR_materials_transmission/transmissionTexture texture offset",
+     "pass": true
+    },
+    {
+     "name": "KHR_materials_transmission/transmissionTexture texture rotation",
+     "pass": true
+    },
+    {
+     "name": "KHR_materials_transmission/transmissionTexture texture scale",
+     "pass": true
+    },
+    {
+     "name": "KHR_materials_volume/thicknessFactor",
+     "pass": true
+    },
+    {
+     "name": "KHR_materials_volume/attenuationDistance",
+     "pass": true
+    },
+    {
+     "name": "KHR_materials_volume/attenuationColor",
+     "pass": true
+    },
+    {
+     "name": "KHR_materials_volume/thicknessTexture texture offset",
+     "pass": true
+    },
+    {
+     "name": "KHR_materials_volume/thicknessTexture texture rotation",
+     "pass": true
+    },
+    {
+     "name": "KHR_materials_volume/thicknessTexture texture scale",
+     "pass": true
+    }
+   ]
+  },
+  "prerequisites/Tests_required_operations": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "Flow Checks",
+     "pass": true
+    },
+    {
+     "name": "Value Checks",
+     "pass": true
+    },
+    {
+     "name": "Value Proximity Checks",
+     "pass": true
+    },
+    {
+     "name": "Counter Checks",
+     "pass": true
+    },
+    {
+     "name": "Multi Flow Checks",
+     "pass": true
+    },
+    {
+     "name": "Delayed Checks",
+     "pass": true
+    }
+   ]
+  },
+  "variable/interpolate": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "Flow [out]",
+     "pass": true
+    },
+    {
+     "name": "Value at 50%",
+     "pass": false
+    },
+    {
+     "name": "Flow [done]",
+     "pass": true
+    },
+    {
+     "name": "Value at 100%",
+     "pass": true
+    },
+    {
+     "name": "[Err] flow (duration -1f",
+     "pass": true
+    },
+    {
+     "name": "[Err] flow (duration infinite",
+     "pass": true
+    },
+    {
+     "name": "[Err] flow (p1 NaN)",
+     "pass": true
+    },
+    {
+     "name": "[Err] flow (p2 NaN)",
+     "pass": true
+    }
+   ]
+  },
+  "variable/setMultiple": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "[var1]",
+     "pass": true
+    },
+    {
+     "name": "[var2]",
+     "pass": true
+    },
+    {
+     "name": "[var3]",
+     "pass": true
+    }
+   ]
+  },
+  "variable/set_and_get": {
+   "error": null,
+   "subtests": [
+    {
+     "name": "static bool",
+     "pass": true
+    },
+    {
+     "name": "static int",
+     "pass": true
+    },
+    {
+     "name": "static float",
+     "pass": true
+    },
+    {
+     "name": "static float2",
+     "pass": true
+    },
+    {
+     "name": "static float3",
+     "pass": true
+    },
+    {
+     "name": "static float4",
+     "pass": true
+    },
+    {
+     "name": "default bool",
+     "pass": true
+    },
+    {
+     "name": "default int",
+     "pass": true
+    },
+    {
+     "name": "default float",
+     "pass": true
+    },
+    {
+     "name": "default float2",
+     "pass": true
+    },
+    {
+     "name": "default float3",
+     "pass": true
+    },
+    {
+     "name": "default float4",
+     "pass": true
+    }
+   ]
+  }
+ },
+ "pageErrors": []
+}

@@ -1,0 +1,96 @@
+# x3d.loom/.github/workflows/x3d-export.yml
+# The engine -> X3D round trip (x3d.export) on every change to a bridge or to the exporter, so each PR prints what it
+# did to the 260 nodes. Same rig as the receipts: headless Chromium on SwiftShader, X_ITE 16.6.0, 128 x 128, the
+# render oracle's judge. The three.js job gates (exit 1 on a node that gets worse, a scene that stops converging or a
+# written file that stops validating); the Babylon job is long (about an hour on SwiftShader WebGPU) and runs nightly
+# and on demand, without failing the workflow, until it has been green several times (the bridge.yml rule).
+
+name: x3d-export
+
+on:
+  pull_request:
+    paths: ['x3d.threejs/**', 'x3d.webgpu/**', 'x3d.export/**', 'x3d.render-oracle/**', '.github/workflows/x3d-export.yml']
+  push:
+    branches: [main]
+    paths: ['x3d.threejs/**', 'x3d.webgpu/**', 'x3d.export/**', '.github/workflows/x3d-export.yml']
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: x3d-export-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  three:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: python -m pip install 'lxml>=5,<7' numpy pillow
+      - name: Bridge dependencies (three r187, X_ITE 16.6.0, Playwright)
+        working-directory: x3d.threejs/bridge
+        run: npm install --no-audit --no-fund && npx playwright install --with-deps chromium
+      - name: Writer cases and catalogue freshness
+        working-directory: x3d.export
+        run: |
+          node --test tools/writer.test.js
+          node --test tools/behaviour.test.js
+          node --test tools/interactivity.test.js
+          python tools/gen_catalogue.py ../x3d.mandala/vendor/x3d_mcp/src/validation/schemas/X3dUnifiedObjectModel-4.1.xml --check
+      - name: Round trip (244 scenes-260 scenes + 12 lighting controls)
+        working-directory: x3d.export
+        run: |
+          python - <<'PY' > /tmp/scenes.txt
+          import json; d = json.load(open('../x3d.render-oracle/scenes-260/index.json'))
+          print('\n'.join('../x3d.render-oracle/scenes-260/' + k + '.x3d' for k, x in d.items() if x['kind'] != 'deferred'))
+          PY
+          node tools/roundtrip.js /tmp/rt $(cat /tmp/scenes.txt) ../x3d.render-oracle/scenes/lit_*.x3d
+          python tools/judge.py /tmp/rt > /dev/null
+          python tools/score.py /tmp/rt --engine three
+          python tools/validate.py /tmp/rt walked
+      - name: Change against the committed receipts
+        working-directory: x3d.export
+        run: python tools/delta.py /tmp/rt receipts/three-score.json --markdown "$GITHUB_STEP_SUMMARY"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: x3d-export-three, path: /tmp/rt, retention-days: 14 }
+
+  babylon:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: python -m pip install 'lxml>=5,<7' numpy pillow
+      - working-directory: x3d.threejs/bridge
+        run: npm install --no-audit --no-fund && npx playwright install --with-deps chromium
+      - name: Babylon 9.32.0
+        run: mkdir -p /tmp/bab && cd /tmp/bab && npm pack babylonjs@9.32.0 && tar xzf babylonjs-9.32.0.tgz
+      - name: Round trip (Babylon bridge, WebGPU on SwiftShader)
+        working-directory: x3d.export
+        env: { ENGINE: babylon, BABYLON_JS: /tmp/bab/package/babylon.js }
+        run: |
+          python -c "import json; d=json.load(open('../x3d.render-oracle/scenes-260/index.json')); print('\n'.join('../x3d.render-oracle/scenes-260/'+k+'.x3d' for k,x in d.items() if x['kind']!='deferred'))" > /tmp/scenes.txt
+          node tools/roundtrip.js /tmp/rb $(cat /tmp/scenes.txt) ../x3d.render-oracle/scenes/lit_*.x3d
+          python tools/judge.py /tmp/rb > /dev/null && python tools/score.py /tmp/rb --engine babylon && python tools/validate.py /tmp/rb walked
+          python tools/delta.py /tmp/rb receipts/babylon-score.json --markdown "$GITHUB_STEP_SUMMARY"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: x3d-export-babylon, path: /tmp/rb, retention-days: 14 }

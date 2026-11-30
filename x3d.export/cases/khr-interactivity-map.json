@@ -1,0 +1,300 @@
+{
+ "about": "X3D 4.0 event nodes (the 57 of x3d-blender-io tools/behaviour_event_nodes.json, from X3DUOM 4.0) against glTF KHR_interactivity as ratified 28 Aug 2026 (KhronosGroup/glTF main da88a3b, Specification.adoc) with KHR_node_selectability, KHR_node_hoverability, KHR_node_visibility and KHR_animation_pointer. exact = one-to-one in meaning; pointer = carried exactly onto a glTF property through KHR_animation_pointer / KHR_node_visibility for the listed targets, judged in x3d.export/tools/behaviour_judge.js; approximate = expressible with stated losses; none = no construct. built = what x3d.export/src/behaviour-gltf.js writes and reads back today.",
+ "counts": {
+  "none": 16,
+  "approximate": 33,
+  "pointer": 4,
+  "exact": 4
+ },
+ "nodes": {
+  "AudioClip": {
+   "status": "none",
+   "how": "no audio in KHR_interactivity (KHR_audio is separate and not referenced by it)",
+   "built": null
+  },
+  "BooleanFilter": {
+   "status": "approximate",
+   "how": "flow/branch on the value",
+   "built": null
+  },
+  "BooleanSequencer": {
+   "status": "pointer",
+   "how": "KHR_animation_pointer, STEP, unsigned-byte output: X3DBoundedObject.visible (X3D 4.0) -> /nodes/n/extensions/KHR_node_visibility/visible",
+   "built": "built (visible only)",
+   "losses": "into enabled, bind or other booleans: ledger (variable/set in a compiled graph is the next step)"
+  },
+  "BooleanToggle": {
+   "status": "approximate",
+   "how": "a bool variable, math/not, variable/set; exact as logic, but its consumers (Switch, visible) need KHR_node_visibility",
+   "built": null
+  },
+  "BooleanTrigger": {
+   "status": "approximate",
+   "how": "variable/set true on the event",
+   "built": null
+  },
+  "Collision": {
+   "status": "none",
+   "how": "no avatar collision in glTF",
+   "built": null
+  },
+  "CollisionSensor": {
+   "status": "none",
+   "how": "KHR_physics_rigid_bodies has no interactivity events yet",
+   "built": null
+  },
+  "ColorChaser": {
+   "status": "approximate",
+   "how": "pointer/interpolate on baseColorFactor",
+   "built": null
+  },
+  "ColorDamper": {
+   "status": "approximate",
+   "how": "event/onTick + math/mix on baseColorFactor",
+   "built": null
+  },
+  "ColorInterpolator": {
+   "status": "pointer",
+   "how": "KHR_animation_pointer, LINEAR: Material.diffuseColor | PhysicalMaterial.baseColor | UnlitMaterial.emissiveColor -> /materials/i/pbrMetallicRoughness/baseColorFactor (rgb), Material | PhysicalMaterial .emissiveColor -> /materials/i/emissiveFactor. X3D interpolates in HSV (X_ITE Color3.lerp, ported), glTF in RGB: each key interval is resampled until every chord is within 0.002 of the HSV path, and the largest deviation is reported per channel. The value is carried exactly; Phong diffuse and glTF base colour still shade differently (a rendering question, not a behaviour one)",
+   "built": "built",
+   "losses": "a material whose exported glTF value is not on the X3D track (vertex colours, textures, colour-space change) is not animated and goes to the ledger"
+  },
+  "CoordinateChaser": {
+   "status": "approximate",
+   "how": "variable/interpolate over morph weights",
+   "built": null
+  },
+  "CoordinateDamper": {
+   "status": "approximate",
+   "how": "event/onTick filter over morph weights",
+   "built": null
+  },
+  "CoordinateInterpolator": {
+   "status": "approximate",
+   "how": "morph targets, one per key, and a weights channel; exact only when each key is a full vertex set of the same mesh",
+   "built": null
+  },
+  "CoordinateInterpolator2D": {
+   "status": "approximate",
+   "how": "KHR_texture_transform pointer animation for the affine case only",
+   "built": null
+  },
+  "CylinderSensor": {
+   "status": "none",
+   "how": "no drag events",
+   "built": null
+  },
+  "EaseInEaseOut": {
+   "status": "approximate",
+   "how": "baked into the keys of the interpolators it drives (resampled)",
+   "built": null
+  },
+  "GeoPositionInterpolator": {
+   "status": "approximate",
+   "how": "keys converted to the local frame offline, then a translation channel",
+   "built": null
+  },
+  "GeoProximitySensor": {
+   "status": "approximate",
+   "how": "as ProximitySensor after the frame conversion",
+   "built": null
+  },
+  "GeoTouchSensor": {
+   "status": "approximate",
+   "how": "event/onSelect; hitGeoCoord_changed needs the frame conversion of selectionPoint",
+   "built": null
+  },
+  "IntegerSequencer": {
+   "status": "pointer",
+   "how": "KHR_animation_pointer, STEP, unsigned-byte output: Switch.whichChoice -> /nodes/c/extensions/KHR_node_visibility/visible for every child c (visible = whichChoice == i and the child's own visible)",
+   "built": "built (Switch.whichChoice only)",
+   "losses": "other integer targets stay in the ledger. Babylon 9.32 animates node visibility only on the node's own mesh primitives (FM 626)"
+  },
+  "IntegerTrigger": {
+   "status": "approximate",
+   "how": "variable/set of an int on the event",
+   "built": null
+  },
+  "KeySensor": {
+   "status": "none",
+   "how": "no keyboard events in KHR_interactivity",
+   "built": null
+  },
+  "LinePickSensor": {
+   "status": "none",
+   "how": "no picking queries",
+   "built": null
+  },
+  "LoadSensor": {
+   "status": "none",
+   "how": "no load events for external resources",
+   "built": null
+  },
+  "MovieTexture": {
+   "status": "none",
+   "how": "no video in glTF core",
+   "built": null
+  },
+  "NormalInterpolator": {
+   "status": "approximate",
+   "how": "morph target normals with the CoordinateInterpolator's weights",
+   "built": null
+  },
+  "OrientationChaser": {
+   "status": "approximate",
+   "how": "pointer/interpolate on rotation (slerp) over duration",
+   "built": null
+  },
+  "OrientationDamper": {
+   "status": "approximate",
+   "how": "event/onTick + quatSlerp filter + pointer/set",
+   "built": null
+  },
+  "OrientationInterpolator": {
+   "status": "exact",
+   "how": "animation channel rotation (LINEAR = slerp), axis-angle -> unit quaternions with the sign kept on one hemisphere so slerp takes the shorter arc, as 19775-1 asks; a step of exactly pi is ambiguous in both standards",
+   "built": "built"
+  },
+  "PlaneSensor": {
+   "status": "none",
+   "how": "no drag events (onSelect carries one point, no motion)",
+   "built": null
+  },
+  "PointPickSensor": {
+   "status": "none",
+   "how": "no picking queries",
+   "built": null
+  },
+  "PositionChaser": {
+   "status": "approximate",
+   "how": "pointer/interpolate with linear easing over duration from the current value: equal for one destination change at a time",
+   "built": null
+  },
+  "PositionChaser2D": {
+   "status": "approximate",
+   "how": "pointer/interpolate on a texture transform",
+   "built": null
+  },
+  "PositionDamper": {
+   "status": "approximate",
+   "how": "event/onTick + math (exponential filter of order n) + pointer/set; X_ITE's step is per frame, so equal only at the same frame rate",
+   "built": null
+  },
+  "PositionDamper2D": {
+   "status": "approximate",
+   "how": "event/onTick filter on a texture transform",
+   "built": null
+  },
+  "PositionInterpolator": {
+   "status": "exact",
+   "how": "animation channel translation (LINEAR), input = key x cycleInterval; only into Transform.translation/scale (scale channel)",
+   "built": "built"
+  },
+  "PositionInterpolator2D": {
+   "status": "approximate",
+   "how": "KHR_texture_transform offset/scale pointer animation",
+   "built": null
+  },
+  "PrimitivePickSensor": {
+   "status": "none",
+   "how": "no picking queries",
+   "built": null
+  },
+  "ProximitySensor": {
+   "status": "approximate",
+   "how": "event/onTick + the active camera position (/extensions/KHR_interactivity/activeCamera/position) + a box test in math",
+   "built": null
+  },
+  "ScalarChaser": {
+   "status": "approximate",
+   "how": "pointer/interpolate on a float property",
+   "built": null
+  },
+  "ScalarDamper": {
+   "status": "approximate",
+   "how": "event/onTick + math/mix + pointer/set",
+   "built": null
+  },
+  "ScalarInterpolator": {
+   "status": "pointer",
+   "how": "KHR_animation_pointer, LINEAR: *Material.transparency -> baseColorFactor alpha = 1 - transparency (alphaMode BLEND); merged with a colour track of the same material and clock into one channel over the union of their key times",
+   "built": "built (transparency only)",
+   "losses": "other scalar targets (light intensity, shininess, shader fields, HAnim) stay in the ledger"
+  },
+  "Script": {
+   "status": "none",
+   "how": "no scripting by design: behaviour graphs are sandboxed",
+   "built": null
+  },
+  "SphereSensor": {
+   "status": "none",
+   "how": "no drag events",
+   "built": null
+  },
+  "SplinePositionInterpolator": {
+   "status": "approximate",
+   "how": "CUBICSPLINE sampler with tangents from the X3D velocities (Hermite); exact when keyVelocity is given, Catmull-Rom tangents otherwise",
+   "built": null
+  },
+  "SplinePositionInterpolator2D": {
+   "status": "approximate",
+   "how": "as SplinePositionInterpolator, onto a texture transform",
+   "built": null
+  },
+  "SplineScalarInterpolator": {
+   "status": "approximate",
+   "how": "CUBICSPLINE on a pointer animation",
+   "built": null
+  },
+  "SquadOrientationInterpolator": {
+   "status": "approximate",
+   "how": "resampled to LINEAR rotation keys (glTF has no squad)",
+   "built": null
+  },
+  "StringSensor": {
+   "status": "none",
+   "how": "no keyboard events",
+   "built": null
+  },
+  "TexCoordChaser2D": {
+   "status": "approximate",
+   "how": "pointer/interpolate on a texture transform",
+   "built": null
+  },
+  "TexCoordDamper2D": {
+   "status": "approximate",
+   "how": "event/onTick filter on a texture transform",
+   "built": null
+  },
+  "TimeSensor": {
+   "status": "exact",
+   "how": "animation/start on the animation that holds its interpolators: loop TRUE at load -> event/onStart, endTime +Inf; a ROUTE into startTime -> the event that feeds it, endTime = maxTime (cycleInterval) or +Inf when looping. Phase: an X3D loop clock with startTime 0 runs on the epoch, a glTF one starts at load; equal up to a time shift",
+   "built": "built"
+  },
+  "TimeTrigger": {
+   "status": "approximate",
+   "how": "event/onTick timeSinceStart captured on the event (glTF has no absolute time)",
+   "built": null
+  },
+  "TouchSensor": {
+   "status": "exact",
+   "how": "touchTime -> event/onSelect (KHR_node_selectability, nodeIndex = the glTF node of the TouchSensor's group); isOver -> event/onHoverIn/Out (KHR_node_hoverability); isActive (press and release) has no glTF event",
+   "built": "built for touchTime"
+  },
+  "TransformSensor": {
+   "status": "approximate",
+   "how": "event/onTick + pointer/get of the target node's world matrix + a box test",
+   "built": null
+  },
+  "VisibilitySensor": {
+   "status": "none",
+   "how": "no frustum or occlusion query in KHR_interactivity",
+   "built": null
+  },
+  "VolumePickSensor": {
+   "status": "none",
+   "how": "no picking queries",
+   "built": null
+  }
+ }
+}
