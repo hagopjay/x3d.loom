@@ -10,6 +10,8 @@ Track prefix `YJS-`. A scene graph held as a Yjs document so any number of peers
 | `src/sai-adapter.js` | applies remote changes to a live browser through the SAI: X_ITE (granular add/remove/move) or the x3d.loom bridges (granular fields and appends, reload for remove/move) |
 | `src/agent.js` | LLM co-editor: JSON ops against DEF names (`modify_node`, `add_node`, `remove_node`, `move_node`), validated, one tagged transaction each |
 | `src/link.js` | in-process transport with a latency knob and an offline switch |
+| `src/relay-provider.js` | the network transport: connects a Y.Doc to a room on an x3dsync/1 relay (`x3dgo relay`, [hagopjay/x3d.go](https://github.com/hagopjay/x3d.go)); reconnects, sends offline edits on rejoin, answers the relay's snapshot requests |
+| `test/relay.test.js` | three peers through the real relay: concurrent edits, an offline peer, a late joiner after compaction, a relay restart (`X3DGO=/path/to/x3dgo npm test`) |
 | `python/yx3d_py.py` | a Python peer on pycrdt for the x3d_mcp side (same document layout) |
 | `demo/index.html` | two X_ITE canvases, two Yjs docs, a link, an agent peer. `node tools/serve.js` then open the printed URL |
 | `demo/showcase/index.html` | the story demo: Alice, Bob and an agent; concurrent edits, a network split with four kinds of clash, the rule that settled each, a rescue button, a history scrubber. `node tools/serve.js` then `/demo/showcase/index.html?xite=/xite/x_ite.min.js` (default loads X_ITE from jsdelivr) |
@@ -63,3 +65,21 @@ Numbers and their rig: `receipts/` and chapter 15 of x3d.docs.
 * Scripts (`<Script>` CDATA) are stored as one string per node: LWW, not a text CRDT.
 * The in-process link has no network: latency numbers are apply cost, not wire time. A real relay adds its round trip on top.
 * The bridge adapter reloads the world for remove, move and non-append inserts, and for any field type `parseValue` does not know (MFVec3f, MFColor, ...).
+
+## Over a network
+
+```bash
+x3dgo relay -http 127.0.0.1:8081 -data ./rooms      # hagopjay/x3d.go
+```
+```js
+import { RelayProvider } from './src/relay-provider.js'
+const doc = new X3DDoc()
+const p = new RelayProvider(doc.doc, 'ws://127.0.0.1:8081/sync/my-scene', { name: 'alice' })
+p.on('status', s => console.log(s))   // connecting, synced, offline
+```
+
+The relay keeps each room as one ordered log of Yjs updates on disk and delivers it to every peer;
+it does not parse Yjs (updates commute and are idempotent, so the order only has to be one order).
+When a room's log passes `-compact-after` updates the relay asks one synced peer for
+`Y.encodeStateAsUpdate`, which replaces the entries it covers, so a late joiner downloads the document,
+not its history. `test/relay.test.js` checks all of it against the real binary.
