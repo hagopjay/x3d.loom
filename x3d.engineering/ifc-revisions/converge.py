@@ -49,6 +49,7 @@ import ifc_rev_diff as D  # noqa: E402
 START = HERE / "revisions" / "r05.ifc"
 CONTRACT_JS = HERE / "vendor" / "sync_contract.js"
 MATERIALS = ["Concrete C40/50", "Brick veneer", "Fibre cement panel"]
+HOLD = 8  # reorder_buffer variant: early commits a client holds before it gives up and resyncs
 
 # (element families, field pattern, discipline that owns it). First match wins; no match means nobody may.
 AUTHORITY = [
@@ -219,7 +220,8 @@ class Client:
     def __init__(self, name, discipline, fam, rng, plants, hot):
         self.name, self.discipline, self.fam, self.rng, self.plants, self.hot = name, discipline, fam, rng, plants, hot
         self.rev, self.replica, self.waiting_snapshot = 0, None, False
-        self.trace, self.stats = [], {"applied": 0, "duplicates": 0, "gaps": 0, "rollbacks": 0, "sent": 0, "resyncs": 0}
+        self.held = {}  # with the "reorder_buffer" variant: early commits by revision, applied when their turn comes
+        self.trace, self.stats = [], {"applied": 0, "duplicates": 0, "gaps": 0, "rollbacks": 0, "sent": 0, "resyncs": 0, "held": 0}
         self.mine = [g for g, f in fam.items() if any(owner(f, fld) == discipline for fld in
                                                       ("origin", "material", "pset:Pset_WallCommon.FireRating",
                                                        "pset:DT_Status.Status", "pset:DT_Unit.Use"))]
@@ -239,6 +241,8 @@ class Client:
             return False
         if d == "snapshot":
             self.replica, self.rev, self.waiting_snapshot = copy.deepcopy(ev["state"]), ev["revision"], False
+            self.held = {r: e for r, e in self.held.items() if r > self.rev}
+            return self.drain()
         elif d == "duplicate":
             self.stats["duplicates"] += 1
             if "no_dedupe" in self.plants and self.replica is not None:
@@ -249,6 +253,11 @@ class Client:
             apply_view(self.replica, ev["op"])
             self.rev = ev["revision"]
             self.stats["applied"] += 1
+            return self.drain()
+        elif d == "error:REVISION_GAP" and "reorder_buffer" in self.plants and ev["type"] == "commit" \
+                and self.replica is not None and len(self.held) < HOLD:
+            self.held[ev["revision"]] = ev  # early: hold it rather than resync
+            self.stats["held"] += 1
         elif d == "error:REVISION_GAP":
             self.stats["gaps"] += 1
             if not self.waiting_snapshot:
@@ -257,6 +266,12 @@ class Client:
                 return True
         elif d == "error:SNAPSHOT_ROLLBACK":
             self.stats["rollbacks"] += 1
+        return False
+
+    def drain(self) -> bool:
+        while self.rev + 1 in self.held:
+            if self.on_event(self.held.pop(self.rev + 1)):
+                return True
         return False
 
     def make_op(self) -> dict | None:
@@ -452,6 +467,12 @@ def main() -> int:
         "snapshot_resyncs": sum(c["resyncs"] for r in clean for c in r["clients"].values()),
         "duplicates_ignored": sum(c["duplicates"] for r in clean for c in r["clients"].values()),
         "contract_events": len(traces), "contract_mismatches": len(mism)}
+    # a variant, not a fault: clients hold early commits instead of resyncing (a proposed change to the contract's use)
+    buf = [trial(s, text, fam, {"reorder_buffer"}) for s in range(a.trials)]
+    summary["reorder_buffer_variant"] = {
+        "converged": sum(1 for r in buf if not r["failures"]), "trials": len(buf),
+        "snapshot_resyncs": sum(c["resyncs"] for r in buf for c in r["clients"].values()),
+        "commits_held": sum(c["held"] for r in buf for c in r["clients"].values()), "hold_limit": HOLD}
     # a planted contract fault: the mirror must disagree with the JS when it is wrong
     bad = [[c, e, "apply" if d == "duplicate" else d] for c, e, d in traces[:500]]
     contract_plant = len(js_cross_check(bad)) > 0
@@ -475,7 +496,8 @@ def main() -> int:
                    "caught_in": "1/1" if broken else "0/1"})
     plants.append({"plant": "mirror decides a duplicate as apply", "expect": "CONTRACT_MISMATCH",
                    "caught": contract_plant, "caught_in": "1/1" if contract_plant else "0/1"})
-    ok = (summary["converged"] == summary["trials"] and not mism and all(p["caught"] for p in plants))
+    ok = (summary["converged"] == summary["trials"] and not mism and all(p["caught"] for p in plants)
+          and summary["reorder_buffer_variant"]["converged"] == len(buf))
     res = {"schema": "x3d.loom.ifc-convergence/1", "start": START.name,
            "start_sha256": hashlib.sha256(START.read_bytes()).hexdigest(),
            "contract": {"file": "vendor/sync_contract.js", "sha256": hashlib.sha256(CONTRACT_JS.read_bytes()).hexdigest(),

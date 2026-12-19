@@ -86,7 +86,7 @@ the JS by node on every recorded event.
 - **Receipts:** every commit has one with `prev`, the author, the operation and the state hash, chained by
   sha256.
 
-| 60 trials, 40 edits each, ifcopenshell 0.9.0.post1, 95 s | |
+| 60 trials, 40 edits each, ifcopenshell 0.9.0.post1, 139 s with the variant | |
 |---|---|
 | trials whose four replicas, server state and re-read IFC are all equal | **60 / 60** |
 | commits; moves rebased; stale sets rejected; edits denied by authority | 1,694; 500; 54; 51 |
@@ -113,8 +113,13 @@ a trial whose stale writes never touch the same field loses no update.
 **Found: the contract has no reorder buffer.** It accepts only the next revision, so a commit that arrives
 early is an error, not something to hold. Under this network that cost 792 full snapshot resyncs for 1,694
 commits (6,776 deliveries to four clients). The state stays correct, but each resync ships the whole model
-(815 elements here). A buffer of a few revisions in `next` would turn most of these into waits. That change
-belongs in x3d.demo, and is not made here.
+(815 elements here).
+
+**Measured fix: a client-side reorder buffer.** This variant changes nothing in the contract itself. A client
+that gets a commit early holds it, up to 8 commits, and applies it when its turn comes. It resyncs only when the
+buffer is full. On the same 60 seeds it still converges 60 of 60 times, and resyncs fall from 792 to 112 (86 %
+fewer), with 1,676 commits held. The change belongs in the studio's client, which is not in these repos, so it
+is measured here and not made there.
 
 **Not claimed:** this is the studio's protocol shape and its contract file, not its server, which is not in
 these repos. There are no element adds or removes, no geometry edits other than moves, and no real WebSocket.
