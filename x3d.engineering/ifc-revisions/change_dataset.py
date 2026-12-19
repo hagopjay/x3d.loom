@@ -274,7 +274,7 @@ def main() -> int:
             pair = f"{seq}/{ra}-{rb}/{cam}"
             f = gate(pair, gb, ga, mask, changes, fa / "camera.json", fb / "camera.json")
             fails += f
-            if keep_for_plants is None and np.isin(mask, [1, 2, 3, 4]).sum() > 500:
+            if keep_for_plants is None and np.isin(mask, [1, 2, 3, 4]).sum() > 500 and ((mask == 4) & (ga == gb)).any():
                 keep_for_plants = (pair, gb, ga, mask, changes, fa / "camera.json", fb / "camera.json")
             rgb_a = np.asarray(Image.open(fa / "rgb.png").convert("RGB")).astype(np.int16)
             rgb_b = np.asarray(Image.open(fb / "rgb.png").convert("RGB")).astype(np.int16)
@@ -297,16 +297,17 @@ def main() -> int:
     pair, gb, ga, mask, changes, ca, cb = keep_for_plants
     plants = []
     m = mask.copy()
-    g0 = next(g for g in np.unique(ga[np.isin(mask, [1, 3, 4])]) if g)
-    m[(ga == g0) & np.isin(mask, [1, 3, 4])] = 0
+    # the element the next plants spoil: an appearance change seen in place in both frames, so its pixels are its own
+    g0 = next(g for g in np.unique(ga[(mask == 4) & (ga == gb)]) if g)
+    own = ((ga == g0) | (gb == g0)) & np.isin(mask, [1, 2, 3, 4, 5])
+    m[own] = 0
     plants.append(("one changed element erased from the mask", "MASK_MISSES_CHANGE", m, changes, ca))
     m = mask.copy()
     g1 = next(g for g in np.unique(ga[mask == 0]) if g and g != "static" and g not in changes)
     m[(ga == g1) & (mask == 0)] = 4
     plants.append(("an unchanged element painted as appearance", "MASK_UNLOGGED", m, changes, ca))
     m = mask.copy()
-    sel = np.isin(mask, [1, 3, 4]) & (ga == g0)
-    m[(mask != 255) & (ga == g0)] = 3 if mask[sel][0] != 3 else 4
+    m[own] = 3
     plants.append(("one element's class swapped", "MASK_CLASS", m, changes, ca))
     moved = out / "plant-camera.json"
     cam = json.loads(cb.read_text())

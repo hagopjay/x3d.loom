@@ -40,7 +40,11 @@ GRID_Y = [0.0, 10.0, 20.0]
 GROUND_H, TYP_H, SLAB_T = 4.5, 3.15, 0.25
 CORE = (13.0, 7.0, 19.0, 13.0)  # x0, y0, x1, y1 of the core's outer face
 WALL_T, CORE_T = 0.25, 0.30
-WINDOW_TYPES = {"W-A": (1.5, 1.8), "W-B": (1.2, 1.8), "W-C": (2.4, 2.1)}
+# the facade hangs outboard of the columns: its inner face sits FACADE_GAP off the grid, clear of the
+# largest column (0.75 m), and the slab edge runs out under its outer face
+FACADE_GAP = 0.40
+EDGE = FACADE_GAP + WALL_T
+WINDOW_TYPES = {"W-A": (1.5, 1.8), "W-B": (1.2, 1.8), "W-C": (2.4, 1.95)}  # head at most 2.85 m: the soffit is at 2.9
 MATERIALS = {"Concrete C40/50": "stone", "Brick veneer": "brick", "Fibre cement panel": "fibre-cement",
              "Glass IGU": "glass", "Steel": "steel"}
 
@@ -81,7 +85,7 @@ REVISIONS = [
     ("r01", "2027-03-01", "Design development", [
         ("ASI-003", "Owner adds four storeys (L10 to L13)", lambda s: co_add_storeys(s, 4)),
         ("ASI-004", "Core widened 0.5 m each side for a second elevator", lambda s: co_grow_core(s, 0.5)),
-        ("ASI-005", "South windows become W-C (2.4 x 2.1 m) for the river view",
+        ("ASI-005", "South windows become W-C (2.4 x 1.95 m) for the river view",
          lambda s: s["window_type"].update(S="W-C")),
         ("ASI-006", "Balconies on the south face from L02 up", lambda s: s.update(balconies=True)),
     ]),
@@ -149,8 +153,8 @@ def elements(s: dict) -> list[dict]:
         z, roof = storey_z(l), l == s["storeys"]
         sk = f"L{l:02d}" if not roof else "RF"
         dz = s["deviation"].get(f"slab/{sk}", [0, 0, 0])
-        out.append(rec(f"slab/{sk}", "IfcSlab", l, [-0.3 + dz[0], -0.3 + dz[1], z - SLAB_T + dz[2]],
-                       [W + 0.6, D + 0.6, SLAB_T], "Concrete C40/50",
+        out.append(rec(f"slab/{sk}", "IfcSlab", l, [-EDGE + dz[0], -EDGE + dz[1], z - SLAB_T + dz[2]],
+                       [W + 2 * EDGE, D + 2 * EDGE, SLAB_T], "Concrete C40/50",
                        {"Pset_SlabCommon": {"LoadBearing": True, "IsExternal": roof}},
                        predef="ROOF" if roof else "FLOOR", name=f"Slab {sk}"))
         if roof:
@@ -173,18 +177,20 @@ def elements(s: dict) -> list[dict]:
                            {"Pset_WallCommon": {"LoadBearing": True, "IsExternal": False,
                                                 "FireRating": s["fire_rating_core"]}},
                            predef="SHEAR", name=f"Core wall {side} {sk}"))
-        ext = {"S": ([0, -WALL_T, z], [W, WALL_T, h]), "N": ([0, D, z], [W, WALL_T, h]),
-               "W": ([-WALL_T, 0, z], [WALL_T, D, h]), "E": ([W, 0, z], [WALL_T, D, h])}
+        # S and N run the full width and take the corners; W and E stop at their inner faces
+        ext = {"S": ([-EDGE, -EDGE, z], [W + 2 * EDGE, WALL_T, h]), "N": ([-EDGE, D + FACADE_GAP, z], [W + 2 * EDGE, WALL_T, h]),
+               "W": ([-EDGE, -FACADE_GAP, z], [WALL_T, D + 2 * FACADE_GAP, h]),
+               "E": ([W + FACADE_GAP, -FACADE_GAP, z], [WALL_T, D + 2 * FACADE_GAP, h])}
         for side, (o, b) in ext.items():
             out.append(rec(f"facade/{sk}/{side}", "IfcWall", l, o, b, s["facade"][side],
                            {"Pset_WallCommon": {"LoadBearing": False, "IsExternal": True, "FireRating": "1h"}},
                            name=f"Facade {side} {sk}"))
             wt = s["window_type"][side]
             ww, wh = WINDOW_TYPES[wt]
-            along = W if side in "SN" else D
-            n = int(along // 4)
-            for k in range(n):
-                c = (k + 0.5) * along / n
+            # two windows per structural bay, at its quarter points, so no window meets a column line
+            lines = GRID_X if side in "SN" else GRID_Y
+            centres = [a + f * (b - a) for a, b in zip(lines, lines[1:]) for f in (0.25, 0.75)]
+            for k, c in enumerate(centres):
                 sill = z + (0.9 if l else 0.6)
                 # no openings are cut: the frame stands 20 mm proud of both wall faces so nothing is coplanar
                 if side in "SN":
@@ -196,7 +202,7 @@ def elements(s: dict) -> list[dict]:
                                name=f"Window {side}{k + 1:02d} {sk}"))
         if s["balconies"] and l >= 2:
             for k in range(4):
-                out.append(rec(f"balcony/{sk}/S{k + 1}", "IfcSlab", l, [k * 8 + 1.0, -1.8, z - 0.2], [6.0, 1.55, 0.2],
+                out.append(rec(f"balcony/{sk}/S{k + 1}", "IfcSlab", l, [k * 8 + 1.0, -EDGE - 1.55, z - 0.2], [6.0, 1.55, 0.2],
                                "Concrete C40/50", {"Pset_SlabCommon": {"LoadBearing": False, "IsExternal": True}},
                                predef="USERDEFINED", object_type="BALCONY", name=f"Balcony S{k + 1} {sk}"))
         # units: four per storey from L01 (west/east of the core, south/north of y = 10), lobby on L00
@@ -216,7 +222,7 @@ def elements(s: dict) -> list[dict]:
                            {"DT_Unit": {"Use": "Residential", "UnitNumber": num, "Bedrooms": 3 if merged and u == "SW" else 2,
                                         "GrossArea": area}}, name=f"Unit {num}"))
         if f"party/{sk}/W" not in s["removed_walls"]:
-            out.append(rec(f"party/{sk}/W", "IfcWall", l, [0, D / 2 - 0.1, z], [x0, 0.2, h], "Concrete C40/50",
+            out.append(rec(f"party/{sk}/W", "IfcWall", l, [-FACADE_GAP, D / 2 + 0.3, z], [x0 + FACADE_GAP, 0.2, h], "Concrete C40/50",
                            {"Pset_WallCommon": {"LoadBearing": False, "IsExternal": False, "FireRating": "1h"}},
                            predef="PARTITIONING", name=f"Party wall W {sk}"))
     for r in out:
