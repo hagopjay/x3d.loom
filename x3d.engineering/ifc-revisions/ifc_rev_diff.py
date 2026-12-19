@@ -62,7 +62,11 @@ def _body(el, scale):
 
 def snapshot(path: Path) -> dict:
     """GlobalId -> the comparable facts of one product."""
-    f = ifcopenshell.open(str(path))
+    return snapshot_file(ifcopenshell.open(str(path)))
+
+
+def snapshot_file(f) -> dict:
+    """snapshot() of an open ifcopenshell file."""
     scale = uu.calculate_unit_scale(f)
     out = {}
     for el in list(f.by_type("IfcElement")) + list(f.by_type("IfcSpace")):

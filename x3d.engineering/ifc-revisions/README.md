@@ -63,3 +63,59 @@ what the convergence witness in 4b needs.
 - No openings are cut. Windows stand 20 mm proud of both wall faces instead.
 - No IfcTask, IfcOwnerHistory or IFC4.3 entities. Progress is a property set, not a 4D schedule.
 - Deviations are rigid offsets. Nothing is skewed or deformed.
+
+## Convergence witness (`converge.py`, `results/convergence.json`)
+
+Several clients edit one IFC model through an authority server, the shape of x3d.demo's Confluence studio.
+The server holds Drillfield Tower r05 in IfcOpenShell. It commits one edit per revision and broadcasts each
+commit. Clients apply commits through the studio's own frame-order contract: `vendor/sync_contract.js`, copied
+from x3d.demo `docs/demos/confluence-ifc/v1/app/` at 4447795, mirrored in Python, and cross-checked against
+the JS by node on every recorded event.
+
+- **Clients:** two architects, one structural engineer and one contractor, editing at once. Half their edits
+  go to a small contested set of elements, so concurrent writes really collide.
+- **Edits:**
+  - A move is a delta. Deltas commute, so a stale move is rebased.
+  - A property set and a material change are compare-and-set. A stale one is rejected with `CONFLICT`, and
+    the client re-reads and tries again.
+- **Authority table:** it says which discipline owns which field of which element family. For example,
+  structural owns column, slab and core placement and `Pset_*Common`, and only the contractor writes
+  `DT_Status`. Anything else is rejected with `AUTHORITY_DENIED`.
+- **Network:** delays of 2 to 80 ms, reordering, 5 % duplicates and 3 % drops. A client that sees a gap asks
+  for a snapshot.
+- **Receipts:** every commit has one with `prev`, the author, the operation and the state hash, chained by
+  sha256.
+
+| 60 trials, 40 edits each, ifcopenshell 0.9.0.post1, 95 s | |
+|---|---|
+| trials whose four replicas, server state and re-read IFC are all equal | **60 / 60** |
+| commits; moves rebased; stale sets rejected; edits denied by authority | 1,694; 500; 54; 51 |
+| messages dropped; duplicated; duplicates the contract ignored | 344; 605; 361 |
+| contract decisions, Python mirror against sync_contract.js | 8,052, 0 disagree |
+
+Each trial checks the replicas against the IFC the server writes and reads back, not only against one another.
+It also replays the commit log from r05 and checks every receipt's state hash, the chain, the compare-and-set
+expectations and the authority of every commit.
+
+| planted fault | must raise | caught in |
+|---|---|---|
+| a client applies commits as they arrive, ignoring the contract | `DIVERGED` | 10 / 10 trials |
+| a client applies duplicate deliveries | `DIVERGED` | 5 / 10 |
+| the server commits stale sets without the conflict check | `LOST_UPDATE` | 6 / 10 |
+| the server skips the authority table | `AUTHORITY_BREACH` | 3 / 10 |
+| the server changes a material in memory but not in the IFC | `IFC_DIVERGED` | 10 / 10 |
+| a receipt edited after commit | `CHAIN_BROKEN` | 1 / 1 |
+| the mirror decides a duplicate as apply | `CONTRACT_MISMATCH` | 1 / 1 |
+
+A plant that is caught in fewer than all trials depends on the trial actually doing the fault. For example,
+a trial whose stale writes never touch the same field loses no update.
+
+**Found: the contract has no reorder buffer.** It accepts only the next revision, so a commit that arrives
+early is an error, not something to hold. Under this network that cost 792 full snapshot resyncs for 1,694
+commits (6,776 deliveries to four clients). The state stays correct, but each resync ships the whole model
+(815 elements here). A buffer of a few revisions in `next` would turn most of these into waits. That change
+belongs in x3d.demo, and is not made here.
+
+**Not claimed:** this is the studio's protocol shape and its contract file, not its server, which is not in
+these repos. There are no element adds or removes, no geometry edits other than moves, and no real WebSocket.
+The trials are seeded, so they are reproducible but not exhaustive.
