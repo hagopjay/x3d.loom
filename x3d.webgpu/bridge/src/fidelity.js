@@ -64,7 +64,7 @@ BR.inspect = function (text, options = {}) {
       if (type === 'TextureCoordinateGenerator') add('generated-uv', type,
         'Camera and reflection modes use an object-space approximation in the bridge body.');
       if (type === 'ComposedShader') add('shader-port-required', type,
-        'Only explicitly ported shader programs can render; arbitrary X3D GLSL is not a general import path.');
+        'On WebGPU only explicitly ported shader programs render. On the WebGL2 backend the file\'s own GLSL runs as written (bridge/src/composed-glsl.js): X3D binding attributes, matrices, x3d_Material and x3d_LightSource, fields; a program that does not compile falls back to its Material.');
       if (type === 'Script' && BR.allowScripts !== true) add('scripts-disabled', type,
         'Scene scripts are disabled unless the host explicitly enables them.');
       if (type === 'ProtoInstance') add('prototype-preflight', type,

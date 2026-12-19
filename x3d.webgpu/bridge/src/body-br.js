@@ -713,7 +713,9 @@ R.bridge.headlight = (body) => {
       if (c === 1) r = g = b = p & 255; else if (c === 2) { r = g = b = (p >>> 8) & 255; a = p & 255; } else if (c === 3) { r = (p >>> 16) & 255; g = (p >>> 8) & 255; b = p & 255; } else { r = (p >>> 24) & 255; g = (p >>> 16) & 255; b = (p >>> 8) & 255; a = p & 255; }
       rgba.set([r, g, b, a], i * 4);
     }
-    const t = BABYLON.RawTexture.CreateRGBATexture(rgba, w, h, this.scene, false, true, BABYLON.Texture.NEAREST_SAMPLINGMODE);
+    /* invertY false: the rows are already bottom first, which is what Babylon's v = 0 reads. With invertY true (as before) every PixelTexture was mirrored top to bottom; specs whose
+       pictures are symmetric in t did not see it, GeoElevationGrid and TextureProjector did (found when the WebGL2 lane made the projector visible) */
+    const t = BABYLON.RawTexture.CreateRGBATexture(rgba, w, h, this.scene, false, false, BABYLON.Texture.NEAREST_SAMPLINGMODE);
     t.hasAlpha = c === 2 || c === 4;
     if (texNode.f.repeatS === false) t.wrapU = BABYLON.Texture.CLAMP_ADDRESSMODE; else t.wrapU = BABYLON.Texture.WRAP_ADDRESSMODE;
     if (texNode.f.repeatT === false) t.wrapV = BABYLON.Texture.CLAMP_ADDRESSMODE; else t.wrapV = BABYLON.Texture.WRAP_ADDRESSMODE;

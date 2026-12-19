@@ -17,12 +17,39 @@ class Body {
     this.stats = { frames: 0 };
   }
 
+  /* opts.backend: 'webgpu' (the default, as before), 'webgl2', or 'auto' (WebGPU when the browser has an adapter, else WebGL2). WebGL2 needs
+     bridge/src/webgl2.js on the page (it translates the body's WGSL ShaderMaterials to GLSL: volumes, wide lines, point quads, hatching, unlit). */
   async init() {
-    const gpu = navigator.gpu && (await navigator.gpu.requestAdapter().catch(() => null));
-    if (!gpu) throw new Error('WebGPU is not available in this browser, or the adapter was refused.');
-    const e = this.engine = new BABYLON.WebGPUEngine(this.canvas, { antialias: true, adaptToDeviceRatio: true, powerPreference: 'high-performance', stencil: false });
-    await e.initAsync();
-    this.adapterInfo = gpu.info ? { vendor: gpu.info.vendor, architecture: gpu.info.architecture, description: gpu.info.description } : {};
+    const want = this.opts.backend || 'webgpu';
+    /* in 'auto' a WebGPU start gets a deadline: a browser can hand out an adapter whose device never arrives (headless Chrome's SwiftShader
+       adapter does this for a second page in the same browser), and the page would wait on a black canvas for ever */
+    const deadline = (p, ms, what) => want !== 'auto' ? p : Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error(what + ' took longer than ' + ms / 1000 + ' s')), ms))]);
+    let gpu = want !== 'webgl2' && navigator.gpu && (await deadline(navigator.gpu.requestAdapter(), 10000, 'requestAdapter').catch(() => null));
+    if (!gpu && want === 'webgpu') throw new Error('WebGPU is not available in this browser, or the adapter was refused.');
+    let e;
+    if (gpu) {
+      e = new BABYLON.WebGPUEngine(this.canvas, { antialias: true, adaptToDeviceRatio: true, powerPreference: 'high-performance', stencil: false });
+      try {
+        await deadline(e.initAsync(), 20000, 'WebGPU device start');
+        this.engine = e;
+        this.backendKind = 'WebGPU';
+      } catch (err) {
+        if (want !== 'auto') throw err;
+        this.webgpuFailure = String((err && err.message) || err);
+        try { e.dispose(); } catch (_) { /* half started */ }
+        e = null; gpu = null;
+        /* a canvas that has handed out a 'webgpu' context never gives a 'webgl2' one: draw on a fresh canvas (hosts read body.canvas) */
+        if (this.canvas.parentNode) { const fresh = this.canvas.cloneNode(false); this.canvas.replaceWith(fresh); this.canvas = fresh; }
+      }
+    }
+    if (!e) {
+      const W2 = typeof window !== 'undefined' && window.X3DWebGL2;
+      if (!(W2 && W2.install)) throw new Error('WebGL2 backend asked for, but bridge/src/webgl2.js is not on the page.');
+      W2.install();
+      e = this.engine = new BABYLON.Engine(this.canvas, true, { antialias: true, adaptToDeviceRatio: true, powerPreference: 'high-performance', stencil: false, preserveDrawingBuffer: true }, true);
+      this.backendKind = 'WebGL2';
+    }
+    this.adapterInfo = gpu && gpu.info ? { vendor: gpu.info.vendor, architecture: gpu.info.architecture, description: gpu.info.description } : {};
     const s = this.scene = new BABYLON.Scene(e);
     s.useRightHandedSystem = true;
     s.clearColor = new BABYLON.Color4(0.003, 0.005, 0.012, 1);
@@ -392,7 +419,10 @@ class Body {
   /* ------------------------------------------------------------------ text */
   makeText(shape, g, spec, name) {
     const f = g.f, lines = f.string.length ? f.string : [''];
-    const fs = f.fontStyle ? f.fontStyle.f : { size: 1, justify: ['BEGIN'], family: ['SERIF'], spacing: 1, style: 'PLAIN' };
+    const fs0 = f.fontStyle ? f.fontStyle.f : { size: 1, justify: ['BEGIN'], family: ['SERIF'], spacing: 1, style: 'PLAIN' };
+    /* a ScreenFontStyle has pointSize, not size: without this every vertex was NaN, the world's bounds went NaN and a host's fit gave the camera a NaN pose
+       (x3d.babylonjs found it in its Node Zoo sweep: every later scene then threw "non-finite AudioParam"); the text is drawn at pointSize / 12 units, not in screen pixels (gap) */
+    const fs = Object.assign({ justify: ['BEGIN'], family: ['SERIF'], spacing: 1, style: 'PLAIN' }, fs0, { size: Number(fs0.size) > 0 ? Number(fs0.size) : Number(fs0.pointSize) > 0 ? Number(fs0.pointSize) / 12 : 1 });
     const em = 56, fam = /SANS/i.test(String(fs.family[0])) ? 'Inter, Helvetica, Arial, sans-serif' : /TYPEWRITER/i.test(String(fs.family[0])) ? 'monospace' : 'Georgia, serif';
     const style = /BOLD/.test(fs.style) ? 'bold ' : '';
     const cv = document.createElement('canvas'), cx = cv.getContext('2d');

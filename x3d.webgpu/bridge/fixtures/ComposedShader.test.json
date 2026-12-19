@@ -1,0 +1,85 @@
+{
+ "node": "ComposedShader",
+ "mode": "scene",
+ "note": "An author GLSL ComposedShader with the X3D binding's matrices (x3d_ModelViewMatrix, x3d_ProjectionMatrix, x3d_NormalMatrix) and two fields. On the WebGL2 backend the body runs the file's GLSL as written (bridge/src/composed-glsl.js); the pixel steps marked backend webgl2 check it there. On WebGPU a ComposedShader needs a WGSL port, so this one is drawn with its Material.",
+ "gaps": [
+  "WebGPU: no WGSL port for an arbitrary GLSL ComposedShader; drawn with its Material (the pixel steps are WebGL2 only)"
+ ],
+ "steps": [
+  {
+   "expect": [
+    "N",
+    "language",
+    "GLSL"
+   ]
+  },
+  {
+   "settle": 1
+  },
+  {
+   "backend": "webgl2",
+   "px": [
+    160,
+    120,
+    [
+     255,
+     128,
+     51
+    ],
+    14
+   ]
+  },
+  {
+   "set": [
+    "N",
+    "gain",
+    0.5,
+    "SFFloat"
+   ]
+  },
+  {
+   "settle": 0.5
+  },
+  {
+   "backend": "webgl2",
+   "px": [
+    160,
+    120,
+    [
+     128,
+     64,
+     26
+    ],
+    14
+   ]
+  },
+  {
+   "set": [
+    "N",
+    "tint",
+    [
+     0,
+     1,
+     0
+    ],
+    "SFColor"
+   ]
+  },
+  {
+   "settle": 0.5
+  },
+  {
+   "backend": "webgl2",
+   "px": [
+    160,
+    120,
+    [
+     0,
+     128,
+     0
+    ],
+    14
+   ]
+  }
+ ]
+}

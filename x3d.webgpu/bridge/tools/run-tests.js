@@ -1,4 +1,4 @@
-// node run-tests.js [--no-xite] [--babylon babylon.js] NODE...  -> prints one JSON line {env, results:{NODE:{ok, ours, xite, msg, gaps}}}
+// node run-tests.js [--no-xite] [--webgl2] [--babylon babylon.js] NODE...  -> prints one JSON line {env, results:{NODE:{ok, ours, xite, msg, gaps}}}
 // Every node has fixtures/NODE.x3d and fixtures/NODE.test.json. The same spec runs in two engines through the SAI both expose:
 //   ours  = the reader + SAI shim of x3d.webgpu (headless: no Babylon for mode "events"; mode "scene" adds the Babylon body on SwiftShader WebGPU)
 //   xite  = X_ITE ($XITE_DIR, default /tmp/bb/xite/package/dist), the oracle, WebGL2 on SwiftShader
@@ -7,6 +7,8 @@
 const fs = require('fs'), path = require('path'), http = require('http');
 const BR = path.resolve(__dirname, '..'), SRC = path.resolve(BR, '..', 'demo', 'src');
 const args = process.argv.slice(2); const noXite = args.includes('--no-xite');
+// --webgl2: the scene tests run the Babylon body on its WebGL2 backend (src/webgl2.js translates the body's WGSL to GLSL), the lane x3d.babylonjs needs
+const webgl2 = args.includes('--webgl2');
 const bi = args.indexOf('--babylon'); const babylon = bi >= 0 ? args.splice(bi, 2)[1] : (process.env.BABYLON_JS || '/tmp/bb/t/package/babylon.js');
 const si = args.indexOf('--shots'); const shotsDir = si >= 0 ? args.splice(si, 2)[1] : process.env.BRIDGE_SHOTS || null;
 const names = args.filter((a) => !a.startsWith('--'));
@@ -111,6 +113,7 @@ async function runSpec(eng, spec, xml) {
   }
   for (const [i, s] of spec.steps.entries()) {
     if (s.only && s.only !== eng.name) continue;     // a step that only one engine can take (X_ITE waits for every resource before it hands the world over)
+    if (s.backend && eng.name === 'ours' && s.backend !== (window.__BACKEND || 'webgpu')) continue;     // a step our body takes on one backend only (a GLSL ComposedShader runs as written on WebGL2; WebGPU needs a WGSL port)
     out.steps++;
     const fail = (m) => { out.ok = false; out.fails.push('step ' + (i + 1) + ': ' + m); };
     try {
@@ -167,7 +170,7 @@ window.xiteInfo = () => ({ name: X3D.getBrowser('#c').name, version: X3D.getBrow
 
 const PAGE_OURS_SCENE = `<!doctype html><meta charset=utf-8><body style="margin:0;background:#000"><canvas id=c width=320 height=240 style="width:320px;height:240px;display:block"></canvas><script src="/babylon.js"></script><script src="/bundle-body.js"></script><script>${RUNNER}
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-window.sceneReady = (async () => { const body = new Body(document.getElementById('c'), { onNote: (m) => (window.__notes = window.__notes || []).push(m) }); await body.init(); X3DSAI.setBody(body); window.__body = body; })();
+window.sceneReady = (async () => { const body = new Body(document.getElementById('c'), { backend: window.__BACKEND || 'webgpu', onNote: (m) => (window.__notes = window.__notes || []).push(m) }); await body.init(); X3DSAI.setBody(body); window.__body = body; })();
 window.__bodyShot = async () => {
   const b = window.__body, sc = b.scene, cams = sc.activeCameras && sc.activeCameras.length > 1 ? sc.activeCameras.slice() : null;
   const shot = (cam) => BABYLON.Tools.CreateScreenshotUsingRenderTargetAsync(b.engine, cam, { width: 320, height: 240 });
@@ -263,7 +266,7 @@ async function main() {
   });
   async function scenePages(needX) {
     if (!files['/babylon.js']) files['/babylon.js'] = fs.readFileSync(babylon, 'utf8');
-    if (!pos) { pos = await newPage(); pos.on('pageerror', (e) => errs.push('scene: ' + e.message.slice(0, 200))); await pos.addInitScript(STUB); await mouseFor(pos); await pxFor(pos); await keyFor(pos); await pos.goto(base + '/ours-scene.html'); env.babylon = await pos.evaluate(() => window.sceneReady.then(() => BABYLON.Engine.Version)); }
+    if (!pos) { pos = await newPage(); pos.on('pageerror', (e) => errs.push('scene: ' + e.message.slice(0, 200))); if (webgl2) await pos.addInitScript(() => { window.__BACKEND = 'webgl2'; }); else await pos.addInitScript(STUB); await mouseFor(pos); await pxFor(pos); await keyFor(pos); await pos.goto(base + '/ours-scene.html'); env.babylon = await pos.evaluate(() => window.sceneReady.then(() => BABYLON.Engine.Version)); env.backend = await pos.evaluate(() => window.sceneReady.then(() => (window.__body.backendKind || 'WebGPU') + (window.__body.engine.isWebGPU ? '' : ' (WGSL translated to GLSL)'))); }
     if (needX && !pxs && fs.existsSync(path.join(XITE_DIR, 'x_ite.min.js'))) { pxs = await newPage(); pxs.on('pageerror', (e) => errs.push('xite scene: ' + e.message.slice(0, 160))); await mouseFor(pxs); await pxFor(pxs); await keyFor(pxs); await pxs.goto(base + '/xite-scene.html'); await pxs.waitForFunction(() => window.X3D && X3D.getBrowser('#c'), null, { timeout: 60000 }).catch(() => {}); }
   }
   for (const n of names) {

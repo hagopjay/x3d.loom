@@ -181,7 +181,10 @@ V.build = (body, n, parent, chain) => {
   const f = n.f, r = { node: n, chain: [n, ...chain], kids: [], vol: true }; body.rec.set(n.id, r);
   const tn = new BABYLON.TransformNode('vol-' + (n.def || n.id), body.scene); tn.parent = parent; r.tn = tn;
   const dims = (f.dimensions || [1, 1, 1]).map((x) => Math.max(Math.abs(x), 1e-6)), cp = V.compile(n); r.cp = cp;
-  const key = 'vol' + (V.nextKey = (V.nextKey || 0) + 1), SS = BABYLON.ShaderStore.ShadersStoreWGSL;
+  /* the program is named by its source (a hash and the length), not by a counter: a page that rebuilds its volumes for hours no longer grows Babylon's shader store one entry per rebuild,
+     and a rebuilt volume reuses the compiled effect (x3d.babylonjs found the growth) */
+  let h = 0x811c9dc5; for (let i = 0; i < cp.fs.length; i++) { h ^= cp.fs.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+  const key = 'vol' + h.toString(36) + cp.fs.length.toString(36), SS = BABYLON.ShaderStore.ShadersStoreWGSL;
   SS[key + 'VertexShader'] = VS; SS[key + 'FragmentShader'] = cp.fs;
   const mat = new BABYLON.ShaderMaterial('vol-' + n.id, body.scene, { vertex: key, fragment: key },
     { attributes: ['position'], uniforms: ['worldViewProjection', 'worldView', 'camLocal', 'fwdLocal', 'viewTex', 'dims', 'inside', 'l0', 'l1', 'l2', 'l3', 'c0', 'c1', 'c2', 'c3'], samplers: ['vol', ...cp.texs.map((t) => t.name)], shaderLanguage: BABYLON.ShaderLanguage.WGSL, needAlphaBlending: true });
