@@ -17,6 +17,7 @@ write their record first and then exit by its status. Same convention as the Dat
   python -m loomkit verify-receipt FILE
   python -m loomkit sweep     SRC DEST --rules kit/profiles/public-sweep.json
   python -m loomkit picture   REVIEW.json --subject SHA --frames FRAMES.json
+  python -m loomkit losstable ROOT --evidence DIR --table TABLE.json --observed OBSERVED.json [--name NAME]
   python -m loomkit r2r       run|events|show|check|replay|needs|brief|selftest ...   (receipt-to-rule engine; see R2R.md)
 """
 from __future__ import annotations
@@ -29,7 +30,7 @@ import sys
 from pathlib import Path
 
 from . import accept as acc
-from . import foldback, grammar, hepevent, metalsite, pagetraps, physics, picture, play, receipt, rejection, sci, sweep, traps
+from . import foldback, grammar, hepevent, losstable, metalsite, pagetraps, physics, picture, play, receipt, rejection, sci, sweep, traps
 from .core import GateError, InstrumentError, candidate, contained, need, portable, safe_name, sha256_file, write_witness
 
 
@@ -41,6 +42,24 @@ def _files(root: Path, pattern: str) -> list[Path]:
         need(hit, "NO_FILES_MATCHED", pat)
         found |= hit
     return sorted(found)
+
+
+def cmd_losstable(a) -> dict:
+    """A bridge's loss table against one real run: well formed, every met property and written field claimed, every
+    planted fault caught. Grade C: the run's observation was measured by the bridge's own observer."""
+    root = Path(a.root)
+    subject = candidate(root)["sha256"]
+    table = losstable.load(contained(root, a.table))
+    try:
+        observed = json.loads(contained(root, a.observed).read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        raise InstrumentError(f"observed: {exc}") from None
+    m = losstable.gate(table, observed)
+    return write_witness(a.evidence, root, subject, a.name or "loss-table", "pass", "C",
+                         {"tool": "loomkit.losstable", "tool_sha256": sha256_file(Path(losstable.__file__)),
+                          "table": a.table, "observed": a.observed},
+                         measurements=m, coverage={"sources": m["coverage"]["sources"], "targets": m["coverage"]["targets"]},
+                         limitations=[f"covers what the observed run met ({observed.get('run', 'unnamed run')}), not every input the bridge accepts"])
 
 
 def cmd_traps(a) -> dict:
@@ -530,6 +549,8 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("verify-receipt").add_argument("file")
     p = sub.add_parser("sweep"); p.add_argument("src"); p.add_argument("dest"); p.add_argument("--rules", required=True)
     p.add_argument("--exclude", nargs="*", default=[".git", ".scratch", ".work", "__pycache__", "public-sweep.json"])
+    p = common("losstable"); p.add_argument("--table", required=True); p.add_argument("--observed", required=True)
+    p.add_argument("--name", default="")
     p = sub.add_parser("picture"); p.add_argument("review"); p.add_argument("--subject", required=True); p.add_argument("--frames", required=True)
 
     argv = list(sys.argv[1:] if argv is None else argv)
@@ -553,7 +574,7 @@ def main(argv: list[str] | None = None) -> int:
         elif a.cmd_name == "picture":
             out = picture.validate(json.loads(Path(a.review).read_text()), a.subject, json.loads(Path(a.frames).read_text()))
         else:
-            out = {"sci": cmd_sci, "metalsite": cmd_metalsite, "hepevent": cmd_hepevent, "play": cmd_play, "physics": cmd_physics, "pagetraps": cmd_pagetraps, "traps": cmd_traps, "grammar": cmd_grammar, "foldback": cmd_foldback, "command": cmd_command,
+            out = {"sci": cmd_sci, "metalsite": cmd_metalsite, "hepevent": cmd_hepevent, "play": cmd_play, "physics": cmd_physics, "pagetraps": cmd_pagetraps, "losstable": cmd_losstable, "traps": cmd_traps, "grammar": cmd_grammar, "foldback": cmd_foldback, "command": cmd_command,
                    "record": cmd_record, "accept": cmd_accept, "receipt": cmd_receipt, "rejection": cmd_rejection}[a.cmd_name](a)
     except GateError as e:
         print(json.dumps({"rejected": e.code, "detail": e.detail}))

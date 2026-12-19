@@ -1,0 +1,236 @@
+{
+ "schema": "loom.loss-receipt/1",
+ "bridge": {
+  "source": "URDF",
+  "target": "X3D 4.0",
+  "tool": "x3d.physics/urdf-bridge/urdf2x3d.py"
+ },
+ "table_sha256": "2612c40c1419628ff1f5a7e030c7530960d4ab3585c948e4468dbbb91f1c357f",
+ "subject": {
+  "urdf": "ur5_robot.urdf",
+  "sha256": "cede880fc2a987ef9dd23bbcda3e0ad1e7b1df8b58d638d100cfbff8ebc806cb"
+ },
+ "entries": [
+  {
+   "kind": "dropped",
+   "row": "link/collision/geometry/box@size",
+   "locus": {
+    "link": "ee_link",
+    "node": "Transform DEF=ee_link"
+   },
+   "value": [
+    "0.01 0.01 0.01"
+   ],
+   "reason": "primitive collision shapes are skipped (the converter's comment says counted, but nothing counts them): Panda's 8 finger boxes are absent from the X3D",
+   "level": "F1"
+  },
+  {
+   "kind": "dropped",
+   "row": "link/visual/geometry/mesh@filename",
+   "locus": {
+    "link": "base_link",
+    "node": "Transform DEF=base_link"
+   },
+   "value": [
+    "package://example-robot-data/robots/ur_description/meshes/ur5/visual/base.dae"
+   ],
+   "reason": "the default --meshes collision draws collision geometry; visual meshes (COLLADA here) are not read",
+   "level": "F1"
+  },
+  {
+   "kind": "dropped",
+   "row": "link/visual/geometry/mesh@filename",
+   "locus": {
+    "link": "shoulder_link",
+    "node": "Transform DEF=shoulder_link"
+   },
+   "value": [
+    "package://example-robot-data/robots/ur_description/meshes/ur5/visual/shoulder.dae"
+   ],
+   "reason": "the default --meshes collision draws collision geometry; visual meshes (COLLADA here) are not read",
+   "level": "F1"
+  },
+  {
+   "kind": "dropped",
+   "row": "link/visual/geometry/mesh@filename",
+   "locus": {
+    "link": "upper_arm_link",
+    "node": "Transform DEF=upper_arm_link"
+   },
+   "value": [
+    "package://example-robot-data/robots/ur_description/meshes/ur5/visual/upperarm.dae"
+   ],
+   "reason": "the default --meshes collision draws collision geometry; visual meshes (COLLADA here) are not read",
+   "level": "F1"
+  },
+  {
+   "kind": "dropped",
+   "row": "link/visual/geometry/mesh@filename",
+   "locus": {
+    "link": "forearm_link",
+    "node": "Transform DEF=forearm_link"
+   },
+   "value": [
+    "package://example-robot-data/robots/ur_description/meshes/ur5/visual/forearm.dae"
+   ],
+   "reason": "the default --meshes collision draws collision geometry; visual meshes (COLLADA here) are not read",
+   "level": "F1"
+  },
+  {
+   "kind": "dropped",
+   "row": "link/visual/geometry/mesh@filename",
+   "locus": {
+    "link": "wrist_1_link",
+    "node": "Transform DEF=wrist_1_link"
+   },
+   "value": [
+    "package://example-robot-data/robots/ur_description/meshes/ur5/visual/wrist1.dae"
+   ],
+   "reason": "the default --meshes collision draws collision geometry; visual meshes (COLLADA here) are not read",
+   "level": "F1"
+  },
+  {
+   "kind": "dropped",
+   "row": "link/visual/geometry/mesh@filename",
+   "locus": {
+    "link": "wrist_2_link",
+    "node": "Transform DEF=wrist_2_link"
+   },
+   "value": [
+    "package://example-robot-data/robots/ur_description/meshes/ur5/visual/wrist2.dae"
+   ],
+   "reason": "the default --meshes collision draws collision geometry; visual meshes (COLLADA here) are not read",
+   "level": "F1"
+  },
+  {
+   "kind": "dropped",
+   "row": "link/visual/geometry/mesh@filename",
+   "locus": {
+    "link": "wrist_3_link",
+    "node": "Transform DEF=wrist_3_link"
+   },
+   "value": [
+    "package://example-robot-data/robots/ur_description/meshes/ur5/visual/wrist3.dae"
+   ],
+   "reason": "the default --meshes collision draws collision geometry; visual meshes (COLLADA here) are not read",
+   "level": "F1"
+  },
+  {
+   "kind": "dropped",
+   "row": "link/inertial/mass@value",
+   "locus": {
+    "link": "base_link",
+    "node": "Transform DEF=base_link"
+   },
+   "value": 4.0,
+   "reason": "no mass in the kinematic file; MuJoCo reads it from the URDF itself",
+   "level": "F4"
+  },
+  {
+   "kind": "dropped",
+   "row": "link/inertial/mass@value",
+   "locus": {
+    "link": "shoulder_link",
+    "node": "Transform DEF=shoulder_link"
+   },
+   "value": 3.7,
+   "reason": "no mass in the kinematic file; MuJoCo reads it from the URDF itself",
+   "level": "F4"
+  },
+  {
+   "kind": "dropped",
+   "row": "link/inertial/mass@value",
+   "locus": {
+    "link": "upper_arm_link",
+    "node": "Transform DEF=upper_arm_link"
+   },
+   "value": 8.393,
+   "reason": "no mass in the kinematic file; MuJoCo reads it from the URDF itself",
+   "level": "F4"
+  },
+  {
+   "kind": "dropped",
+   "row": "link/inertial/mass@value",
+   "locus": {
+    "link": "forearm_link",
+    "node": "Transform DEF=forearm_link"
+   },
+   "value": 2.275,
+   "reason": "no mass in the kinematic file; MuJoCo reads it from the URDF itself",
+   "level": "F4"
+  },
+  {
+   "kind": "dropped",
+   "row": "link/inertial/mass@value",
+   "locus": {
+    "link": "wrist_1_link",
+    "node": "Transform DEF=wrist_1_link"
+   },
+   "value": 1.219,
+   "reason": "no mass in the kinematic file; MuJoCo reads it from the URDF itself",
+   "level": "F4"
+  },
+  {
+   "kind": "dropped",
+   "row": "link/inertial/mass@value",
+   "locus": {
+    "link": "wrist_2_link",
+    "node": "Transform DEF=wrist_2_link"
+   },
+   "value": 1.219,
+   "reason": "no mass in the kinematic file; MuJoCo reads it from the URDF itself",
+   "level": "F4"
+  },
+  {
+   "kind": "dropped",
+   "row": "link/inertial/mass@value",
+   "locus": {
+    "link": "wrist_3_link",
+    "node": "Transform DEF=wrist_3_link"
+   },
+   "value": 0.1879,
+   "reason": "no mass in the kinematic file; MuJoCo reads it from the URDF itself",
+   "level": "F4"
+  },
+  {
+   "kind": "dropped",
+   "row": "link/inertial/mass@value",
+   "locus": {
+    "link": "ee_link",
+    "node": "Transform DEF=ee_link"
+   },
+   "value": 0.0,
+   "reason": "no mass in the kinematic file; MuJoCo reads it from the URDF itself",
+   "level": "F4"
+  },
+  {
+   "kind": "dropped",
+   "row": "link/inertial/mass@value",
+   "locus": {
+    "link": "base",
+    "node": "Transform DEF=base"
+   },
+   "value": 0.0,
+   "reason": "no mass in the kinematic file; MuJoCo reads it from the URDF itself",
+   "level": "F4"
+  },
+  {
+   "kind": "dropped",
+   "row": "link/inertial/mass@value",
+   "locus": {
+    "link": "tool0",
+    "node": "Transform DEF=tool0"
+   },
+   "value": 0.0,
+   "reason": "no mass in the kinematic file; MuJoCo reads it from the URDF itself",
+   "level": "F4"
+  }
+ ],
+ "totals": {
+  "dropped": 18,
+  "approximated": 0,
+  "clamped": 0
+ },
+ "prev": null,
+ "sha256": "20e724097789eeec17663555cbf9a64f30db38f102aca90b495e2c57cebb3aea"
+}
