@@ -1,0 +1,97 @@
+{
+ "node": "NavigationInfoBind",
+ "mode": "scene",
+ "note": "NavigationInfo bind stack: N2 (headlight FALSE) bound over N1, then unbound",
+ "tone": "none",
+ "steps": [
+  {
+   "settle": 1
+  },
+  {
+   "expect": [
+    "N1",
+    "isBound",
+    true
+   ]
+  },
+  {
+   "shot": "lit"
+  },
+  {
+   "set": [
+    "N2",
+    "set_bind",
+    true,
+    "SFBool"
+   ]
+  },
+  {
+   "event": [
+    "N2",
+    "isBound",
+    true
+   ]
+  },
+  {
+   "event": [
+    "N1",
+    "isBound",
+    false
+   ]
+  },
+  {
+   "settle": 0.5
+  },
+  {
+   "shot": "dark"
+  },
+  {
+   "set": [
+    "N2",
+    "set_bind",
+    false,
+    "SFBool"
+   ]
+  },
+  {
+   "event": [
+    "N2",
+    "isBound",
+    false
+   ]
+  },
+  {
+   "event": [
+    "N1",
+    "isBound",
+    true
+   ]
+  },
+  {
+   "settle": 0.5
+  },
+  {
+   "shot": "again"
+  }
+ ],
+ "compare": {
+  "lit": {
+   "iou": 0.97,
+   "mad": 3,
+   "fg": 10
+  },
+  "dark": {
+   "iou": 0.97,
+   "mad": 3,
+   "fg": 10
+  },
+  "again": {
+   "iou": 0.97,
+   "mad": 3,
+   "fg": 10
+  }
+ },
+ "gaps": [
+  "only headlight is read from the bound NavigationInfo here; type, speed and avatarSize of the bound node are not pictured"
+ ]
+}

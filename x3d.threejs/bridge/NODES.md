@@ -118,7 +118,7 @@ Totals: drawn 184, reader 24, reader-checked 48, upstream 4
 | TextureProperties | Texturing | base | no | drawn | receipts/TextureProperties.json |
 | TouchSensor | PointingDeviceSensor | base | yes | drawn | receipts/TouchSensor.json |
 | ProximitySensor | EnvironmentalSensor | base | no | reader |  |
-| NavigationInfo | Navigation | base | yes | drawn | receipts/DirectionalLight.json |
+| NavigationInfo | Navigation | base | yes | drawn | receipts/NavigationInfoBind.json |
 | Viewpoint | Navigation | base | yes | drawn | receipts/Viewpoint.json |
 | Billboard | Navigation | base | yes | drawn | receipts/Billboard.json |
 | LOD | Navigation | base | yes | drawn | receipts/LOD.json |

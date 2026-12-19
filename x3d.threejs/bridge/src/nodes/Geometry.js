@@ -113,3 +113,57 @@
     return out;
   };
 }
+
+/* IndexedFaceSet faces of 4 or more corners, after Geo.geometryData (which fan-triangulates every face and takes its flat normal from the face's first three corners):
+     - the flat normal is the face's Newell normal (exact for a planar polygon, the least-squares plane otherwise), so a face whose first three corners are in a line, or
+       turn the other way (a concave face starting at the reflex corner), is no longer black or lit from behind;
+     - a concave face (some corner turns against the normal; convex FALSE or not) is ear-clipped in its own plane with three.js ShapeUtils, each triangle wound with the normal
+       (against it for ccw FALSE). A face ear clipping cannot cut into corners - 2 triangles keeps its fan.
+   Corner order, vertex count and triangle count are unchanged, so BR.ifsExtras (Normal, creaseAngle, per-face colour) and the HAnim skin read the data as before.
+   Fixture IndexedFaceSetConcave (an L whose corner 0 is next to the notch, and a pentagon with three collinear first corners). */
+R.bridge.ifsFaces = (g, d) => {
+  const ci = g.f.coordIndex, pos = d.pos, idx = d.idx, nrm = d.nrm;
+  if (!ci || !pos || !idx || !nrm) return 0;
+  const flip = g.f.ccw === false;
+  let corners = 0;
+  for (let i = 0, k = 0; i <= ci.length; i++) { if (i === ci.length || ci[i] < 0) { if (k >= 3) corners += k; k = 0; } else k++; }
+  if (corners * 3 !== pos.length) return 0;   // not the layout geometryData writes: leave it
+  let base = 0, tri = 0, fixed = 0;
+  const P = (c, j) => pos[(base + c) * 3 + j];
+  for (let i = 0, k = 0; i <= ci.length; i++) {
+    if (!(i === ci.length || ci[i] < 0)) { k++; continue; }
+    if (k >= 4) {
+      let nx = 0, ny = 0, nz = 0;
+      for (let c = 0; c < k; c++) { const e = (c + 1) % k; nx += (P(c, 1) - P(e, 1)) * (P(c, 2) + P(e, 2)); ny += (P(c, 2) - P(e, 2)) * (P(c, 0) + P(e, 0)); nz += (P(c, 0) - P(e, 0)) * (P(c, 1) + P(e, 1)); }
+      const l = Math.hypot(nx, ny, nz);
+      if (l > 1e-20) {
+        nx /= l; ny /= l; nz /= l;
+        const s = flip ? -1 : 1;
+        for (let c = 0; c < k; c++) { nrm[(base + c) * 3] = s * nx; nrm[(base + c) * 3 + 1] = s * ny; nrm[(base + c) * 3 + 2] = s * nz; }
+        let concave = false;
+        for (let c = 0; c < k && !concave; c++) {
+          const a = (c + k - 1) % k, b = (c + 1) % k;
+          const ux = P(c, 0) - P(a, 0), uy = P(c, 1) - P(a, 1), uz = P(c, 2) - P(a, 2), vx = P(b, 0) - P(c, 0), vy = P(b, 1) - P(c, 1), vz = P(b, 2) - P(c, 2);
+          if ((uy * vz - uz * vy) * nx + (uz * vx - ux * vz) * ny + (ux * vy - uy * vx) * nz < -1e-12 * (Math.hypot(ux, uy, uz) * Math.hypot(vx, vy, vz) + 1e-30)) concave = true;
+        }
+        if (concave) {
+          const ax = Math.abs(nx), ay = Math.abs(ny), az = Math.abs(nz), [p, q] = az >= ax && az >= ay ? [0, 1] : ax >= ay ? [1, 2] : [2, 0];
+          const contour = []; for (let c = 0; c < k; c++) contour.push(new THREE.Vector2(P(c, p), P(c, q)));
+          let tris = null; try { tris = THREE.ShapeUtils.triangulateShape(contour, []); } catch (e) { tris = null; }
+          if (tris && tris.length === k - 2) {
+            for (let t = 0; t < tris.length; t++) {
+              let [a, b, c] = tris[t];
+              const ux = P(b, 0) - P(a, 0), uy = P(b, 1) - P(a, 1), uz = P(b, 2) - P(a, 2), vx = P(c, 0) - P(a, 0), vy = P(c, 1) - P(a, 1), vz = P(c, 2) - P(a, 2);
+              if (((uy * vz - uz * vy) * nx + (uz * vx - ux * vz) * ny + (ux * vy - uy * vx) * nz < 0) !== flip) { const t0 = b; b = c; c = t0; }
+              idx[(tri + t) * 3] = base + a; idx[(tri + t) * 3 + 1] = base + b; idx[(tri + t) * 3 + 2] = base + c;
+            }
+            fixed++;
+          }
+        }
+      }
+    }
+    if (k >= 3) { base += k; tri += k - 2; }
+    k = 0;
+  }
+  return fixed;
+};

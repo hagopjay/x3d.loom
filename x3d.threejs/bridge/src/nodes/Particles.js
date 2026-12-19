@@ -45,7 +45,7 @@ R.bridge.three = R.bridge.three || { build: {}, geometry: {}, changed: {} };
     r.cap = cap; r.burst = em.type === 'ExplosionEmitter'; r.life = [L * (1 - v), L * (1 + v)]; r.shape = PS.shape(body, n); r.phys = physics(body, n);
     const ap = f.appearance, mat = ap && ap.f.material, tex = ap && ap.f.texture, type = String(f.geometryType || 'QUAD').toUpperCase(), sz = f.particleSize || [0.02, 0.02];
     const t = tex && tex.type !== 'MultiTexture' ? body.texFor(tex, ap && ap.f.textureTransform) : null;
-    const lit = type !== 'POINT' && type !== 'LINE' && (() => { const ni = body.world && body.world.nodes.find((x) => x.type === 'NavigationInfo'); return !ni || ni.f.headlight !== false; })();
+    const lit = type !== 'POINT' && type !== 'LINE' && (() => { const ni = R.bridge.boundNav(body.world); return !ni || ni.f.headlight !== false; })();
     const tint = mat ? (() => { const e = mat.f.emissiveColor || [0, 0, 0], d = mat.f.diffuseColor || [0.8, 0.8, 0.8]; return (e[0] || e[1] || e[2]) || lit ? [0, 1, 2].map((i) => Math.min(1, e[i] + (lit ? d[i] : 0))) : d; })() : [1, 1, 1], tr = mat ? 1 - (mat.f.transparency || 0) : 1;
     r.tint = tint; r.tr = tr;
     const ramp = f.color, keys = f.colorKey || [], cs = ramp && ramp.f.color, w = ramp && ramp.type === 'ColorRGBA' ? 4 : 3;
