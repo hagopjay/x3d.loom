@@ -113,6 +113,7 @@ async function runSpec(eng, spec, xml) {
   }
   for (const [i, s] of spec.steps.entries()) {
     if (s.only && s.only !== eng.name) continue;     // a step that only one engine can take (X_ITE waits for every resource before it hands the world over)
+    if (s.backend && eng.name === 'ours' && s.backend !== (window.__BACKEND || 'webgpu')) continue;     // a step our body takes on one backend only (a GLSL ComposedShader runs as written on WebGL2; WebGPU needs a WGSL port)
     out.steps++;
     const fail = (m) => { out.ok = false; out.fails.push('step ' + (i + 1) + ': ' + m); };
     try {

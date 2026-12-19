@@ -11,8 +11,7 @@
    volume is cut. A point BEHIND a perspective projector with the default distances still lands inside 0..1 on the side pictures after the divide by a negative w, so X_ITE draws a mirrored copy
    there; the bridge computes the same numbers and therefore the same thing. The picture's own first row is the bottom (X3D texture coordinates); the body's texture is already that way.
    global = FALSE: only the meshes below the parent group are projected on (the same scope rule as the lights). aspectRatio is the picture's width / height, raised when the picture is known.
-   An unlit Standard material (disableLighting, what a Shape with no Material becomes) is tinted whole (X_ITE tints an unlit shape's colour); a lit one only in its diffuse colour (its emissive and specular stay, as in X_ITE). Differences kept (logged in the batch): a shape drawn by a ShaderMaterial (a textured UnlitMaterial, points, lines, volumes) is not tinted. WebGPU only (the WGSL path; a WebGL
-   engine draws the scene without the projection). shadows, shadowColor, shadowIntensity and shadowMapSize are stored, nothing is shadowed (X_ITE 16.6.0 does not shadow a projector either). */
+   An unlit Standard material (disableLighting, what a Shape with no Material becomes) is tinted whole (X_ITE tints an unlit shape's colour); a lit one only in its diffuse colour (its emissive and specular stay, as in X_ITE). Differences kept (logged in the batch): a shape drawn by a ShaderMaterial (a textured UnlitMaterial, points, lines, volumes) is not tinted. Both backends: the plugin carries the lines in WGSL (WebGPU) and in GLSL ES 3.0 (WebGL2). shadows, shadowColor, shadowIntensity and shadowMapSize are stored, nothing is shadowed (X_ITE 16.6.0 does not shadow a projector either). */
 BR.proj = {
   MAX: 4,
   // X_ITE Rotation4.setVectors(from, to) -> quaternion (Coin3D): shortest arc, any perpendicular axis when the two are opposed
@@ -94,10 +93,27 @@ fn x3dProjUV(M: mat4x4f, P: vec4f, L: vec4f, pos: vec3f, N: vec3f) -> vec4f {
   if (r${i}.z > 0.5) { let d${i} = vec2f(textureDimensions(projTex${i})); let T${i} = textureLoad(projTex${i}, vec2i(clamp(floor(r${i}.xy * d${i}), vec2f(0.0), d${i} - vec2f(1.0))), 0); x3dTint = x3dTint * mix(vec3f(1.0), T${i}.rgb * uniforms.projC${i}.rgb, T${i}.a * uniforms.projC${i}.a); } }
 #endif`;
     const TINT = '\nvar x3dTint: vec3f = vec3f(1.0);' + [0, 1, 2, 3].map(USE).join('');
+    /* the same lines in GLSL ES 3.0 for Babylon's WebGL2 engine (the uniforms go into the material's uniform block by name, as in WGSL) */
+    const GL = (i) => `uniform sampler2D projTex${i};`;
+    const DEF_GL = `
+vec4 x3dProjUV(mat4 M, vec4 P, vec4 L, vec3 pos, vec3 N) {
+  vec4 tc = M * vec4(pos, 1.0);
+  vec3 stp = tc.xyz / tc.w;
+  stp.z = clamp(stp.z, P.x, P.y);
+  if (any(greaterThan(abs(stp - vec3(0.5)), vec3(0.5)))) return vec4(0.0);
+  if (dot(N, L.xyz - pos) < 0.0) return vec4(0.0);
+  return vec4(stp.x, stp.y, L.w, 0.0);
+}`;
+    const USE_GL = (i) => `
+#ifdef X3D_PROJ_${i + 1}
+{ vec4 r${i} = x3dProjUV(projM${i}, projP${i}, projL${i}, vPositionW, normalW);
+  if (r${i}.z > 0.5) { vec2 d${i} = vec2(textureSize(projTex${i}, 0)); vec4 T${i} = texelFetch(projTex${i}, ivec2(clamp(floor(r${i}.xy * d${i}), vec2(0.0), d${i} - vec2(1.0))), 0); x3dTint = x3dTint * mix(vec3(1.0), T${i}.rgb * projC${i}.rgb, T${i}.a * projC${i}.a); } }
+#endif`;
+    const TINT_GL = '\nvec3 x3dTint = vec3(1.0);' + [0, 1, 2, 3].map(USE_GL).join('');
     class P extends BABYLON.MaterialPluginBase {
       constructor(material) { super(material, 'X3DTextureProjector', 190, { X3D_PROJ_1: false, X3D_PROJ_2: false, X3D_PROJ_3: false, X3D_PROJ_4: false, X3D_PROJ_UNLIT: false }); this.body = null; this._enable(true); }
       getClassName() { return 'X3DTextureProjectorPlugin'; }
-      isCompatible(lang) { return lang === BABYLON.ShaderLanguage.WGSL; }
+      isCompatible(lang) { return lang === BABYLON.ShaderLanguage.WGSL || lang === BABYLON.ShaderLanguage.GLSL; }
       get state() { return this.body && this.body._projState; }
       prepareDefines(defines) { defines.X3D_PROJ_UNLIT = !!this._material.disableLighting; const k = this.state ? this.state.list.length : 0; for (let i = 1; i <= 4; i++) defines['X3D_PROJ_' + i] = i <= k; }
       isReadyForSubMesh() { const s = this.state; return !s || s.list.every((p) => p.tex.isReady()); }
@@ -115,8 +131,14 @@ fn x3dProjUV(M: mat4x4f, P: vec4f, L: vec4f, pos: vec3f, N: vec3f) -> vec4f {
         });
       }
       getCustomCode(shaderType, lang) {
-        if (shaderType !== 'fragment' || lang !== BABYLON.ShaderLanguage.WGSL) return null;
+        if (shaderType !== 'fragment') return null;
         const std = this._material instanceof BABYLON.StandardMaterial;
+        if (lang === BABYLON.ShaderLanguage.GLSL) {
+          const declGL = [0, 1, 2, 3].map((i) => `#ifdef X3D_PROJ_${i + 1}\n${GL(i)}\n#endif`).join('\n');
+          return { CUSTOM_FRAGMENT_DEFINITIONS: declGL + DEF_GL,
+            [std ? 'CUSTOM_FRAGMENT_UPDATE_DIFFUSE' : 'CUSTOM_FRAGMENT_BEFORE_LIGHTS']: TINT_GL + (std ? '\n#ifdef X3D_PROJ_UNLIT\nbaseColor = vec4(baseColor.rgb * x3dTint, baseColor.a);\n#else\ndiffuseColor = diffuseColor * x3dTint;\n#endif' : '\nsurfaceAlbedo = surfaceAlbedo * x3dTint;') };
+        }
+        if (lang !== BABYLON.ShaderLanguage.WGSL) return null;
         const decl = [0, 1, 2, 3].map((i) => `#ifdef X3D_PROJ_${i + 1}\n${WG(i)}\n#endif`).join('\n');
         return { CUSTOM_FRAGMENT_DEFINITIONS: decl + DEF,
           [std ? 'CUSTOM_FRAGMENT_UPDATE_DIFFUSE' : 'CUSTOM_FRAGMENT_BEFORE_LIGHTS']: TINT + (std ? '\n#ifdef X3D_PROJ_UNLIT\nbaseColor = vec4f(baseColor.rgb * x3dTint, baseColor.a);\n#else\ndiffuseColor = diffuseColor * x3dTint;\n#endif' : '\nsurfaceAlbedo = surfaceAlbedo * x3dTint;') };
@@ -129,7 +151,7 @@ fn x3dProjUV(M: mat4x4f, P: vec4f, L: vec4f, pos: vec3f, N: vec3f) -> vec4f {
     if (body._projObs) return; body._projState = { list: [], key: '' }; body._projectors = body._projectors || [];
     const sc = body.scene, P = BR.proj.plugin(body);
     body._projObs = sc.onBeforeRenderObservable.add(() => {
-      for (const m of sc.materials) if (!m._x3dProj && (m instanceof BABYLON.StandardMaterial || m instanceof BABYLON.PBRMaterial) && m.shaderLanguage === BABYLON.ShaderLanguage.WGSL) { const pl = new P(m); pl.body = body; m._x3dProj = pl; }
+      for (const m of sc.materials) if (!m._x3dProj && (m instanceof BABYLON.StandardMaterial || m instanceof BABYLON.PBRMaterial) && (m.shaderLanguage === BABYLON.ShaderLanguage.WGSL || m.shaderLanguage === BABYLON.ShaderLanguage.GLSL)) { const pl = new P(m); pl.body = body; m._x3dProj = pl; }
       const list = []; for (const r of body._projectors) { if (list.length >= BR.proj.MAX) break; BR.proj.aspect(body, r.n); const fr = BR.proj.frame(body, r.n, r.parent); if (fr) list.push(fr); }
       const key = list.map((p) => p.n.id).join(','), was = body._projState.list.length;
       body._projState = { list, key }; for (const m of sc.materials) if (m._x3dProj) m._x3dProj.body = body;

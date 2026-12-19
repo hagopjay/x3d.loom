@@ -11,6 +11,13 @@ x3d.babylonjs is a standalone viewer and studio around `x3d.webgpu/bridge` (`bun
 | `--webgl2` for the fixture runner | `bridge/tools/run-tests.js` | the same scene specs, pixels included, on the WebGL2 backend |
 | unit tests and a corpus of every distinct WGSL program the fixtures make | `bridge/tools/webgl2.test.js`, `bridge/tools/wgsl-corpus/` (44 files) | `npm test` covers the translator without a browser |
 | a Text whose fontStyle is a ScreenFontStyle got NaN vertices | `demo/src/brain/body.js` `makeText` | ScreenFontStyle has `pointSize`, not `size`. See below |
+| in `'auto'`, a WebGPU start that hangs falls back to WebGL2 on a fresh canvas | `demo/src/brain/body.js` `init` | see lesson 6 |
+| TextureProjector's material plugin in GLSL too | `bridge/src/nodes/TextureProjector.js` | the projector did nothing on WebGL2 (`isCompatible` took WGSL only) |
+| PixelTexture rows uploaded bottom first (`invertY` false) | `bridge/src/body-br.js` | every PixelTexture was mirrored top to bottom on both backends; see below |
+| a ComposedShader's own GLSL runs as written on WebGL2 | `bridge/src/composed-glsl.js` (in the body bundle), fixture `ComposedShader.x3d` | before, any program without a hand-written WGSL port drew with its Material |
+| volume programs named by a hash of their source | `bridge/src/nodes/VolumeData.js` | a counter name grew Babylon's shader store and recompiled on every rebuild |
+| BallJoint step 9 records the lowest point of the swing | `bridge/fixtures/BallJoint.test.json` | the spec passed or failed by frame rate |
+| `"backend": "webgl2"` on a spec step, for our body | `bridge/tools/run-tests.js` | a step only one backend can take (X_ITE always takes it) |
 
 ## The translator
 
@@ -31,27 +38,19 @@ Measured on Chromium 158 with SwiftShader:
 - Every volume zoo scene draws its render styles on WebGL2.
 - The scene specs give the same results on both backends (table below).
 
-## WebGL2 lane against WebGPU lane, all 153 scene specs
+## WebGL2 lane against WebGPU lane, all scene specs
 
-Measured on Chromium 158 with SwiftShader and Babylon 9.32.0, `--no-xite` (X_ITE was not reachable here). Each spec ran in its own process, 3 at a time. Branch `babylon/webgl2-lane`.
+Measured on Chromium 158 with SwiftShader and Babylon 9.32.0, `--no-xite` (X_ITE was not reachable here). Each spec ran in its own process, 3 at a time, on this branch rebased onto main at 29f08ff.
 
 | | WebGPU (runner's canvas stub) | WebGL2 (`--webgl2`) |
 |---|---|---|
-| scene specs passing | 150 / 153 | 149 / 153 |
-| fail on both | GeoElevationGrid, TextureProjector, TextureProjectorParallel | the same three |
-| fail on one | none | BallJoint |
+| specs passing (all 204 `*.test.json`, 154 scene specs among them) | 204 / 204 | 204 / 204 |
 
-What each failure is:
+The first lane run on this branch had four failures. Three shared one cause, which only showed once the WebGL2 lane made the projector visible:
 
-- **GeoElevationGrid** fails steps 32 to 35 on both backends with the same pixels. The four corner colours come out mirrored top to bottom, which looks like a V flip in the texture or the grid's texture coordinates. It is not about the backend.
-- **TextureProjector** and **TextureProjectorParallel** fail on both, with different pixels:
-  - On WebGPU the projected colours are wrong.
-  - On WebGL2 nothing is projected at all. The projector is a Babylon material plugin whose code exists only in WGSL (`isCompatible(lang)` accepts WGSL only). It is the one WGSL-only path that the translator does not cover, because it works on whole modules and the plugin injects fragments.
-- **BallJoint** fails on WebGL2 only, and it is the spec, not the backend. Step 9 asks that the pendulum be below y = 4.9 after a 1.5 s settle.
-  - At a real frame rate the swing is back near the top at 1.5 s.
-  - The WebGPU lane passes only because the stub paces frames at 300 ms, so the last physics update lags the sample.
-  - With the same 300 ms pacing, WebGL2 passes too (checked).
-  - Sampling at a time when the pendulum is clearly off the top would make the spec independent of the frame rate. That spec change has to be re-checked against X_ITE.
+- **Every PixelTexture was upside down.** `body-br.js` uploaded the decoded rows with `invertY` true. X3D lists the bottom row first, and that is already what Babylon's v = 0 reads, so the flip mirrored the picture. Most PixelTexture specs did not see it, because their pictures are symmetric in t or their pixel checks sit on the middle row. GeoElevationGrid (the four corner colours) and TextureProjector / TextureProjectorParallel (the projector reads texels by row) did see it. All 19 PixelTexture specs pass on both backends with the fix.
+- **TextureProjector on WebGL2** projected nothing at all, because its material plugin carried WGSL only. It now carries the same lines in GLSL ES 3.0 and gives the same pixels as WebGPU.
+- **BallJoint** passed or failed depending on frame pacing (it sampled the swing at one instant). It now records the lowest point reached during the settle. Re-check it against X_ITE, which also swings past that point.
 
 ## Found while building the viewer (the bugs are in the hosts or here; the lessons travel)
 
@@ -64,8 +63,19 @@ What each failure is:
 6. **A WebGPU start can hang, and a failed one spoils its canvas.** Headless Chrome's SwiftShader adapter request never resolves for a second page in the same browser. In `'auto'` the body now gives `requestAdapter` 10 s and the device 20 s, then falls back to WebGL2. A canvas that has handed out a `'webgpu'` context never gives a `'webgl2'` one, so the fallback draws on a fresh clone of the canvas; hosts must read `body.canvas` after `init()`. x3d.babylonjs tests this with a device that never arrives.
 7. **Babylon 9.32's lazy `sphericalPolynomial` getter writes through `this._texture` when its async conversion resolves.** If the texture was disposed in between (an engine switch, a scene closed while its environment was still being filtered), that is an unhandled "Cannot set properties of null (setting '_sphericalPolynomial')". x3d.babylonjs re-defines the getter to hold the InternalTexture it started with (hardening §18). Worth an upstream Babylon issue.
 
+## ComposedShader on WebGL2
+
+X3D shaders are written in GLSL, and Babylon's WebGL2 engine compiles GLSL. So `composed-glsl.js` runs a ComposedShader's ShaderParts unchanged, and feeds the names the X3D binding gives:
+
+- **Attributes.** `x3d_Vertex`, `x3d_Normal`, `x3d_TexCoord0` and `x3d_Color` are extra vertex buffers. A `vec4` attribute fed 3 floats gets w = 1, as OpenGL does it, so authors can declare either size. A missing colour is white.
+- **Matrices.** These are set on each mesh as it binds: model-view, projection, model-view-projection, the normal matrix, model, view and camera space.
+- **Material and lights.** `x3d_Material` and `x3d_LightSource[]` / `x3d_NumLights` are filled in eye space, using X_ITE's light type numbers. Their struct types and constants are declared for the author when the source uses them without declaring them, as X_ITE does.
+- **Fields.** Each field is set by the GLSL type the source declares, not by the X3D type. An `SFInt32` read as `int` would fail if it were set as a float.
+- **Errors.** A program that does not compile draws the shape with its Material, and the compiler's first lines go into a note.
+- **Not covered yet.** `x3d_TextureMatrix`, `x3d_FogParameters`, `x3d_ClipPlane` and texture coordinates past the first.
+- **WebGPU.** WebGPU keeps the ports.
+
 ## Still open
 
-- The body could drop the WGSL-only path for ComposedShader on WebGL2 and run the file's own GLSL `ShaderPart`.
-- `vol<N>` keys pile up in Babylon's WGSL store (never removed).
+- ComposedShader on WebGPU: a GLSL to WGSL path, either Babylon's glslang/TintWASM conversion or a second translator, would let author shaders run there too.
 - ScreenFontStyle is still not drawn in screen pixels (gap, as before).

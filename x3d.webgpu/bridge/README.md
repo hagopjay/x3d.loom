@@ -20,7 +20,7 @@ BABYLON_JS=/path/to/babylon/package/babylon.js \
 node tools/run-tests.js BooleanToggle PositionInterpolator2D _route-chain
 ```
 
-Add `--webgl2` to run the scene tests on the body's WebGL2 backend instead of WebGPU (`new Body(canvas, { backend: 'webgl2' })`; `'auto'` picks WebGPU when there is an adapter). The body writes its own shaders (volumes, wide lines, point quads, hatching, unlit) in WGSL only; `src/webgl2.js` translates each to GLSL ES 3.0 when the WebGL2 engine is made (`tools/webgl2.test.js`, corpus in `tools/wgsl-corpus/`). See [LEARNINGS-webgl2-lane.md](../../LEARNINGS-webgl2-lane.md).
+Add `--webgl2` to run the scene tests on the body's WebGL2 backend instead of WebGPU (`new Body(canvas, { backend: 'webgl2' })`; `'auto'` picks WebGPU when there is an adapter). The body writes its own shaders (volumes, wide lines, point quads, hatching, unlit) in WGSL only; `src/webgl2.js` translates each to GLSL ES 3.0 when the WebGL2 engine is made (`tools/webgl2.test.js`, corpus in `tools/wgsl-corpus/`). A step with `"backend": "webgl2"` (or `"webgpu"`) is taken by our body on that backend only. X_ITE always takes it. See [LEARNINGS-webgl2-lane.md](../../LEARNINGS-webgl2-lane.md).
 
 Set `CHROMIUM_EXECUTABLE` to use an existing Chromium executable. The historical receipts use X_ITE 16.6.0 and Babylon 9.32.0. Set `X3DXSD` and `X3DUOM` to the appropriate x3d_mcp schema files for driver validation/scaffolding; `xmllint` is also required for XSD checks. The local XML adapter does not cover browser DOM behavior, PROTO rewriting or rendered parity.
 
@@ -36,6 +36,7 @@ Goal (owner's ask, 8 Nov 2026): walk every X3D 4.0 node type, in value order, an
 | `BATCH-NN.md` | the status text of each closed batch (totals, rig, per-node verdict) |
 | `tools/driver.py` | `init`, `status`, `next`, `scaffold`, `check`, `batch --close` (see its docstring) |
 | `src/webgl2.js` | the WebGL2 backend of the body: a WGSL to GLSL ES 3.0 translator (typed, not textual) and the ShaderMaterial shim that uses it; refuses what it does not know and draws flat |
+| `src/composed-glsl.js` | on the WebGL2 backend, a ComposedShader's own GLSL runs as written, fed the X3D binding's attributes, matrices, material, lights and fields; WebGPU keeps the WGSL ports |
 | `tools/run-tests.js` | runs `fixtures/NODE.test.json` against `fixtures/NODE.x3d` in our reader+SAI (headless) and in X_ITE, through the SAI both speak |
 | `tools/smoke.js` | loads a fixture into the real Babylon WebGPU body (SwiftShader) for a few seconds; the batch regression gate |
 | `tools/census.js` | which node types the reader parts define (the baseline) |

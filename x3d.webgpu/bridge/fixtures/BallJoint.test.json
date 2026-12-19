@@ -30,6 +30,20 @@
    ]
   },
   {
+   "only": "ours",
+   "js": [
+    "(window.__bjMin=1e9,(function f(){try{window.__bjMin=Math.min(window.__bjMin,__worlds[__worlds.length-1].nodes.find(n=>n.def==='B2').f.position[1])}catch(e){};requestAnimationFrame(f)})(),true)",
+    true
+   ]
+  },
+  {
+   "only": "xite",
+   "js": [
+    "(window.__bjMin=1e9,(function f(){try{window.__bjMin=Math.min(window.__bjMin,X3D.getBrowser('#c').currentScene.getNamedNode('B2').position[1])}catch(e){};requestAnimationFrame(f)})(),true)",
+    true
+   ]
+  },
+  {
    "settle": 1.5
   },
   {
@@ -75,14 +89,14 @@
   {
    "only": "ours",
    "js": [
-    "__worlds[__worlds.length-1].nodes.find(n=>n.def==='B2').f.position[1]<4.9",
+    "window.__bjMin<4.9",
     true
    ]
   },
   {
    "only": "xite",
    "js": [
-    "X3D.getBrowser('#c').currentScene.getNamedNode('B2').position[1]<4.9",
+    "window.__bjMin<4.9",
     true
    ]
   }
