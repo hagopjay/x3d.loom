@@ -1,0 +1,175 @@
+{
+ "node": "ViewpointBindStack",
+ "mode": "scene",
+ "note": "the Viewpoint bind stack: TRUE moves to the top, FALSE on a buried node is silent, FALSE on the top rebinds the one under it (V3 over V2 over V1, then V2 taken out, then V3 unbound: V1 again)",
+ "tone": "none",
+ "steps": [
+  {
+   "settle": 1
+  },
+  {
+   "expect": [
+    "V1",
+    "isBound",
+    true
+   ]
+  },
+  {
+   "shot": "v1"
+  },
+  {
+   "set": [
+    "V2",
+    "set_bind",
+    true,
+    "SFBool"
+   ]
+  },
+  {
+   "event": [
+    "V1",
+    "isBound",
+    false
+   ]
+  },
+  {
+   "event": [
+    "V2",
+    "isBound",
+    true
+   ]
+  },
+  {
+   "settle": 0.5
+  },
+  {
+   "expect": [
+    "V2",
+    "isBound",
+    true
+   ]
+  },
+  {
+   "shot": "v2"
+  },
+  {
+   "set": [
+    "V3",
+    "set_bind",
+    true,
+    "SFBool"
+   ]
+  },
+  {
+   "settle": 0.5
+  },
+  {
+   "expect": [
+    "V2",
+    "isBound",
+    false
+   ]
+  },
+  {
+   "expect": [
+    "V3",
+    "isBound",
+    true
+   ]
+  },
+  {
+   "set": [
+    "V2",
+    "set_bind",
+    false,
+    "SFBool"
+   ]
+  },
+  {
+   "noevent": [
+    "V2",
+    "isBound"
+   ]
+  },
+  {
+   "noevent": [
+    "V3",
+    "isBound"
+   ]
+  },
+  {
+   "settle": 0.5
+  },
+  {
+   "expect": [
+    "V3",
+    "isBound",
+    true
+   ]
+  },
+  {
+   "shot": "v3"
+  },
+  {
+   "set": [
+    "V3",
+    "set_bind",
+    false,
+    "SFBool"
+   ]
+  },
+  {
+   "event": [
+    "V3",
+    "isBound",
+    false
+   ]
+  },
+  {
+   "event": [
+    "V1",
+    "isBound",
+    true
+   ]
+  },
+  {
+   "settle": 0.5
+  },
+  {
+   "expect": [
+    "V1",
+    "isBound",
+    true
+   ]
+  },
+  {
+   "expect": [
+    "V2",
+    "isBound",
+    false
+   ]
+  }
+ ],
+ "compare": {
+  "v1": {
+   "iou": 0.97,
+   "mad": 3,
+   "fg": 10
+  },
+  "v2": {
+   "iou": 0.97,
+   "mad": 3,
+   "fg": 10
+  },
+  "v3": {
+   "iou": 0.97,
+   "mad": 3,
+   "fg": 10
+  }
+ },
+ "gaps": [
+  "TELEPORT transitions, so each shot sees the bound view at once",
+  "the picture after the last unbind is not compared: X_ITE shows V2 there (see xiteDisagrees); the bound node is asserted instead"
+ ],
+ "xiteDisagrees": "X_ITE 16.6.0 ignores set_bind FALSE on a Viewpoint that is in the stack but not on top (BindableStack.update only pops the top), so V2 stays under V3 and is bound again at step 21; 19775-1 7.2.2 rule 6: a bindable in the stack that receives set_bind FALSE is removed from it. The bridge follows the specification"
+}

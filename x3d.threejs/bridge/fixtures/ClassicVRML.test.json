@@ -1,0 +1,54 @@
+{
+ "node": "ClassicVRML",
+ "mode": "scene",
+ "note": "a Classic VRML (.x3dv) scene in both engines: PROTO / IS, DEF / USE, an IndexedFaceSet, a ROUTE driven from the test",
+ "tone": "none",
+ "steps": [
+  {
+   "settle": 1
+  },
+  {
+   "shot": "main"
+  },
+  {
+   "set": [
+    "Path",
+    "set_fraction",
+    1,
+    "SFFloat"
+   ]
+  },
+  {
+   "settle": 0.5
+  },
+  {
+   "expect": [
+    "Mover",
+    "translation",
+    [
+     0,
+     0.5,
+     0
+    ]
+   ]
+  },
+  {
+   "shot": "moved"
+  }
+ ],
+ "compare": {
+  "main": {
+   "iou": 0.97,
+   "mad": 3,
+   "fg": 10
+  },
+  "moved": {
+   "iou": 0.97,
+   "mad": 3,
+   "fg": 10
+  }
+ },
+ "gaps": [
+  "EXTERNPROTO is declared and dropped (the reader loads no files); the Classic VRML text is converted to XML before the reader, so a syntax error is reported by line from the converter, not by X_ITE's parser"
+ ]
+}

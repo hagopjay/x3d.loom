@@ -1,0 +1,24 @@
+{
+ "node": "IndexedFaceSetConcave",
+ "mode": "scene",
+ "note": "a concave face is triangulated inside its outline, and a face with collinear first corners is lit with its real normal",
+ "tone": "none",
+ "steps": [
+  {
+   "settle": 1
+  },
+  {
+   "shot": "main"
+  }
+ ],
+ "compare": {
+  "main": {
+   "iou": 0.97,
+   "mad": 3,
+   "fg": 10
+  }
+ },
+ "gaps": [
+  "one concave face and one planar pentagon; non-planar faces are not pictured"
+ ]
+}

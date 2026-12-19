@@ -247,7 +247,7 @@ class Body {
     for (const v of cap) { const top = pos.getY(v) > 0; uv.setXY(v, 0.5 + pos.getX(v) / (2 * R), 0.5 + (top ? -1 : 1) * pos.getZ(v) / (2 * R)); }
     return geo;
   }
-  geometryData(g) { const d = Geo.geometryData.call(this, T3.geo.sub(g)); return R.bridge.three.vol3 ? R.bridge.three.vol3.augment(this, g, d) : d; }   // a GeoCoordinate is read as local metres (nodes/Geo.js)
+  geometryData(g) { const d = Geo.geometryData.call(this, T3.geo.sub(g)); if (g.type === 'IndexedFaceSet' && d && !d._faces) { R.bridge.ifsFaces(g, d); d._faces = true; } return R.bridge.three.vol3 ? R.bridge.three.vol3.augment(this, g, d) : d; }   // a GeoCoordinate is read as local metres (nodes/Geo.js)
   /* IndexedLineSet, LineSet (spec.lines) and Polyline2D draw as LineSegments, PointSet (and spec.points) as Points. 19775-1 12.2.2: with no Material they are white and unlit; with one, emissiveColor
      is the colour, and a Color node replaces it. X_ITE draws both one pixel wide (line width and point size are not exposed in WebGL2 beyond that: LineProperties is a gap, see README). */
   pointLine(g, app) {
@@ -476,7 +476,7 @@ class Body {
   }
 
   /* ---------------------------------------------------------------- lights */
-  applyNavigation() { const nav = this.world.nodes.find((n) => n.type === 'NavigationInfo'); this.headlight.visible = !nav || nav.f.headlight !== false; }
+  applyNavigation() { const nav = R.bridge.boundNav(this.world); this.headlight.visible = !nav || nav.f.headlight !== false; }
   /* A light is a child of the object of its parent group, so every Transform above it moves and turns it with no refresh (the Babylon body does the same with a TransformNode).
      DirectionalLight: direction; PointLight: location, radius (hard edge, see patchShaders), attenuation; SpotLight: the same plus direction, beamWidth, cutOffAngle. */
   buildLight(n, parent) {
@@ -640,11 +640,28 @@ class Body {
     c.aspect = aspect; const d = Math.hypot(p.pos[0] - p.center[0], p.pos[1] - p.center[1], p.pos[2] - p.center[2]);
     c.near = Math.max(0.3, Math.min(2, d * 0.004)); c.far = Math.max(2000, d * 12); if (p.geo) { c.near = p.geo.near; c.far = p.geo.far; } c.updateProjectionMatrix(); return c;
   }
+  /* The Viewpoint family's bind stack (19775-1 7.2.2, one per world; rules in nodes/Bind.js): TRUE moves the node to the top (the old top sends isBound FALSE, the node bindTime and
+     isBound TRUE; TRUE on the top only moves the camera back to it), FALSE takes it out and, when it was on top, binds the one under it again; an empty stack leaves the camera where it is.
+     A bound X3D 4 Viewpoint with a navigationInfo binds that NavigationInfo too. Until 18 Dec 2026 there was no stack: FALSE only cleared isBound and bindTime was never sent. */
   bindViewpoint(vp, on) {
-    if (!on) { vp.f.isBound = false; return; }
-    const prev = this.bound; if (prev && prev !== vp) { prev.f.isBound = false; R.events.emit(prev, 'isBound', false); }
-    this.vpKey = null; this.bound = vp; vp.f.isBound = true; R.events.emit(vp, 'isBound', true); vp.f.bindTime = (performance.timeOrigin + performance.now()) / 1000;
-    const nav = this.world && this.world.nodes.find((n) => n.type === 'NavigationInfo');
+    if (this._vpWorld !== this.world) { this._vpWorld = this.world; this.vpStack = []; }
+    const st = this.vpStack, top = st[st.length - 1], i = st.indexOf(vp), BR = R.bridge;
+    const withNav = (n) => { const ni = n.f && n.f.navigationInfo; if (ni && ni.type === 'NavigationInfo' && BR.bindNav) BR.bindNav(ni, true); };
+    if (!on) {
+      if (i < 0) { vp.f.isBound = false; return; }
+      st.splice(i, 1); if (top !== vp) return;
+      BR.bindSend(vp, false); const next = st[st.length - 1];
+      if (!next) { this.bound = null; return; }
+      this.moveTo(next); BR.bindSend(next, true); withNav(next); return;
+    }
+    if (top === vp) { this.moveTo(vp); return; }
+    if (i >= 0) st.splice(i, 1); st.push(vp);
+    if (top) BR.bindSend(top, false);
+    this.moveTo(vp); BR.bindSend(vp, true); withNav(vp);
+  }
+  moveTo(vp) {   // the camera move to a newly bound viewpoint: a cut or a transition (NavigationInfo transitionType and transitionTime)
+    const prev = this.bound; this.vpKey = null; this.bound = vp;
+    const nav = R.bridge.boundNav(this.world);
     const tt = nav ? String(nav.f.transitionType[0] || 'LINEAR').toUpperCase() : 'LINEAR', dur = nav ? Math.max(nav.f.transitionTime || 1, 0.05) : 1, to = this.vpPose(vp);
     if (!prev || tt === 'TELEPORT' || !this.started || to.ortho || this.pose.ortho || to.geo || this.pose.geo) {   // a move into or out of an orthographic view is a cut
       this.pose = to; this.tr = null; this.started = true; this.applyCamera(); return; }

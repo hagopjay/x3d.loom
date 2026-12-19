@@ -1,0 +1,154 @@
+{
+ "node": "ViewpointBindStack",
+ "date": "2026-12-19",
+ "env": {
+  "chromium": "158.0.8127.88",
+  "ours": "x3d.threejs reader (shared with the Babylon bridge) + three.js body, bundle sha 1c29f6774a85",
+  "three": "187",
+  "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "xite": "{\"name\":\"X_ITE\",\"version\":\"16.6.0\"}"
+ },
+ "ok": true,
+ "ours": "pass 25/25",
+ "xite": "FAIL step 22: V1.isBound fired 0 times ([]), expected 1 | step 24: V1.isBound is false, expected true | step 25: V2.isBound is true, expected false",
+ "mode": "scene (look: reference bounds)",
+ "oursOk": true,
+ "xiteOk": false,
+ "visual": {
+  "v1": {
+   "iou": 1,
+   "coverOurs": 1,
+   "coverXite": 1,
+   "bboxOurs": [
+    123,
+    83,
+    196,
+    156
+   ],
+   "bboxXite": [
+    123,
+    83,
+    196,
+    156
+   ],
+   "nOurs": 5472,
+   "nXite": 5472,
+   "fgFracOurs": 0.07,
+   "fgFracXite": 0.07,
+   "mad": 0.04,
+   "psnr": 62.65,
+   "fgMeanOurs": [
+    221,
+    74,
+    49
+   ],
+   "fgMeanXite": [
+    221,
+    73,
+    49
+   ],
+   "bgOurs": [
+    0,
+    0,
+    0
+   ],
+   "bgXite": [
+    0,
+    0,
+    0
+   ]
+  },
+  "v2": {
+   "iou": 0.99,
+   "coverOurs": 0.99,
+   "coverXite": 1,
+   "bboxOurs": [
+    118,
+    78,
+    201,
+    161
+   ],
+   "bboxXite": [
+    118,
+    78,
+    201,
+    161
+   ],
+   "nOurs": 5572,
+   "nXite": 5540,
+   "fgFracOurs": 0.07,
+   "fgFracXite": 0.07,
+   "mad": 0.06,
+   "psnr": 51.96,
+   "fgMeanOurs": [
+    38,
+    150,
+    56
+   ],
+   "fgMeanXite": [
+    37,
+    150,
+    56
+   ],
+   "bgOurs": [
+    0,
+    0,
+    0
+   ],
+   "bgXite": [
+    0,
+    0,
+    0
+   ]
+  },
+  "v3": {
+   "iou": 0.99,
+   "coverOurs": 0.99,
+   "coverXite": 1,
+   "bboxOurs": [
+    128,
+    88,
+    191,
+    156
+   ],
+   "bboxXite": [
+    128,
+    88,
+    191,
+    156
+   ],
+   "nOurs": 2299,
+   "nXite": 2283,
+   "fgFracOurs": 0.03,
+   "fgFracXite": 0.03,
+   "mad": 0.06,
+   "psnr": 50.21,
+   "fgMeanOurs": [
+    37,
+    73,
+    165
+   ],
+   "fgMeanXite": [
+    37,
+    73,
+    165
+   ],
+   "bgOurs": [
+    0,
+    0,
+    0
+   ],
+   "bgXite": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "comparison": "failed",
+ "msg": "X_ITE differs (X_ITE 16.6.0 ignores set_bind FALSE on a Viewpoint that is in the stack but not on top (BindableStack.update only pops the top), so V2 stays under V3 and is bound again at step 21; 19775-1 7.2.2 rule 6: a bindable in the stack that receives set_bind FALSE is removed from it. The bridge follows the specification)",
+ "gaps": [
+  "TELEPORT transitions, so each shot sees the bound view at once",
+  "the picture after the last unbind is not compared: X_ITE shows V2 there (see xiteDisagrees); the bound node is asserted instead"
+ ]
+}
