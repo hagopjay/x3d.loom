@@ -124,3 +124,71 @@ is measured here and not made there.
 **Not claimed:** this is the studio's protocol shape and its contract file, not its server, which is not in
 these repos. There are no element adds or removes, no geometry edits other than moves, and no real WebSocket.
 The trials are seeded, so they are reproducible but not exhaustive.
+
+## Change-detection dataset (`change_dataset.py`, `results/change-dataset.json`)
+
+Construction change detection with exact ground truth. Seven fixed cameras watch the tower: four at street level,
+a crane camera, a drone camera, and one inside L01 along the south facade. For every revision and camera,
+x3d.wgpu (`x3d-view aov`) writes rgb, instance ids, planar depth, normals and a pinhole `camera.json`. For every
+consecutive pair, a per-pixel change mask comes from GlobalIds. The instance id at a pixel names the IFC element
+there, and `ifc_rev_diff.py` says what happened to that element, reading only the IFC files.
+
+| mask class | meaning |
+|---|---|
+| 0 unchanged | the same element, with no visible change (a property-only change stays 0) |
+| 1 added, 2 removed | the element at the pixel is new, or is gone |
+| 3 geometry | a moved or reshaped element is at the pixel, in either frame |
+| 4 appearance | the same element, with a new material or type |
+| 5 occlusion | a different element, neither added nor removed |
+| 255 sky | nothing in either frame |
+
+There are two sequences. **design** is r00 → r06, the full design model at each revision. **site** is r04 →
+r05, showing only elements whose `DT_Status` is Installed or UnderConstruction, so the frame is what stands on
+site and the structure grows from L07 to L11.
+
+![four pairs: before, after, mask](results/change-dataset-sheet.png)
+
+Mask colours in the sheet: green is added, amber is geometry, blue is appearance and purple is occlusion. Shown
+are the site view r04 → r05, the crane camera on r00 → r01, the west facade going to fibre cement (r02 → r03),
+and RFI-012's column resize seen from inside L01.
+
+**Checked:**
+- The gate holds the masks against the ledger both ways, and is clean on all 49 pairs.
+- 4 of 4 planted faults are caught:
+
+  | planted fault | code |
+  |---|---|
+  | a changed element erased from the mask | `MASK_MISSES_CHANGE` |
+  | an unchanged element painted as changed | `MASK_UNLOGGED` |
+  | an element's class swapped | `MASK_CLASS` |
+  | a camera's principal point moved 1 px | `CAMERA_DRIFT` |
+
+- Two builds into different folders give identical pixels: 427 files, the same `files_sha256`. A full build takes
+  91 s on lavapipe and 4 CPU cores, and comes to 345 MB.
+
+**Baselines (IoU of changed pixels):**
+
+| pair | RGB difference > 12 | depth difference > 2 cm |
+|---|---|---|
+| r00 → r01, design development | 0.71 | 0.85 |
+| r01 → r02, column resize (interior only) | 0.19 | 0.99 |
+| r02 → r03, facade material | 1.00 | 0.00 |
+| r04 → r05, survey: 18 mm slab, 12 mm column | 0.13 | 0.16 |
+| site r04 → r05, structure growing | 0.73 | 0.98 |
+| all 49 pairs | 0.76 (no false positives) | 0.72 (no false positives) |
+
+What the dataset shows:
+- **RGB misses same-colour geometry.** A colour difference sees a material change perfectly and a column
+  growing in the same concrete grey badly.
+- **Depth is blind to materials.**
+- **Neither sees the as-built survey.** 18 mm at this range is under a pixel, and the mask still marks the whole
+  element, because the element did move.
+- **Three revisions are invisible to every camera.** The progress statuses, the fire rating and the merged
+  unit on L12 change no pixel at all. A change ledger catches what cameras cannot.
+
+**Not claimed:**
+- No noise, weather, lighting change or clutter: every unchanged pixel is bit-identical between revisions, which
+  is why both baselines have no false positives. A real site has all of these.
+- Renders are flat-shaded without shadows.
+- The dataset itself is not committed: it is 345 MB and rebuilds byte-identically from the revisions. Only the
+  receipt (every mask's sha256) and the sheet are.
