@@ -267,13 +267,35 @@
   },
   {
    "id": "link/collision/geometry/box@size",
-   "class": "dropped",
+   "class": "carried",
    "level": "F1",
-   "reason": "primitive collision shapes are skipped (the converter's comment says counted, but nothing counts them): Panda's 8 finger boxes are absent from the X3D",
+   "reason": "drawn as an X3D Box of the same full size (until 19 Dec 2026 it was skipped without a count); x3d.physics/urdf-bridge/prim_check.py matches every box's corners with MuJoCo's geom over 100 poses",
    "grade": "Confirmed",
-   "receipt": {
-    "kind": "always"
-   }
+   "target": "Box.size"
+  },
+  {
+   "id": "link/collision/geometry/cylinder@radius",
+   "class": "carried",
+   "level": "F1",
+   "reason": "X3D Cylinder, turned +90 degrees about x (URDF runs along z, X3D along y); matched with MuJoCo by prim_check.py on its built-in test robot",
+   "grade": "Confirmed",
+   "target": "Cylinder.radius"
+  },
+  {
+   "id": "link/collision/geometry/cylinder@length",
+   "class": "carried",
+   "level": "F1",
+   "reason": "Cylinder.height; same check",
+   "grade": "Confirmed",
+   "target": "Cylinder.height"
+  },
+  {
+   "id": "link/collision/geometry/sphere@radius",
+   "class": "carried",
+   "level": "F1",
+   "reason": "X3D Sphere; same check",
+   "grade": "Confirmed",
+   "target": "Sphere.radius"
   },
   {
    "id": "link/visual/geometry/mesh@filename",
@@ -424,10 +446,10 @@
    "expect": "UNMAPPED_SOURCE"
   },
   {
-   "name": "box-claimed-as-carried",
+   "name": "box-claimed-as-dropped",
    "op": "reclass",
    "row": "link/collision/geometry/box@size",
-   "to": "carried",
+   "to": "dropped",
    "expect": "ROW_TARGET"
   },
   {

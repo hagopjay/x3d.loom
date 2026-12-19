@@ -18,9 +18,9 @@ F5 evidence and provenance, F6 live distributed state. A row whose class changes
 
 ## The two tables here
 
-**URDF → X3D** (`urdf.loss.json`, 31 rows, 5 patterns), observed on UR5, Franka Panda and the stress robot
+**URDF → X3D** (`urdf.loss.json`, 34 rows, 5 patterns), observed on UR5, Franka Panda and the stress robot
 (`tools/observe_urdf.py`; URDFs and collision STLs from Gepetto/example-robot-data `d9fd825`, sha256 as in
-`x3d.physics/urdf-bridge/README.md`): 59 properties met, 37 fields written, 4 refusals confirmed by planted copies.
+`x3d.physics/urdf-bridge/README.md`): 59 properties met, 38 fields written, 4 refusals confirmed by planted copies.
 
 | level | carried | dropped | editor_only |
 |---|---|---|---|
@@ -36,8 +36,12 @@ found the same split in two of three physics adapters.
 
 **One silent drop found while filling the table** (C): `urdf2x3d.py` skips collision primitives (`<box>`, `<cylinder>`,
 `<sphere>`) with the comment "counted below", but nothing counts them. Panda's 8 finger boxes are absent from its X3D.
-The table now says so (dropped, receipt rule `always`), and the Panda receipt lists them. Drawing them is a small
-follow-up in the bridge.
+**Fixed in this PR:** the bridge now draws box, cylinder and sphere as X3D `Box`, `Cylinder` (turned onto z) and
+`Sphere`, and refuses any other geometry. `x3d.physics/urdf-bridge/prim_check.py` checks every primitive against
+MuJoCo 4.2.0's geom over 100 poses: Panda's 8 boxes to 5.6e-16 m, UR5's one box to 1e-12 m, and a built-in test robot
+with a tilted box, a cylinder and a sphere to 5.6e-16 m. 3 of 3 planted faults are caught: the cylinder not turned,
+box size written as half extents, and the box origin rotation lost. The rows are carried at F1 now, and the receipts
+fell from 26 to 24 dropped entries (Panda) and from 18 to 17 (UR5).
 
 **Blender → X3D** (`blender.loss.json`, 268 rows), imported from x3d-blender-io by `tools/import_blender_rna.py`
 (both mapping halves; levels assigned by group, Likely). Observed: the sweep's 143 Confirmed rows and the 55 fields

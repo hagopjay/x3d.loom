@@ -54,6 +54,17 @@ nothing; the first Panda run picked one of those and "missed", which was the con
 2.14.6, `results/receipt-validate.json`). The 3 and 7 warnings are all `empty-group`: links with no mesh (tool and
 flange frames such as `ee_link`, `panda_hand_tcp`). They are kept on purpose, because an agent targets them by name.
 
+## Collision primitives (19 Dec 2026)
+
+Until 19 Dec the bridge skipped `<box>`, `<cylinder>` and `<sphere>` without counting them (x3d.loom
+`loss-tables/`). It now draws them as `Box`, `Cylinder` (with a +90 degree turn about x, since a URDF cylinder runs
+along z) and `Sphere`, and refuses other geometry. `prim_check.py` places each one from the X3D alone and compares it
+with the geom MuJoCo builds from the same URDF (centre, the box's 8 corners, the cylinder's axis, radius and half
+length): Panda 8 boxes, worst 5.6e-16 m; UR5 1 box, 1e-12 m; a built-in test robot with all three kinds, 5.6e-16 m; 3 of
+3 planted faults caught (`results/prim-check.json`, MuJoCo 4.2.0). `fk_check.py` still passes on the new Panda
+scene. The committed `scenes/` predate the change: they have no primitives until they are regenerated, and the
+replay receipts that pin them were left as they are.
+
 ## Run
 
 ```bash

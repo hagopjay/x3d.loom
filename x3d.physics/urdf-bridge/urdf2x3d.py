@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """URDF to X3D 4.0: the kinematic tree as nested Transforms, each joint's limits and axis as typed Metadata, the
-collision (or visual) STL meshes as IndexedTriangleSet. A pose is a set of joint values written into the joint
+collision (or visual) STL meshes as IndexedTriangleSet, and box, cylinder and sphere primitives as X3D Box, Cylinder
+and Sphere (any other geometry is refused). A pose is a set of joint values written into the joint
 Transforms, so the same file can be re-posed by a ROUTE, a script or an agent.
 
   python3 urdf2x3d.py ROBOT.urdf OUT.x3d [--mesh-root DIR] [--pose name=value ...] [--meshes collision|visual|none]
@@ -123,7 +124,7 @@ def convert(urdf: Path, out: Path, mesh_root: Path | None = None, pose: dict | N
     ET.SubElement(scene, "Viewpoint", {"position": "1.2 0.9 1.6", "orientation": "-0.45 0.86 0.23 0.72",
                                         "description": "three-quarter view"})
     frame = ET.SubElement(scene, "Transform", {"DEF": "URDF_ZUP_TO_YUP", "rotation": "1 0 0 " + repr(-math.pi / 2)})
-    stats = {"links": 0, "joints": 0, "meshes": 0, "triangles": 0, "mesh_sha256": {}}
+    stats = {"links": 0, "joints": 0, "meshes": 0, "primitives": 0, "triangles": 0, "mesh_sha256": {}}
     shared = {}
 
     def link(name, parent):
@@ -132,14 +133,19 @@ def convert(urdf: Path, out: Path, mesh_root: Path | None = None, pose: dict | N
         L = links[name]
         for g in (L.findall(meshes) if meshes != "none" else []):
             m = g.find("geometry/mesh")
+            prim = None
             if m is None:
-                continue  # primitives: not drawn here, counted below
-            fn = resolve(m.get("filename"), mesh_root, urdf.parent)
-            if fn.suffix.lower() != ".stl":
-                raise SystemExit(f"{fn.name}: only STL meshes: refused")
+                geo = g.find("geometry")
+                prim = geo[0] if geo is not None and len(geo) else None
+                if prim is None or prim.tag not in ("box", "cylinder", "sphere"):
+                    raise SystemExit(f"link {name}: geometry {getattr(prim, 'tag', None)} not handled: refused")
+            else:
+                fn = resolve(m.get("filename"), mesh_root, urdf.parent)
+                if fn.suffix.lower() != ".stl":
+                    raise SystemExit(f"{fn.name}: only STL meshes: refused")
             o = g.find("origin")
             xyz, rpy = vec(o.get("xyz") if o is not None else None), vec(o.get("rpy") if o is not None else None)
-            sc = vec(m.get("scale"), 3, 1.0) if m.get("scale") else None
+            sc = vec(m.get("scale"), 3, 1.0) if m is not None and m.get("scale") else None
             go = ET.SubElement(t, "Transform")
             if any(xyz):
                 go.set("translation", " ".join(num(c) for c in xyz))
@@ -148,6 +154,24 @@ def convert(urdf: Path, out: Path, mesh_root: Path | None = None, pose: dict | N
                 go.set("rotation", " ".join(repr(c) for c in aa))
             if sc:
                 go.set("scale", " ".join(num(c) for c in sc))
+            if prim is not None:
+                # URDF primitives are centred on the geometry origin, like X3D's. A URDF cylinder runs along z
+                # and an X3D Cylinder along y, so it gets a +90 degree turn about x.
+                holder = go
+                if prim.tag == "cylinder":
+                    holder = ET.SubElement(go, "Transform", {"rotation": "1 0 0 " + repr(math.pi / 2)})
+                shape = ET.SubElement(holder, "Shape")
+                app = ET.SubElement(shape, "Appearance")
+                ET.SubElement(app, "Material", {"diffuseColor": "0.62 0.66 0.72", "specularColor": "0.3 0.3 0.3"})
+                if prim.tag == "box":
+                    ET.SubElement(shape, "Box", {"size": " ".join(num(c) for c in vec(prim.get("size"), 3, 0.0))})
+                elif prim.tag == "cylinder":
+                    ET.SubElement(shape, "Cylinder", {"radius": num(float(prim.get("radius"))),
+                                                      "height": num(float(prim.get("length")))})
+                else:
+                    ET.SubElement(shape, "Sphere", {"radius": num(float(prim.get("radius")))})
+                stats["primitives"] += 1
+                continue
             shape = ET.SubElement(go, "Shape")
             app = ET.SubElement(shape, "Appearance")
             ET.SubElement(app, "Material", {"diffuseColor": "0.62 0.66 0.72", "specularColor": "0.3 0.3 0.3"})
