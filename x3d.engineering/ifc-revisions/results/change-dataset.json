@@ -1,0 +1,1617 @@
+{
+ "schema": "x3d.loom.change-dataset/1",
+ "size": "640x480",
+ "cameras": [
+  "se-ground",
+  "sw-ground",
+  "ne-ground",
+  "nw-ground",
+  "crane",
+  "drone",
+  "interior-L01"
+ ],
+ "sequences": {
+  "design": [
+   "r00",
+   "r01",
+   "r02",
+   "r03",
+   "r04",
+   "r05",
+   "r06"
+  ],
+  "site": [
+   "r04",
+   "r05"
+  ]
+ },
+ "pairs": 49,
+ "classes": {
+  "0": "unchanged",
+  "1": "added",
+  "2": "removed",
+  "3": "geometry",
+  "4": "appearance",
+  "5": "occlusion",
+  "255": "sky"
+ },
+ "renderer": "x3d.wgpu aov (Lit, ObjectId, DepthMetric, NormalPacked; MSAA 1)",
+ "seconds": 81.6,
+ "gate_failures": [],
+ "gate_ok": true,
+ "plants": [
+  {
+   "plant": "one changed element erased from the mask",
+   "expect": "MASK_MISSES_CHANGE",
+   "got": [
+    "MASK_MISSES_CHANGE"
+   ],
+   "caught": true
+  },
+  {
+   "plant": "an unchanged element painted as appearance",
+   "expect": "MASK_UNLOGGED",
+   "got": [
+    "MASK_UNLOGGED"
+   ],
+   "caught": true
+  },
+  {
+   "plant": "one element's class swapped",
+   "expect": "MASK_CLASS",
+   "got": [
+    "MASK_CLASS"
+   ],
+   "caught": true
+  },
+  {
+   "plant": "camera principal point moved 1 px in the after frame",
+   "expect": "CAMERA_DRIFT",
+   "got": [
+    "CAMERA_DRIFT"
+   ],
+   "caught": true
+  }
+ ],
+ "baselines": {
+  "rgb_diff_gt_12": {
+   "iou": 0.7811,
+   "f1": 0.8771,
+   "tp": 512081,
+   "fp": 0,
+   "fn": 143503
+  },
+  "depth_diff_gt_2cm": {
+   "iou": 0.7122,
+   "f1": 0.8319,
+   "tp": 466934,
+   "fp": 0,
+   "fn": 188650
+  }
+ },
+ "rows": [
+  {
+   "pair": "design/r00-r01/se-ground",
+   "mask_sha256": "e2d4fd2b91063791f6eeadf8b91d8b091efa6059b263e613f701a01703d75b8b",
+   "pixels": {
+    "unchanged": 121769,
+    "added": 29267,
+    "removed": 0,
+    "geometry": 16075,
+    "appearance": 0,
+    "occlusion": 20,
+    "sky": 140069
+   },
+   "logged_changes": 426,
+   "changed_elements_seen": 192,
+   "rgb_baseline": {
+    "tp": 35747,
+    "fp": 0,
+    "fn": 9615,
+    "iou": 0.7880384462766192,
+    "f1": 0.8814558187130898
+   },
+   "depth_baseline": {
+    "tp": 35732,
+    "fp": 0,
+    "fn": 9630,
+    "iou": 0.7877077730258807,
+    "f1": 0.8812489210052532
+   },
+   "unchanged_pixels_rgb_changed": 0,
+   "gate": []
+  },
+  {
+   "pair": "design/r00-r01/sw-ground",
+   "mask_sha256": "be320b6b163f45ff24d101ecbe62d746a8106b7eabecd736992c10660d2cfed3",
+   "pixels": {
+    "unchanged": 121771,
+    "added": 29266,
+    "removed": 0,
+    "geometry": 16071,
+    "appearance": 0,
+    "occlusion": 23,
+    "sky": 140069
+   },
+   "logged_changes": 426,
+   "changed_elements_seen": 192,
+   "rgb_baseline": {
+    "tp": 35958,
+    "fp": 0,
+    "fn": 9402,
+    "iou": 0.7927248677248677,
+    "f1": 0.8843798421013798
+   },
+   "depth_baseline": {
+    "tp": 35729,
+    "fp": 0,
+    "fn": 9631,
+    "iou": 0.7876763668430335,
+    "f1": 0.8812292666082946
+   },
+   "unchanged_pixels_rgb_changed": 0,
+   "gate": []
+  },
+  {
+   "pair": "design/r00-r01/ne-ground",
+   "mask_sha256": "50e41ac91fcffc79144edd72eec87bd45026f96768145324ef5e4f18cda16ae7",
+   "pixels": {
+    "unchanged": 144174,
+    "added": 22426,
+    "removed": 0,
+    "geometry": 296,
+    "appearance": 0,
+    "occlusion": 156,
+    "sky": 140148
+   },
+   "logged_changes": 426,
+   "changed_elements_seen": 64,
+   "rgb_baseline": {
+    "tp": 22389,
+    "fp": 0,
+    "fn": 489,
+    "iou": 0.9786257539994755,
+    "f1": 0.9891974285903639
+   },
+   "depth_baseline": {
+    "tp": 22337,
+    "fp": 0,
+    "fn": 541,
+    "iou": 0.9763528280444095,
+    "f1": 0.9880349441557006
+   },
+   "unchanged_pixels_rgb_changed": 0,
+   "gate": []
+  },
+  {
+   "pair": "design/r00-r01/nw-ground",
+   "mask_sha256": "05d8712fcbd9fa54240aba4e9ad015732bc1f3c14787cdda7db0a0c4bf15a52c",
+   "pixels": {
+    "unchanged": 144186,
+    "added": 22456,
+    "removed": 0,
+    "geometry": 296,
+    "appearance": 0,
+    "occlusion": 114,
+    "sky": 140148
+   },
+   "logged_changes": 426,
+   "changed_elements_seen": 64,
+   "rgb_baseline": {
+    "tp": 22369,
+    "fp": 0,
+    "fn": 497,
+    "iou": 0.9782646724394297,
+    "f1": 0.9890129324638002
+   },
+   "depth_baseline": {
+    "tp": 22335,
+    "fp": 0,
+    "fn": 531,
+    "iou": 0.9767777486224088,
+    "f1": 0.988252472290436
+   },
+   "unchanged_pixels_rgb_changed": 0,
+   "gate": []
+  },
+  {
+   "pair": "design/r00-r01/crane",
+   "mask_sha256": "971eafda384b3b407f3a9ef0bc64ee93057f82d62a6e61f4674057c9604b4321",
+   "pixels": {
+    "unchanged": 202112,
+    "added": 50168,
+    "removed": 0,
+    "geometry": 27844,
+    "appearance": 0,
+    "occlusion": 34,
+    "sky": 27042
+   },
+   "logged_changes": 426,
+   "changed_elements_seen": 193,
+   "rgb_baseline": {
+    "tp": 68406,
+    "fp": 0,
+    "fn": 9640,
+    "iou": 0.8764830997104271,
+    "f1": 0.9341763854368667
+   },
+   "depth_baseline": {
+    "tp": 76042,
+    "fp": 0,
+    "fn": 2004,
+    "iou": 0.9743228352510058,
+    "f1": 0.9869944447328799
+   },
+   "unchanged_pixels_rgb_changed": 0,
+   "gate": []
+  },
+  {
+   "pair": "design/r00-r01/drone",
+   "mask_sha256": "7f4d893d86522a5c834365d4fb6890f272a8089ccb0388a851a35b5da42b3ceb",
+   "pixels": {
+    "unchanged": 252676,
+    "added": 15808,
+    "removed": 0,
+    "geometry": 38716,
+    "appearance": 0,
+    "occlusion": 0,
+    "sky": 0
+   },
+   "logged_changes": 426,
+   "changed_elements_seen": 159,
+   "rgb_baseline": {
+    "tp": 28303,
+    "fp": 0,
+    "fn": 26221,
+    "iou": 0.51909250972049,
+    "f1": 0.6834244871841307
+   },
+   "depth_baseline": {
+    "tp": 54464,
+    "fp": 0,
+    "fn": 60,
+    "iou": 0.9988995671630841,
+    "f1": 0.9994494806767718
+   },
+   "unchanged_pixels_rgb_changed": 0,
+   "gate": []
+  },
+  {
+   "pair": "design/r00-r01/interior-L01",
+   "mask_sha256": "5e8c3744ead24eb9a9815a4c6bbbacff70633e10b46ed0dd10aa20f51593444c",
+   "pixels": {
+    "unchanged": 274401,
+    "added": 0,
+    "removed": 0,
+    "geometry": 32798,
+    "appearance": 0,
+    "occlusion": 1,
+    "sky": 0
+   },
+   "logged_changes": 426,
+   "changed_elements_seen": 6,
+   "rgb_baseline": {
+    "tp": 6835,
+    "fp": 0,
+    "fn": 25964,
+    "iou": 0.20839049971035703,
+    "f1": 0.34490588888328205
+   },
+   "depth_baseline": {
+    "tp": 20864,
+    "fp": 0,
+    "fn": 11935,
+    "iou": 0.6361169547852069,
+    "f1": 0.7775935001770308
+   },
+   "unchanged_pixels_rgb_changed": 0,
+   "gate": []
+  },
+  {
+   "pair": "design/r01-r02/se-ground",
+   "mask_sha256": "a527ed8eba6d205aa8afa9bbcbd1b0a4bf1b66abf52afe90dc7d6d2e5b4064a9",
+   "pixels": {
+    "unchanged": 167131,
+    "added": 0,
+    "removed": 0,
+    "geometry": 0,
+    "appearance": 0,
+    "occlusion": 0,
+    "sky": 140069
+   },
+   "logged_changes": 9,
+   "changed_elements_seen": 0,
+   "rgb_baseline": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "iou": null,
+    "f1": null
+   },
+   "depth_baseline": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "iou": null,
+    "f1": null
+   },
+   "unchanged_pixels_rgb_changed": 0,
+   "gate": []
+  },
+  {
+   "pair": "design/r01-r02/sw-ground",
+   "mask_sha256": "9a015890df86165d368fadd9603d57a8b8fc5b07611c1d7b9af6cf2abda6d016",
+   "pixels": {
+    "unchanged": 167131,
+    "added": 0,
+    "removed": 0,
+    "geometry": 0,
+    "appearance": 0,
+    "occlusion": 0,
+    "sky": 140069
+   },
+   "logged_changes": 9,
+   "changed_elements_seen": 0,
+   "rgb_baseline": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "iou": null,
+    "f1": null
+   },
+   "depth_baseline": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "iou": null,
+    "f1": null
+   },
+   "unchanged_pixels_rgb_changed": 0,
+   "gate": []
+  },
+  {
+   "pair": "design/r01-r02/ne-ground",
+   "mask_sha256": "380e45669a0c967a5ad97648cbcb2557741b05f0bcf5ab77c962141e9d07caa4",
+   "pixels": {
+    "unchanged": 167052,
+    "added": 0,
+    "removed": 0,
+    "geometry": 0,
+    "appearance": 0,
+    "occlusion": 0,
+    "sky": 140148
+   },
+   "logged_changes": 9,
+   "changed_elements_seen": 0,
+   "rgb_baseline": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "iou": null,
+    "f1": null
+   },
+   "depth_baseline": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "iou": null,
+    "f1": null
+   },
+   "unchanged_pixels_rgb_changed": 0,
+   "gate": []
+  },
+  {
+   "pair": "design/r01-r02/nw-ground",
+   "mask_sha256": "18a0c5155d0a82d9498ee60b72cbacbf9cac52e94d7e260b78535ff4ad1fc77e",
+   "pixels": {
+    "unchanged": 167052,
+    "added": 0,
+    "removed": 0,
+    "geometry": 0,
+    "appearance": 0,
+    "occlusion": 0,
+    "sky": 140148
+   },
+   "logged_changes": 9,
+   "changed_elements_seen": 0,
+   "rgb_baseline": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "iou": null,
+    "f1": null
+   },
+   "depth_baseline": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "iou": null,
+    "f1": null
+   },
+   "unchanged_pixels_rgb_changed": 0,
+   "gate": []
+  },
+  {
+   "pair": "design/r01-r02/crane",
+   "mask_sha256": "8c92fdac62aa28073eab9d90a04fcacb2fbc8761991b12a8a0b8ba2c7c102068",
+   "pixels": {
+    "unchanged": 280158,
+    "added": 0,
+    "removed": 0,
+    "geometry": 0,
+    "appearance": 0,
+    "occlusion": 0,
+    "sky": 27042
+   },
+   "logged_changes": 9,
+   "changed_elements_seen": 0,
+   "rgb_baseline": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "iou": null,
+    "f1": null
+   },
+   "depth_baseline": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "iou": null,
+    "f1": null
+   },
+   "unchanged_pixels_rgb_changed": 0,
+   "gate": []
+  },
+  {
+   "pair": "design/r01-r02/drone",
+   "mask_sha256": "e080abea7df0849c3668574fb8e7538f5153f6c2ab12e873bce7be80dc6020a9",
+   "pixels": {
+    "unchanged": 307200,
+    "added": 0,
+    "removed": 0,
+    "geometry": 0,
+    "appearance": 0,
+    "occlusion": 0,
+    "sky": 0
+   },
+   "logged_changes": 9,
+   "changed_elements_seen": 0,
+   "rgb_baseline": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "iou": null,
+    "f1": null
+   },
+   "depth_baseline": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "iou": null,
+    "f1": null
+   },
+   "unchanged_pixels_rgb_changed": 0,
+   "gate": []
+  },
+  {
+   "pair": "design/r01-r02/interior-L01",
+   "mask_sha256": "9ed3907109e3a134289984db5fae3f00ea342fbb21880e90dd187ccdf6976325",
+   "pixels": {
+    "unchanged": 302883,
+    "added": 0,
+    "removed": 0,
+    "geometry": 4317,
+    "appearance": 0,
+    "occlusion": 0,
+    "sky": 0
+   },
+   "logged_changes": 9,
+   "changed_elements_seen": 1,
+   "rgb_baseline": {
+    "tp": 684,
+    "fp": 0,
+    "fn": 3633,
+    "iou": 0.15844336344683807,
+    "f1": 0.2735452909418116
+   },
+   "depth_baseline": {
+    "tp": 4317,
+    "fp": 0,
+    "fn": 0,
+    "iou": 1.0,
+    "f1": 1.0
+   },
+   "unchanged_pixels_rgb_changed": 0,
+   "gate": []
+  },
+  {
+   "pair": "design/r02-r03/se-ground",
+   "mask_sha256": "0e8fd775991bd80c446397bdca260957f3203e4dcfa1254f13b42f3c0f85bafc",
+   "pixels": {
+    "unchanged": 138223,
+    "added": 0,
+    "removed": 0,
+    "geometry": 0,
+    "appearance": 28908,
+    "occlusion": 0,
+    "sky": 140069
+   },
+   "logged_changes": 28,
+   "changed_elements_seen": 14,
+   "rgb_baseline": {
+    "tp": 28901,
+    "fp": 0,
+    "fn": 7,
+    "iou": 0.9997578524975785,
+    "f1": 0.999878911588161
+   },
+   "depth_baseline": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 28908,
+    "iou": 0.0,
+    "f1": 0.0
+   },
+   "unchanged_pixels_rgb_changed": 0,
+   "gate": []
+  },
+  {
+   "pair": "design/r02-r03/sw-ground",
+   "mask_sha256": "08b12744ad4065a2c81c73ebd2ac600567f52854692886b11864e4cac5546cc3",
+   "pixels": {
+    "unchanged": 138231,
+    "added": 0,
+    "removed": 0,
+    "geometry": 0,
+    "appearance": 28900,
+    "occlusion": 0,
+    "sky": 140069
+   },
+   "logged_changes": 28,
+   "changed_elements_seen": 14,
+   "rgb_baseline": {
+    "tp": 28893,
+    "fp": 0,
+    "fn": 7,
+    "iou": 0.999757785467128,
+    "f1": 0.9998788780648176
+   },
+   "depth_baseline": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 28900,
+    "iou": 0.0,
+    "f1": 0.0
+   },
+   "unchanged_pixels_rgb_changed": 0,
+   "gate": []
+  },
+  {
+   "pair": "design/r02-r03/ne-ground",
+   "mask_sha256": "1cac3f5277792cc29b28e83039b057ae4c0b90a4ef6e76a936e3d720180262de",
+   "pixels": {
+    "unchanged": 138124,
+    "added": 0,
+    "removed": 0,
+    "geometry": 0,
+    "appearance": 28928,
+    "occlusion": 0,
+    "sky": 140148
+   },
+   "logged_changes": 28,
+   "changed_elements_seen": 14,
+   "rgb_baseline": {
+    "tp": 28914,
+    "fp": 0,
+    "fn": 14,
+    "iou": 0.9995160398230089,
+    "f1": 0.9997579613429688
+   },
+   "depth_baseline": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 28928,
+    "iou": 0.0,
+    "f1": 0.0
+   },
+   "unchanged_pixels_rgb_changed": 0,
+   "gate": []
+  },
+  {
+   "pair": "design/r02-r03/nw-ground",
+   "mask_sha256": "f2d7c33df343dcf58645adea31233370a2bd9e42d0c9d67b9cb8bfdfca4b4647",
+   "pixels": {
+    "unchanged": 138148,
+    "added": 0,
+    "removed": 0,
+    "geometry": 0,
+    "appearance": 28904,
+    "occlusion": 0,
+    "sky": 140148
+   },
+   "logged_changes": 28,
+   "changed_elements_seen": 14,
+   "rgb_baseline": {
+    "tp": 28899,
+    "fp": 0,
+    "fn": 5,
+    "iou": 0.9998270135621368,
+    "f1": 0.9999134992993444
+   },
+   "depth_baseline": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 28904,
+    "iou": 0.0,
+    "f1": 0.0
+   },
+   "unchanged_pixels_rgb_changed": 0,
+   "gate": []
+  },
+  {
+   "pair": "design/r02-r03/crane",
+   "mask_sha256": "0d12d88efa62b2fa792d6aa30ce7c1718df41914d26e65137c85d32fa3d64766",
+   "pixels": {
+    "unchanged": 255337,
+    "added": 0,
+    "removed": 0,
+    "geometry": 0,
+    "appearance": 24821,
+    "occlusion": 0,
+    "sky": 27042
+   },
+   "logged_changes": 28,
+   "changed_elements_seen": 14,
+   "rgb_baseline": {
+    "tp": 24821,
+    "fp": 0,
+    "fn": 0,
+    "iou": 1.0,
+    "f1": 1.0
+   },
+   "depth_baseline": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 24821,
+    "iou": 0.0,
+    "f1": 0.0
+   },
+   "unchanged_pixels_rgb_changed": 0,
+   "gate": []
+  },
+  {
+   "pair": "design/r02-r03/drone",
+   "mask_sha256": "e080abea7df0849c3668574fb8e7538f5153f6c2ab12e873bce7be80dc6020a9",
+   "pixels": {
+    "unchanged": 307200,
+    "added": 0,
+    "removed": 0,
+    "geometry": 0,
+    "appearance": 0,
+    "occlusion": 0,
+    "sky": 0
+   },
+   "logged_changes": 28,
+   "changed_elements_seen": 0,
+   "rgb_baseline": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "iou": null,
+    "f1": null
+   },
+   "depth_baseline": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "iou": null,
+    "f1": null
+   },
+   "unchanged_pixels_rgb_changed": 0,
+   "gate": []
+  },
+  {
+   "pair": "design/r02-r03/interior-L01",
+   "mask_sha256": "38c913587bf5eb5ccb8c8055b485528adc291ebdf923fed0bde475447ea73959",
+   "pixels": {
+    "unchanged": 299107,
+    "added": 0,
+    "removed": 0,
+    "geometry": 0,
+    "appearance": 8093,
+    "occlusion": 0,
+    "sky": 0
+   },
+   "logged_changes": 28,
+   "changed_elements_seen": 1,
+   "rgb_baseline": {
+    "tp": 8093,
+    "fp": 0,
+    "fn": 0,
+    "iou": 1.0,
+    "f1": 1.0
+   },
+   "depth_baseline": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 8093,
+    "iou": 0.0,
+    "f1": 0.0
+   },
+   "unchanged_pixels_rgb_changed": 0,
+   "gate": []
+  },
+  {
+   "pair": "design/r03-r04/se-ground",
+   "mask_sha256": "a527ed8eba6d205aa8afa9bbcbd1b0a4bf1b66abf52afe90dc7d6d2e5b4064a9",
+   "pixels": {
+    "unchanged": 167131,
+    "added": 0,
+    "removed": 0,
+    "geometry": 0,
+    "appearance": 0,
+    "occlusion": 0,
+    "sky": 140069
+   },
+   "logged_changes": 0,
+   "changed_elements_seen": 0,
+   "rgb_baseline": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "iou": null,
+    "f1": null
+   },
+   "depth_baseline": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "iou": null,
+    "f1": null
+   },
+   "unchanged_pixels_rgb_changed": 0,
+   "gate": []
+  },
+  {
+   "pair": "design/r03-r04/sw-ground",
+   "mask_sha256": "9a015890df86165d368fadd9603d57a8b8fc5b07611c1d7b9af6cf2abda6d016",
+   "pixels": {
+    "unchanged": 167131,
+    "added": 0,
+    "removed": 0,
+    "geometry": 0,
+    "appearance": 0,
+    "occlusion": 0,
+    "sky": 140069
+   },
+   "logged_changes": 0,
+   "changed_elements_seen": 0,
+   "rgb_baseline": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "iou": null,
+    "f1": null
+   },
+   "depth_baseline": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "iou": null,
+    "f1": null
+   },
+   "unchanged_pixels_rgb_changed": 0,
+   "gate": []
+  },
+  {
+   "pair": "design/r03-r04/ne-ground",
+   "mask_sha256": "380e45669a0c967a5ad97648cbcb2557741b05f0bcf5ab77c962141e9d07caa4",
+   "pixels": {
+    "unchanged": 167052,
+    "added": 0,
+    "removed": 0,
+    "geometry": 0,
+    "appearance": 0,
+    "occlusion": 0,
+    "sky": 140148
+   },
+   "logged_changes": 0,
+   "changed_elements_seen": 0,
+   "rgb_baseline": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "iou": null,
+    "f1": null
+   },
+   "depth_baseline": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "iou": null,
+    "f1": null
+   },
+   "unchanged_pixels_rgb_changed": 0,
+   "gate": []
+  },
+  {
+   "pair": "design/r03-r04/nw-ground",
+   "mask_sha256": "18a0c5155d0a82d9498ee60b72cbacbf9cac52e94d7e260b78535ff4ad1fc77e",
+   "pixels": {
+    "unchanged": 167052,
+    "added": 0,
+    "removed": 0,
+    "geometry": 0,
+    "appearance": 0,
+    "occlusion": 0,
+    "sky": 140148
+   },
+   "logged_changes": 0,
+   "changed_elements_seen": 0,
+   "rgb_baseline": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "iou": null,
+    "f1": null
+   },
+   "depth_baseline": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "iou": null,
+    "f1": null
+   },
+   "unchanged_pixels_rgb_changed": 0,
+   "gate": []
+  },
+  {
+   "pair": "design/r03-r04/crane",
+   "mask_sha256": "8c92fdac62aa28073eab9d90a04fcacb2fbc8761991b12a8a0b8ba2c7c102068",
+   "pixels": {
+    "unchanged": 280158,
+    "added": 0,
+    "removed": 0,
+    "geometry": 0,
+    "appearance": 0,
+    "occlusion": 0,
+    "sky": 27042
+   },
+   "logged_changes": 0,
+   "changed_elements_seen": 0,
+   "rgb_baseline": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "iou": null,
+    "f1": null
+   },
+   "depth_baseline": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "iou": null,
+    "f1": null
+   },
+   "unchanged_pixels_rgb_changed": 0,
+   "gate": []
+  },
+  {
+   "pair": "design/r03-r04/drone",
+   "mask_sha256": "e080abea7df0849c3668574fb8e7538f5153f6c2ab12e873bce7be80dc6020a9",
+   "pixels": {
+    "unchanged": 307200,
+    "added": 0,
+    "removed": 0,
+    "geometry": 0,
+    "appearance": 0,
+    "occlusion": 0,
+    "sky": 0
+   },
+   "logged_changes": 0,
+   "changed_elements_seen": 0,
+   "rgb_baseline": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "iou": null,
+    "f1": null
+   },
+   "depth_baseline": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "iou": null,
+    "f1": null
+   },
+   "unchanged_pixels_rgb_changed": 0,
+   "gate": []
+  },
+  {
+   "pair": "design/r03-r04/interior-L01",
+   "mask_sha256": "e080abea7df0849c3668574fb8e7538f5153f6c2ab12e873bce7be80dc6020a9",
+   "pixels": {
+    "unchanged": 307200,
+    "added": 0,
+    "removed": 0,
+    "geometry": 0,
+    "appearance": 0,
+    "occlusion": 0,
+    "sky": 0
+   },
+   "logged_changes": 0,
+   "changed_elements_seen": 0,
+   "rgb_baseline": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "iou": null,
+    "f1": null
+   },
+   "depth_baseline": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "iou": null,
+    "f1": null
+   },
+   "unchanged_pixels_rgb_changed": 0,
+   "gate": []
+  },
+  {
+   "pair": "design/r04-r05/se-ground",
+   "mask_sha256": "637b2bd3a7b27e68f20a4da684b1349093fdafcd202cbabe8a74f0eb5f2609af",
+   "pixels": {
+    "unchanged": 166750,
+    "added": 0,
+    "removed": 0,
+    "geometry": 381,
+    "appearance": 0,
+    "occlusion": 0,
+    "sky": 140069
+   },
+   "logged_changes": 2,
+   "changed_elements_seen": 1,
+   "rgb_baseline": {
+    "tp": 23,
+    "fp": 0,
+    "fn": 358,
+    "iou": 0.06036745406824147,
+    "f1": 0.11386138613861387
+   },
+   "depth_baseline": {
+    "tp": 19,
+    "fp": 0,
+    "fn": 362,
+    "iou": 0.049868766404199474,
+    "f1": 0.095
+   },
+   "unchanged_pixels_rgb_changed": 0,
+   "gate": []
+  },
+  {
+   "pair": "design/r04-r05/sw-ground",
+   "mask_sha256": "e4ac592f3054cb0f1aedea13f165cd2178511b9c322355cd91e305fac068bb9e",
+   "pixels": {
+    "unchanged": 166730,
+    "added": 0,
+    "removed": 0,
+    "geometry": 401,
+    "appearance": 0,
+    "occlusion": 0,
+    "sky": 140069
+   },
+   "logged_changes": 2,
+   "changed_elements_seen": 1,
+   "rgb_baseline": {
+    "tp": 49,
+    "fp": 0,
+    "fn": 352,
+    "iou": 0.12219451371571072,
+    "f1": 0.21777777777777776
+   },
+   "depth_baseline": {
+    "tp": 19,
+    "fp": 0,
+    "fn": 382,
+    "iou": 0.04738154613466334,
+    "f1": 0.09047619047619047
+   },
+   "unchanged_pixels_rgb_changed": 0,
+   "gate": []
+  },
+  {
+   "pair": "design/r04-r05/ne-ground",
+   "mask_sha256": "20080f17745f7db7fff43a9755547917b6333fbee9e05188f1791727645c7e59",
+   "pixels": {
+    "unchanged": 166446,
+    "added": 0,
+    "removed": 0,
+    "geometry": 606,
+    "appearance": 0,
+    "occlusion": 0,
+    "sky": 140148
+   },
+   "logged_changes": 2,
+   "changed_elements_seen": 1,
+   "rgb_baseline": {
+    "tp": 45,
+    "fp": 0,
+    "fn": 561,
+    "iou": 0.07425742574257425,
+    "f1": 0.1382488479262673
+   },
+   "depth_baseline": {
+    "tp": 40,
+    "fp": 0,
+    "fn": 566,
+    "iou": 0.066006600660066,
+    "f1": 0.1238390092879257
+   },
+   "unchanged_pixels_rgb_changed": 0,
+   "gate": []
+  },
+  {
+   "pair": "design/r04-r05/nw-ground",
+   "mask_sha256": "b5dbec0a4661eac9424e46f770bf85497e3ed0d1d8ccf3e2b752355565d76e5d",
+   "pixels": {
+    "unchanged": 166430,
+    "added": 0,
+    "removed": 0,
+    "geometry": 622,
+    "appearance": 0,
+    "occlusion": 0,
+    "sky": 140148
+   },
+   "logged_changes": 2,
+   "changed_elements_seen": 1,
+   "rgb_baseline": {
+    "tp": 48,
+    "fp": 0,
+    "fn": 574,
+    "iou": 0.07717041800643087,
+    "f1": 0.14328358208955225
+   },
+   "depth_baseline": {
+    "tp": 40,
+    "fp": 0,
+    "fn": 582,
+    "iou": 0.06430868167202572,
+    "f1": 0.12084592145015106
+   },
+   "unchanged_pixels_rgb_changed": 0,
+   "gate": []
+  },
+  {
+   "pair": "design/r04-r05/crane",
+   "mask_sha256": "0d201a7a17d5adb1aa515f4fbec8530a1e86c52e7a06e13af06d545b9a3a69be",
+   "pixels": {
+    "unchanged": 280019,
+    "added": 0,
+    "removed": 0,
+    "geometry": 139,
+    "appearance": 0,
+    "occlusion": 0,
+    "sky": 27042
+   },
+   "logged_changes": 2,
+   "changed_elements_seen": 1,
+   "rgb_baseline": {
+    "tp": 26,
+    "fp": 0,
+    "fn": 113,
+    "iou": 0.18705035971223022,
+    "f1": 0.3151515151515151
+   },
+   "depth_baseline": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 136,
+    "iou": 0.02158273381294964,
+    "f1": 0.04225352112676056
+   },
+   "unchanged_pixels_rgb_changed": 0,
+   "gate": []
+  },
+  {
+   "pair": "design/r04-r05/drone",
+   "mask_sha256": "507f9f7c3b078f1c4085ed7b0208193474646be280ca802e3cf51c30ff5743b0",
+   "pixels": {
+    "unchanged": 307166,
+    "added": 0,
+    "removed": 0,
+    "geometry": 34,
+    "appearance": 0,
+    "occlusion": 0,
+    "sky": 0
+   },
+   "logged_changes": 2,
+   "changed_elements_seen": 1,
+   "rgb_baseline": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 34,
+    "iou": 0.0,
+    "f1": 0.0
+   },
+   "depth_baseline": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 34,
+    "iou": 0.0,
+    "f1": 0.0
+   },
+   "unchanged_pixels_rgb_changed": 0,
+   "gate": []
+  },
+  {
+   "pair": "design/r04-r05/interior-L01",
+   "mask_sha256": "e080abea7df0849c3668574fb8e7538f5153f6c2ab12e873bce7be80dc6020a9",
+   "pixels": {
+    "unchanged": 307200,
+    "added": 0,
+    "removed": 0,
+    "geometry": 0,
+    "appearance": 0,
+    "occlusion": 0,
+    "sky": 0
+   },
+   "logged_changes": 2,
+   "changed_elements_seen": 0,
+   "rgb_baseline": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "iou": null,
+    "f1": null
+   },
+   "depth_baseline": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "iou": null,
+    "f1": null
+   },
+   "unchanged_pixels_rgb_changed": 0,
+   "gate": []
+  },
+  {
+   "pair": "design/r05-r06/se-ground",
+   "mask_sha256": "a527ed8eba6d205aa8afa9bbcbd1b0a4bf1b66abf52afe90dc7d6d2e5b4064a9",
+   "pixels": {
+    "unchanged": 167131,
+    "added": 0,
+    "removed": 0,
+    "geometry": 0,
+    "appearance": 0,
+    "occlusion": 0,
+    "sky": 140069
+   },
+   "logged_changes": 3,
+   "changed_elements_seen": 0,
+   "rgb_baseline": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "iou": null,
+    "f1": null
+   },
+   "depth_baseline": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "iou": null,
+    "f1": null
+   },
+   "unchanged_pixels_rgb_changed": 0,
+   "gate": []
+  },
+  {
+   "pair": "design/r05-r06/sw-ground",
+   "mask_sha256": "9a015890df86165d368fadd9603d57a8b8fc5b07611c1d7b9af6cf2abda6d016",
+   "pixels": {
+    "unchanged": 167131,
+    "added": 0,
+    "removed": 0,
+    "geometry": 0,
+    "appearance": 0,
+    "occlusion": 0,
+    "sky": 140069
+   },
+   "logged_changes": 3,
+   "changed_elements_seen": 0,
+   "rgb_baseline": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "iou": null,
+    "f1": null
+   },
+   "depth_baseline": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "iou": null,
+    "f1": null
+   },
+   "unchanged_pixels_rgb_changed": 0,
+   "gate": []
+  },
+  {
+   "pair": "design/r05-r06/ne-ground",
+   "mask_sha256": "380e45669a0c967a5ad97648cbcb2557741b05f0bcf5ab77c962141e9d07caa4",
+   "pixels": {
+    "unchanged": 167052,
+    "added": 0,
+    "removed": 0,
+    "geometry": 0,
+    "appearance": 0,
+    "occlusion": 0,
+    "sky": 140148
+   },
+   "logged_changes": 3,
+   "changed_elements_seen": 0,
+   "rgb_baseline": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "iou": null,
+    "f1": null
+   },
+   "depth_baseline": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "iou": null,
+    "f1": null
+   },
+   "unchanged_pixels_rgb_changed": 0,
+   "gate": []
+  },
+  {
+   "pair": "design/r05-r06/nw-ground",
+   "mask_sha256": "18a0c5155d0a82d9498ee60b72cbacbf9cac52e94d7e260b78535ff4ad1fc77e",
+   "pixels": {
+    "unchanged": 167052,
+    "added": 0,
+    "removed": 0,
+    "geometry": 0,
+    "appearance": 0,
+    "occlusion": 0,
+    "sky": 140148
+   },
+   "logged_changes": 3,
+   "changed_elements_seen": 0,
+   "rgb_baseline": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "iou": null,
+    "f1": null
+   },
+   "depth_baseline": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "iou": null,
+    "f1": null
+   },
+   "unchanged_pixels_rgb_changed": 0,
+   "gate": []
+  },
+  {
+   "pair": "design/r05-r06/crane",
+   "mask_sha256": "8c92fdac62aa28073eab9d90a04fcacb2fbc8761991b12a8a0b8ba2c7c102068",
+   "pixels": {
+    "unchanged": 280158,
+    "added": 0,
+    "removed": 0,
+    "geometry": 0,
+    "appearance": 0,
+    "occlusion": 0,
+    "sky": 27042
+   },
+   "logged_changes": 3,
+   "changed_elements_seen": 0,
+   "rgb_baseline": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "iou": null,
+    "f1": null
+   },
+   "depth_baseline": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "iou": null,
+    "f1": null
+   },
+   "unchanged_pixels_rgb_changed": 0,
+   "gate": []
+  },
+  {
+   "pair": "design/r05-r06/drone",
+   "mask_sha256": "e080abea7df0849c3668574fb8e7538f5153f6c2ab12e873bce7be80dc6020a9",
+   "pixels": {
+    "unchanged": 307200,
+    "added": 0,
+    "removed": 0,
+    "geometry": 0,
+    "appearance": 0,
+    "occlusion": 0,
+    "sky": 0
+   },
+   "logged_changes": 3,
+   "changed_elements_seen": 0,
+   "rgb_baseline": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "iou": null,
+    "f1": null
+   },
+   "depth_baseline": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "iou": null,
+    "f1": null
+   },
+   "unchanged_pixels_rgb_changed": 0,
+   "gate": []
+  },
+  {
+   "pair": "design/r05-r06/interior-L01",
+   "mask_sha256": "e080abea7df0849c3668574fb8e7538f5153f6c2ab12e873bce7be80dc6020a9",
+   "pixels": {
+    "unchanged": 307200,
+    "added": 0,
+    "removed": 0,
+    "geometry": 0,
+    "appearance": 0,
+    "occlusion": 0,
+    "sky": 0
+   },
+   "logged_changes": 3,
+   "changed_elements_seen": 0,
+   "rgb_baseline": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "iou": null,
+    "f1": null
+   },
+   "depth_baseline": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "iou": null,
+    "f1": null
+   },
+   "unchanged_pixels_rgb_changed": 0,
+   "gate": []
+  },
+  {
+   "pair": "site/r04-r05/se-ground",
+   "mask_sha256": "99c519195b962cbab130fb133588245daaf1d33be178b46e17f93f8984287568",
+   "pixels": {
+    "unchanged": 110964,
+    "added": 23867,
+    "removed": 0,
+    "geometry": 3870,
+    "appearance": 0,
+    "occlusion": 2,
+    "sky": 168497
+   },
+   "logged_changes": 82,
+   "changed_elements_seen": 34,
+   "rgb_baseline": {
+    "tp": 23969,
+    "fp": 0,
+    "fn": 3770,
+    "iou": 0.8640902700169436,
+    "f1": 0.9270905855960393
+   },
+   "depth_baseline": {
+    "tp": 27088,
+    "fp": 0,
+    "fn": 651,
+    "iou": 0.9765312376077003,
+    "f1": 0.9881262881427034
+   },
+   "unchanged_pixels_rgb_changed": 0,
+   "gate": []
+  },
+  {
+   "pair": "site/r04-r05/sw-ground",
+   "mask_sha256": "f3a6c74bf7903cd159aacddd423e11d30cadadac71283a3df5c613f228ff9ef6",
+   "pixels": {
+    "unchanged": 111114,
+    "added": 23867,
+    "removed": 0,
+    "geometry": 3823,
+    "appearance": 0,
+    "occlusion": 3,
+    "sky": 168393
+   },
+   "logged_changes": 82,
+   "changed_elements_seen": 34,
+   "rgb_baseline": {
+    "tp": 23977,
+    "fp": 0,
+    "fn": 3716,
+    "iou": 0.8658144657494674,
+    "f1": 0.9280820592219857
+   },
+   "depth_baseline": {
+    "tp": 27084,
+    "fp": 0,
+    "fn": 609,
+    "iou": 0.9780088831112556,
+    "f1": 0.9888821950818775
+   },
+   "unchanged_pixels_rgb_changed": 0,
+   "gate": []
+  },
+  {
+   "pair": "site/r04-r05/ne-ground",
+   "mask_sha256": "4a711d81688d0ef91721ba4bca1b24e5dbbb8c0a82843c8c7c9a1d4834f48165",
+   "pixels": {
+    "unchanged": 111063,
+    "added": 23868,
+    "removed": 0,
+    "geometry": 3871,
+    "appearance": 0,
+    "occlusion": 5,
+    "sky": 168393
+   },
+   "logged_changes": 82,
+   "changed_elements_seen": 33,
+   "rgb_baseline": {
+    "tp": 23984,
+    "fp": 0,
+    "fn": 3760,
+    "iou": 0.864475201845444,
+    "f1": 0.9273120940303125
+   },
+   "depth_baseline": {
+    "tp": 27088,
+    "fp": 0,
+    "fn": 656,
+    "iou": 0.9763552479815456,
+    "f1": 0.9880361832506566
+   },
+   "unchanged_pixels_rgb_changed": 0,
+   "gate": []
+  },
+  {
+   "pair": "site/r04-r05/nw-ground",
+   "mask_sha256": "5c5add45d22505ab77b3b706dbefd0ece116da40017d650632a1b57ac1fc3870",
+   "pixels": {
+    "unchanged": 110992,
+    "added": 23867,
+    "removed": 0,
+    "geometry": 3823,
+    "appearance": 0,
+    "occlusion": 1,
+    "sky": 168517
+   },
+   "logged_changes": 82,
+   "changed_elements_seen": 33,
+   "rgb_baseline": {
+    "tp": 23965,
+    "fp": 0,
+    "fn": 3726,
+    "iou": 0.8654436459499476,
+    "f1": 0.9278689794021991
+   },
+   "depth_baseline": {
+    "tp": 27084,
+    "fp": 0,
+    "fn": 607,
+    "iou": 0.9780795204217977,
+    "f1": 0.9889183021451392
+   },
+   "unchanged_pixels_rgb_changed": 0,
+   "gate": []
+  },
+  {
+   "pair": "site/r04-r05/crane",
+   "mask_sha256": "9353679b8477d3576adec0d8e321488f9518899317e947f59af68d191d857f60",
+   "pixels": {
+    "unchanged": 223527,
+    "added": 47833,
+    "removed": 0,
+    "geometry": 3191,
+    "appearance": 0,
+    "occlusion": 6,
+    "sky": 32643
+   },
+   "logged_changes": 82,
+   "changed_elements_seen": 45,
+   "rgb_baseline": {
+    "tp": 31837,
+    "fp": 0,
+    "fn": 19193,
+    "iou": 0.6238879090730942,
+    "f1": 0.768387898681019
+   },
+   "depth_baseline": {
+    "tp": 50741,
+    "fp": 0,
+    "fn": 289,
+    "iou": 0.9943366647070351,
+    "f1": 0.9971602912421024
+   },
+   "unchanged_pixels_rgb_changed": 0,
+   "gate": []
+  },
+  {
+   "pair": "site/r04-r05/drone",
+   "mask_sha256": "708a4da20ce8711e9923c9248525ce040295fe04e7385497e1bd603f875326c1",
+   "pixels": {
+    "unchanged": 270402,
+    "added": 35908,
+    "removed": 0,
+    "geometry": 890,
+    "appearance": 0,
+    "occlusion": 0,
+    "sky": 0
+   },
+   "logged_changes": 82,
+   "changed_elements_seen": 39,
+   "rgb_baseline": {
+    "tp": 14946,
+    "fp": 0,
+    "fn": 21852,
+    "iou": 0.4061633784444807,
+    "f1": 0.5776901669758813
+   },
+   "depth_baseline": {
+    "tp": 35908,
+    "fp": 0,
+    "fn": 890,
+    "iou": 0.9758139029295071,
+    "f1": 0.987758919483949
+   },
+   "unchanged_pixels_rgb_changed": 0,
+   "gate": []
+  },
+  {
+   "pair": "site/r04-r05/interior-L01",
+   "mask_sha256": "b1f29605f7f0c560f37f8536bdfef79847aa1143b9f37fb9fe7975dfbfd58195",
+   "pixels": {
+    "unchanged": 285376,
+    "added": 0,
+    "removed": 0,
+    "geometry": 0,
+    "appearance": 0,
+    "occlusion": 0,
+    "sky": 21824
+   },
+   "logged_changes": 82,
+   "changed_elements_seen": 0,
+   "rgb_baseline": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "iou": null,
+    "f1": null
+   },
+   "depth_baseline": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "iou": null,
+    "f1": null
+   },
+   "unchanged_pixels_rgb_changed": 0,
+   "gate": []
+  }
+ ],
+ "files": 427,
+ "files_sha256": "1c412b00dd6772159b7acc1f27bfc4cf8f4cfe997626502967f360af1042db52",
+ "ok": true,
+ "reproduced": "two builds into separate folders gave the same files_sha256"
+}

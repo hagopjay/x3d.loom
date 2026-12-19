@@ -1,7 +1,7 @@
 {
  "schema": "x3d.loom.ifc-convergence/1",
  "start": "r05.ifc",
- "start_sha256": "8355311427caefd8069420fe75f180ec424a632c2e8ab2b022a6e060171cd9ab",
+ "start_sha256": "b896f2ebdeebef572356fc0bf9aed60dbd2c6881811405ed17507cdde47a633c",
  "contract": {
   "file": "vendor/sync_contract.js",
   "sha256": "8d489b8b1818ce73ef840c2998be35a7ca177c7f2546aea7246a6a2f305e0737",
@@ -113,27 +113,27 @@
   ]
  ],
  "ifcopenshell": "0.9.0.post1",
- "seconds": 138.9,
+ "seconds": 135.4,
  "ok": true,
  "summary": {
   "trials": 60,
   "converged": 60,
-  "commits": 1694,
-  "rebased_moves": 500,
+  "commits": 1687,
+  "rebased_moves": 488,
   "conflicts_rejected": 54,
-  "authority_denied": 51,
-  "dropped": 344,
-  "duplicated": 605,
-  "gaps_seen": 1950,
-  "snapshot_resyncs": 792,
-  "duplicates_ignored": 361,
-  "contract_events": 8052,
+  "authority_denied": 50,
+  "dropped": 342,
+  "duplicated": 594,
+  "gaps_seen": 1697,
+  "snapshot_resyncs": 777,
+  "duplicates_ignored": 359,
+  "contract_events": 7989,
   "contract_mismatches": 0,
   "reorder_buffer_variant": {
    "converged": 60,
    "trials": 60,
-   "snapshot_resyncs": 112,
-   "commits_held": 1676,
+   "snapshot_resyncs": 110,
+   "commits_held": 1662,
    "hold_limit": 8
   }
  },
@@ -150,7 +150,7 @@
   {
    "plant": "client applies duplicate deliveries",
    "expect": "DIVERGED",
-   "caught_in": "5/10",
+   "caught_in": "3/10",
    "caught": true,
    "codes": [
     "DIVERGED"
@@ -168,7 +168,7 @@
   {
    "plant": "server skips the authority table",
    "expect": "AUTHORITY_BREACH",
-   "caught_in": "3/10",
+   "caught_in": "4/10",
    "caught": true,
    "codes": [
     "AUTHORITY_BREACH"
@@ -202,11 +202,11 @@
    "revision": 1,
    "base_revision": 0,
    "client_base": 0,
-   "author": "struct-1",
-   "discipline": "structural",
+   "author": "arch-2",
+   "discipline": "architect",
    "op": {
     "op": "move",
-    "guid": "2NTEBEY6TMLBJfUcFp7bP3",
+    "guid": "0GPzJa1djUQBIPgUCfjBix",
     "field": "origin",
     "delta": [
      0.0,
@@ -215,83 +215,77 @@
     ]
    },
    "prev": null,
-   "state": "de716f12d2f182a95982bc13bba28bfb40810470fa8b83dba8591a21944bdca0",
-   "sha256": "e1c13740760a884aa8f1ded232a5336d73a98ecda9b767284cb75f80eecdaed7"
+   "state": "bff73c15481f755c2cc5b7047924d9189b9dcd1ea6ffe8434725ffe3da6cc8ad",
+   "sha256": "3d7916d0899fa7724f55203ad7defa42683ef6f8d03ca1817baeb63cf56b96c0"
   },
   {
    "revision": 2,
    "base_revision": 1,
-   "client_base": 0,
-   "author": "arch-1",
-   "discipline": "architect",
-   "op": {
-    "op": "set",
-    "guid": "0TeoTL1HHV181MlZPeuE25",
-    "field": "pset:DT_Unit.Use",
-    "value": "Office",
-    "expect": "Residential"
-   },
-   "prev": "e1c13740760a884aa8f1ded232a5336d73a98ecda9b767284cb75f80eecdaed7",
-   "state": "941a971dacd2fa41862cb0254255b412b332a7c5fed29f6a6e431276c8841103",
-   "sha256": "709a4f8e69a66798aa117cc2546b4a1758fc0a576deb9ae4c16654cf2ed644d0"
-  },
-  {
-   "revision": 3,
-   "base_revision": 2,
    "client_base": 1,
    "author": "struct-1",
    "discipline": "structural",
    "op": {
-    "op": "move",
-    "guid": "3VzYnW4i5K8hwGv9YFHYiU",
-    "field": "origin",
-    "delta": [
-     -0.003,
-     0.0,
-     0.0
-    ]
+    "op": "set",
+    "guid": "1YjVCPrRHORQE_xPK8pxPa",
+    "field": "pset:Pset_ColumnCommon.LoadBearing",
+    "value": false,
+    "expect": true
    },
-   "prev": "709a4f8e69a66798aa117cc2546b4a1758fc0a576deb9ae4c16654cf2ed644d0",
-   "state": "a6fb43b9c56e3ddcf9a5a1c978e2c2d41627ce6eaf0d6213181de033a28164c5",
-   "sha256": "413a833e55eca7370074fe4212f2e1e004a6800e95fa9dd15d372966c42db026"
+   "prev": "3d7916d0899fa7724f55203ad7defa42683ef6f8d03ca1817baeb63cf56b96c0",
+   "state": "75cd86d01da8b105818766216a08d1ec541c46a6db363860ab3cbfd082ec389a",
+   "sha256": "6e0e3008c158336d8a56522464d0e880362e9c90c629bb763ff2793282bae3e8"
+  },
+  {
+   "revision": 3,
+   "base_revision": 2,
+   "client_base": 2,
+   "author": "arch-2",
+   "discipline": "architect",
+   "op": {
+    "op": "set",
+    "guid": "3Y6zc3bcrGR9y2gjjhERap",
+    "field": "pset:DT_Unit.Use",
+    "value": "Amenity",
+    "expect": "Residential"
+   },
+   "prev": "6e0e3008c158336d8a56522464d0e880362e9c90c629bb763ff2793282bae3e8",
+   "state": "3ab5fa279dc525e353b5064343c50014da12d285d7fdf542f2e48a16f8e9fcfe",
+   "sha256": "ea38fb7f55c20a655cd6c8bc89fa330ac52d5a4743befd04f118ef4dccb0bc24"
   },
   {
    "revision": 4,
    "base_revision": 3,
    "client_base": 3,
-   "author": "site-1",
-   "discipline": "contractor",
+   "author": "arch-2",
+   "discipline": "architect",
    "op": {
     "op": "set",
-    "guid": "18uZ2IBefJifzq3AP6tEra",
-    "field": "pset:DT_Status.Status",
-    "value": "Inspected",
-    "expect": "Installed"
+    "guid": "2Y2UDoqEzQFfSxcaBkI4we",
+    "field": "pset:Pset_WallCommon.FireRating",
+    "value": "3h",
+    "expect": "1h"
    },
-   "prev": "413a833e55eca7370074fe4212f2e1e004a6800e95fa9dd15d372966c42db026",
-   "state": "25646f6d779c1757864467de604e89c257c75bbcb6464d83c3dfe33b432eabc3",
-   "sha256": "f76aef91ca519df8f6d3f5085af5490873f89dca0eb9e14e1284254a0731d2f9"
+   "prev": "ea38fb7f55c20a655cd6c8bc89fa330ac52d5a4743befd04f118ef4dccb0bc24",
+   "state": "6bec6abac0e57dcae2076ca2ff36f6e213281d333d1768c7f54df53138be19a6",
+   "sha256": "0c558eff07e07e5dafc69da29b4730082b36709285dc209a0b7892870e3e62b9"
   },
   {
    "revision": 5,
    "base_revision": 4,
-   "client_base": 4,
-   "author": "arch-1",
+   "client_base": 3,
+   "author": "arch-2",
    "discipline": "architect",
    "op": {
-    "op": "move",
-    "guid": "1i1Cpe1jTRAvZ0mUxU3hsg",
-    "field": "origin",
-    "delta": [
-     0.002,
-     0.0,
-     0.0
-    ]
+    "op": "material",
+    "guid": "0F3ieSGNnUxxp$1dTvOG2V",
+    "field": "material",
+    "value": "Concrete C40/50",
+    "expect": "Fibre cement panel"
    },
-   "prev": "f76aef91ca519df8f6d3f5085af5490873f89dca0eb9e14e1284254a0731d2f9",
-   "state": "a10e6fba5663c55caae805ccf6d50765180cb9cd321b235dc5cdd6b0c32c0888",
-   "sha256": "c2b52405b582a5d31d6644529e8c926f0b6144a382e7bd390914f11a31eaea16"
+   "prev": "0c558eff07e07e5dafc69da29b4730082b36709285dc209a0b7892870e3e62b9",
+   "state": "e20ab0a38f4b89cf74b414dba453b23b2a04f4b417d275b100c15339ef27ad37",
+   "sha256": "bf517f4f8f8ac6f0326973a83871f88bca78af6d10a8c7bfd98d8cd1279c1445"
   }
  ],
- "example_log_length": 27
+ "example_log_length": 25
 }
