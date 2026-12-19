@@ -1,0 +1,182 @@
+{
+ "schema": "x3d.loom.ifc-revisions-test/1",
+ "ifcopenshell": "0.9.0.post1",
+ "seconds": 37.5,
+ "rows": [
+  {
+   "row": "two builds are byte-identical",
+   "files": 7,
+   "ok": true
+  },
+  {
+   "row": "ifcopenshell.validate with EXPRESS rules, every revision",
+   "statements": {
+    "r00.ifc": 0,
+    "r01.ifc": 0,
+    "r02.ifc": 0,
+    "r03.ifc": 0,
+    "r04.ifc": 0,
+    "r05.ifc": 0,
+    "r06.ifc": 0
+   },
+   "ok": true
+  },
+  {
+   "row": "ledger matches the files, both ways",
+   "revisions": [
+    {
+     "revision": "r00",
+     "products": 547
+    },
+    {
+     "revision": "r01",
+     "products": 815,
+     "measured": {
+      "added": 268,
+      "moved": 139,
+      "property": 36,
+      "reshaped": 145,
+      "retyped": 80
+     },
+     "logged": 668,
+     "matched": 668
+    },
+    {
+     "revision": "r02",
+     "products": 815,
+     "measured": {
+      "moved": 9,
+      "property": 56,
+      "reshaped": 9
+     },
+     "logged": 74,
+     "matched": 74
+    },
+    {
+     "revision": "r03",
+     "products": 815,
+     "measured": {
+      "material": 28,
+      "property": 28
+     },
+     "logged": 56,
+     "matched": 56
+    },
+    {
+     "revision": "r04",
+     "products": 815,
+     "measured": {
+      "property": 160
+     },
+     "logged": 160,
+     "matched": 160
+    },
+    {
+     "revision": "r05",
+     "products": 815,
+     "measured": {
+      "moved": 2,
+      "property": 120
+     },
+     "logged": 122,
+     "matched": 122
+    },
+    {
+     "revision": "r06",
+     "products": 813,
+     "measured": {
+      "property": 1,
+      "removed": 2,
+      "reshaped": 1
+     },
+     "logged": 4,
+     "matched": 4
+    }
+   ],
+   "ok": true
+  },
+  {
+   "row": "GlobalIds of r00 still present in r06",
+   "kept": 547,
+   "of": 547,
+   "ok": true
+  }
+ ],
+ "plants": [
+  {
+   "plant": "silent reshape (column L04/C1-A 600 -> 650 mm in r03)",
+   "expect": "UNLOGGED_CHANGE",
+   "got": [
+    "UNLOGGED_CHANGE"
+   ],
+   "caught": true,
+   "only": true
+  },
+  {
+   "plant": "silent 2 mm move (slab L07 in r04)",
+   "expect": "UNLOGGED_CHANGE",
+   "got": [
+    "UNLOGGED_CHANGE"
+   ],
+   "caught": true,
+   "only": true
+  },
+  {
+   "plant": "silent property (core wall FireRating in r03)",
+   "expect": "UNLOGGED_CHANGE",
+   "got": [
+    "UNLOGGED_CHANGE"
+   ],
+   "caught": true,
+   "only": true
+  },
+  {
+   "plant": "phantom ledger entry (window moved, r03)",
+   "expect": "PHANTOM_CHANGE",
+   "got": [
+    "PHANTOM_CHANGE"
+   ],
+   "caught": true,
+   "only": true
+  },
+  {
+   "plant": "survey delta logged 5 mm wrong (r05)",
+   "expect": "DELTA_MISMATCH",
+   "got": [
+    "DELTA_MISMATCH"
+   ],
+   "caught": true,
+   "only": true
+  },
+  {
+   "plant": "GlobalId regenerated, add and remove logged (r06)",
+   "expect": "IDENTITY_CHURN",
+   "got": [
+    "IDENTITY_CHURN"
+   ],
+   "caught": true,
+   "only": true
+  },
+  {
+   "plant": "file edited after the ledger (r02)",
+   "expect": "LEDGER_HASH",
+   "got": [
+    "LEDGER_CHAIN",
+    "LEDGER_HASH"
+   ],
+   "caught": true,
+   "only": false
+  },
+  {
+   "plant": "chain link broken (r04 prev)",
+   "expect": "LEDGER_CHAIN",
+   "got": [
+    "LEDGER_CHAIN"
+   ],
+   "caught": true,
+   "only": true
+  }
+ ],
+ "ok": true,
+ "caught": "8/8"
+}

@@ -31,7 +31,8 @@ SPATIAL = ("IfcProject", "IfcSite", "IfcBuilding", "IfcBuildingStorey", "IfcSpac
 SKIP_ATTR = {"id", "type", "OwnerHistory", "ObjectPlacement", "Representation", "RepresentationContexts",
              "UnitsInContext", "GlobalId"}
 SURFACE_RGB = {"bronze": "0.55 0.38 0.2", "stone": "0.78 0.75 0.68", "oak": "0.62 0.45 0.28",
-               "glass": "0.6 0.75 0.8", "limestone": "0.85 0.82 0.72", "steel": "0.5 0.52 0.55"}
+               "glass": "0.6 0.75 0.8", "limestone": "0.85 0.82 0.72", "steel": "0.5 0.52 0.55",
+               "brick": "0.62 0.3 0.22", "fibre-cement": "0.72 0.72 0.68"}
 
 
 def mfstr(*vals):
