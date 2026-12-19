@@ -8,6 +8,7 @@ Four worked studies behind [ENGINEERING-PLAYBOOK.md](../ENGINEERING-PLAYBOOK.md)
 | [ifc-truss/](ifc-truss/) | An IFC4 building compared element by element with its X3D scene (a loss receipt), then a roof truss designed across its court and written as IFC4 and X3D | 22 of 22 gates, 13 of 13 controls caught | `runs/engineering-ifc-truss-20261128/`, re-issued in `-r2` on the fixed validator |
 | [tensegrity/](tensegrity/) | A three-strut tensegrity prism designed for an 800 N load (twist, self-stress, prestress window, two solvers) and the six-strut classic, with a teaching page whose solver is held against the bank | 17 of 17 gates, 17 of 17 controls caught | `runs/engineering-tensegrity-20261128/` |
 | [footbridge/](footbridge/) | A 30 m steel truss footbridge under a moving crowd: influence lines, patterned load, member sizing, deflection, footfall frequency, cross-checked against OpenSeesPy, with a teaching page whose solver is held against the bank | 17 of 17 gates, 14 of 14 controls caught | `runs/engineering-footbridge-20261128/` |
+| [ifc-revisions/](ifc-revisions/) | Drillfield Tower: a synthetic IFC4 high-rise in seven revisions (design changes, an RFI, value engineering, progress, an as-built survey, a change order) with a ledger, and a diff that reads only the IFC files (added 19 Dec 2026, not one of the playbook's four) | 1,084 of 1,084 changes match the ledger both ways, 8 of 8 plants caught | `ifc-revisions/results/` |
 
 ## Run them
 

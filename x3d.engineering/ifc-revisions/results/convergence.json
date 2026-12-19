@@ -1,0 +1,297 @@
+{
+ "schema": "x3d.loom.ifc-convergence/1",
+ "start": "r05.ifc",
+ "start_sha256": "8355311427caefd8069420fe75f180ec424a632c2e8ab2b022a6e060171cd9ab",
+ "contract": {
+  "file": "vendor/sync_contract.js",
+  "sha256": "8d489b8b1818ce73ef840c2998be35a7ca177c7f2546aea7246a6a2f305e0737",
+  "from": "x3d.demo docs/demos/confluence-ifc/v1/app/sync_contract.js @ 4447795"
+ },
+ "clients": [
+  [
+   "arch-1",
+   "architect"
+  ],
+  [
+   "arch-2",
+   "architect"
+  ],
+  [
+   "struct-1",
+   "structural"
+  ],
+  [
+   "site-1",
+   "contractor"
+  ]
+ ],
+ "authority": [
+  [
+   [
+    "column",
+    "core",
+    "slab"
+   ],
+   "origin",
+   "structural"
+  ],
+  [
+   [
+    "column",
+    "core",
+    "slab"
+   ],
+   "material",
+   "structural"
+  ],
+  [
+   [
+    "column",
+    "core",
+    "slab"
+   ],
+   "pset:Pset_*",
+   "structural"
+  ],
+  [
+   [
+    "balcony",
+    "facade",
+    "party",
+    "space",
+    "window"
+   ],
+   "origin",
+   "architect"
+  ],
+  [
+   [
+    "balcony",
+    "facade",
+    "party",
+    "space",
+    "window"
+   ],
+   "material",
+   "architect"
+  ],
+  [
+   [
+    "balcony",
+    "facade",
+    "party",
+    "space",
+    "window"
+   ],
+   "pset:Pset_*",
+   "architect"
+  ],
+  [
+   [
+    "balcony",
+    "facade",
+    "party",
+    "space",
+    "window"
+   ],
+   "pset:DT_Unit.*",
+   "architect"
+  ],
+  [
+   [
+    "balcony",
+    "column",
+    "core",
+    "facade",
+    "party",
+    "slab",
+    "space",
+    "window"
+   ],
+   "pset:DT_Status.*",
+   "contractor"
+  ]
+ ],
+ "ifcopenshell": "0.9.0.post1",
+ "seconds": 138.9,
+ "ok": true,
+ "summary": {
+  "trials": 60,
+  "converged": 60,
+  "commits": 1694,
+  "rebased_moves": 500,
+  "conflicts_rejected": 54,
+  "authority_denied": 51,
+  "dropped": 344,
+  "duplicated": 605,
+  "gaps_seen": 1950,
+  "snapshot_resyncs": 792,
+  "duplicates_ignored": 361,
+  "contract_events": 8052,
+  "contract_mismatches": 0,
+  "reorder_buffer_variant": {
+   "converged": 60,
+   "trials": 60,
+   "snapshot_resyncs": 112,
+   "commits_held": 1676,
+   "hold_limit": 8
+  }
+ },
+ "plants": [
+  {
+   "plant": "client applies commits as they arrive, ignoring the contract",
+   "expect": "DIVERGED",
+   "caught_in": "10/10",
+   "caught": true,
+   "codes": [
+    "DIVERGED"
+   ]
+  },
+  {
+   "plant": "client applies duplicate deliveries",
+   "expect": "DIVERGED",
+   "caught_in": "5/10",
+   "caught": true,
+   "codes": [
+    "DIVERGED"
+   ]
+  },
+  {
+   "plant": "server commits stale sets without the conflict check",
+   "expect": "LOST_UPDATE",
+   "caught_in": "6/10",
+   "caught": true,
+   "codes": [
+    "LOST_UPDATE"
+   ]
+  },
+  {
+   "plant": "server skips the authority table",
+   "expect": "AUTHORITY_BREACH",
+   "caught_in": "3/10",
+   "caught": true,
+   "codes": [
+    "AUTHORITY_BREACH"
+   ]
+  },
+  {
+   "plant": "server keeps a material change in memory but not in the IFC",
+   "expect": "IFC_DIVERGED",
+   "caught_in": "10/10",
+   "caught": true,
+   "codes": [
+    "IFC_DIVERGED"
+   ]
+  },
+  {
+   "plant": "one receipt edited after commit",
+   "expect": "CHAIN_BROKEN",
+   "caught": true,
+   "caught_in": "1/1"
+  },
+  {
+   "plant": "mirror decides a duplicate as apply",
+   "expect": "CONTRACT_MISMATCH",
+   "caught": true,
+   "caught_in": "1/1"
+  }
+ ],
+ "failures": [],
+ "example_log_head": [
+  {
+   "revision": 1,
+   "base_revision": 0,
+   "client_base": 0,
+   "author": "struct-1",
+   "discipline": "structural",
+   "op": {
+    "op": "move",
+    "guid": "2NTEBEY6TMLBJfUcFp7bP3",
+    "field": "origin",
+    "delta": [
+     0.0,
+     0.002,
+     0.0
+    ]
+   },
+   "prev": null,
+   "state": "de716f12d2f182a95982bc13bba28bfb40810470fa8b83dba8591a21944bdca0",
+   "sha256": "e1c13740760a884aa8f1ded232a5336d73a98ecda9b767284cb75f80eecdaed7"
+  },
+  {
+   "revision": 2,
+   "base_revision": 1,
+   "client_base": 0,
+   "author": "arch-1",
+   "discipline": "architect",
+   "op": {
+    "op": "set",
+    "guid": "0TeoTL1HHV181MlZPeuE25",
+    "field": "pset:DT_Unit.Use",
+    "value": "Office",
+    "expect": "Residential"
+   },
+   "prev": "e1c13740760a884aa8f1ded232a5336d73a98ecda9b767284cb75f80eecdaed7",
+   "state": "941a971dacd2fa41862cb0254255b412b332a7c5fed29f6a6e431276c8841103",
+   "sha256": "709a4f8e69a66798aa117cc2546b4a1758fc0a576deb9ae4c16654cf2ed644d0"
+  },
+  {
+   "revision": 3,
+   "base_revision": 2,
+   "client_base": 1,
+   "author": "struct-1",
+   "discipline": "structural",
+   "op": {
+    "op": "move",
+    "guid": "3VzYnW4i5K8hwGv9YFHYiU",
+    "field": "origin",
+    "delta": [
+     -0.003,
+     0.0,
+     0.0
+    ]
+   },
+   "prev": "709a4f8e69a66798aa117cc2546b4a1758fc0a576deb9ae4c16654cf2ed644d0",
+   "state": "a6fb43b9c56e3ddcf9a5a1c978e2c2d41627ce6eaf0d6213181de033a28164c5",
+   "sha256": "413a833e55eca7370074fe4212f2e1e004a6800e95fa9dd15d372966c42db026"
+  },
+  {
+   "revision": 4,
+   "base_revision": 3,
+   "client_base": 3,
+   "author": "site-1",
+   "discipline": "contractor",
+   "op": {
+    "op": "set",
+    "guid": "18uZ2IBefJifzq3AP6tEra",
+    "field": "pset:DT_Status.Status",
+    "value": "Inspected",
+    "expect": "Installed"
+   },
+   "prev": "413a833e55eca7370074fe4212f2e1e004a6800e95fa9dd15d372966c42db026",
+   "state": "25646f6d779c1757864467de604e89c257c75bbcb6464d83c3dfe33b432eabc3",
+   "sha256": "f76aef91ca519df8f6d3f5085af5490873f89dca0eb9e14e1284254a0731d2f9"
+  },
+  {
+   "revision": 5,
+   "base_revision": 4,
+   "client_base": 4,
+   "author": "arch-1",
+   "discipline": "architect",
+   "op": {
+    "op": "move",
+    "guid": "1i1Cpe1jTRAvZ0mUxU3hsg",
+    "field": "origin",
+    "delta": [
+     0.002,
+     0.0,
+     0.0
+    ]
+   },
+   "prev": "f76aef91ca519df8f6d3f5085af5490873f89dca0eb9e14e1284254a0731d2f9",
+   "state": "a10e6fba5663c55caae805ccf6d50765180cb9cd321b235dc5cdd6b0c32c0888",
+   "sha256": "c2b52405b582a5d31d6644529e8c926f0b6144a382e7bd390914f11a31eaea16"
+  }
+ ],
+ "example_log_length": 27
+}
