@@ -1,0 +1,352 @@
+{
+  "modes": [
+    {
+      "detail": {
+        "cli": [
+          {
+            "case": "cli: covered run writes a pass witness (exit 0); an unclaimed write is rejected (exit 1), no record",
+            "caught": "UNDECLARED_WRITE",
+            "result": "0, 1"
+          }
+        ],
+        "optimized": false,
+        "receipt": [
+          {
+            "case": "two owners: one bevel dropped, one gain clamped; chained; head line deterministic",
+            "result": "pass"
+          },
+          {
+            "case": "entry removed after writing",
+            "caught": "RECEIPT_TAMPERED",
+            "expected": "RECEIPT_TAMPERED"
+          },
+          {
+            "case": "totals rewritten and rehashed",
+            "caught": "RECEIPT_TOTALS",
+            "expected": "RECEIPT_TOTALS"
+          },
+          {
+            "case": "table changed since the receipt",
+            "caught": "RECEIPT_TABLE_DRIFT",
+            "expected": "RECEIPT_TABLE_DRIFT"
+          },
+          {
+            "case": "when limits to mode A; unless_custom skips a kept value",
+            "result": "1 of 3"
+          }
+        ],
+        "shipped": [
+          {
+            "case": "urdf table against its observed run",
+            "levels": [
+              "F0",
+              "F1",
+              "F2",
+              "F3",
+              "F4"
+            ],
+            "plants_caught": 8,
+            "result": "pass",
+            "rows": 34,
+            "sources": 59,
+            "targets": 38
+          },
+          {
+            "case": "blender table against its observed run",
+            "levels": [
+              "F0",
+              "F1",
+              "F3"
+            ],
+            "plants_caught": 6,
+            "result": "pass",
+            "rows": 268,
+            "sources": 143,
+            "targets": 55
+          },
+          {
+            "case": "receipt panda.receipt.json intact against the current table",
+            "result": "pass"
+          },
+          {
+            "case": "receipt ur5_robot.receipt.json intact against the current table",
+            "result": "pass"
+          }
+        ],
+        "table": [
+          {
+            "case": "synthetic table covers its run, default plants caught",
+            "result": "pass"
+          },
+          {
+            "case": "wrong schema",
+            "caught": "TABLE_SCHEMA",
+            "expected": "TABLE_SCHEMA"
+          },
+          {
+            "case": "no bridge",
+            "caught": "TABLE_BRIDGE",
+            "expected": "TABLE_BRIDGE"
+          },
+          {
+            "case": "duplicate row",
+            "caught": "ROW_DUPLICATE",
+            "expected": "ROW_DUPLICATE"
+          },
+          {
+            "case": "class outside the five",
+            "caught": "ROW_CLASS",
+            "expected": "ROW_CLASS"
+          },
+          {
+            "case": "grade outside C/L/S",
+            "caught": "ROW_GRADE",
+            "expected": "ROW_GRADE"
+          },
+          {
+            "case": "level outside F0-F6",
+            "caught": "ROW_LEVEL",
+            "expected": "ROW_LEVEL"
+          },
+          {
+            "case": "carried without target",
+            "caught": "ROW_TARGET",
+            "expected": "ROW_TARGET"
+          },
+          {
+            "case": "dropped with a target",
+            "caught": "ROW_TARGET",
+            "expected": "ROW_TARGET"
+          },
+          {
+            "case": "clamped without limit",
+            "caught": "ROW_LIMIT",
+            "expected": "ROW_LIMIT"
+          },
+          {
+            "case": "refused but carried",
+            "caught": "ROW_REFUSED",
+            "expected": "ROW_REFUSED"
+          },
+          {
+            "case": "receipt rule on a carried row",
+            "caught": "ROW_RULE",
+            "expected": "ROW_RULE"
+          },
+          {
+            "case": "pattern that claims a write",
+            "caught": "PATTERN_CLASS",
+            "expected": "PATTERN_CLASS"
+          },
+          {
+            "case": "structural entry with no reason",
+            "caught": "STRUCTURAL_ENTRY",
+            "expected": "STRUCTURAL_ENTRY"
+          },
+          {
+            "case": "met property with no row",
+            "caught": "UNMAPPED_SOURCE",
+            "expected": "UNMAPPED_SOURCE"
+          },
+          {
+            "case": "written field with no row",
+            "caught": "UNDECLARED_WRITE",
+            "expected": "UNDECLARED_WRITE"
+          },
+          {
+            "case": "refusal row met but not refused",
+            "caught": "REFUSAL_NOT_SEEN",
+            "expected": "REFUSAL_NOT_SEEN"
+          },
+          {
+            "case": "plant with the wrong expected code",
+            "caught": "SURVIVING_CONTROL",
+            "expected": "SURVIVING_CONTROL"
+          },
+          {
+            "case": "plant the gate cannot see (structural field)",
+            "caught": "SURVIVING_CONTROL",
+            "expected": "SURVIVING_CONTROL"
+          }
+        ]
+      },
+      "negative_controls_caught": 22,
+      "optimized": false
+    },
+    {
+      "detail": {
+        "cli": [
+          {
+            "case": "cli: covered run writes a pass witness (exit 0); an unclaimed write is rejected (exit 1), no record",
+            "caught": "UNDECLARED_WRITE",
+            "result": "0, 1"
+          }
+        ],
+        "optimized": true,
+        "receipt": [
+          {
+            "case": "two owners: one bevel dropped, one gain clamped; chained; head line deterministic",
+            "result": "pass"
+          },
+          {
+            "case": "entry removed after writing",
+            "caught": "RECEIPT_TAMPERED",
+            "expected": "RECEIPT_TAMPERED"
+          },
+          {
+            "case": "totals rewritten and rehashed",
+            "caught": "RECEIPT_TOTALS",
+            "expected": "RECEIPT_TOTALS"
+          },
+          {
+            "case": "table changed since the receipt",
+            "caught": "RECEIPT_TABLE_DRIFT",
+            "expected": "RECEIPT_TABLE_DRIFT"
+          },
+          {
+            "case": "when limits to mode A; unless_custom skips a kept value",
+            "result": "1 of 3"
+          }
+        ],
+        "shipped": [
+          {
+            "case": "urdf table against its observed run",
+            "levels": [
+              "F0",
+              "F1",
+              "F2",
+              "F3",
+              "F4"
+            ],
+            "plants_caught": 8,
+            "result": "pass",
+            "rows": 34,
+            "sources": 59,
+            "targets": 38
+          },
+          {
+            "case": "blender table against its observed run",
+            "levels": [
+              "F0",
+              "F1",
+              "F3"
+            ],
+            "plants_caught": 6,
+            "result": "pass",
+            "rows": 268,
+            "sources": 143,
+            "targets": 55
+          },
+          {
+            "case": "receipt panda.receipt.json intact against the current table",
+            "result": "pass"
+          },
+          {
+            "case": "receipt ur5_robot.receipt.json intact against the current table",
+            "result": "pass"
+          }
+        ],
+        "table": [
+          {
+            "case": "synthetic table covers its run, default plants caught",
+            "result": "pass"
+          },
+          {
+            "case": "wrong schema",
+            "caught": "TABLE_SCHEMA",
+            "expected": "TABLE_SCHEMA"
+          },
+          {
+            "case": "no bridge",
+            "caught": "TABLE_BRIDGE",
+            "expected": "TABLE_BRIDGE"
+          },
+          {
+            "case": "duplicate row",
+            "caught": "ROW_DUPLICATE",
+            "expected": "ROW_DUPLICATE"
+          },
+          {
+            "case": "class outside the five",
+            "caught": "ROW_CLASS",
+            "expected": "ROW_CLASS"
+          },
+          {
+            "case": "grade outside C/L/S",
+            "caught": "ROW_GRADE",
+            "expected": "ROW_GRADE"
+          },
+          {
+            "case": "level outside F0-F6",
+            "caught": "ROW_LEVEL",
+            "expected": "ROW_LEVEL"
+          },
+          {
+            "case": "carried without target",
+            "caught": "ROW_TARGET",
+            "expected": "ROW_TARGET"
+          },
+          {
+            "case": "dropped with a target",
+            "caught": "ROW_TARGET",
+            "expected": "ROW_TARGET"
+          },
+          {
+            "case": "clamped without limit",
+            "caught": "ROW_LIMIT",
+            "expected": "ROW_LIMIT"
+          },
+          {
+            "case": "refused but carried",
+            "caught": "ROW_REFUSED",
+            "expected": "ROW_REFUSED"
+          },
+          {
+            "case": "receipt rule on a carried row",
+            "caught": "ROW_RULE",
+            "expected": "ROW_RULE"
+          },
+          {
+            "case": "pattern that claims a write",
+            "caught": "PATTERN_CLASS",
+            "expected": "PATTERN_CLASS"
+          },
+          {
+            "case": "structural entry with no reason",
+            "caught": "STRUCTURAL_ENTRY",
+            "expected": "STRUCTURAL_ENTRY"
+          },
+          {
+            "case": "met property with no row",
+            "caught": "UNMAPPED_SOURCE",
+            "expected": "UNMAPPED_SOURCE"
+          },
+          {
+            "case": "written field with no row",
+            "caught": "UNDECLARED_WRITE",
+            "expected": "UNDECLARED_WRITE"
+          },
+          {
+            "case": "refusal row met but not refused",
+            "caught": "REFUSAL_NOT_SEEN",
+            "expected": "REFUSAL_NOT_SEEN"
+          },
+          {
+            "case": "plant with the wrong expected code",
+            "caught": "SURVIVING_CONTROL",
+            "expected": "SURVIVING_CONTROL"
+          },
+          {
+            "case": "plant the gate cannot see (structural field)",
+            "caught": "SURVIVING_CONTROL",
+            "expected": "SURVIVING_CONTROL"
+          }
+        ]
+      },
+      "negative_controls_caught": 22,
+      "optimized": true
+    }
+  ],
+  "schema": "loomkit.self-test/1",
+  "scope": "loss tables: synthetic fixtures plus the two shipped tables"
+}

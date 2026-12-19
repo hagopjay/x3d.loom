@@ -1,0 +1,474 @@
+{
+ "schema": "loom.loss-table/1",
+ "bridge": {
+  "source": "URDF",
+  "target": "X3D 4.0",
+  "tool": "x3d.physics/urdf-bridge/urdf2x3d.py"
+ },
+ "about": "What urdf2x3d.py does with every URDF property met on UR5, Franka Panda and the stress robot. Classes and levels as kit/loomkit/losstable.py. A row's note says why its class changes at a higher level.",
+ "rows": [
+  {
+   "id": "link@name",
+   "class": "carried",
+   "level": "F1",
+   "reason": "each link is a Transform DEF'd with the link's name",
+   "grade": "Confirmed",
+   "target": "Transform"
+  },
+  {
+   "id": "joint@name",
+   "class": "carried",
+   "level": "F1",
+   "reason": "each joint is a Transform DEF'd with the joint's name (its fixed origin is <name>__origin)",
+   "grade": "Confirmed",
+   "target": "Transform"
+  },
+  {
+   "id": "joint/origin@xyz",
+   "class": "carried",
+   "level": "F1",
+   "reason": "the joint's __origin Transform translation",
+   "grade": "Confirmed",
+   "target": "Transform.translation"
+  },
+  {
+   "id": "joint/origin@rpy",
+   "class": "carried",
+   "level": "F1",
+   "reason": "fixed-axis roll, pitch, yaw written as one axis-angle on __origin; fk_check matches MuJoCo to 2.1e-13 rad",
+   "grade": "Confirmed",
+   "target": "Transform.rotation"
+  },
+  {
+   "id": "joint@type",
+   "class": "carried",
+   "level": "F2",
+   "reason": "MetadataString type on the joint's urdf:joint set",
+   "grade": "Confirmed",
+   "target": [
+    "Metadata:urdf:joint/type",
+    "MetadataSet:urdf:joint"
+   ]
+  },
+  {
+   "id": "joint@type=revolute",
+   "class": "carried",
+   "level": "F1",
+   "reason": "rotation about the axis on the joint Transform",
+   "grade": "Confirmed",
+   "target": [
+    "Transform.rotation",
+    "Metadata:urdf:joint/position"
+   ]
+  },
+  {
+   "id": "joint@type=continuous",
+   "class": "carried",
+   "level": "F1",
+   "reason": "as revolute, with no limits",
+   "grade": "Confirmed",
+   "target": [
+    "Transform.rotation",
+    "Metadata:urdf:joint/position"
+   ]
+  },
+  {
+   "id": "joint@type=prismatic",
+   "class": "carried",
+   "level": "F1",
+   "reason": "translation along the axis on the joint Transform",
+   "grade": "Confirmed",
+   "target": [
+    "Transform.translation",
+    "Metadata:urdf:joint/position"
+   ]
+  },
+  {
+   "id": "joint@type=fixed",
+   "class": "carried",
+   "level": "F1",
+   "reason": "the __origin Transform only",
+   "grade": "Confirmed",
+   "target": [
+    "Transform"
+   ]
+  },
+  {
+   "id": "joint@type=planar",
+   "class": "dropped",
+   "level": "F1",
+   "reason": "refused: X3D has no planar joint and the bridge will not guess one",
+   "grade": "Confirmed",
+   "refused": true
+  },
+  {
+   "id": "joint@type=floating",
+   "class": "dropped",
+   "level": "F1",
+   "reason": "refused: a floating base belongs to the simulator, not the kinematic tree",
+   "grade": "Confirmed",
+   "refused": true
+  },
+  {
+   "id": "robot/link=second-root",
+   "class": "dropped",
+   "level": "F1",
+   "reason": "refused: one kinematic tree per file",
+   "grade": "Confirmed",
+   "refused": true
+  },
+  {
+   "id": "joint/parent@link",
+   "class": "carried",
+   "level": "F2",
+   "reason": "MetadataString parent",
+   "grade": "Confirmed",
+   "target": "Metadata:urdf:joint/parent"
+  },
+  {
+   "id": "joint/child@link",
+   "class": "carried",
+   "level": "F2",
+   "reason": "MetadataString child; also the nesting of the child link's Transform",
+   "grade": "Confirmed",
+   "target": "Metadata:urdf:joint/child"
+  },
+  {
+   "id": "joint/axis@xyz",
+   "class": "carried",
+   "level": "F2",
+   "reason": "MetadataDouble axis, and the axis of the joint Transform's rotation",
+   "grade": "Confirmed",
+   "target": [
+    "Metadata:urdf:joint/axis",
+    "Transform.rotation"
+   ]
+  },
+  {
+   "id": "joint/limit@lower",
+   "class": "carried",
+   "level": "F2",
+   "reason": "MetadataDouble lower",
+   "grade": "Confirmed",
+   "target": "Metadata:urdf:joint/lower",
+   "levels": {
+    "F3": "dropped"
+   },
+   "note": "F3: no X3D runtime reads the Metadata, so the stop is not enforced when a ROUTE or an agent drives the joint (compare FM 505: two of three physics adapters drop a hinge stop)"
+  },
+  {
+   "id": "joint/limit@upper",
+   "class": "carried",
+   "level": "F2",
+   "reason": "MetadataDouble upper",
+   "grade": "Confirmed",
+   "target": "Metadata:urdf:joint/upper",
+   "levels": {
+    "F3": "dropped"
+   },
+   "note": "F3: as lower"
+  },
+  {
+   "id": "joint/limit@effort",
+   "class": "carried",
+   "level": "F2",
+   "reason": "MetadataDouble effort",
+   "grade": "Confirmed",
+   "target": "Metadata:urdf:joint/effort",
+   "levels": {
+    "F4": "dropped"
+   },
+   "note": "F4: no force model on the X3D side"
+  },
+  {
+   "id": "joint/limit@velocity",
+   "class": "carried",
+   "level": "F2",
+   "reason": "MetadataDouble velocity",
+   "grade": "Confirmed",
+   "target": "Metadata:urdf:joint/velocity",
+   "levels": {
+    "F3": "dropped"
+   },
+   "note": "F3: interpolators replaying a recording are not speed-limited"
+  },
+  {
+   "id": "joint/mimic@joint",
+   "class": "carried",
+   "level": "F2",
+   "reason": "MetadataString mimic; whoever poses the scene applies it (fk_check does)",
+   "grade": "Confirmed",
+   "target": "Metadata:urdf:joint/mimic",
+   "levels": {
+    "F3": "dropped"
+   },
+   "note": "F3: X3D has no ROUTE that scales a value, so a browser driving the leader leaves the follower still"
+  },
+  {
+   "id": "joint/mimic@multiplier",
+   "class": "carried",
+   "level": "F2",
+   "reason": "MetadataDouble multiplier",
+   "grade": "Confirmed",
+   "target": "Metadata:urdf:joint/multiplier",
+   "levels": {
+    "F3": "dropped"
+   }
+  },
+  {
+   "id": "joint/mimic@offset",
+   "class": "carried",
+   "level": "F2",
+   "reason": "MetadataDouble offset",
+   "grade": "Confirmed",
+   "target": "Metadata:urdf:joint/offset",
+   "levels": {
+    "F3": "dropped"
+   }
+  },
+  {
+   "id": "link/collision/geometry/mesh@filename",
+   "class": "carried",
+   "level": "F1",
+   "reason": "STL read and written as an IndexedTriangleSet, shared by USE when repeated",
+   "grade": "Confirmed",
+   "target": [
+    "IndexedTriangleSet.index",
+    "IndexedTriangleSet.solid",
+    "Coordinate.point",
+    "Shape",
+    "Appearance",
+    "Transform.scale"
+   ]
+  },
+  {
+   "id": "link/collision/geometry/mesh@filename=non-stl",
+   "class": "dropped",
+   "level": "F1",
+   "reason": "refused: only STL is read",
+   "grade": "Confirmed",
+   "refused": true
+  },
+  {
+   "id": "link/collision/origin@xyz",
+   "class": "carried",
+   "level": "F1",
+   "reason": "translation of the mesh's own Transform",
+   "grade": "Confirmed",
+   "target": "Transform.translation"
+  },
+  {
+   "id": "link/collision/origin@rpy",
+   "class": "carried",
+   "level": "F1",
+   "reason": "rotation of the mesh's own Transform",
+   "grade": "Confirmed",
+   "target": "Transform.rotation"
+  },
+  {
+   "id": "link/collision/geometry/box@size",
+   "class": "carried",
+   "level": "F1",
+   "reason": "drawn as an X3D Box of the same full size (until 19 Dec 2026 it was skipped without a count); x3d.physics/urdf-bridge/prim_check.py matches every box's corners with MuJoCo's geom over 100 poses",
+   "grade": "Confirmed",
+   "target": "Box.size"
+  },
+  {
+   "id": "link/collision/geometry/cylinder@radius",
+   "class": "carried",
+   "level": "F1",
+   "reason": "X3D Cylinder, turned +90 degrees about x (URDF runs along z, X3D along y); matched with MuJoCo by prim_check.py on its built-in test robot",
+   "grade": "Confirmed",
+   "target": "Cylinder.radius"
+  },
+  {
+   "id": "link/collision/geometry/cylinder@length",
+   "class": "carried",
+   "level": "F1",
+   "reason": "Cylinder.height; same check",
+   "grade": "Confirmed",
+   "target": "Cylinder.height"
+  },
+  {
+   "id": "link/collision/geometry/sphere@radius",
+   "class": "carried",
+   "level": "F1",
+   "reason": "X3D Sphere; same check",
+   "grade": "Confirmed",
+   "target": "Sphere.radius"
+  },
+  {
+   "id": "link/visual/geometry/mesh@filename",
+   "class": "dropped",
+   "level": "F1",
+   "reason": "the default --meshes collision draws collision geometry; visual meshes (COLLADA here) are not read",
+   "grade": "Confirmed",
+   "receipt": {
+    "kind": "always"
+   }
+  },
+  {
+   "id": "link/visual/origin@xyz",
+   "class": "dropped",
+   "level": "F1",
+   "reason": "goes with the visual mesh",
+   "grade": "Confirmed"
+  },
+  {
+   "id": "link/visual/origin@rpy",
+   "class": "dropped",
+   "level": "F1",
+   "reason": "goes with the visual mesh",
+   "grade": "Confirmed"
+  },
+  {
+   "id": "link/inertial/mass@value",
+   "class": "dropped",
+   "level": "F4",
+   "reason": "no mass in the kinematic file; MuJoCo reads it from the URDF itself",
+   "grade": "Confirmed",
+   "receipt": {
+    "kind": "always"
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "match": [
+    "link/inertial/inertia@*",
+    "link/inertial/origin@*"
+   ],
+   "class": "dropped",
+   "level": "F4",
+   "reason": "inertia tensor and frame: dynamics stay with the simulator",
+   "grade": "Confirmed"
+  },
+  {
+   "match": [
+    "joint/dynamics@*"
+   ],
+   "class": "dropped",
+   "level": "F4",
+   "reason": "damping and friction: dynamics stay with the simulator",
+   "grade": "Confirmed"
+  },
+  {
+   "match": [
+    "joint/safety_controller@*"
+   ],
+   "class": "dropped",
+   "level": "F4",
+   "reason": "controller soft limits: control stays with ROS 2",
+   "grade": "Confirmed"
+  },
+  {
+   "match": [
+    "transmission*"
+   ],
+   "class": "dropped",
+   "level": "F4",
+   "reason": "actuator transmissions: ros2_control's, not the scene's",
+   "grade": "Confirmed"
+  },
+  {
+   "match": [
+    "gazebo*"
+   ],
+   "class": "editor_only",
+   "level": "F0",
+   "reason": "Gazebo plugin and simulator hints; no effect on the kinematic tree",
+   "grade": "Likely"
+  }
+ ],
+ "structural": [
+  "X3D.profile",
+  "X3D.version",
+  "head",
+  "Scene",
+  {
+   "target": "Viewpoint.position",
+   "reason": "a default view framing the robot, added by the bridge"
+  },
+  {
+   "target": "Viewpoint.orientation",
+   "reason": "as Viewpoint.position"
+  },
+  {
+   "target": "Viewpoint.description",
+   "reason": "as Viewpoint.position"
+  },
+  {
+   "target": "WorldInfo.title",
+   "reason": "names the robot for a browser tab"
+  },
+  {
+   "target": "Material.diffuseColor",
+   "reason": "one grey for collision geometry: URDF collision has no material"
+  },
+  {
+   "target": "Material.specularColor",
+   "reason": "as Material.diffuseColor"
+  },
+  {
+   "target": "meta:title",
+   "reason": "file head"
+  },
+  {
+   "target": "meta:generator",
+   "reason": "file head"
+  },
+  {
+   "target": "meta:urdf:robot",
+   "reason": "provenance: the robot's name"
+  },
+  {
+   "target": "meta:urdf:sourceSha256",
+   "reason": "provenance: the URDF's hash"
+  },
+  {
+   "target": "meta:urdf:frame",
+   "reason": "provenance: the z-up to y-up frame note"
+  },
+  {
+   "target": "meta:urdf:meshes",
+   "reason": "provenance: which meshes were drawn"
+  },
+  {
+   "target": "Metadata:urdf:joint/position",
+   "reason": "the pose the file was written at (zeros unless --pose)"
+  }
+ ],
+ "plants": [
+  {
+   "name": "limits-forgotten",
+   "op": "drop_row",
+   "row": "joint/limit@lower",
+   "expect": "UNMAPPED_SOURCE"
+  },
+  {
+   "name": "box-claimed-as-dropped",
+   "op": "reclass",
+   "row": "link/collision/geometry/box@size",
+   "to": "dropped",
+   "expect": "ROW_TARGET"
+  },
+  {
+   "name": "planar-joint-silently-dropped",
+   "op": "unrefuse",
+   "source": "joint@type=planar",
+   "expect": "REFUSAL_NOT_SEEN"
+  },
+  {
+   "name": "collidable-written-unclaimed",
+   "op": "unlisted_write",
+   "field": "CollidableShape.enabled",
+   "expect": "UNDECLARED_WRITE"
+  },
+  {
+   "name": "new-urdf-tag",
+   "op": "unlisted_source",
+   "source": "link/visual/material/color@rgba",
+   "expect": "UNMAPPED_SOURCE"
+  }
+ ]
+}

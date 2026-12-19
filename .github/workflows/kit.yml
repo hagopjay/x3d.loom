@@ -7,9 +7,9 @@ name: kit
 
 on:
   push:
-    paths: ['kit/loomkit/**', 'kit/loomcore/**', 'kit/profiles/**', 'kit/tests/**', 'kit/loom', 'kit/examples/*.sh', 'x3d.brain/run_brain.sh', '.github/workflows/kit.yml']
+    paths: ['kit/loomkit/**', 'kit/loomcore/**', 'kit/profiles/**', 'kit/tests/**', 'loss-tables/**', 'kit/loom', 'kit/examples/*.sh', 'x3d.brain/run_brain.sh', '.github/workflows/kit.yml']
   pull_request:
-    paths: ['kit/loomkit/**', 'kit/loomcore/**', 'kit/profiles/**', 'kit/tests/**', 'kit/loom', 'kit/examples/*.sh', 'x3d.brain/run_brain.sh', '.github/workflows/kit.yml']
+    paths: ['kit/loomkit/**', 'kit/loomcore/**', 'kit/profiles/**', 'kit/tests/**', 'loss-tables/**', 'kit/loom', 'kit/examples/*.sh', 'x3d.brain/run_brain.sh', '.github/workflows/kit.yml']
   workflow_dispatch:
 
 permissions:
@@ -43,6 +43,8 @@ jobs:
         run: python -I kit/tests/test_gates.py
       - name: loom-core controls (one claim shape over every demo dialect)
         run: python -I kit/tests/test_loomcore.py
+      - name: Loss-table controls (URDF and Blender tables, planted faults, receipts)
+        run: python -I kit/tests/test_losstable.py
       - name: Hep-event controls
         run: python -I kit/tests/test_hepevent.py
       - name: Metal-site controls
