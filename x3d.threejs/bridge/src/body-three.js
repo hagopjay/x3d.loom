@@ -135,6 +135,21 @@ class Body {
     for (;;) { const { done, value } = await rd.read(); if (done) break; total += value.length; if (total > max * 4) { rd.cancel(); throw new Error('the unzipped file is larger than ' + max * 4 + ' bytes'); } parts.push(value); }
     return new TextDecoder().decode(await new Blob(parts).arrayBuffer());
   }
+  /* an Inline may name a glTF file (19775-1 9.2.2 lets a browser read other formats). The loader comes from the page: window.THREE_JSM.GLTFLoader, with MeshoptDecoder when the file needs it. */
+  async loadGltf(url, max) {
+    const J = (typeof window !== 'undefined' && window.THREE_JSM) || {}; if (!J.GLTFLoader) throw new Error('GLTFLoader is not on the page (window.THREE_JSM.GLTFLoader)');
+    const res = await fetch(url); if (!res.ok) throw new Error(res.status + ' for ' + url);
+    const data = await res.arrayBuffer(); if (data.byteLength > max) throw new Error('the file is larger than ' + max + ' bytes');
+    const loader = new J.GLTFLoader(); if (J.MeshoptDecoder) loader.setMeshoptDecoder(J.MeshoptDecoder);
+    const base = /^(blob|data):/.test(url) ? '' : url.slice(0, url.lastIndexOf('/') + 1);
+    const g = await new Promise((ok, no) => loader.parse(data, base, ok, no));
+    g.scene.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+    return g.scene;
+  }
+  disposeGltf(o) {
+    o.removeFromParent();
+    o.traverse((m) => { if (m.geometry) m.geometry.dispose(); for (const x of [].concat(m.material || [])) { for (const v of Object.values(x)) if (v && v.isTexture) v.dispose(); x.dispose(); } });
+  }
   async loadInline(n, r) {
     if (r.dead || r.loaded || r.loading) return; const urls = n.f.url || []; if (!urls.length) return;
     if (r.chain.filter((x) => x.type === 'Inline').length > 8) { this.note('Inline ' + (n.def || '') + ': nested more than 8 deep, not loaded'); return; }
@@ -145,7 +160,12 @@ class Body {
         try {
           const url = this.resolve(u, n.base || this.baseUrl);
           if (r.chain.some((x) => x !== n && x.type === 'Inline' && x._inlineUrl === url)) throw new Error('the file includes itself');
-          n._inlineUrl = url; const text = await this.fetchText(url, 32e6); if (stale()) return;
+          n._inlineUrl = url;
+          if (/\.(glb|gltf)(\?|#|$)/i.test(url)) {
+            const g = await this.loadGltf(url, 64e6); if (stale()) { this.disposeGltf(g); return; }
+            r.gltf = g; r.tn.add(g); this.inlines.add(r); r.loaded = true; this.clipDirty = true; return;
+          }
+          const text = await this.fetchText(url, 32e6); if (stale()) return;
           const sc = await X3DSAI.B.createX3DFromString(text, url); if (stale()) { this.releaseWorld(sc._world); return; }   // the parse has put the file's TimeSensors and DEFs on the page: taken off again
           r.world = sc._world; r.defKeys = this.defsOf(r.world); this.inlines.add(r);
           try { for (const root of r.world.children) r.kids.push(this.build(root, r.tn, r.chain)); } catch (e) { this.unloadInline(r, true); throw e; }
@@ -161,7 +181,7 @@ class Body {
     const cur = X3DSAI.B.currentScene; if (cur && cur._world) for (const k of this.defsOf(world)) cur._world.defs.delete(k);
   }
   unloadInline(r, keepGen) {
-    if (!keepGen) r.gen++; for (const k of r.kids) this.disposeRec(k); r.kids = []; if (r.world) this.releaseWorld(r.world); r.world = null; r.loaded = false; r.loading = false; r.defKeys = null; this.clipDirty = true;
+    if (!keepGen) r.gen++; for (const k of r.kids) this.disposeRec(k); r.kids = []; if (r.gltf) { this.disposeGltf(r.gltf); r.gltf = null; } if (r.world) this.releaseWorld(r.world); r.world = null; r.loaded = false; r.loading = false; r.defKeys = null; this.clipDirty = true;
   }
   /* every node of the page: the main file's and those of the Inline files that are loaded (the scans for the users of a texture, a font, a fog coordinate look here) */
   allNodes() { const out = this.world ? this.world.nodes.slice() : []; for (const r of this.inlines || []) if (r.world) for (const x of r.world.nodes) out.push(x); return out; }
@@ -600,7 +620,7 @@ class Body {
     r.kids = node.f.children.map((c) => this.build(c, r.tn, r.chain)); if (node.type === 'Switch') this.applySwitch(node); if (node.type === 'LOD') r.level = -1; this.clipDirty = true;
   }
   disposeRec(k) {
-    if (!k) return; k.dead = true; (k.kids || []).forEach((x) => this.disposeRec(x)); if (k.world) { this.releaseWorld(k.world); k.world = null; } if (this.inlines) this.inlines.delete(k);
+    if (!k) return; k.dead = true; (k.kids || []).forEach((x) => this.disposeRec(x)); if (k.gltf) { this.disposeGltf(k.gltf); k.gltf = null; } if (k.world) { this.releaseWorld(k.world); k.world = null; } if (this.inlines) this.inlines.delete(k);
     if (k.tn && k.node && k.node.type !== 'Viewpoint' && k.node.type !== 'OrthoViewpoint') this.disposeObj(k.tn); if (k.node && this.rec.get(k.node.id) === k) this.rec.delete(k.node.id);   // a USE'd node has one entry: only its own record is taken out
   }
   adopt(node, parentNode) {

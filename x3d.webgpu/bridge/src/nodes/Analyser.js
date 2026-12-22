@@ -34,7 +34,14 @@ BR.audio = {
   ctx() {
     if (BR.audio._c !== undefined) return BR.audio._c;
     try { BR.audio._c = typeof AudioContext !== 'undefined' ? new AudioContext() : null; } catch (e) { BR.audio._c = null; }
+    BR.audio.unlock(BR.audio._c);
     return BR.audio._c;
+  },
+  /* a browser keeps the context suspended until the visitor does something: resume on the first click, tap or key (and again if it is suspended later) */
+  unlock(c) {
+    if (!c || !c.resume || typeof document === 'undefined' || !document.addEventListener) return;
+    const go = () => { if (c.state === 'suspended') c.resume().catch(() => {}); };
+    for (const k of ['pointerdown', 'keydown', 'touchend']) document.addEventListener(k, go, true);
   },
 };
 
