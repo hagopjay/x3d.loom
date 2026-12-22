@@ -11,8 +11,7 @@
 | 5. Document | `x3d.docs/docs/viewer-sync.md` |
 | 6. Remove workarounds | from any site that patched around the gap |
 
-## Known drift (22 Dec 2026)
+## When the viewer has its own version of something
 
-A full extraction of loom `450f6d8` into x3d.threejs `a8c3f2c` fails 2 of its 24 unit tests, before any change made here: the NavigationInfo bind stack now exists both in loom
-(`x3d.threejs/bridge/src/nodes/Bind.js`) and in the viewer's `x3d-three-hardening.js`, and the new `ClassicVRML.x3d` fixture reaches the Node Zoo, whose JSON round-trip test reads XML only.
-Until that is settled, `sync-viewers.sh` stops at x3d.threejs.
+x3d.threejs adds code on top of the extracted engine (`src/engine/x3d-three-extensions.js`, `x3d-three-hardening.js`). When loom takes a feature over, delete the viewer's copy in the
+same change: two bind stacks on one scene broke the extraction in December 2026. Override the narrowest method that does the job (`moveTo`, not `bindViewpoint`).
