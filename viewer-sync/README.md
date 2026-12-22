@@ -2,6 +2,12 @@
 
 `x3d.threejs` and `x3d.babylonjs` extract their engines from this repo, so a fix made only in a viewer (or in a site's copy of a bundle) is lost at the next extraction.
 
+`.github/workflows/viewer-drift.yml` runs steps 2 and the viewers' browser tests on every change to the engine sources, and weekly, so drift shows up here before it piles up. It only reads the viewers; it publishes nothing. To run the same check locally, with `x3d.loom`, `x3d.threejs` and `x3d.babylonjs` side by side:
+
+```sh
+E2E=1 viewer-sync/sync-viewers.sh
+```
+
 | Step | Where |
 |---|---|
 | 1. Fix and test | `x3d.threejs/bridge` (three.js) or `x3d.webgpu/bridge` (Babylon) in x3d.loom |

@@ -1,0 +1,50 @@
+# Would the next sync break a viewer? Extracts this loom into x3d.threejs and x3d.babylonjs (their main branches), then runs
+# their unit tests, typecheck, builds and browser tests. Nothing is pushed. See viewer-sync/README.md.
+name: viewer-drift
+
+on:
+  pull_request:
+    paths: ['x3d.threejs/**', 'x3d.webgpu/**', 'x3d.export/**', 'viewer-sync/**', '.github/workflows/viewer-drift.yml']
+  push:
+    branches: [main]
+    paths: ['x3d.threejs/**', 'x3d.webgpu/**', 'x3d.export/**', 'viewer-sync/**', '.github/workflows/viewer-drift.yml']
+  schedule:
+    - cron: '43 6 * * 1'   # weekly, for changes made in a viewer
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: viewer-drift-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        viewer: [x3d.threejs, x3d.babylonjs]
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: x3d.loom }
+      - uses: actions/checkout@v4
+        with: { repository: '${{ github.repository_owner }}/${{ matrix.viewer }}', ref: main, path: '${{ matrix.viewer }}' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Install the viewer and Chromium
+        working-directory: ${{ matrix.viewer }}
+        run: npm ci && npx playwright install --with-deps chromium
+      - name: Extract, test, build, browser tests
+        env:
+          VIEWERS: ${{ matrix.viewer }}
+          E2E: '1'
+        run: bash x3d.loom/viewer-sync/sync-viewers.sh "$GITHUB_WORKSPACE"
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: drift-${{ matrix.viewer }}
+          path: ${{ matrix.viewer }}/test-results/
+          if-no-files-found: ignore
