@@ -224,6 +224,9 @@ Object-pixel MAE against X_ITE, AGREE / NEAR / FAR (one node scene is BLANK in e
 - Many x3d-cpp NEAR and FAR grades come from one sample per pixel, 1-pixel lines and an 8x8 built-in font, not from reading the scene differently.
 - Left as they are in x3d.wgpu, because each is a reading of the standard: a Layer without its own Viewpoint uses the main camera (the others use the default viewpoint), and a GeoTransform puts its children at `geoCenter` (X_ITE and x3d-cpp pivot about it).
 
+### x3d-cpp as a sibling
+x3d-cpp is a separate project with its own reading of the standard, so its disagreements are worth having. `siblings/x3d-cpp.pin` names the commit these results were read against. `tools/sync_x3dcpp.sh` builds that commit and upstream's newest on the same machine, draws the 272 scenes kept here with both, and lists the ones that changed; `--accept` moves the pin. It is one judge among several, and no engine here is the truth by itself: where x3d-cpp and X_ITE agree against one of ours, read the standard first.
+
 ## Limits (say them before anyone else does)
 * The 29 scenes collapse to **10 distinct X_ITE pictures, 10 wgpu, 2 three.js**: they are furnace probes, built to test one thing. They cannot reveal geometry, texture or light-model differences. Widening the scene set is the next step, not a detail.
 * Software rendering only (SwiftShader both sides). No real-GPU claim.
