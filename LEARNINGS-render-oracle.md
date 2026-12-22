@@ -78,3 +78,9 @@ Widen to six engines (Babylon via x3d.webgpu, Castle via x3d.castle castle-rende
 ## Update 24 Nov: Babylon UnlitMaterial
 * A node type the stock body never named is drawn as "no node": the UnlitMaterial became a white default. A one-line scene (emissive 0.5, nothing else) shows it; the furnace set's control scenes (`exp2_*`) are exactly these defaults. Keep default-appearance scenes in every set.
 * Babylon's journey through this lane, by cause: winding of PBR on primitives (black PBR), a Fog that never started, a texture type never read, a falloff law in the wrong function, a material type never named. Five causes, none of them "Babylon renders differently": every one a missing or misplaced line in the bridge, found by comparing against an independent engine on a fixed rig.
+
+## Update 22 Dec: x3d-cpp as eighth engine
+* Two errors can cancel. x3d-cpp's environment light was too bright on 1x1 cube faces and its rough metals lose energy; correcting only the first made the total score worse. Judge a fix by the scenes its cause predicts, not by the total.
+* A new engine tests the old ones. The first run of x3d-cpp showed x3d.wgpu alone in dropping the material's colour under a texture; a unit test and four goldens had recorded that rule as correct. A golden proves that a picture has not changed, not that it is right.
+* A furnace set with 1x1 faces is a stress test for integration code: a rule that is fine at 64x64 is off by 91 percent at 1x1.
+* An engine without a GPU, driver or browser suits CI: 41 scenes in under a second, and two runs gave identical files.

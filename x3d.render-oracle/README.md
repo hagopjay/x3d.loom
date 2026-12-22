@@ -208,6 +208,22 @@ Lit 12 against X_ITE (AGREE/NEAR/FAR): x3d.wgpu 9/1/2 to **11/1/0**; three.js 8/
 - Babylon vs X_ITE, lit 12: 7/2/3 to **8/4/0** (AGREE/NEAR/FAR); in the vote Babylon is now the outlier in 0 of 12 lit scenes (3 before the three fixes), the Blender importer in 7 and Cycles in 2. Furnace 29 unchanged (17/11/1). PointLight, SpotLight, LocalFog, FogCoordinate and the volume fixtures pass.
 - **Babylon UnlitMaterial** (`exp2_a_unlit_default`, the last Babylon FAR on the furnace set: emissive 0.5 drew 255 against X_ITE's 128): the stock body looked at the Material type for Material and PhysicalMaterial only, so an UnlitMaterial became "no Material", white whatever its colour. The bridge now draws an untextured UnlitMaterial in its emissiveColor with 1 - transparency, no lighting (`materialsFor`, `makeMaterial`, `changed` wrappers in `body-br.js`; no bridge fixture covers it, the oracle scene is the test). **Final Babylon numbers vs X_ITE: furnace 29 from 2/13/14 (Result 11 start) to 18/11/0, held-out 1 of 29 outside; lit 12 8/4/0; Babylon is the outlier in 0 scenes of either set.**
 
+## Result 14: x3d-cpp, an eighth engine that needs no GPU (22 Dec 2026)
+[x3d-cpp](https://github.com/delta9000/x3d-cpp) (MIT, Ben Sandbrook, commit 4f20247) draws with a CPU rasterizer: no GPU, driver, browser or display. `tools/render_x3dcpp.sh` runs it. It takes about 0.6 s for the 41 scenes and 2.5 s for the 260, and two runs over the 41 gave identical files. Rig: 4 CPU cores, X_ITE 16.6.0 and three.js 0.187.0 on SwiftShader, x3d.wgpu on Mesa 25.2.8 llvmpipe.
+
+Object-pixel MAE against X_ITE, AGREE / NEAR / FAR (one node scene is BLANK in every engine):
+
+| set | x3d-cpp | x3d.wgpu | three.js |
+|---|---|---|---|
+| furnace 29 | 8 / 12 / 9 | 10 / 19 / 0 | 20 / 9 / 0 |
+| lit 12 | 7 / 4 / 1 | 11 / 1 / 0 | 10 / 2 / 0 |
+| 260 nodes, 122 visible | 25 / 58 / 38 | 50 / 38 / 33, then 53 / 38 / 30 | 99 / 6 / 16 |
+
+- **x3d.wgpu dropped the material's colour under a texture.** `Appearance.texture` replaced `diffuseColor`; 19775-1 V4 17.2.2.3 multiplies them, as the other three do. Fixed on x3d.wgpu `fix/material-texture-modulates`: only seven node pictures change, and PixelTexture, TextureProperties and TextureCoordinate3D go from FAR to AGREE. `table-nodes-wgpu-before.md` is the table before the fix.
+- **x3d-cpp draws dielectrics too bright under an EnvironmentLight with tiny cube faces** (186 against 137). It weights each texel by the solid angle at its centre, which adds up to 1.91 spheres on 1x1 faces, 1.04 on 2x2 and 1.0001 on 64x64. Weighting by the exact area removes every dielectric FAR but makes the set worse overall (4 / 16 / 9; held-out record 17 to 15 of 29): the surplus had been covering for energy that its rough metals lose, because it has no multiple-scattering compensation. Not reported upstream yet.
+- Many x3d-cpp NEAR and FAR grades come from one sample per pixel, 1-pixel lines and an 8x8 built-in font, not from reading the scene differently.
+- Left as they are in x3d.wgpu, because each is a reading of the standard: a Layer without its own Viewpoint uses the main camera (the others use the default viewpoint), and a GeoTransform puts its children at `geoCenter` (X_ITE and x3d-cpp pivot about it).
+
 ## Limits (say them before anyone else does)
 * The 29 scenes collapse to **10 distinct X_ITE pictures, 10 wgpu, 2 three.js**: they are furnace probes, built to test one thing. They cannot reveal geometry, texture or light-model differences. Widening the scene set is the next step, not a detail.
 * Software rendering only (SwiftShader both sides). No real-GPU claim.
@@ -219,6 +235,7 @@ Lit 12 against X_ITE (AGREE/NEAR/FAR): x3d.wgpu 9/1/2 to **11/1/0**; three.js 8/
 python3 tools/make_scenes.py scenes   # the 12 lit scenes; then python3 tools/vote.py RUN OUT and python3 tools/flip_judge.py RUN OUT
 # Castle: CASTLE_RENDER=path/to/castle-render tools/render_castle.sh RUN $S   (see castle-version.txt in results for the bundle)
 # Babylon: BABYLON_JS=path/to/babylon.js (npm pack babylonjs@9.32.0) node tools/render_babylon.js RUN $S
+# x3d-cpp: X3D_CPU_RASTER=path/to/x3d_cpu_raster tools/render_x3dcpp.sh RUN $S   (the script says how to build it)
 # Blender: python tools/render_blender.py ~/x3d-blender-io/source RUN $S   (pip install the bpy 5.3.0 wheel)
 (cd ../x3d.threejs/bridge && npm install)            # three, x_ite, playwright pins
 (cd ~/x3d.wgpu && cargo build --release -p x3d-render --bin x3d-view)
