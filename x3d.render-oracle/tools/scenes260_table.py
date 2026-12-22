@@ -3,7 +3,7 @@
 Visible nodes only; each engine vs X_ITE (object-pixel MAE). BLANK = both pictures draw nothing."""
 import sys, json, pathlib, collections as C
 import oracle
-R = pathlib.Path(sys.argv[1]); idx = json.load(open(sys.argv[2])); E = ['three', 'babylon', 'wgpu']
+R = pathlib.Path(sys.argv[1]); idx = json.load(open(sys.argv[2])); E = [e for e in ('three', 'babylon', 'wgpu', 'x3dcpp') if (R / e).is_dir()]
 rows = []; summ = {e: C.Counter() for e in E}; xblank = 0
 for node, v in sorted(idx.items()):
     if v.get('kind') != 'visible': continue
