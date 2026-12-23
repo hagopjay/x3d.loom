@@ -12,6 +12,8 @@ What came out:
 
 Failure modes **586 to 594** in `LOOM-v1.md`.
 
+Soft tissue on the HAnim dancers, from the same family of springs, is in [LEARNINGS-dance.md](LEARNINGS-dance.md) (third visit, 23 Dec).
+
 ## Results (each names what stands behind it)
 
 | Claim | Number | Behind it | Grade |

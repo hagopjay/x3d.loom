@@ -43,3 +43,27 @@ The instrument in most rows is "distance from real dancers": 15 measurements of 
 * The distance is a home-made yardstick on 17 solo clips. No panel of people has rated the moves.
 * The spin barely improved (1.64 to 1.48). The library has no clean spin to borrow from.
 * The witness counts feet only. It reads six-step footwork, with hands on the floor, as unsupported.
+
+---
+
+# Third visit: soft tissue (23 Dec 2026)
+
+Source: x3d.dance branch `soft-tissue/v2`, on base `5124271`; its receipt is `docs/SOFT-TISSUE.md`. The spring solver from x3d.fem01 went onto Ada and Rex. The first version passed its tests, and the owner wrote back "i hardly see any jiggle". Environment of every **C** here: Linux x86_64, 4 cores, no GPU, Python 3, Node 22, bpy 5.3, X_ITE 16.8.1 in headless Chromium with SwiftShader.
+
+## Findings
+
+| # | Finding | Grade | Evidence | Rule it suggests |
+|---|---|---|---|---|
+| 13 | **The springs moved and the picture did not.** Every test read the spring: its limit, its loop, its bits. None read the skin at the place people look. On the crop top the painted soft area was centred 3 cm above the fullest point, where the mask was 0.36, and 0 on the underside. | C for the mask; about 18 mm of travel at that point | after centring on the shape: 75 mm in the same dance; x3d.dance `tests/test_soft.py` "the round of the bust is what moves" | Put one test where the viewer looks, in the unit the viewer sees. |
+| 14 | **A soft area belongs to the shape, not to the patch it was painted on.** Computed from position alone, the same dome fits cloth and the skin under it, so neither pokes through the other. | C | two outfits, one function (`_bust`) | Derive a mask from the geometry when garments share a body. |
+| 15 | **Skin that hangs on several joints needs a slide on each.** The chest shares its weight among three spine joints. A jiggle bone on one of them could move only that joint's share. | C | a bone per joint; Blender body unchanged to 0.0001 mm at zero slide | Sum the weight available before choosing where to attach. |
+| 16 | **More travel in a narrow area makes a point.** The first repair reached 94 mm and pinched. A wide dome, flat on top, with less travel looked right. | C for the numbers; S for the look, judged by eye | limit 55 to 46 mm, second mass 22 to 14 mm | Change the shape of the falloff before the size of the motion. |
+| 17 | **Two languages can agree to the last bit, but not through their maths libraries.** Python's and Node's own `exp` disagreed on 1,947 of 20,000 inputs and `cos` on 650. With exp, sin, cos and atan2 built from + - * / and sqrt in a fixed order, 236 of 236 loops and 40 of 40 random settings match. | C | `node web/jiggle/test.mjs` | For a bit-exact twin, own every function that IEEE 754 does not fix. |
+| 18 | **HAnimDisplacer carries soft tissue as it stands.** One displacer per region, mass and axis on the anchor joint, with the weight in metres, equals a jiggle bone. X_ITE sums them on the GPU. It adds 86 KB to a 4.1 MB stage and 24 numbers a frame. | C | within 0.6 mm of the bones at 50 mm slides; both stages pass `hanim.lint` | Look for the standard node before writing a PROTO or a shader. |
+| 19 | **X_ITE leaves normals alone under a displacer.** The skin moves and its shading does not follow. | L, read in its vertex shader | `Skin2.glsl` in the 16.8.1 build | Expect less visible motion than a renderer that recomputes normals. |
+
+## What it does not show
+
+* The feel was tuned by eye. Nothing was fitted to measurements of people, and no panel has rated it.
+* Speed was never measured on a real graphics card.
+* An exported performance holds joints only, so it plays without the soft tissue.
