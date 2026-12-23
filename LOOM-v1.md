@@ -1032,6 +1032,11 @@ Each row is a trap someone paid for. The fix is the v1 rule; LEARNINGS-from-patc
 | 639 | Motion checks passed in the simulator while the published film used a bake that skipped the checked layers, so the fix never reached a viewer | Point the witness at the file that ships, or bake from the function the witness calls | [LEARNINGS-dance.md row 9; code path C] |
 | 640 | Loops that each closed cleanly jumped when combined: an 8-beat part in a 4-beat loop added 8.7 cm in one pose at the wrap | Make the loop the least common multiple of its parts, and test the wrap on the composed result | [LEARNINGS-dance.md row 10; 3.0 cm after; C] |
 | 641 | A data set's open licence (CC BY 4.0 on AIST++ annotations) sat on a source database that restricts commercial use and redistribution | Read the terms of the source under a data set before using it, and record both | [LEARNINGS-dance.md row 12; L] |
+| 642 | Soft-tissue springs passed 13 of 13 tests and the owner saw no movement: the tests read the spring, and the soft area was centred 3 cm above the point that stands out furthest | Test the drawn surface at the point the viewer watches, in millimetres, beside the solver's tests | [LEARNINGS-dance.md rows 13 and 14; 18 to 75 mm in the same dance; C] |
+| 643 | A slide attached to one joint moved only the part of the skin that joint carried; the rest hung on two neighbours | Add up the skin weight each joint gives a region before attaching to it, and attach to all that matter | [LEARNINGS-dance.md row 15; C] |
+| 644 | A bigger slide under a narrow falloff pulled a round shape into a point | Widen and flatten the falloff before raising the amplitude | [LEARNINGS-dance.md row 16; C, the look S] |
+| 645 | Python and Node gave different last digits for `exp` (1,947 of 20,000 inputs) and `cos` (650), so a twin built on them can never be bit-exact | Build those functions from + - * / and sqrt in a fixed order, and compare a hash of every number | [LEARNINGS-dance.md row 17; 236 of 236 loops after; C] |
+| 646 | A displacer moves the skin and X_ITE keeps the old normals, so the motion reads weaker there than in Blender | Judge amplitude in the renderer that ships, and say which renderers recompute normals | [LEARNINGS-dance.md row 19; X_ITE 16.8.1 shader; L] |
 
 ---
 
