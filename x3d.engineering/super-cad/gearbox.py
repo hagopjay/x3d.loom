@@ -18,18 +18,25 @@ import tempfile
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
+import numpy as np
+
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from build123d import (Box, Color, Compound, Cylinder, Pos, RegularPolygon, Rot, Shape, Solid,  # noqa: E402
-                       export_step, extrude)
-from supercad import exact, scad  # noqa: E402
-from supercad.gear import Planetary  # noqa: E402
+from build123d import (Box, Color, Cylinder, Pos, RegularPolygon, Rot, Shape, Solid,  # noqa: E402
+                       extrude)
+from design import NOW, planetary  # noqa: E402
+from supercad import exact, fits, notes, scad, tolerance  # noqa: E402
+from supercad.tolerance import Rule  # noqa: E402
 
-G = Planetary()
+G = planetary()
 CRANK = 60.0                       # mm, crank radius
 PLACED = {"crank": (0, 0, 42.5), "knob": (CRANK, 0, 50.8)}      # where each OpenSCAD part stands in the assembly
 HAND = 50.0                        # N, one hand on the knob
-SHAFT, FLAT = 5.5, 4.5             # mm, input shaft radius and its flat. The first design had 5 and 4: too weak, see strength.py
+PRINTED = 0.3                      # mm. The rule for every printed face without one of its own: a zone this wide, half to each side,
+                                   # which is what "plus or minus 0.3 mm on every size" comes to. Hubs' figure for MJF, see design.py
+JOINED = (("bolt", "nut"),)                              # screwed together: they move as one
+GLUED = (("carrier", "drum"), ("sun", "crank"), ("carrier", "pin0"), ("carrier", "pin1"), ("carrier", "pin2"))
+#                                    these must slide together first, and are glued once they sit
 DENSITY = {"PA12": 1.01e-6, "steel": 7.85e-6}       # kg/mm3
 MAKER = {"OpenCASCADE": "0.146 0.490 0.878", "monsterTruck": "0.957 0.447 0.188", "OpenSCAD": "0 0.722 0.580"}
 LIFT = {"housing": 0, "sun": 34, "planet0": 34, "planet1": 34, "planet2": 34, "carrier": 62, "pin0": 84, "pin1": 84, "pin2": 84,
@@ -39,24 +46,27 @@ OUTPUT = ("carrier", "drum", "pin0", "pin1", "pin2")
 PLANETS = ("planet0", "planet1", "planet2")
 
 
-def occ_parts():
-    """The toothed parts, and the two fasteners."""
-    w, ring = G.width, G.ring_rest()
-    housing = Pos(0, 0, -5) * Cylinder(48, 5 + w + 0.6, align=_up())
-    housing += [Rot(0, 0, a) * Pos(52, 0, -5) * Cylinder(7, 6, align=_up()) for a in range(30, 360, 60)]
-    housing -= [Rot(0, 0, a) * Pos(53, 0, -6) * Cylinder(2.7, 8, align=_up()) for a in range(30, 360, 60)]
-    housing -= G.ring.solid(w + 3, ring, -0.6)
-    housing -= Pos(0, 0, -6) * Cylinder(SHAFT + 0.2, 8, align=_up())
-    shaft = Pos(0, 0, -5) * Cylinder(SHAFT, 59.5, align=_up())
-    shaft -= Pos(FLAT + 5, 0, 42.5) * Box(10, 20, 30, align=(_mid(), _mid(), _low()))
-    sun = shaft + G.sun.solid(w)
+def occ_parts(size=NOW, fat=0.0, steel=0.0):
+    """The toothed parts, and the two fasteners. `fat` gives every printed surface that much more, all round, and `steel`
+    does the same for the bought ones: the parts at their worst."""
+    G = planetary(size).fatter(fat)
+    w, ring, f = G.width, G.ring_rest(), fat
+    housing = Pos(0, 0, -5 - f) * Cylinder(48 + f, 5 + w + 0.6 + 2 * f, align=_up())
+    housing += [Rot(0, 0, a) * Pos(52, 0, -5 - f) * Cylinder(7 + f, 6 + 2 * f, align=_up()) for a in range(30, 360, 60)]
+    housing -= [Rot(0, 0, a) * Pos(53, 0, -6) * Cylinder(2.7 - f, 8, align=_up()) for a in range(30, 360, 60)]
+    housing -= G.ring.solid(w + 3, ring, -0.6 + f)
+    housing -= Pos(0, 0, -6) * Cylinder(size.house_hole - f, 8, align=_up())
+    shaft = Pos(0, 0, -5 - f) * Cylinder(size.shaft + f, 59.5 + 2 * f, align=_up())
+    shaft -= Pos(size.flat + f + 5, 0, 42.5 + f) * Box(10, 20, 30, align=(_mid(), _mid(), _low()))
+    sun = shaft + G.sun.solid(w + 2 * f, z=-f)
     out = {"housing": housing, "sun": sun}
     for k, (place, spin) in enumerate(G.pose(0.0)[1]):
-        gear = G.planet.solid(w, spin) - Pos(0, 0, -1) * Cylinder(4.15, w + 2, align=_up())
+        gear = G.planet.solid(w + 2 * f, spin, -f) - Pos(0, 0, -1) * Cylinder(size.bore - f, w + 2, align=_up())
         out[f"planet{k}"] = Pos(G.arm * math.cos(place), G.arm * math.sin(place), 0) * gear
     hexa = lambda flats, h: extrude(RegularPolygon(flats / 2, 6, major_radius=False), h)
-    out["bolt"] = Pos(CRANK, 0, 38.4) * hexa(10, 4) + Pos(CRANK, 0, 42.4) * Cylinder(3, 34, align=_up())
-    out["nut"] = Pos(CRANK, 0, 71.2) * (hexa(10, 5) - Cylinder(3.0, 20))
+    # the shank and the nut's flats never go above nominal (ISO 4014, ISO 4032), so only their ends may stand proud
+    out["bolt"] = Pos(CRANK, 0, 38.4 - steel) * hexa(10, 4 + 2 * steel) + Pos(CRANK, 0, 42.4) * Cylinder(3, 34 + steel, align=_up())
+    out["nut"] = Pos(CRANK, 0, 71.2 - steel) * (hexa(10, 5 + 2 * steel) - Cylinder(3.0, 20))
     return {k: _one(v) for k, v in out.items()}
 
 
@@ -81,28 +91,34 @@ def _one(shape):
     return s[0].wrapped
 
 
-def truck_parts(exe):
+def truck_parts(exe, size=NOW):
     """Built in Rust, handed over as X3D, read here. No STEP file and no mesh in between."""
     with tempfile.TemporaryDirectory() as d:
-        subprocess.run([exe, "build", d], check=True, capture_output=True)
+        subprocess.run([exe, "build", d, f"pin_hole={size.pin_hole}", f"shaft_hole={size.shaft_hole}"], check=True, capture_output=True)
         return {n: exact.load(Path(d) / f"{n}.x3d")[0].shape for n in ("carrier", "drum", "pin0", "pin1", "pin2")}
 
 
-def scad_parts():
-    """Built from their programs, then set in place."""
+def scad_parts(size=NOW, fat=0.0):
+    """Built from their programs, then set in place. A fat part comes from the same sliders."""
     out, recipes = {}, {}
+    f = fat
+    slid = {"crank": {"shaft": size.crank_hole - 2 * f, "flat": size.crank_flat - f, "bolt": size.crank_bolt - 2 * f},
+            "knob": {"bolt": size.knob_bolt - 2 * f, "nut": size.knob_nut - 2 * f}}
+    if f:
+        slid["crank"] |= {"eye": 22 + 2 * f, "t": 8 + 2 * f}
+        slid["knob"] |= {"d": 24 + 2 * f, "h": 26 + 2 * f}
     for n, at in PLACED.items():
-        text = (HERE / "parts" / f"{n}.scad").read_text()
+        text = scad.with_values((HERE / "parts" / f"{n}.scad").read_text(), slid[n])
         shape, receipt = scad.solidify(text)
         assert not receipt["faceted_operations"]
-        out[n] = (Pos(*at) * Solid(exact.explore(shape, exact.TopAbs_SOLID)[0])).wrapped
+        out[n] = (Pos(at[0], at[1], at[2] - f) * Solid(exact.explore(shape, exact.TopAbs_SOLID)[0])).wrapped
         recipes[n] = text
     return out, recipes
 
 
-def all_parts(exe):
-    a, (c, recipes) = occ_parts(), scad_parts()
-    b = truck_parts(exe)
+def all_parts(exe, size=NOW):
+    a, (c, recipes) = occ_parts(size), scad_parts(size)
+    b = truck_parts(exe, size)
     made = {n: "OpenCASCADE" for n in a} | {n: "monsterTruck" for n in b} | {n: "OpenSCAD" for n in c}
     shapes = a | b | c
     return {n: shapes[n] for n in LIFT}, made, recipes
@@ -110,6 +126,58 @@ def all_parts(exe):
 
 def stuff(name):
     return "steel" if name.startswith("pin") or name in ("bolt", "nut") else "PA12"
+
+
+def rules_for(name, shape):
+    """How wrong each face of a part may be. Steel parts are bought or turned to a standard, the rest is printed."""
+    skin = fits.Skin(name, shape)
+    named = lambda f: [f"{name}_f{i}" for i in f.faces]
+    find = lambda kind, size=None: [f for f in skin.features.values() if f.kind == kind and (size is None or abs(f.size - size) < 1e-6)]
+    steel = stuff(name) == "steel"
+    out = [Rule("General", "geometric", "ProfileOfSurface", [tolerance.WHOLE], zone=0.1 if steel else PRINTED,
+                note="ISO 2768-f, up to 30 mm" if steel else "powder printer, plus or minus 0.3 mm")]
+
+    def size(tag, feature, lo, hi, note=None):
+        out.append(Rule(tag, "dimension", "SizeDiameter", named(feature), nominal=round(feature.size, 6), allowed=[lo, hi], note=note))
+
+    def across(tag, a, b, wide, lo, hi, note=None):
+        out.append(Rule(tag, "dimension", "SizeThickness", named(a) + named(b), nominal=wide, allowed=[lo, hi], note=note))
+
+    def flats_across(wide, lo, hi, note=None):
+        flat = [f for f in find("flat") if abs(skin.outward(f.faces[0])[2]) < 0.5]
+        k = 0
+        for i, a in enumerate(flat):
+            for b in flat[i + 1:]:
+                gap = (np.array(skin.facts[b.faces[0]][1][:3]) - np.array(skin.facts[a.faces[0]][1][:3])) @ skin.outward(a.faces[0])
+                if skin.outward(a.faces[0]) @ skin.outward(b.faces[0]) < -0.99999 and abs(abs(gap) - wide) < 1e-4:
+                    k += 1
+                    across(f"AcrossFlats{k}", a, b, wide, lo, hi, note)
+
+    if name.startswith("pin"):
+        size("Seat", find("shaft", 2 * NOW.pin)[0], -0.022, 0.0, "h8, ISO 286")
+        return out
+    if name == "bolt":
+        size("Shank", find("shaft", 6.0)[0], -0.18, 0.0, "ISO 4014, M6")
+        return out
+    if name == "nut":
+        flats_across(10.0, -0.22, 0.0, "ISO 4032, M6")
+        return out
+    p = PRINTED
+    datum = {"sun": ("shaft", 2 * NOW.shaft), "housing": ("hole", 2 * NOW.house_hole), "carrier": ("hole", 2 * NOW.shaft_hole), "drum": ("hole", 2 * NOW.shaft_hole),
+             "crank": ("hole", NOW.crank_hole), "knob": ("hole", NOW.knob_bolt)}.get(name, ("hole", 2 * NOW.bore))
+    a = find(*datum)[0]
+    out.append(Rule("DatumA", "datum", "DatumFeature", named(a), letter="A"))
+    size("Axis", a, -p, p)
+    teeth = find("teeth")
+    if teeth:
+        out.append(Rule("Teeth", "geometric", "ProfileOfSurface", named(teeth[0]), zone=p, datums=["A"]))
+    seats = find("hole", 2 * NOW.pin_hole) if name == "carrier" else find("hole", NOW.crank_bolt) if name == "crank" else []
+    for k, f in enumerate(seats, 1):
+        size(f"Seat{k}", f, -p, p)
+        out.append(Rule(f"SeatPlace{k}", "geometric", "Position", named(f), zone=p, zoneShape="Diameter", datums=["A"]))
+    if name == "knob":
+        flats_across(NOW.knob_nut, -p, p)
+    return out
 
 
 # ---------------------------------------------------------------- the scene
@@ -133,7 +201,6 @@ def upright(v):
 
 def aim(eye, at, up=(0, 1, 0)):
     """The axis and angle that turn an X3D camera at `eye` towards `at`."""
-    import numpy as np
     b = np.subtract(eye, at) / np.linalg.norm(np.subtract(eye, at))
     r = np.cross(up, b) / np.linalg.norm(np.cross(up, b))
     m = np.column_stack([r, np.cross(b, r), b])
@@ -164,6 +231,8 @@ def meta_set(parent, name, facts):
             add(s, "MetadataBoolean", containerField="value", name=k, value=str(v).lower())
         elif isinstance(v, (int, float)):
             add(s, "MetadataDouble", containerField="value", name=k, value=exact.num(v))
+        elif isinstance(v, list):
+            add(s, "MetadataString", containerField="value", name=k, value=" ".join(json.dumps(x, ensure_ascii=False) for x in v))
         elif v is not None:
             add(s, "MetadataString", containerField="value", name=k, value=json.dumps(v, ensure_ascii=False))
     return s
@@ -172,7 +241,7 @@ def meta_set(parent, name, facts):
 def build_scene(shapes, made, recipes, proof=None):
     root = exact.scene([], "Hand-crank planetary gearbox: exact shape, motion, masses and proof in one X3D file")
     head, sc = root.find("head"), root.find("Scene")
-    for c, l in (("RigidBodyPhysics", 2), ("PointingDeviceSensor", 1)):
+    for c, l in (("RigidBodyPhysics", 2), ("PointingDeviceSensor", 1), ("EventUtilities", 1)):
         head.insert(3, E("component", name=c, level=str(l)))
     add(head, "meta", name="warning", content="Worked example, not for construction. No licensed engineer has reviewed it.")
     mm = sc.find("Transform")
@@ -182,14 +251,15 @@ def build_scene(shapes, made, recipes, proof=None):
     add(sc, "Viewpoint", DEF="Whole", description="Whole gearbox", fieldOfView="0.7", **aim(upright((0.12, -0.21, 0.17)), upright((0, 0, 0.02))))
     add(sc, "Viewpoint", DEF="Exploded", description="Room for the exploded view", fieldOfView="0.7", **aim(upright((0.30, -0.42, 0.26)), upright((0, 0, 0.09))))
     add(sc, "Viewpoint", DEF="Gears", description="The gears through the windows", fieldOfView="0.5", **aim((0, 0.24, 0.02), (0, 0.01, 0)))
+    far = (0.62, -1.45, 0.52)
+    add(sc, "Viewpoint", DEF="ReadRules", description="How wrong each part may be", fieldOfView="0.215", **aim(upright(far), upright((0, 0, 0.102))))
     add(sc, "DirectionalLight", DEF="Key", direction="-0.4 -0.8 -0.5", intensity="1.4")
     add(sc, "DirectionalLight", DEF="Fill", direction="0.7 -0.3 -0.3", intensity="0.5")
     sc.append(mm)
     asm = mm.find("CADAssembly")
     asm.set("DEF", "Gearbox")
     asm.set("name", "Gearbox")
-    if proof:
-        meta_set(asm, "engineering", proof)
+    meta_set(asm, "engineering", (proof or {}) | {"joined": [" ".join(j) for j in JOINED], "glued": [" ".join(j) for j in GLUED]})
     for name in ("InputShaft", "OutputCarrier"):
         add(asm, "Transform", DEF=name)
     group = {t.get("DEF"): t for t in asm.findall("Transform")}
@@ -209,6 +279,7 @@ def build_scene(shapes, made, recipes, proof=None):
             add(ms, "MetadataString", containerField="value", name="recipeLanguage", value='"OpenSCAD 2021.01"')
             add(ms, "MetadataString", containerField="value", name="recipe", value=" ".join(json.dumps(x, ensure_ascii=False) for x in recipes[n].splitlines()))
             add(ms, "MetadataDouble", containerField="value", name="recipePlacedAt", value=" ".join(map(str, PLACED[n])))
+        tolerance.write_rules(part, rules_for(n, shape))
         (asm if n == "housing" else group["InputShaft"] if n in INPUT else group["OutputCarrier"]).append(part)
         if n in PLANETS:
             part.set("center", exact.nums((G.arm * math.cos(spin[n]), G.arm * math.sin(spin[n]), 0)))
@@ -229,6 +300,7 @@ def build_scene(shapes, made, recipes, proof=None):
         else:
             wires.append(dict(fromNode="TurnPlanet", fromField="value_changed", toNode=p, toField="set_rotation"))
     wires.append(dict(fromNode="CrankTouch", fromField="touchTime", toNode="Apart", toField="set_startTime"))
+    wires += notes.add(sc, mm, shapes, LIFT, (far[0], far[1], far[2] - 0.102), names={"sun": "sun and shaft"})
     # the same machine for a physics engine: metres, kilograms, hinges about the shaft
     body = add(sc, "RigidBodyCollection", DEF="Machine", autoDisable="false", enabled="false", gravity="0 -9.81 0")
     groups = {"InputBody": INPUT, "OutputBody": OUTPUT} | {f"{p}Body": (p,) for p in PLANETS}
@@ -280,8 +352,10 @@ def triangles(shape, tol=0.02, angle=0.12):
 
 
 def light(root, shapes):
-    """The same scene with triangles in place of exact faces, for viewers and importers that only know triangles."""
+    """The same scene with triangles in place of exact faces, for viewers and importers that only know triangles. The notes in
+    3D stay behind, because a modelling program would take their letters for parts. The rules themselves stay, as metadata."""
     r = ET.fromstring(ET.tostring(root))
+    drop_notes(r)
     for p in r.iter("CADPart"):
         ap = next(p.iter("Appearance"))
         for f in p.findall("CADFace"):
@@ -292,6 +366,15 @@ def light(root, shapes):
         g = add(sh, "IndexedFaceSet", solid="true", creaseAngle="0.5", coordIndex=" ".join(f"{a} {b} {c} -1" for a, b, c in t))
         add(g, "Coordinate", point=" ".join(f"{x:.6g}" for q in v for x in q))
     return r
+
+
+def drop_notes(r):
+    gone = {"ReadRules", "Notes", "NotesOn", "NotesOff", "ShowNotes", "HideNotes", "Open", "Close", "OpenNow", "CloseNow", "Rising", "Sinking", "AtRest"}
+    gone |= {x.get("DEF") for x in r.iter() if (x.get("DEF") or "").startswith("Note_")}
+    for up in list(r.iter()):
+        for x in list(up):
+            if x.get("DEF") in gone or x.tag == "ROUTE" and {x.get("fromNode"), x.get("toNode")} & gone:
+                up.remove(x)
 
 
 def urdf(inert):
@@ -327,7 +410,9 @@ def write_doors(root, shapes, made, inert, out):
         c.label = n
         c.color = Color(*[float(x) for x in MAKER[made[n]].split()])
         kids.append(c)
-    export_step(Compound(label="gearbox", children=kids), str(out / "gearbox.step"))
+    rules = {p.get("name"): tolerance.read_rules(p) for p in root.iter("CADPart")}
+    tolerance.write_step([(n, s, rules[n]) for n, s in shapes.items()], out / "gearbox.step",
+                         {n: [float(x) for x in MAKER[made[n]].split()] for n in shapes})
     (out / "gearbox.urdf").write_text(urdf(inert))
     from build123d import Mesher
     m = Mesher()

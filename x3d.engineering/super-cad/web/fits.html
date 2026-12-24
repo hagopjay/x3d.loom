@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Gearbox fit checker</title>
+<meta name="claude:search" content="Pick a machine shop, or slide the error by hand, and see whether a hand-crank gearbox still goes together when every part is as wrong as the shop allows. Cross-sections drawn to scale turn red where two parts want the same space, a 3D gearbox shows the faces to blame, and a table says which sizes to change. Periwinkle workshop look. Also: tolerance stack-up, worst-case fit analysis, GD&T, X3D, 3D printing.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#12141d);--ink:light-dark(#141830,#eef0fb);--soft:light-dark(#51566e,#a9afc9);--line:light-dark(#d8dbea,#313752);--field:light-dark(#b9c5ff,#232f78);--card:light-dark(#fff,#181c2e);--red:light-dark(#d3260f,#ff7a5e);--steel:light-dark(#2f45c5,#8fa2ff);--a:light-dark(#fff,#e9ecff);--b:light-dark(#2a3a9d,#0e1440);--edge:light-dark(#141830,#0a0c18)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1{font-size:clamp(32px,4.4vw,50px);line-height:1.05;font-stretch:88%;font-weight:750;margin:0;max-width:22ch;text-wrap:balance}
+h2{font-size:clamp(24px,2.6vw,32px);line-height:1.1;font-stretch:90%;margin:0 0 12px;text-wrap:balance}
+p{margin:0 0 12px;max-width:66ch}
+.wide{max-width:1240px;margin:auto;padding-inline:16px}
+.field{background:var(--field)}
+.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px 32px;padding-block:28px 32px;align-items:start}
+header{grid-column:1/-1}
+header p{margin:10px 0 0;font-size:17px}
+#cut{display:block;border-radius:10px;background:light-dark(#dfe5ff,#1a2358);width:100%;height:clamp(320px,56vh,560px)}
+#cut text{font:650 15px Archivo,Arial,sans-serif}
+figure{margin:0}
+figcaption{font-size:15px;max-width:70ch}
+form{background:var(--card);border-radius:10px;padding:18px 20px;display:grid;gap:14px}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:6px}
+legend{font-weight:700;padding:0 0 6px}
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.pick label,.shops label{display:flex;gap:10px;align-items:center;min-height:44px;padding:6px 12px;border:1.5px solid var(--line);border-radius:8px;cursor:pointer;line-height:1.25}
+.shops label{justify-content:space-between}
+.shops span:last-child{color:var(--soft);font-variant-numeric:tabular-nums;white-space:nowrap}
+label:has(:checked){border-color:var(--steel);box-shadow:inset 0 0 0 1px var(--steel)}
+label:has(:focus-visible),:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+input[type=radio]{accent-color:var(--steel);width:18px;height:18px;margin:0;flex:none}
+.shops input+span{flex:1}
+input[type=range]{width:100%;height:32px;accent-color:var(--steel);margin:0;cursor:pointer}
+.row{display:grid;grid-template-columns:1fr auto;gap:0 12px;align-items:baseline}
+.row label{font-weight:700}.row output{font-weight:700;font-variant-numeric:tabular-nums}.row input{grid-column:1/-1}
+#verdict{font-size:clamp(24px,2.6vw,31px);line-height:1.12;font-weight:750;font-stretch:88%;margin:0;text-wrap:balance}
+#verdict.no{color:var(--red)}
+#why{margin:0;min-height:4.6em}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px 44px;padding-block:36px}
+.see{position:relative}
+x3d-canvas{display:block;width:100%;height:clamp(380px,66vh,640px);border-radius:10px;overflow:hidden;touch-action:pan-y}
+.over{display:flex;gap:10px;align-items:center;margin-top:8px}
+.over label{display:flex;align-items:center;gap:10px;flex:1;white-space:nowrap}
+button{font:inherit;font-weight:650;min-height:44px;padding:8px 16px;border-radius:8px;border:1.5px solid var(--ink);background:transparent;color:inherit;cursor:pointer}
+#fits{display:grid;gap:2px}
+#fits button{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr) 6.4em;gap:12px;align-items:center;text-align:left;border:0;border-radius:8px;padding:4px 10px;font-weight:500;line-height:1.25}
+#fits button[aria-pressed=true]{background:light-dark(#e4e9ff,#252d55);font-weight:700}
+#fits b{text-align:right;font-variant-numeric:tabular-nums;font-weight:650;white-space:nowrap}
+.bar{position:relative;height:16px}
+.bar::before{content:"";position:absolute;left:55%;top:-7px;bottom:-7px;width:1.5px;background:var(--soft)}
+.bar i{position:absolute;top:0;height:100%;background:var(--steel);border-radius:0 4px 4px 0;left:55%}
+.bar.no i{background:var(--red);border-radius:4px 0 0 4px;left:auto;right:45%}
+.ends{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr) 6.4em;gap:12px;padding:0 10px 6px;color:var(--soft);font-size:14px}
+.ends div{display:grid;grid-template-columns:55% 45%}.ends div span:first-child{text-align:right;padding-right:8px}.ends div span:last-child{padding-left:8px}
+.rule{border-top:1px solid var(--line)}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--line);vertical-align:baseline}
+td+td,th+th{text-align:right;font-variant-numeric:tabular-nums}
+th{font-weight:650;color:var(--soft);font-size:15px}
+td:last-child{font-weight:700}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 36px;align-content:start}
+.figs b{display:block;font-size:clamp(27px,4.6vw,58px);line-height:1.05;font-stretch:85%;font-variant-numeric:tabular-nums}
+.figs span{color:var(--soft);font-size:15px;display:block;margin-top:6px}
+dl{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 44px}.next{padding-block:36px}dt{font-weight:700}dd{margin:2px 0 0;max-width:62ch}
+footer{padding-block:20px 40px;color:var(--soft);font-size:15px}a{color:inherit}
+@media(max-width:820px){.top,.two{grid-template-columns:minmax(0,1fr)}#cut{height:44vh}dl{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){#fits button,.ends{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr) 6.2em;gap:6px;padding-inline:6px}.ends{font-size:13px}th,td{padding-right:8px;font-size:15px}}
+</style></head><body>
+<section class="field"><div class="wide top">
+<header><h1>Does it still fit when every part is as wrong as it may be?</h1>
+<p>Pick who makes the parts. The gearbox is checked with every surface sticking out as far as that shop allows, all at once.</p></header>
+<figure><svg id="cut" role="img" aria-labelledby="cap"></svg><figcaption id="cap"></figcaption></figure>
+<form id="form" autocomplete="off">
+<div><p id="verdict" role="status"></p></div><p id="why"></p>
+<fieldset><legend>Which gearbox</legend><div class="pick">
+<label><input type="radio" name="design" id="design-0" value="0" checked><span>First design</span></label>
+<label><input type="radio" name="design" id="design-1" value="1"><span>After the changes</span></label></div></fieldset>
+<fieldset class="shops"><legend>Who makes the parts</legend><div id="shops" style="display:grid;gap:6px"></div></fieldset>
+<div class="row"><label for="error">Or set the error yourself</label><output id="error-o" for="error"></output><input type="range" id="error" min="0" max="0.8" step="0.01" value="0.3"></div>
+</form></div></section>
+
+<section class="wide two"><div><h2>Eleven fits, and the room left in each</h2>
+<p>Pick a fit to see its cut above and its faces in 3D. Red means two parts want the same space.</p>
+<div class="ends" aria-hidden="true"><span></span><div><span>too tight</span><span>room left</span></div><span></span></div>
+<div id="fits"></div></div>
+<div><div class="see"><x3d-canvas id="view" notifications="false" splashscreen="false" contextmenu="false" antialiased="true"></x3d-canvas></div>
+<div class="over"><button type="button" id="play" aria-pressed="false">Turn</button><label for="lift">Pull apart<input type="range" id="lift" min="0" max="1" step="0.01" value="1"></label></div></div></section>
+
+<div class="rule"></div>
+<section class="wide two"><div><h2>The sizes the check asked for</h2>
+<p>Bolts and pins are bought, so they stay. The check looked for the smallest changes to the printed parts that let the first design pass at ±&nbsp;0.3&nbsp;mm. Sizes in mm.</p>
+<table><thead><tr><th>Size</th><th>First</th><th>At least</th><th>Built</th></tr></thead><tbody id="sizes"></tbody></table></div>
+<div class="figs"><div><b id="usual">–</b><span>free play in the crank, in the usual case</span></div>
+<div><b id="worst">–</b><span>free play when every part comes out as small as it may</span></div>
+<div><b id="sets">–</b><span>of sets would go together if errors scattered evenly round the right size. Real prints lean one way, so read it as a guide</span></div>
+<div><b>0.164&nbsp;mm</b><span>is what every surface of the changed gearbox can stick out. Fat parts built as real solids just miss each other 3 % below that, and collide 3 % above it</span></div></div></section>
+
+<div class="rule"></div>
+<section class="wide next"><h2>How to read this</h2><dl>
+<div><dt>Where the allowed errors live</dt><dd>On the faces, inside the X3D file. The check reads nothing else. The same rules go out to a STEP file and come back.</dd></div>
+<div><dt>What ± 0.3 mm means here</dt><dd>A size may be 0.3 mm too big or too small. It has two surfaces, so each may stick out by half, 0.15 mm.</dd></div>
+<div><dt>What “goes together” promises</dt><dd>If the fattest parts fit, every allowed set fits. It says nothing about parts outside the shop’s promise, and nothing about strength.</dd></div>
+<div><dt>What nobody has done yet</dt><dd>Print it. One sun and one planet from a real printer would show whether the promise holds.</dd></div>
+</dl></section>
+<footer class="wide">Allowed errors: <a href="https://hubs.com/manufacturing-standards">Hubs manufacturing standards</a> and <a href="https://formlabs.com/white-papers/fuse-x1-dimensional-accuracy-and-repeatability/">Formlabs’ Fuse X1 measurements</a>. Free play assumes the pins and drum are glued in the changed design; the first had no glue, and turned more freely for it. The 3D view shows the changed sizes for both. Drawing: X_ITE 16.9.3 (MIT). A worked example, not for construction.</footer>
+<script src="https://cdn.jsdelivr.net/npm/x_ite@16.9.3/dist/x_ite.min.js"></script>
+<script type="module">
+const $ = id => document.getElementById(id), fmt = (x, d = 2) => (Math.abs(x) < 0.5 * 10 ** -d ? 0 : x).toLocaleString("en", { minimumFractionDigits: d, maximumFractionDigits: d }).replace("-", "−");
+const data = await (await fetch("fits-data.json")).json();
+const keys = Object.keys(data.fits), shops = Object.keys(data.shops), LIFT = ["sun", "planet0", "planet1", "planet2", "carrier", "pin0", "pin1", "pin2", "drum", "crank", "bolt", "knob", "nut"];
+const NAMES = { "Desktop filament printer": "Desktop filament printer", "Powder printer (MJF, SLS)": "Powder printer (MJF, SLS)", "Powder printer, measured (Fuse X1)": "Powder printer, as measured", "Resin printer, industrial": "Industrial resin printer", "CNC mill, plastic": "CNC mill, plastic", "CNC mill, metal": "CNC mill, metal" };
+const PART = { crank: "crank", sun: "shaft", carrier: "carrier", pin: "steel pin", bolt: "steel bolt", housing: "housing", planet: "planet", knob: "knob", nut: "steel nut", drum: "drum" };
+const INNER = ["planet", "sun", "pin", "nut", "bolt"];       // the part that goes inside is the pale one
+const LABEL = { crank: { sun: [0, 0.2], crank: [0, -6.7] }, pins: { pin: [0, -2.6], carrier: [0, -4.8] }, bolt: { bolt: [0, 0.2], crank: [0, -3.7] }, teeth: { sun: [-3.2, 0.1], planet: [3.6, 0.1] }, floor: { sun: [0, 0.2], housing: [0, -6.7] },
+  nut: { nut: [0, -3.55], knob: [0, -6.5] }, planets: { pin: [0, -2.6], planet: [0, -4.8] }, stack: { nut: [0, -0.8], knob: [1.6, 0.9] }, knob: { bolt: [0, 0.2], knob: [0, -3.7] }, drum: { sun: [0, 0.2], drum: [0, -6.7] }, carrier: { sun: [0, 0.2], carrier: [0, -6.7] } };
+let shop = "Powder printer (MJF, SLS)", fit = "crank", chosen = false, browser, scene3d, playing = false;
+
+const D = () => data.designs[+document.querySelector("[name=design]:checked").value];
+const between = (row, e) => { const t = e / data.step, i = Math.min(row.length - 2, Math.floor(t + 1e-9)); return row[i] == null || row[i + 1] == null ? null : row[i] + (row[i + 1] - row[i]) * (t - i); };
+const room = k => shop ? D().shops[shop][k] : between(D().grid[k], +$("error").value);
+const bad = r => r < -0.0005;
+
+$("shops").innerHTML = shops.map((s, i) => `<label><input type="radio" name="shop" id="shop-${i}" value="${i}"${s === shop ? " checked" : ""}><span>${NAMES[s]}</span><span>± ${[...new Set([Math.min(...data.shops[s]), Math.max(...data.shops[s])])].join(" to ")} mm</span></label>`).join("");
+$("fits").innerHTML = keys.map(k => `<button type="button" data-fit="${k}"><span>${data.fits[k]}</span><span class="bar"><i></i></span><b></b></button>`).join("");
+const cos20 = Math.cos(20 * Math.PI / 180), [F, N] = data.designs.map(d => d.sizes), c = data.cut;
+$("sizes").innerHTML = [["Pin holes in the carrier, ⌀", 2 * F.pin_hole, 2 * F.pin_hole + 2 * c["carrier: hole ⌀8"], 2 * N.pin_hole], ["Hole through a planet, ⌀", 2 * F.bore, 2 * F.bore + 2 * c["planet: hole ⌀8.3"], 2 * N.bore],
+  ["Crank’s hole for the shaft, ⌀", F.crank_hole, F.crank_hole + 2 * c["crank: hole ⌀11"], N.crank_hole], ["Flat in that hole, from the centre", F.crank_flat, F.crank_flat + c["crank: flat"], N.crank_flat],
+  ["Crank’s hole for the bolt, ⌀", F.crank_bolt, F.crank_bolt + 2 * c["crank: hole ⌀6"], N.crank_bolt], ["Pocket for the nut", F.knob_nut, F.knob_nut + 2 * c["knob: flat"], N.knob_nut],
+  ["Hole through the housing, ⌀", 2 * F.house_hole, 2 * F.house_hole + 2 * c["housing: hole ⌀11.4"], 2 * N.house_hole], ["Taken off every tooth", F.thin, F.thin + 2 * c.teeth / cos20, N.thin]]
+  .map(([n, a, b, d]) => `<tr><td>${n}</td><td>${fmt(a)}</td><td>${fmt(b)}</td><td>${fmt(d)}</td></tr>`).join("");
+
+/** The cut, to scale. A stroke round a part, twice as wide as its error, is exactly the part grown by that error. */
+function draw() {
+  const k = fit, svg = $("cut"), w = svg.clientWidth, h = svg.clientHeight, half = data.half[k], s = h / (2 * half), wide = w / s / 2;
+  if (!w || !h) return;
+  const lost = D().grid[k][0] - room(k), parts = [...D().views[k]].sort((a, b) => INNER.indexOf(b[0]) - INNER.indexOf(a[0])), printed = parts.filter(p => !p[1]).length;
+  const e = Math.max(0, k === "stack" ? lost * 3 / 4 : lost / printed);
+  // along the bolt the three gaps share their room, so the nut is drawn where the check put it
+  const drop = k === "stack" ? -(room(k) - (0.4 - 2 * e)) : 0;
+  const move = n => k === "stack" && (n === "nut" || n === "bolt") ? ` transform="translate(0 ${drop})"` : "";
+  const pale = parts.filter(p => p !== parts.at(-1)), deep = [parts.at(-1)];
+  const lump = ([n, own, d], fill) => `<path${move(n)} d="${d}" fill="${fill}" stroke="${fill}" stroke-width="${own ? 0 : 2 * e}" stroke-linejoin="round" fill-rule="evenodd"/>`;
+  const line = ([n, , d]) => `<path${move(n)} d="${d}" fill="none" stroke="var(--edge)" stroke-width="${1.2 / s}" stroke-dasharray="${e ? 5 / s : 0} ${e ? 4 / s : 0}" fill-rule="evenodd" opacity=".75"/>`;
+  svg.setAttribute("viewBox", `${-wide} ${-half} ${2 * wide} ${2 * half}`);
+  svg.innerHTML = `<mask id="m" maskUnits="userSpaceOnUse" x="${-wide}" y="${-half}" width="${2 * wide}" height="${2 * half}">${deep.map(p => lump(p, "#fff")).join("")}</mask>`
+    + deep.map(p => lump(p, "var(--b)")).join("") + pale.map(p => lump(p, "var(--a)")).join("") + `<g mask="url(#m)">${(bad(room(k)) ? pale : []).map(p => lump(p, "var(--red)")).join("")}</g>` + parts.map(line).join("") + parts.map(p => { const at = LABEL[k][p[0]]; return at ? `<text x="${at[0]}" y="${at[1]}" text-anchor="middle" style="font-size:${17 / s}px" fill="${deep.includes(p) ? "#fff" : "#141830"}">${PART[p[0]]}</text>` : ""; }).join("");
+  const name = p => PART[p[0]], r = room(k), verb = k === "stack" ? "nut and knob" : `${name(parts[0])} and ${name(parts[1])}`;
+  $("cap").textContent = `${data.fits[k]}, cut open and drawn to scale: ${verb}. ` + (e ? `Dashed lines are the drawing, solid colour is the worst printed part, ${fmt(e)} mm fatter all round. ` : "Every surface is exactly where the drawing puts it. ")
+    + (k === "stack" ? "Three gaps along the bolt share their room here. " : "") + (bad(r) ? `Red is where both want to be; it is ${fmt(-r)} mm too tight.` : r < 0.0005 ? "They just touch, with no room at all." : `${fmt(r)} mm of room is left.`);
+}
+
+function paint3d() {
+  if (!scene3d) return;
+  for (const [m, ks] of Object.entries(data.materials)) {
+    if (!ks.length) continue;
+    const fails = ks.some(k => bad(room(k))), on = ks.includes(fit);
+    scene3d.getNamedNode(m).baseColor = new X3D.SFColor(...(fails ? (on ? [0.8, 0.03, 0] : [0.92, 0.32, 0.2]) : on ? [0.1, 0.2, 0.85] : [0.62, 0.68, 0.95]));
+  }
+}
+
+function show(all = true) {
+  const rs = keys.map(k => [k, room(k)]), fails = rs.filter(([, r]) => bad(r)).sort((a, b) => a[1] - b[1]), e = +$("error").value, d = D();
+  if (all && !chosen) fit = (fails[0] ?? rs.reduce((a, b) => b[1] < a[1] ? b : a))[0];
+  const least = Math.min(...rs.map(r => r[1])), touch = !fails.length && least < 0.0005;
+  $("verdict").className = fails.length ? "no" : "";
+  $("verdict").textContent = fails.length ? `No. ${fails.length === 1 ? "One fit jams" : `${fails.length} of 11 fits jam`}` : touch ? "Only if every part is perfect" : "Yes, it goes together at its worst";
+  $("why").textContent = fails.length ? `The worst is “${data.fits[fails[0][0]].toLowerCase()}”, which is ${fmt(-fails[0][1])} mm too tight.` + (d === data.designs[1] ? " This maker needs still wider holes, or teeth with more play." : " The sizes to change are listed below.")
+    : touch ? "Some parts have no room between them even as drawn. The smallest error jams them." : `The tightest place, “${data.fits[rs.find(r => r[1] === least)[0]].toLowerCase()}”, still has ${fmt(least)} mm of room.`;
+  $("error-o").value = `± ${fmt(e)} mm`;
+  for (const b of $("fits").children) {
+    const r = room(b.dataset.fit), bar = b.children[1];
+    b.setAttribute("aria-pressed", b.dataset.fit === fit);
+    bar.className = bad(r) ? "bar no" : "bar"; bar.firstChild.style.width = `${Math.min(1, Math.abs(r) / (bad(r) ? 0.8 : 0.42)) * (bad(r) ? 55 : 45)}%`;
+    b.children[2].textContent = `${bad(r) ? "✕ " : ""}${fmt(r)} mm`;
+  }
+  const worst = shop ? d.usual[shop].worst : between(d.play, e);
+  $("worst").textContent = worst == null ? "slips" : `${fmt(worst, 0)}°`;
+  $("usual").textContent = shop ? `${fmt(d.usual[shop].usual, 0)}°` : `${fmt(d.play[0], 0)}°`;
+  $("sets").textContent = shop ? `${fmt(100 * d.sets[shop], 0)} %` : "–";
+  draw(); paint3d();
+}
+
+$("form").onsubmit = e => e.preventDefault();
+$("form").addEventListener("input", e => {
+  if (e.target.name === "shop") { shop = shops[+e.target.value]; $("error").value = data.shops[shop][1]; }
+  if (e.target.id === "error") { shop = null; document.querySelectorAll("[name=shop]").forEach(r => { r.checked = false; }); }
+  show();
+});
+$("fits").onclick = e => { const b = e.target.closest("button"); if (b) { fit = b.dataset.fit; chosen = true; show(false); } };
+const watcher = new ResizeObserver(draw); watcher.observe($("cut"));
+show();
+
+const night = () => { const s = getComputedStyle(document.documentElement).colorScheme; return s === "dark" || (s !== "light" && matchMedia("(prefers-color-scheme: dark)").matches); };
+const sky = () => { if (scene3d) scene3d.getNamedNode("Sky").skyColor = new X3D.MFColor(new X3D.SFColor(...(night() ? [0.137, 0.184, 0.47] : [0.725, 0.773, 1]))); };
+const lift = () => { if (scene3d) for (const n of LIFT) scene3d.getNamedNode(`Lift_${n}`).set_fraction = 0.25 * +$("lift").value; };
+const run = () => { $("play").textContent = playing ? "Pause" : "Turn"; $("play").setAttribute("aria-pressed", playing); if (scene3d) scene3d.getNamedNode("Crank").enabled = playing; };
+$("lift").oninput = lift;
+$("play").onclick = () => { playing = !playing; run(); };
+const themes = new MutationObserver(sky); themes.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", sky);
+try {
+  const text = await (await fetch("gearbox-fits.x3d")).text();
+  await X3D(); browser = X3D.getBrowser($("view"));
+  const world = await browser.createX3DFromString(text);
+  await browser.replaceWorld(world); scene3d = world;
+  run(); lift(); sky(); paint3d();
+} catch (e) { $("view").replaceWith(Object.assign(document.createElement("p"), { textContent: "The 3D view could not load here. The cuts and the numbers do not need it." })); }
+document.body.dataset.ready = "yes";
+</script>
+HOT
+</body></html>

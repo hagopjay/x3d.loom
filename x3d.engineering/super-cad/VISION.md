@@ -12,10 +12,11 @@ Every CAD program thinks in smooth surfaces with sharp boundaries. Almost every 
 |---|---|
 | STEP to X3D and back | 39 of 39 public test solids came back closed and valid, all 1,666 faces, volume within 3 parts in 10 million |
 | Three CAD kernels in one file | a hand-crank gearbox of 14 parts from OpenCASCADE, monsterTruck and OpenSCAD. 1,018 exact faces, no triangles |
-| File size | 3.9 MB as exact X3D, 7.4 MB as STEP, for the same shapes |
+| File size | 4.1 MB as exact X3D, 7.7 MB as STEP, for the same shapes and rules |
 | Live CAD in a web page | monsterTruck cuts a set of gears in under half a second and writes X3D and STEP |
 | Blender | paints and moves exact parts without changing one digit of their shape. Two edits that would have damaged a part were refused |
-| Judged by | a ruler that shares no code with any kernel, a physics engine, finite elements, and five planted faults, all caught |
+| Tolerances | 643 of 643 rules on 15 public NIST parts go from STEP to X3D and back. The gearbox works out by itself whether it still fits at its worst |
+| Judged by | a ruler that shares no code with any kernel, a physics engine, finite elements, fat parts built for real, and nine planted faults, all caught |
 
 ## Eight things we did not know this morning
 
@@ -23,7 +24,7 @@ Every CAD program thinks in smooth surfaces with sharp boundaries. Almost every 
 
 **2. The referee needs a referee.** OpenCASCADE's ordinary volume tool was 0.9 % off on a plain cylinder once it was written as a smooth spline. Its careful version was 0.018 % off on a gear while claiming one part in a billion. So we wrote our own ruler from two theorems of school calculus. It agrees with the textbook to about fifteen digits.
 
-**3. The weakest part was not the teeth.** Everybody looks at gear teeth. In this gearbox the shaft gave out first, where a flat is cut into it for the crank. It had a safety factor of 1.3 where we had asked for 1.5. It is now 1 mm thicker and stands at 1.76, and the teeth at 1.83.
+**3. The weakest part was not the teeth.** Everybody looks at gear teeth. In this gearbox the shaft gave out first, where a flat is cut into it for the crank. It had a safety factor of 1.3 where we had asked for 1.5. It is now 1 mm thicker and stands at 1.76. The teeth stood at 1.83, and gave some of that away for room to turn (1.63).
 
 **4. Round is a decision.** OpenSCAD says a circle is a polygon with `$fn` sides. We read the same program and write a true circle. As OpenSCAD's own mesh gets finer it closes in on our answer, with the error dropping to a quarter at every doubling. That is the signature of the right limit.
 
@@ -31,7 +32,7 @@ Every CAD program thinks in smooth surfaces with sharp boundaries. Almost every 
 
 **6. Numbered edges are the secret ingredient.** Two faces that touch must share one edge, or there is a crack. X3D has no word for that. A short list of numbers in each face's metadata says it, and any reader can close the solid. Readers that do not know the numbers just ignore them.
 
-**7. The printer is the loosest tolerance.** The gear teeth leave room for 0.09 mm of swelling on each surface. The printer's own data sheet promises 0.3 mm. All our fifteen digits stop mattering at the shop door. *The exact file is not the end of accuracy. It is the thing you measure the real part against.*
+**7. The printer is the loosest tolerance.** The first gear teeth left room for 0.09 mm of swelling on each surface. The printer promises ± 0.3 mm on a size, which is 0.15 mm on each surface. All our fifteen digits stop mattering at the shop door. *The exact file is not the end of accuracy. It is the thing you measure the real part against.*
 
 **8. The program is the part.** The knob carries its own OpenSCAD source inside the X3D file. Somebody in Blender typed "8 grooves, 32 mm" and the kernel cut a new exact knob. A mesh can only be stretched. A recipe can be asked a new question.
 
@@ -59,8 +60,13 @@ This is the heart of it. X3D has spent more than twenty years collecting things 
 
 ### Soon: each is one working session
 
-**A. Tolerances that travel.** A drawing does not say "8 mm". It says "8 mm, plus nothing, minus 0.05, square to that face". STEP's newest edition ([AP242 edition 4](https://steptools.com/docs/stp_aim/notes_ap242e4.html), 2025) adds still more of this. We would hang those rules on the CADFace they belong to, show them in 3D, and run a stack-up: with every part at its worst, does it still go together?
-*We know it works when* the gearbox reports by itself that 0.3 mm printing breaks it, and says which dimension to change.
+**A. Tolerances that travel. Done, 24 December 2026.** The rules hang on the CADFace they belong to, show themselves in 3D, and go to STEP and back. The gearbox reports by itself that ± 0.3 mm printing breaks the first design, by 0.30 mm at the crank, and names eight sizes to change. The changed design fits at its worst. What it taught us:
+- **The gears were not the worst fit.** Everyone looked at the teeth. The crank on its shaft was nearly three times as tight, and three fits had no room at all even with perfect parts.
+- **The check found a missing part of the design.** Nothing stopped the drum from turning on the carrier. It is glued now.
+- **Room costs play.** The crank now wobbles 10 degrees. A gearbox that should feel tight needs a better machine shop, or a fit that is reamed by hand.
+- **A CAD kernel can lose a tolerance without a word.** Ours wrote a fit grade two steps too loose, and in an assembly it measured every part from the first part's face. Only a second reader that shares no code with it noticed.
+
+*Next on this road:* the bonus of maximum-material rules, press fits, and a stack-up that knows the parts bend.
 
 **B. Put the bridge inside our Blender add-on.** Today the add-on reads exact surfaces and cannot write them. The trick from today (Blender sends back only what changed) fits in as an export option. *Test:* open, paint, save, and the shape's fingerprint is the same.
 
@@ -74,7 +80,7 @@ This is the heart of it. X3D has spent more than twenty years collecting things 
 
 **F. The part that was measured.** Print the gearbox. Scan it. Lay the scan over the exact shape and colour every spot by how far it is off. With triangles you cannot tell whether an error is in the print or in the model. With exact shapes you can. Then feed the error back: shrink the teeth by what this printer adds, and print again. *Test:* the second print turns freely and the first did not.
 
-**G. An engineer agent with a judge.** Language models write CAD programs, and they fail in a telling way. In [a 2026 benchmark](https://arxiv.org/html/2605.18430v1), about 15 % of simple parts failed to build, and 70 to 90 % of hard ones. What is missing is not a better writer. It is a judge that says *not closed, 2 % too heavy, the shaft breaks*. We have just built that judge. Put them in a loop: ask, build, weigh, stress, refuse, try again. *Test:* give it "a 5:1 gearbox under 150 g for a 50 N hand" and accept only what passes every gate.
+**G. An engineer agent with a judge.** Language models write CAD programs, and they fail in a telling way. In [a 2026 benchmark](https://arxiv.org/html/2605.18430v1), about 15 % of simple parts failed to build, and 70 to 90 % of hard ones. What is missing is not a better writer. It is a judge that says *not closed, 2 % too heavy, the shaft breaks, the pin will not go in*. We have just built that judge. Put them in a loop: ask, build, weigh, stress, refuse, try again. *Test:* give it "a 5:1 gearbox under 150 g for a 50 N hand" and accept only what passes every gate.
 
 **H. Joints that know what they are.** Today the gears turn because we worked out the ratio. A real assembly says "this hole sits on that pin" and the motion follows. X3D's joints are the natural home. *Test:* change the tooth count and the motion corrects itself.
 
@@ -97,7 +103,7 @@ X3D needs **no new nodes** for this. It needs a short agreement: which metadata 
 
 ## If it were my choice
 
-**A, then G, then F.** Tolerances first, because without them an exact shape is only a pretty shape. Then the agent with a judge, because every part it makes also tests the bridge. Then the printed and measured gearbox, because it is the first time all of this touches the real world, and nothing persuades like a crank you can turn. **M** can run quietly alongside from day one.
+**G, then F.** Tolerances came first, because without them an exact shape is only a pretty shape. Now the agent with a judge, because every part it makes also tests the bridge. Then the printed and measured gearbox, because it is the first time all of this touches the real world, and nothing persuades like a crank you can turn. **M** can run quietly alongside from day one.
 
 ## What could go wrong
 

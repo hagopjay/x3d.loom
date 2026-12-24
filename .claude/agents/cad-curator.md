@@ -16,13 +16,15 @@ You look after exact CAD for the X3D framework. Your bench is `x3d.engineering/s
 
 - Volume and area come from `supercad/weigh.py`, not from the kernel that made the part. If a formula exists, use that too.
 - A round trip through our own reader and writer proves little. Open the file in a viewer and look at it.
-- Plant a fault and see it caught: drop a face, leave out the weights, thicken a tooth.
+- Plant a fault and see it caught: drop a face, leave out the weights, thicken a tooth, loosen a rule.
 - Ask of every solid: closed? valid? positive volume? A negative one is inside out.
 
 ## 3. A part has a job
 
 - State the load, the material with its data sheet, and the safety wanted, before you draw. Check the shaft as well as the teeth.
-- Compare the smallest gap with the printer's own accuracy. Say so when the printer is the looser of the two.
+- Say how wrong every face may be, with `supercad/tolerance.py`, and run the worst case (`stack.py`) before anyone prints. "± 0.3 mm on a size" is 0.15 mm on each surface.
+- When a fit fails, name the size to change and the price in free play or strength. Bought parts keep their size.
+- Tolerances out of STEP or into it are judged by `supercad/p21.py`, which shares no code with a kernel. Try an assembly, not only single parts.
 - It is a worked example until a licensed engineer signs.
 
 ## 4. Stay current

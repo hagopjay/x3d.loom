@@ -1,10 +1,11 @@
-"""Judge the gearbox scene. Reads only scenes/gearbox.x3d and results/strength.json, never the program that made them.
+"""Judge the gearbox scene. Reads only scenes/gearbox.x3d and what the other checks left in results/, never the program that made them.
 
     python check.py --truck PATH_TO_x3d-truck       exit 0 when every requirement holds and every planted fault is caught
 
   shape     each part rebuilt from the X3D, then its volume by OpenCASCADE and by monsterTruck's own reader and mesher
   motion    the interpolators in the file played frame by frame, looking for teeth that touch, on outlines from the formula
-  fit       every pair of parts checked for overlap in 3D at rest
+  fit       every pair of parts checked for overlap in 3D at rest, and the answers of stack.py and worst.py for parts at
+            their worst; the teeth also played through a full turn with every surface standing proud
   mass      MuJoCo turns the crank with the file's masses; the pick-up is compared with an energy sum done by hand
   strength  the two weakest places, formula against finite elements
 """
@@ -26,10 +27,10 @@ from shapely.geometry import Polygon
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from supercad import exact  # noqa: E402
-from supercad.gear import Planetary  # noqa: E402
+from design import SHOPS, planetary  # noqa: E402
 
 SCENE = HERE / "scenes" / "gearbox.x3d"
-P = Planetary()
+P = planetary()
 num = lambda s: [float(v) for v in s.replace(",", " ").split()]
 
 
@@ -189,6 +190,11 @@ def main():
     engine, hand = pick_up(root)
     s = json.loads((HERE / "results" / "strength.json").read_text())
     grow = room_to_grow(root)
+    kept = json.loads((HERE / "results" / "fits.json").read_text())
+    built = json.loads((HERE / "results" / "worst.json").read_text())
+    before = json.loads((HERE / "results" / "fits-first.json").read_text())
+    proud = built["tries"][0]["every_surface_proud_by_mm"]
+    silent = [f.get("DEF") for f in root.iter("CADFace") if not any(m.get("name") == "toleranceRules" for m in f.iter("MetadataString"))]
     at = player(root)
     ratio = at("InputShaft", 1.0) / at("OutputCarrier", 1.0)
     second = [r for r in rows.values() if "monstertruck_volume_mm3" in r]
@@ -199,23 +205,34 @@ def main():
         "four turns of the crank give one turn of the drum": abs(ratio - 4) < 1e-9,
         "no tooth touches another in a full cycle": worst == 0 and gap > 0,
         "no two parts share space at rest": not bad,
+        "every face says how wrong it may be": not silent,
+        "with every part at its worst it still goes together": kept["as_the_file_says"]["goes_together"],
+        "fat parts built for real agree with that": all(t["agree"] for t in built["tries"]) and len(built["tries"]) == 3,
+        "fat teeth stay clear through a full turn": sweep(root, 367, proud)[1] == 0,
         "MuJoCo and the energy sum agree within 0.1 %": abs(engine / hand - 1) < 1e-3,
         "toothSafety at least 1.5": s["tooth"]["safety"] >= 1.5,
         "shaftSafety at least 1.5": s["shaft"]["safety"] >= 1.5,
+        "teeth and shaft hold at their thinnest": min(s["tooth_at_its_thinnest"]["safety"], s["shaft_at_its_thinnest"]["safety"]) >= 1.0,
         "round shaft: formula and elements within 2 %": abs(s["shaft"]["fea_round_MPa"] / s["shaft"]["formula_round_MPa"] - 1) < 0.02,
         "tooth: finer mesh changes the answer by under 3 %": abs(s["tooth"]["fea_tension_coarse_MPa"] / s["tooth"]["fea_tension_MPa"] - 1) < 0.03,
     }
     # faults planted on purpose: a check that cannot fail proves nothing
     faults = {
         "a drum that turns 1 % too fast": sweep(root, 180, spoil=1.01)[1] > 0,
-        "teeth 0.15 mm too fat": sweep(root, 24, 0.15)[1] > 0,
+        "teeth 0.2 mm too fat": sweep(root, 24, 0.2)[1] > 0,
+        "the first design, which leaves no room for a printer": not before["as_the_file_says"]["goes_together"],
+        **kept["spoiled_rules_caught"],
         "the first, thinner shaft": s["shaft_first_design"]["safety"] < 1.5,
         "a face left out": _open(root),
         "weights read the wrong way": _weights(root),
     }
-    open_points = {"printer error the teeth can take, mm per surface": round(grow, 3),
-                   "printer accuracy on the data sheet, mm": 0.3,
-                   "so": "print one sun and one planet first. If they bind, make the teeth slimmer (`thin` in gearbox.py) and rebuild"}
+    shop = kept["shops"]["Powder printer (MJF, SLS)"]
+    open_points = {"swelling the teeth can take without moving, mm per surface": round(grow, 3),
+                   "swelling the whole gearbox can take, mm per surface": built["surfaces_may_stand_proud_by_mm"],
+                   "what a powder printer promises, mm per surface": proud,
+                   "too much for it": [n for n in SHOPS if not kept["shops"][n]["goes_together"]],
+                   "the price": f"the crank has {shop['crank_play_deg']['usual']} degrees of free play in the usual case and {shop['crank_play_deg']['worst']} at worst",
+                   "at the thinnest": f"teeth {s['tooth_at_its_thinnest']['safety']:.2f} times as strong as needed, below the goal of 1.5"}
     out = {"gates": gates, "faults_caught": faults, "open_points": open_points, "parts": rows,
            "motion": {"ratio": ratio, "smallest_gap_mm": gap, "worst_overlap_mm2": worst, "poses": 367},
            "fit": {"pairs_tried": tried, "overlaps_mm3": bad},
@@ -224,7 +241,9 @@ def main():
     proof = {"status": "Worked example, not for construction", "requirement": "One hand (50 N on a 60 mm crank) gives 12 N m at the drum",
              "ratio": ratio, "smallestToothGapMm": gap, "toothSafety": s["tooth"]["safety"], "shaftSafety": s["shaft"]["safety"],
              "checkedBy": "OpenCASCADE 8.0.2, monsterTruck 0.4.3, MuJoCo " + mujoco.__version__ + ", scikit-fem, shapely",
-             "open": "Print a test pair first: the teeth take %.2f mm of swelling per surface, printers promise 0.3 mm" % grow}
+             "surfacesMayStandProudMm": built["surfaces_may_stand_proud_by_mm"], "printerPromisesMm": proud,
+             "crankFreePlayDeg": shop["crank_play_deg"]["usual"],
+             "open": "Print one sun and one planet first. The sums say they fit at the printer's worst; nobody has held them yet"}
     (HERE / "results" / "proof.json").write_text(json.dumps(proof, indent=1) + "\n")
     print(json.dumps({"gates": gates, "faults_caught": faults, "open_points": open_points, "motion": out["motion"], "mass": out["mass"], "fit": out["fit"]}, indent=1, default=lambda v: v.item()))
     ok = all(gates.values()) and all(faults.values())

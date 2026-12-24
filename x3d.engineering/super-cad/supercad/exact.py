@@ -18,6 +18,7 @@ import math
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass, field
 
+import numpy as np
 from nanocct.BRep import BRep_Builder, BRep_Tool
 from nanocct.BRepAdaptor import BRepAdaptor_Surface
 from nanocct.BRepBuilderAPI import (BRepBuilderAPI_MakeVertex, BRepBuilderAPI_NurbsConvert,
@@ -31,6 +32,7 @@ from nanocct.Geom2d import Geom2d_BSplineCurve, Geom2d_TrimmedCurve
 from nanocct.Geom2dConvert import Geom2dConvert
 from nanocct.GeomAbs import GeomAbs_SurfaceType as T
 from nanocct.GeomConvert import GeomConvert
+from nanocct.GeomLProp import GeomLProp_SLProps
 from nanocct.gp import gp_Pnt, gp_Pnt2d
 from nanocct.GProp import GProp_GProps
 from nanocct.IFSelect import IFSelect_RetDone
@@ -112,7 +114,7 @@ def face_facts(face) -> tuple[str, list[float]]:
     s = BRepAdaptor_Surface(face)
     kind = KIND.get(s.GetType(), "nurbs")
     if kind == "nurbs":
-        return kind, []
+        return _plain(face)
     g = {"plane": s.Plane, "cylinder": s.Cylinder, "cone": s.Cone, "sphere": s.Sphere, "torus": s.Torus}[kind]()
     ax = g.Position()
     p, z, x = ax.Location(), ax.Direction(), ax.XDirection()
@@ -120,6 +122,59 @@ def face_facts(face) -> tuple[str, list[float]]:
     r = {"plane": lambda: [], "cylinder": lambda: [g.Radius()], "cone": lambda: [g.RefRadius(), g.SemiAngle()],
          "sphere": lambda: [g.Radius()], "torus": lambda: [g.MajorRadius(), g.MinorRadius()]}[kind]()
     return kind, [p.X(), p.Y(), p.Z(), z.X(), z.Y(), z.Z(), x.X(), x.Y(), x.Z(), left, *r]
+
+
+def _plain(face):
+    """Some CAD programs hand over a drilled hole or a flat as a NURBS. If every sampled point and normal says plane or
+    cylinder to a millionth of a millimetre, it is one."""
+    s = BRep_Tool.Surface_s(face)
+    pts, out = [], []
+    u0, u1, v0, v1 = BRepTools.UVBounds_s(face)
+    for u in np.linspace(u0, u1, 6):
+        for v in np.linspace(v0, v1, 5):
+            q = GeomLProp_SLProps(s, float(u), float(v), 1, 1e-9)
+            if q.IsNormalDefined():
+                p, d = q.Value(), q.Normal()
+                pts.append((p.X(), p.Y(), p.Z()))
+                out.append((d.X(), d.Y(), d.Z()))
+    if len(pts) < 8:
+        return "nurbs", []
+    p, n = np.array(pts), np.array(out)
+    if np.abs(n - n[0]).max() < 1e-9 and np.abs((p - p[0]) @ n[0]).max() < 1e-6:
+        x = p[np.argmax(np.linalg.norm(p - p[0], axis=1))] - p[0]
+        return "plane", [*p[0], *n[0], *(x / np.linalg.norm(x)), 0.0]
+    z = np.linalg.svd(n - n.mean(axis=0))[2][2]
+    z = z * np.sign(z[np.argmax(np.abs(z))])
+    if np.ptp(n @ z) > 1e-8:
+        return "nurbs", []
+    if abs(float(n[0] @ z)) > 1e-6:
+        return _cone(p, n, z)
+    x = n[0] / np.linalg.norm(n[0])
+    y = np.cross(z, x)
+    a, b = p @ x, p @ y
+    fit, *_ = np.linalg.lstsq(np.column_stack([2 * a, 2 * b, np.ones(len(a))]), a * a + b * b, rcond=None)
+    r = math.sqrt(max(fit[2] + fit[0] ** 2 + fit[1] ** 2, 0.0))
+    if r > 1e4 or np.abs(np.hypot(a - fit[0], b - fit[1]) - r).max() > 1e-6:
+        return "nurbs", []
+    c = fit[0] * x + fit[1] * y + z * float(p[0] @ z)
+    snap = [round(v, 9) + 0.0 for v in (*c, *z)]
+    return "cylinder", [*snap, *x, 0.0, round(r, 9)]
+
+
+def _cone(p, n, z):
+    """The normals keep one angle to the axis: a cone, if they also agree on its tip."""
+    tip, *_ = np.linalg.lstsq(n, np.einsum("ij,ij->i", n, p), rcond=None)
+    if np.abs(np.einsum("ij,ij->i", n, p - tip)).max() > 1e-6:
+        return "nurbs", []
+    if (p.mean(axis=0) - tip) @ z < 0:
+        z = -z
+    foot = p[np.argmin((p - tip) @ z)]
+    c = tip + z * ((foot - tip) @ z)
+    r = float(np.linalg.norm(foot - c))
+    if r < 1e-9:
+        return "nurbs", []
+    snap = [round(v, 9) + 0.0 for v in (*c, *z)]
+    return "cone", [*snap, *((foot - c) / r), 0.0, round(r, 9), round(math.atan2(r, float((foot - tip) @ z)), 12)]
 
 
 def _surface_node(s: Geom_BSplineSurface, tess):
@@ -182,6 +237,29 @@ class Ids:
         return self.count
 
 
+def number(shape, edge_id, corner_id):
+    """Give every edge and corner its number, in the same order as `face_node` does."""
+    for f in explore(shape, TopAbs_FACE):
+        fwd = as_face(f.Oriented(TopAbs_FORWARD))
+        for _, e, v in (p for loop in _loops(fwd) for p in loop):
+            edge_id(e)
+            corner_id(v)
+
+
+def _loops(fwd):
+    """The boundary of a face as walks: outer first, each piece starting where the last one ended."""
+    outer = BRepTools.OuterWire_s(fwd)
+    for w in sorted(explore(fwd, TopAbs_WIRE), key=lambda w: not w.IsSame(outer)):
+        pieces = []
+        for e in explore(w, TopAbs_EDGE):
+            c, a, b = BRep_Tool.CurveOnSurface_s(as_edge(e), fwd)
+            bs = Geom2dConvert.CurveToBSplineCurve_s(Geom2d_TrimmedCurve(c, a, b))
+            if e.Orientation() == TopAbs_REVERSED:
+                bs.Reverse()
+            pieces.append((bs, e, TopExp.FirstVertex_s(as_edge(e), True)))
+        yield _chain(pieces)
+
+
 def face_node(face, name, facts, appearance=None, edge_id=None, corner_id=None):
     """One CADFace: the exact surface, its boundary loops (outer first, counter-clockwise), and what it was."""
     kind, numbers = facts
@@ -204,20 +282,10 @@ def face_node(face, name, facts, appearance=None, edge_id=None, corner_id=None):
         shape.append(appearance)
     surf = _surface_node(s, _tess(s))
     shape.append(surf)
-    outer = BRepTools.OuterWire_s(fwd)
-    wires = explore(fwd, TopAbs_WIRE)
     walk = []
-    for w in sorted(wires, key=lambda w: not w.IsSame(outer)):
+    for pieces in _loops(fwd):
         loop = ET.SubElement(surf, "Contour2D", containerField="trimmingContour")
-        pieces = []
-        for e in explore(w, TopAbs_EDGE):
-            c, a, b = BRep_Tool.CurveOnSurface_s(as_edge(e), fwd)
-            bs = Geom2dConvert.CurveToBSplineCurve_s(Geom2d_TrimmedCurve(c, a, b))
-            if e.Orientation() == TopAbs_REVERSED:
-                bs.Reverse()
-            v = TopExp.FirstVertex_s(as_edge(e), True)
-            pieces.append((bs, e, v))
-        for bs, e, v in _chain(pieces):
+        for bs, e, v in pieces:
             loop.append(_curve_node(bs))
             if edge_id:
                 walk += [edge_id(e), corner_id(v)]
@@ -256,6 +324,7 @@ def whole(shape):
 
 def _part(shape, name, prefix, appearance=None):
     facts = [face_facts(as_face(f)) for f in explore(shape, TopAbs_FACE)]
+    BRepTools.Clean_s(shape)                         # the conversion crashes on some solids that still carry a drawing mesh
     conv = BRepBuilderAPI_NurbsConvert(shape, True).Shape()
     faces = [as_face(f) for f in explore(conv, TopAbs_FACE)]
     assert len(faces) == len(facts)
@@ -389,10 +458,12 @@ def _is_point(curve, surface, tol):
 
 
 def _meta(node):
+    """The plain facts in a node's metadata. Sets inside the set, such as `tolerances`, have readers of their own."""
     out = {}
-    for m in node.iter():
-        if m.tag.startswith("Metadata") and m.tag != "MetadataSet":
-            out[m.get("name")] = m.get("value")
+    for s in [node] if node.tag == "MetadataSet" else node.findall("MetadataSet"):
+        for m in s:
+            if m.tag != "MetadataSet":
+                out[m.get("name")] = m.get("value")
     return out
 
 
@@ -551,6 +622,9 @@ class Part:
     shape: object
     facts: list = field(default_factory=list)
     said: dict = field(default_factory=dict)
+    faces: list = field(default_factory=list)        # the CAD face made from each CADFace, in the file's order
+    edges: dict = field(default_factory=dict)        # the CAD edge behind each number in `edges`
+    corners: dict = field(default_factory=dict)
 
 
 def _sewn(faces, tol):
@@ -616,12 +690,16 @@ def read_part(node, tol=1e-4, analytic=True, numbered=True) -> Part:
     for m in node.findall("MetadataSet"):
         said.update(_meta(m))
     mended = False
+    lines = {k: e for k, (e, _) in knit.edges.items()} if knit else {}
+    dots = dict(knit.corners) if knit else {}
     if not BRepCheck_Analyzer(shape).IsValid():
         fix = ShapeFix_Shape(shape)
         fix.Perform()
         if BRepCheck_Analyzer(fix.Shape()).IsValid():
             shape, mended = fix.Shape(), True
             now = [fix.Context().Apply(f) for f in now]
+            lines = {k: fix.Context().Apply(e) for k, e in lines.items()}
+            dots = {k: fix.Context().Apply(v) for k, v in dots.items()}
     back = 0
     if analytic:
         from .restore import restore
@@ -630,8 +708,14 @@ def read_part(node, tol=1e-4, analytic=True, numbered=True) -> Part:
             m = next((m for f, m in zip(now, facts) if f.IsSame(face)), {"kind": "nurbs"})
             numbers = [float(v) for v in m.get("numbers", "").split()]
             return m["kind"].strip('"') if numbers else "nurbs", numbers
-        shape, back = restore(shape, facts_of)
-    return Part(node.get("name"), shape, facts, {"free_edges": loose, "analytic_faces": back, "mended": mended, **said})
+        shape, back, pairs = restore(shape, facts_of)
+        if pairs:
+            new = {}
+            for a, b in pairs:
+                new.setdefault(hash(a), []).append((a, b))
+            swap = lambda s: next((b.Oriented(s.Orientation()) for a, b in new.get(hash(s), []) if a.IsSame(s)), s)
+            now, lines = [swap(f) for f in now], {k: swap(e) for k, e in lines.items()}
+    return Part(node.get("name"), shape, facts, {"free_edges": loose, "analytic_faces": back, "mended": mended, **said}, now, lines, dots)
 
 
 def load(path, **how) -> list[Part]:

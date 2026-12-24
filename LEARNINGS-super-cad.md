@@ -14,3 +14,11 @@ Study: [x3d.engineering/super-cad](x3d.engineering/super-cad/README.md). Every l
 10. **`$fn` is a mesh setting, not a shape.** Read the OpenSCAD tree (`.csg`) and build true circles above 12 sides. Below that, people mean a polygon: a hexagon is a nut.
 11. **monsterTruck runs in the browser** at 2 MB. Its mesher asks for a clock through wasm-bindgen imports. Six small functions answer that without any generated glue.
 12. **Look for the weakest part, not the famous one.** The teeth had margin. The flat on the shaft did not.
+13. **"± 0.3 mm" is 0.15 mm per surface.** A size has two surfaces. We first compared 0.09 mm per surface with 0.3 mm on a size. The answer was still no, but the sum was wrong.
+14. **The worst case is one placement problem.** Make every part as fat as it may be. If those can be laid together, every allowed set can. That is a small linear programme, and its dual names the chain to blame.
+15. **OpenCASCADE 8.0.2 writes fit grades wrong.** H7 goes out as H9, silently. We correct the text of the file afterwards and read it again with our own reader.
+16. **One datum letter, two parts, one mess.** In an assembly the same kernel takes every "A" for the same datum and hangs all parts on the first part's face. Give each its own name, write, then put the letters back. Single-part test files never show this.
+17. **A solid that carries a drawing mesh can crash the change to NURBS.** Clean the mesh off first. It is only a cache.
+18. **The kernel's own offset is not a referee for fat parts.** It returned a gear that was smaller, and called it valid. An involute moved outwards is the same involute turned a little, so fat gears can be drawn exactly.
+19. **A page that shows results must check itself against the receipts.** The one assert in `web/fits.py` caught two mistakes in the page's own sums.
+20. **In X3D, a trigger may or may not listen to FALSE.** Viewers differ. Send it only TRUE, through a second BooleanFilter.

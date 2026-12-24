@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import math
+from copy import copy
 
 import numpy as np
 from build123d import Edge, Face, Line, Pos, Solid, Spline, ThreePointArc, Vector, Wire
@@ -24,6 +25,16 @@ class Gear:
         # a rounded corner that ends above the base circle would run into the flank, so it is made smaller if need be
         room = (self.rb ** 2 - self.root ** 2) / (2 * self.root)
         self.fillet = 0.0 if space or room <= 0 else min(fillet * module, room)
+
+    def fatter(self, d):
+        """The same outline moved outwards by d everywhere (inwards when d is negative). An involute moved along its own
+        normal is the same involute turned a little, so this is exact."""
+        g = copy(self)
+        g.half += d / self.rb
+        g.tip += d
+        g.root += d
+        g.fillet = max(0.0, self.fillet - d) if self.fillet else 0.0
+        return g
 
     def lean(self, r):
         """Half the angle a tooth fills at radius r."""
@@ -116,6 +127,12 @@ class Planetary:
         self.arm = module * (sun + planet) / 2
         self.width, self.m, self.thin = width, module, thin
         self.ratio = 1 + self.zr / self.zs
+
+    def fatter(self, d):
+        """Every tooth surface standing proud by d: the gears grow and the gaps in the ring shrink."""
+        out = copy(self)
+        out.sun, out.planet, out.ring = self.sun.fatter(d), self.planet.fatter(d), self.ring.fatter(-d)
+        return out
 
     def pose(self, turn):
         """Every gear's angle when the sun has turned by `turn`: carrier, and for each planet its place and its spin."""

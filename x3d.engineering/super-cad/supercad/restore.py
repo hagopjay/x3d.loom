@@ -30,8 +30,21 @@ def surface_of(kind, n):
             "torus": lambda: Geom_ToroidalSurface(ax, n[10], n[11])}[kind]()
 
 
-def restore(solid, facts_of, tol=1e-6):
-    """`facts_of(face)` gives (kind, numbers). Returns (solid, how many faces are analytic again)."""
+def restore(solid, facts_of, tries=4):
+    """`facts_of(face)` gives (kind, numbers). Returns (solid, how many faces are analytic again, {old: new} pairs). When the result has a
+    face the kernel rejects, that face stays a NURBS and the rest is tried once more."""
+    stay = set()
+    for _ in range(tries):
+        so, count, bad, pairs = _restore(solid, facts_of, stay)
+        if not bad:
+            return so, count, pairs
+        if bad <= stay | {-1}:
+            break
+        stay |= bad
+    return solid, 0, []
+
+
+def _restore(solid, facts_of, stay, tol=1e-6):
     b, here = BRep_Builder(), TopLoc_Location()
     edges = []                                                          # (old edge, new edge)
 
@@ -55,8 +68,9 @@ def restore(solid, facts_of, tol=1e-6):
     b.MakeSolid(so)
     todo = [(sh, as_face(f)) for sh in explore(solid, TopAbs_SHELL) for f in explore(sh, TopAbs_FACE)]
     skins = {}
-    for skin, f in todo:
-        kind, numbers = facts_of(f)
+    made = []
+    for i, (skin, f) in enumerate(todo):
+        kind, numbers = facts_of(f) if i not in stay else ("nurbs", [])
         fwd = as_face(f.Oriented(TopAbs_FORWARD))
         g = TopoDS_Face()
         ana = kind != "nurbs"
@@ -83,6 +97,7 @@ def restore(solid, facts_of, tol=1e-6):
             fix = ShapeFix_Face(g)
             fix.Perform()
             g = as_face(fix.Face())
+        made.append(g)
         skins.setdefault(hash(skin), []).append(g.Oriented(f.Orientation()))
     for faces in skins.values():
         sh = TopoDS_Shell()
@@ -91,7 +106,9 @@ def restore(solid, facts_of, tol=1e-6):
             b.Add(sh, g)
         sh.Closed(True)
         b.Add(so, sh)
+    pairs = [(f, g) for (_, f), g in zip(todo, made)] + edges
     m, was = rough(so), rough(solid)
-    if BRepCheck_Analyzer(so).IsValid() and abs(m["area"] - was["area"]) < 1e-5 * was["area"] and abs(m["volume"] - was["volume"]) < 1e-5 * abs(was["volume"]):
-        return so, count
-    return solid, 0
+    good = BRepCheck_Analyzer(so)
+    if good.IsValid() and abs(m["area"] - was["area"]) < 1e-5 * was["area"] and abs(m["volume"] - was["volume"]) < 1e-5 * abs(was["volume"]):
+        return so, count, set(), pairs
+    return so, count, {i for i, g in enumerate(made) if not BRepCheck_Analyzer(g).IsValid()} or {-1}, pairs

@@ -46,8 +46,23 @@ fn minus(a: &Solid, b: &Solid) -> Result<Solid, Trouble> {
     monstertruck::solid::difference(a, b, 0.01).map_err(|e| Trouble(format!("{e}")))
 }
 
+/// The sizes of the gearbox's own parts that a fit depends on, in mm. Everything else about them is fixed.
+#[derive(Clone, Copy)]
+pub struct Sizes {
+    /// radius of the carrier's three pin holes
+    pub pin_hole: f64,
+    /// radius of the hole the input shaft runs through, in carrier and drum
+    pub shaft_hole: f64,
+}
+
+impl Default for Sizes {
+    fn default() -> Self {
+        Self { pin_hole: 4.0, shaft_hole: 5.9 }
+    }
+}
+
 /// Named parts with the volume that arithmetic gives, so the kernel is judged by a formula and not by itself.
-pub fn named(name: &str) -> Result<(Solid, f64), Trouble> {
+pub fn named(name: &str, size: Sizes) -> Result<(Solid, f64), Trouble> {
     Ok(match name {
         "block" => (block(40.0, 30.0, 20.0), 24000.0),
         "punched" => {
@@ -76,11 +91,11 @@ pub fn named(name: &str) -> Result<(Solid, f64), Trouble> {
                 let foot = Point3::new(x, y, 12.6);
                 builder::revolve(&builder::vertex(foot + Vector3::unit_x() * r), foot, Vector3::unit_z(), builder::SweepAngle::Closed, 4)
             };
-            let mut wires = vec![ring(0.0, 0.0, 37.0), ring(0.0, 0.0, 5.9).inverse()];
-            let mut area = PI * (37.0 * 37.0 - 5.9 * 5.9);
+            let mut wires = vec![ring(0.0, 0.0, 37.0), ring(0.0, 0.0, size.shaft_hole).inverse()];
+            let mut area = PI * (37.0 * 37.0 - size.shaft_hole * size.shaft_hole);
             for k in 0..6 {
                 let a = PI / 3.0 * k as f64;
-                let r = if k % 2 == 0 { 4.0 } else { 8.0 };        // three pin holes, and three windows to see the gears
+                let r = if k % 2 == 0 { size.pin_hole } else { 8.0 };        // three pin holes, and three windows to see the gears
                 wires.push(ring(27.0 * a.cos(), 27.0 * a.sin(), r).inverse());
                 area -= PI * r * r;
             }
@@ -89,7 +104,7 @@ pub fn named(name: &str) -> Result<(Solid, f64), Trouble> {
         }
         "drum" => {
             // what the rope winds on, turned on a lathe
-            let p = [(5.9, 18.6), (15.0, 18.6), (15.0, 38.0), (20.0, 38.0), (20.0, 41.5), (5.9, 41.5)];
+            let p = [(size.shaft_hole, 18.6), (15.0, 18.6), (15.0, 38.0), (20.0, 38.0), (20.0, 41.5), (size.shaft_hole, 41.5)];
             (turned(&p)?, turned_volume(&p))
         }
         "pin0" | "pin1" | "pin2" => {

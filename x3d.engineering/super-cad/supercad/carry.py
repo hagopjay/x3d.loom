@@ -14,6 +14,7 @@ import pathlib
 import re
 import sys
 import xml.etree.ElementTree as ET
+from dataclasses import replace
 
 from . import weigh
 
@@ -37,9 +38,63 @@ def _said(part, name):
     return next((m.get("value") for m in part.findall("./MetadataSet/*") if m.get("name") == name), None)
 
 
+def rehang(rules, old, new, name):
+    """Tolerance rules onto a part that was cut again, whose faces have new numbers. A rule follows its face when the new
+    part has one on the same plane or round the same axis, facing the same way. Returns (rules, those that lost their face)."""
+    from . import exact
+    from .tolerance import WHOLE
+
+    def facing(shape):
+        rows = []
+        for f in exact.explore(shape, exact.TopAbs_FACE):
+            kind, n = exact.face_facts(exact.as_face(f))
+            n = [float(x) for x in n]
+            back = bool(n) and (f.Orientation() == exact.TopAbs_REVERSED) != bool(n[9])
+            if kind == "plane" and back:                   # a plane has one outward side, however it was written down
+                n[3:6], back = [-x for x in n[3:6]], False
+            rows.append((kind, n, back))
+        return rows
+
+    def same(a, b):
+        """How far apart two faces are in size, or None when they are not the same feature."""
+        (k, p, s), (q, r, t) = a, b
+        if k != q or s != t or k not in ("plane", "cylinder"):
+            return None
+        along = sum(x * y for x, y in zip(p[3:6], r[3:6]))
+        gap = [x - y for x, y in zip(p[:3], r[:3])]
+        if k == "plane":
+            return 0.0 if along > 1 - 1e-9 and abs(sum(x * y for x, y in zip(gap, p[3:6]))) < 1e-6 else None
+        off = [x - sum(u * v for u, v in zip(gap, p[3:6])) * y for x, y in zip(gap, p[3:6])]
+        return abs(p[10] - r[10]) if abs(along) > 1 - 1e-9 and max(map(abs, off)) < 1e-6 else None
+
+    was, now = facing(old), facing(new)
+
+    def follow(faces):
+        out = []
+        for f in faces:
+            if f == WHOLE:
+                out.append(f)
+                continue
+            near = {i: d for i, x in enumerate(now) if (d := same(was[int(f.rsplit("_f", 1)[1])], x)) is not None}
+            if near:
+                best = min(near.values())
+                out += [g for i, d in near.items() if d < best + 1e-6 and (g := f"{name}_f{i}") not in out]
+        return out
+    kept, lost = [], []
+    for r in rules:
+        a, b = follow(r.faces), follow(r.otherFaces)
+        if (r.faces and not a) or (r.otherFaces and not b):
+            lost.append(r.id)
+            continue
+        if r.rule == "dimension" and r.kind.endswith("Diameter") and len(a) == 1:
+            r = replace(r, nominal=round(2 * now[int(a[0].rsplit("_f", 1)[1])][1][10], 9))
+        kept.append(replace(r, faces=a, otherFaces=b))
+    return kept, lost
+
+
 def recut(part, changes):
     """The same part from its own OpenSCAD program with some sliders moved, standing where the old one stood."""
-    from . import exact, scad                              # only here is a kernel needed
+    from . import exact, scad, tolerance                   # only here is a kernel needed
     from build123d import Pos, Solid
 
     lines = re.findall(r'"(?:[^"\\]|\\.)*"', _said(part, "recipe") or "")
@@ -57,6 +112,9 @@ def recut(part, changes):
     shape, said = scad.solidify(text)
     at = Pos(*(float(v) for v in (_said(part, "recipePlacedAt") or "0 0 0").split()))
     solid = at * Solid(exact.explore(shape, exact.TopAbs_SOLID)[0])
+    rules, lost = tolerance.read_rules(part), []
+    if rules:
+        rules, lost = rehang(rules, exact.read_part(part).shape, solid.wrapped, part.get("DEF"))
     new = exact.part_node(solid.wrapped, part.get("name"), part.get("DEF"))
     was = float(_said(part, "volume"))
     old_meta, fresh = part.find("MetadataSet"), new.find("MetadataSet")
@@ -79,6 +137,11 @@ def recut(part, changes):
         if paint is not None:
             shape_node.insert(0, copy.deepcopy(paint))
         part.append(f)
+    if rules or lost:
+        for m in [m for m in old_meta if m.get("name") == "tolerances"]:
+            old_meta.remove(m)
+        tolerance.write_rules(part, rules)
+        said["rules_that_lost_their_face"] = lost
     return said
 
 
@@ -96,8 +159,10 @@ def apply(exact_path, edits, out_path) -> dict:
         row = rows[name] = {"shape_before": fingerprint(part), "volume_before": weigh.weigh(part)["volume"], "did": []}
         if e.get("recipe"):
             try:
-                recut(part, e["recipe"])
+                said = recut(part, e["recipe"])
                 row["did"].append({"recut": e["recipe"]})
+                if said.get("rules_that_lost_their_face"):
+                    row["rules_that_lost_their_face"] = said["rules_that_lost_their_face"]
                 row["note"] = "the part's own mass is brought up to date; a RigidBody that sums several parts is not"
             except ValueError as x:
                 refused.append({"part": name, "why": str(x)})

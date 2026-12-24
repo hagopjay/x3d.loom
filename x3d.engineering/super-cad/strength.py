@@ -17,10 +17,12 @@ from skfem.helpers import ddot, dot, eye, grad, sym_grad, trace
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+from design import FIRST, NOW, planetary  # noqa: E402
 from supercad.gear import Planetary  # noqa: E402
 
 E, NU, YIELD = 1900.0, 0.4, 47.0           # MPa. MJF PA12, weakest direction: Protolabs data sheet, 11/2024. NU assumed
 HAND, CRANK = 50.0, 60.0                   # N and mm
+PROMISE = 0.3                              # mm, what a powder printer may take off a size
 
 
 def mesh_of(loops, size, near=(), fine=None):
@@ -126,7 +128,7 @@ def shaft(torque, r, flat, size=0.15):
 
 
 def run():
-    P, T = Planetary(), HAND * CRANK
+    P, T = planetary(), HAND * CRANK
     a, field = tooth(P, T, 0.06)
     coarse, _ = tooth(P, T, 0.12)
     shear = YIELD / math.sqrt(3)
@@ -138,7 +140,11 @@ def run():
             "material": {"name": "PA12, HP Multi Jet Fusion", "strength_MPa": YIELD, "modulus_MPa": E, "poisson_assumed": NU,
                          "source": "Protolabs PA12 Black data sheet, 11/2024, z direction"},
             "tooth": a | {"fea_tension_coarse_MPa": coarse["fea_tension_MPa"], "safety": YIELD / a["fea_tension_MPa"]},
-            "shaft_first_design": judged(5.0, 4.0), "shaft": judged(5.5, 4.5)}, field
+            "tooth_at_its_thinnest": {"thin_mm": NOW.thin + PROMISE / math.cos(math.radians(20)),
+                                      "safety": YIELD / tooth(Planetary(thin=NOW.thin + PROMISE / math.cos(math.radians(20))), T, 0.06)[0]["fea_tension_MPa"]},
+            "shaft_at_its_thinnest": judged(NOW.shaft - PROMISE / 2, NOW.flat - PROMISE / 2),
+            "tooth_before_the_fit_check": {"thin_mm": FIRST.thin, "safety": YIELD / tooth(planetary(FIRST), T, 0.06)[0]["fea_tension_MPa"]},
+            "shaft_first_design": judged(5.0, 4.0), "shaft": judged(NOW.shaft, NOW.flat)}, field
 
 
 if __name__ == "__main__":

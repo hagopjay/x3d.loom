@@ -6,50 +6,64 @@
   "four turns of the crank give one turn of the drum": true,
   "no tooth touches another in a full cycle": true,
   "no two parts share space at rest": true,
+  "every face says how wrong it may be": true,
+  "with every part at its worst it still goes together": true,
+  "fat parts built for real agree with that": true,
+  "fat teeth stay clear through a full turn": true,
   "MuJoCo and the energy sum agree within 0.1 %": true,
   "toothSafety at least 1.5": true,
   "shaftSafety at least 1.5": true,
+  "teeth and shaft hold at their thinnest": true,
   "round shaft: formula and elements within 2 %": true,
   "tooth: finer mesh changes the answer by under 3 %": true
  },
  "faults_caught": {
   "a drum that turns 1 % too fast": true,
-  "teeth 0.15 mm too fat": true,
+  "teeth 0.2 mm too fat": true,
+  "the first design, which leaves no room for a printer": true,
+  "planet1, rule Axis twice as loose": true,
+  "crank, rule Axis twice as loose": true,
+  "sun, rule Teeth twice as loose": true,
   "the first, thinner shaft": true,
   "a face left out": true,
   "weights read the wrong way": true
  },
  "open_points": {
-  "printer error the teeth can take, mm per surface": 0.091,
-  "printer accuracy on the data sheet, mm": 0.3,
-  "so": "print one sun and one planet first. If they bind, make the teeth slimmer (`thin` in gearbox.py) and rebuild"
+  "swelling the teeth can take without moving, mm per surface": 0.162,
+  "swelling the whole gearbox can take, mm per surface": 0.16445,
+  "what a powder printer promises, mm per surface": 0.15,
+  "too much for it": [
+   "Desktop filament printer"
+  ],
+  "the price": "the crank has 10.34 degrees of free play in the usual case and 18.15 at worst",
+  "at the thinnest": "teeth 1.25 times as strong as needed, below the goal of 1.5"
  },
  "parts": {
   "sun": {
    "faces": 152,
    "valid": true,
    "open_edges": 0,
-   "volume_mm3": 11026.038433214437,
-   "opencascade_difference": -1.5504375561192774e-11,
-   "error_against_file": -1.6799228674813094e-11,
+   "volume_mm3": 10918.207183235665,
+   "opencascade_difference": -1.4321210883849744e-11,
+   "error_against_file": -1.5013656984308454e-11,
    "made_by": "OpenCASCADE",
-   "monstertruck_volume_mm3": 11024.593485785692,
+   "monstertruck_volume_mm3": 10916.755111397992,
    "monstertruck_closed": true,
-   "monstertruck_difference": -0.0001310486479343398,
-   "monstertruck_difference_coarse": -0.00029601325726780203
+   "monstertruck_difference": -0.00013299544634970406,
+   "monstertruck_difference_coarse": -0.00030381929357714554
   },
   "crank": {
    "faces": 14,
    "valid": true,
    "open_edges": 0,
-   "volume_mm3": 13386.19211645219,
-   "opencascade_difference": 1.0475131873022292e-10,
-   "error_against_file": -9.851452986708864e-12,
+   "volume_mm3": 13206.976384448817,
+   "opencascade_difference": 1.0615575085637374e-10,
+   "error_against_file": 2.4209523274976164e-12,
    "made_by": "OpenSCAD",
-   "monstertruck_volume_mm3": 13384.216038113556,
+   "monstertruck_volume_mm3": 13205.076769231957,
    "monstertruck_closed": true,
-   "monstertruck_difference": -0.0001476206468159491,
-   "monstertruck_difference_coarse": -9.377048828707046e-05
+   "monstertruck_difference": -0.00014383422530361845,
+   "monstertruck_difference_coarse": -9.213238172189886e-05
   },
   "bolt": {
    "faces": 10,
@@ -68,14 +82,14 @@
    "faces": 23,
    "valid": true,
    "open_edges": 0,
-   "volume_mm3": 8884.200375507431,
-   "opencascade_difference": 1.4311165585922936e-09,
-   "error_against_file": -1.221638457060692e-09,
+   "volume_mm3": 8862.792247488987,
+   "opencascade_difference": 1.434572016734137e-09,
+   "error_against_file": -1.2245876535033062e-09,
    "made_by": "OpenSCAD",
-   "monstertruck_volume_mm3": 8884.659064504904,
+   "monstertruck_volume_mm3": 8863.25093648645,
    "monstertruck_closed": true,
-   "monstertruck_difference": 5.1629744724834836e-05,
-   "monstertruck_difference_coarse": 0.0001853325621259394
+   "monstertruck_difference": 5.175445668315071e-05,
+   "monstertruck_difference_coarse": 0.00018578023404436372
   },
   "nut": {
    "faces": 9,
@@ -94,123 +108,123 @@
    "faces": 147,
    "valid": true,
    "open_edges": 0,
-   "volume_mm3": 5914.283911125979,
-   "opencascade_difference": 1.5572876321812146e-11,
-   "error_against_file": -1.348720024552108e-10,
+   "volume_mm3": 5774.7854071462,
+   "opencascade_difference": 1.823474704565342e-11,
+   "error_against_file": -1.435593866006002e-10,
    "made_by": "OpenCASCADE",
-   "monstertruck_volume_mm3": 5914.99528366916,
+   "monstertruck_volume_mm3": 5775.480806222832,
    "monstertruck_closed": true,
-   "monstertruck_difference": 0.00012028041836864567,
-   "monstertruck_difference_coarse": 0.00010268279076774967
+   "monstertruck_difference": 0.00012041989920041907,
+   "monstertruck_difference_coarse": 0.00010124964916702339
   },
   "planet1": {
    "faces": 147,
    "valid": true,
    "open_edges": 0,
-   "volume_mm3": 5914.283911125499,
-   "opencascade_difference": 1.5613066395303576e-11,
-   "error_against_file": -1.3491441297475149e-10,
+   "volume_mm3": 5774.785407145795,
+   "opencascade_difference": 1.8273382806910377e-11,
+   "error_against_file": -1.436455399073111e-10,
    "made_by": "OpenCASCADE",
-   "monstertruck_volume_mm3": 5914.984821120274,
+   "monstertruck_volume_mm3": 5775.477148608363,
    "monstertruck_closed": true,
-   "monstertruck_difference": 0.00011851138790563986,
-   "monstertruck_difference_coarse": 0.0001017685446422778
+   "monstertruck_difference": 0.00011978652257993438,
+   "monstertruck_difference_coarse": 0.00010031331802706767
   },
   "planet2": {
    "faces": 147,
    "valid": true,
    "open_edges": 0,
-   "volume_mm3": 5914.283911125752,
-   "opencascade_difference": 1.3349987781907657e-11,
-   "error_against_file": -1.349371725467563e-10,
+   "volume_mm3": 5774.7854071988395,
+   "opencascade_difference": 1.138311667148173e-11,
+   "error_against_file": -1.344440114792178e-10,
    "made_by": "OpenCASCADE",
-   "monstertruck_volume_mm3": 5914.991796151297,
+   "monstertruck_volume_mm3": 5775.495282631939,
    "monstertruck_closed": true,
-   "monstertruck_difference": 0.00011969074129392077,
-   "monstertruck_difference_coarse": 0.0001017685443998051
+   "monstertruck_difference": 0.0001229267207425444,
+   "monstertruck_difference_coarse": 0.00010199870529170596
   },
   "carrier": {
    "faces": 34,
    "valid": true,
    "open_edges": 0,
-   "volume_mm3": 20624.995691393957,
-   "opencascade_difference": -1.1808058086870687e-08,
-   "error_against_file": -9.050984406400175e-10,
+   "volume_mm3": 20532.255576299034,
+   "opencascade_difference": 1.2051640130295027e-08,
+   "error_against_file": -1.5537279129951287e-08,
    "made_by": "monsterTruck",
-   "monstertruck_volume_mm3": 20616.902331550165,
+   "monstertruck_volume_mm3": 20524.172235026137,
    "monstertruck_closed": true,
-   "monstertruck_difference": -0.00039240540773388677,
-   "monstertruck_difference_coarse": -0.0003127208468240994
+   "monstertruck_difference": -0.0003936898818962531,
+   "monstertruck_difference_coarse": -0.00031496328467661705
   },
   "pin0": {
    "faces": 24,
    "valid": true,
    "open_edges": 0,
-   "volume_mm3": 797.4409341329751,
-   "opencascade_difference": 1.383468228866036e-09,
-   "error_against_file": -1.3834704493120853e-09,
+   "volume_mm3": 797.4409347886563,
+   "opencascade_difference": -9.123102273633776e-11,
+   "error_against_file": -5.612388331854845e-10,
    "made_by": "monsterTruck",
-   "monstertruck_volume_mm3": 797.1483492105536,
+   "monstertruck_volume_mm3": 797.1483492347448,
    "monstertruck_closed": true,
-   "monstertruck_difference": -0.0003669048200285463,
-   "monstertruck_difference_coarse": -0.00029959922005085016
+   "monstertruck_difference": -0.00036690561162244784,
+   "monstertruck_difference_coarse": -0.00029960000879758475
   },
   "pin1": {
    "faces": 24,
    "valid": true,
    "open_edges": 0,
-   "volume_mm3": 797.4409341329742,
-   "opencascade_difference": 1.3834693390890607e-09,
-   "error_against_file": -1.3834706713566902e-09,
+   "volume_mm3": 797.440934772368,
+   "opencascade_difference": -7.08052505515866e-11,
+   "error_against_file": -5.816636061695135e-10,
    "made_by": "monsterTruck",
-   "monstertruck_volume_mm3": 797.1352792223911,
+   "monstertruck_volume_mm3": 797.1483492346118,
    "monstertruck_closed": true,
-   "monstertruck_difference": -0.0003832947338168191,
-   "monstertruck_difference_coarse": -0.0002995992200834907
+   "monstertruck_difference": -0.0003669055913710917,
+   "monstertruck_difference_coarse": -0.00029959998864792503
   },
   "pin2": {
    "faces": 24,
    "valid": true,
    "open_edges": 0,
-   "volume_mm3": 797.440934132974,
-   "opencascade_difference": 1.3834706713566902e-09,
-   "error_against_file": -1.3834714485128075e-09,
+   "volume_mm3": 797.4409348011575,
+   "opencascade_difference": -1.0690748286634744e-10,
+   "error_against_file": -5.455617069216601e-10,
    "made_by": "monsterTruck",
-   "monstertruck_volume_mm3": 797.1336098175007,
+   "monstertruck_volume_mm3": 797.1205398533615,
    "monstertruck_closed": true,
-   "monstertruck_difference": -0.00038538818653388596,
-   "monstertruck_difference_coarse": -0.00029959922007827267
+   "monstertruck_difference": -0.0004017789077706002,
+   "monstertruck_difference_coarse": -0.0002996000247638131
   },
   "drum": {
    "faces": 24,
    "valid": true,
    "open_edges": 0,
-   "volume_mm3": 15606.96420457068,
-   "opencascade_difference": 7.419931336016816e-11,
-   "error_against_file": -7.420120073931002e-11,
+   "volume_mm3": 15606.96420455424,
+   "opencascade_difference": -1.5543122344752192e-15,
+   "error_against_file": -7.525458034507437e-11,
    "made_by": "monsterTruck",
-   "monstertruck_volume_mm3": 15600.301589007237,
+   "monstertruck_volume_mm3": 15600.247864394629,
    "monstertruck_closed": true,
-   "monstertruck_difference": -0.00042690016303703615,
-   "monstertruck_difference_coarse": -0.00040885253617295447
+   "monstertruck_difference": -0.0004303425106627623,
+   "monstertruck_difference_coarse": -0.0004088525349829064
   },
   "housing": {
    "faces": 239,
    "valid": true,
    "open_edges": 0,
-   "volume_mm3": 62111.61911544658,
-   "opencascade_difference": 1.1568102031844774e-10,
-   "error_against_file": 1.5106427220246132e-10,
+   "volume_mm3": 61725.14512965019,
+   "opencascade_difference": 1.1637357744120891e-10,
+   "error_against_file": 1.5202705760941626e-10,
    "made_by": "OpenCASCADE",
-   "monstertruck_volume_mm3": 62065.46174787593,
+   "monstertruck_volume_mm3": 61678.99831802966,
    "monstertruck_closed": true,
-   "monstertruck_difference": -0.0007431357969408525,
-   "monstertruck_difference_coarse": -0.0006657566772576562
+   "monstertruck_difference": -0.0007476177095023795,
+   "monstertruck_difference_coarse": -0.0006698621076194344
   }
  },
  "motion": {
   "ratio": 3.9999999999999902,
-  "smallest_gap_mm": 0.1835340116532255,
+  "smallest_gap_mm": 0.32292227396043177,
   "worst_overlap_mm2": 0.0,
   "poses": 367
  },
@@ -219,9 +233,9 @@
   "overlaps_mm3": {}
  },
  "mass": {
-  "mujoco_rad_s2": 10.03315851295052,
-  "by_hand_rad_s2": 10.033158512950616,
-  "difference": -9.547918011776346e-15,
+  "mujoco_rad_s2": 10.058903262080145,
+  "by_hand_rad_s2": 10.058903262080285,
+  "difference": -1.3988810110276972e-14,
   "mujoco": "4.2.0"
  },
  "strength": {
@@ -240,11 +254,28 @@
   },
   "tooth": {
    "force_per_tooth_N": 78.82798314636385,
-   "lewis_MPa": 16.119325230265403,
-   "fea_tension_MPa": 25.706791767594655,
-   "fea_mises_MPa": 31.227313203861467,
-   "triangles": 9106,
-   "fea_tension_coarse_MPa": 25.837518109194512,
+   "lewis_MPa": 18.449264190706618,
+   "fea_tension_MPa": 28.87149525645118,
+   "fea_mises_MPa": 34.26852185526926,
+   "triangles": 8954,
+   "fea_tension_coarse_MPa": 28.63868379593093,
+   "safety": 1.6279032167375571
+  },
+  "tooth_at_its_thinnest": {
+   "thin_mm": 0.6692533317427736,
+   "safety": 1.254291220200815
+  },
+  "shaft_at_its_thinnest": {
+   "radius_mm": 5.35,
+   "flat_mm": 4.35,
+   "formula_round_MPa": 12.472112845689464,
+   "fea_round_MPa": 12.546818682116008,
+   "fea_D_MPa": 16.842906649908073,
+   "shear_strength_MPa": 27.135462651912412,
+   "safety": 1.6110914354595984
+  },
+  "tooth_before_the_fit_check": {
+   "thin_mm": 0.2,
    "safety": 1.8283106046413398
   },
   "shaft_first_design": {
