@@ -1,0 +1,1370 @@
+{
+ "schema": "x3d.forge-bench/1",
+ "machine": "x86_64, Linux, 4 cores, no GPU, Python 3.13.18",
+ "cables": {
+  "mujoco": "its own pull-only tendon spring",
+  "mujoco-rk4": "its own pull-only tendon spring",
+  "rapier": "spring joint, taken out while slack",
+  "box3d": "distance spring that may not push",
+  "bullet": "a force applied before every inner step",
+  "jolt": "distance limit with stiffness and damping",
+  "floplab": "rope with compliance (XPBD)"
+ },
+ "runs": [
+  {
+   "case": "chain",
+   "engine": "mujoco",
+   "version": "4.2.0",
+   "inner_steps": 4,
+   "kind": "run",
+   "blew_up": false,
+   "measured": {
+    "gap_mm": 0.10298290747355153,
+    "path_mm": 12.515428751411482,
+    "load_pct": 0.04442929774438609
+   },
+   "fails": [],
+   "ms_per_frame": 0.0275,
+   "same_bits_twice": true,
+   "hash": "7da80857a9d31591"
+  },
+  {
+   "case": "chain",
+   "engine": "mujoco-rk4",
+   "version": "4.2.0",
+   "inner_steps": 4,
+   "kind": "run",
+   "blew_up": false,
+   "measured": {
+    "gap_mm": 0.10613570410039702,
+    "path_mm": 0.6664039264999876,
+    "load_pct": 0.04335274809161849
+   },
+   "fails": [],
+   "ms_per_frame": 0.0943,
+   "same_bits_twice": true,
+   "hash": "4bc1f88ea57f2581"
+  },
+  {
+   "case": "chain",
+   "engine": "rapier",
+   "version": "0.36.1",
+   "inner_steps": 4,
+   "kind": "run",
+   "blew_up": false,
+   "measured": {
+    "gap_mm": 0.1656987833605378,
+    "path_mm": 2.9881488700598604,
+    "load_pct": 0.03736206872262393
+   },
+   "fails": [],
+   "ms_per_frame": 0.0461,
+   "same_bits_twice": true,
+   "hash": "4b270ef4512eecf9"
+  },
+  {
+   "case": "chain",
+   "engine": "box3d",
+   "version": "box3d-wasm 0.2.0",
+   "inner_steps": 4,
+   "kind": "run",
+   "blew_up": false,
+   "measured": {
+    "gap_mm": 1.0283958950787107,
+    "path_mm": 11.495119489425962,
+    "load_pct": 0.05298345991082698
+   },
+   "fails": [],
+   "ms_per_frame": 0.0242,
+   "same_bits_twice": true,
+   "hash": "2bbd9c37f4ba87b7"
+  },
+  {
+   "case": "chain",
+   "engine": "bullet",
+   "version": "3.2.7",
+   "inner_steps": 4,
+   "kind": "run",
+   "blew_up": false,
+   "measured": {
+    "gap_mm": 0.3926517651238709,
+    "path_mm": 11.45064763494679,
+    "load_pct": 0.05624624302337233
+   },
+   "fails": [],
+   "ms_per_frame": 0.1283,
+   "same_bits_twice": true,
+   "hash": "da627edc25ab0a0a"
+  },
+  {
+   "case": "chain",
+   "engine": "jolt",
+   "version": "jolt-physics 1.1.2",
+   "inner_steps": 4,
+   "kind": "run",
+   "blew_up": false,
+   "measured": {
+    "gap_mm": 0.7190025974384626,
+    "path_mm": 13.967321668846429,
+    "load_pct": 0.04779396711175332
+   },
+   "fails": [],
+   "ms_per_frame": 0.1183,
+   "same_bits_twice": true,
+   "hash": "59dd45ef694aed1c"
+  },
+  {
+   "case": "chain",
+   "engine": "floplab",
+   "version": "flop-lab-3d solver.js",
+   "inner_steps": 4,
+   "kind": "run",
+   "blew_up": false,
+   "measured": {
+    "gap_mm": 0.1462493607399494,
+    "path_mm": 20.33674228859955,
+    "load_pct": 0.2174003297350069
+   },
+   "fails": [],
+   "ms_per_frame": 0.092,
+   "same_bits_twice": true,
+   "hash": "80ff6b1d72785bd2"
+  },
+  {
+   "case": "chain",
+   "engine": "mujoco",
+   "version": "4.2.0",
+   "inner_steps": 16,
+   "kind": "run",
+   "blew_up": false,
+   "measured": {
+    "gap_mm": 0.006424565856116072,
+    "path_mm": 3.1407782063742005,
+    "load_pct": 0.050180574055858074
+   },
+   "fails": [],
+   "ms_per_frame": 0.1082,
+   "same_bits_twice": true,
+   "hash": "5ab37e5028135f11"
+  },
+  {
+   "case": "chain",
+   "engine": "mujoco-rk4",
+   "version": "4.2.0",
+   "inner_steps": 16,
+   "kind": "run",
+   "blew_up": false,
+   "measured": {
+    "gap_mm": 0.006787614890218849,
+    "path_mm": 0.04195347160266154,
+    "load_pct": 0.05036927997860152
+   },
+   "fails": [],
+   "ms_per_frame": 0.3828,
+   "same_bits_twice": true,
+   "hash": "96be1206393eabe7"
+  },
+  {
+   "case": "chain",
+   "engine": "rapier",
+   "version": "0.36.1",
+   "inner_steps": 16,
+   "kind": "run",
+   "blew_up": false,
+   "measured": {
+    "gap_mm": 0.011048986271789914,
+    "path_mm": 0.7601442360143952,
+    "load_pct": 0.04423914555785613
+   },
+   "fails": [],
+   "ms_per_frame": 0.1778,
+   "same_bits_twice": true,
+   "hash": "a58c780143e2547a"
+  },
+  {
+   "case": "chain",
+   "engine": "box3d",
+   "version": "box3d-wasm 0.2.0",
+   "inner_steps": 16,
+   "kind": "run",
+   "blew_up": false,
+   "measured": {
+    "gap_mm": 1.0575059084430916,
+    "path_mm": 4.577786286147869,
+    "load_pct": 0.01789452631589805
+   },
+   "fails": [],
+   "ms_per_frame": 0.0454,
+   "same_bits_twice": true,
+   "hash": "25b53d828797bd25"
+  },
+  {
+   "case": "chain",
+   "engine": "bullet",
+   "version": "3.2.7",
+   "inner_steps": 16,
+   "kind": "run",
+   "blew_up": false,
+   "measured": {
+    "gap_mm": 0.02458515622827054,
+    "path_mm": 3.0723180217452093,
+    "load_pct": 0.05034954041250872
+   },
+   "fails": [],
+   "ms_per_frame": 0.438,
+   "same_bits_twice": true,
+   "hash": "be41e2aab39a0f07"
+  },
+  {
+   "case": "chain",
+   "engine": "jolt",
+   "version": "jolt-physics 1.1.2",
+   "inner_steps": 16,
+   "kind": "run",
+   "blew_up": false,
+   "measured": {
+    "gap_mm": 0.05442541903930942,
+    "path_mm": 3.578733403671122,
+    "load_pct": 0.0670270144826457
+   },
+   "fails": [],
+   "ms_per_frame": 0.3184,
+   "same_bits_twice": true,
+   "hash": "c12bbcff9da02366"
+  },
+  {
+   "case": "chain",
+   "engine": "floplab",
+   "version": "flop-lab-3d solver.js",
+   "inner_steps": 16,
+   "kind": "run",
+   "blew_up": false,
+   "measured": {
+    "gap_mm": 0.08230370700318451,
+    "path_mm": 15.305600570840484,
+    "load_pct": 0.18096535551405113
+   },
+   "fails": [],
+   "ms_per_frame": 0.0554,
+   "same_bits_twice": true,
+   "hash": "16b736249058d3a2"
+  },
+  {
+   "case": "crates",
+   "engine": "mujoco",
+   "version": "4.2.0",
+   "inner_steps": 4,
+   "kind": "run",
+   "blew_up": false,
+   "measured": {
+    "slide_mm": 0.0,
+    "sink_mm": 2.972831157181499
+   },
+   "fails": [],
+   "ms_per_frame": 0.0499,
+   "same_bits_twice": true,
+   "hash": "7e259c6ac0f2b31d"
+  },
+  {
+   "case": "crates",
+   "engine": "mujoco-rk4",
+   "version": "4.2.0",
+   "inner_steps": 4,
+   "kind": "run",
+   "blew_up": false,
+   "measured": {
+    "slide_mm": 0.0,
+    "sink_mm": 2.9731022874064372
+   },
+   "fails": [],
+   "ms_per_frame": 0.1261,
+   "same_bits_twice": true,
+   "hash": "7a22aa3b3d781c5f"
+  },
+  {
+   "case": "crates",
+   "engine": "rapier",
+   "version": "0.36.1",
+   "inner_steps": 4,
+   "kind": "run",
+   "blew_up": false,
+   "measured": {
+    "slide_mm": 3.923867905081112,
+    "sink_mm": 8.669900894164861
+   },
+   "fails": [],
+   "ms_per_frame": 0.0401,
+   "same_bits_twice": true,
+   "hash": "4e28a6b8d817b9f1"
+  },
+  {
+   "case": "crates",
+   "engine": "box3d",
+   "version": "box3d-wasm 0.2.0",
+   "inner_steps": 4,
+   "kind": "run",
+   "blew_up": false,
+   "measured": {
+    "slide_mm": 1.5216924971040615,
+    "sink_mm": 8.69565010070783
+   },
+   "fails": [],
+   "ms_per_frame": 0.0221,
+   "same_bits_twice": true,
+   "hash": "1d9cddf29b9056d1"
+  },
+  {
+   "case": "crates",
+   "engine": "bullet",
+   "version": "3.2.7",
+   "inner_steps": 4,
+   "kind": "run",
+   "blew_up": false,
+   "measured": {
+    "slide_mm": 2.8500178874848556,
+    "sink_mm": 0.9608534206502206
+   },
+   "fails": [],
+   "ms_per_frame": 0.3516,
+   "same_bits_twice": true,
+   "hash": "486ae0412036efa9"
+  },
+  {
+   "case": "crates",
+   "engine": "jolt",
+   "version": "jolt-physics 1.1.2",
+   "inner_steps": 4,
+   "kind": "run",
+   "blew_up": false,
+   "measured": {
+    "slide_mm": 0.6506071328383122,
+    "sink_mm": 0.30784606933575986
+   },
+   "fails": [],
+   "ms_per_frame": 0.066,
+   "same_bits_twice": true,
+   "hash": "59719da6a5367425"
+  },
+  {
+   "case": "crates",
+   "engine": "floplab",
+   "version": "flop-lab-3d solver.js",
+   "inner_steps": 4,
+   "kind": "run",
+   "blew_up": false,
+   "measured": {
+    "slide_mm": 4489.315197086191,
+    "sink_mm": 3002.0
+   },
+   "fails": [
+    "slide_mm",
+    "sink_mm"
+   ],
+   "ms_per_frame": 0.2683,
+   "same_bits_twice": true,
+   "hash": "cf763dd43f064425"
+  },
+  {
+   "case": "crates",
+   "engine": "mujoco",
+   "version": "4.2.0",
+   "inner_steps": 16,
+   "kind": "run",
+   "blew_up": false,
+   "measured": {
+    "slide_mm": 0.0,
+    "sink_mm": 2.8987077236952707
+   },
+   "fails": [],
+   "ms_per_frame": 0.193,
+   "same_bits_twice": true,
+   "hash": "dd45cab8a6b0230f"
+  },
+  {
+   "case": "crates",
+   "engine": "mujoco-rk4",
+   "version": "4.2.0",
+   "inner_steps": 16,
+   "kind": "run",
+   "blew_up": false,
+   "measured": {
+    "slide_mm": 0.0,
+    "sink_mm": 2.90105286731146
+   },
+   "fails": [],
+   "ms_per_frame": 0.4938,
+   "same_bits_twice": true,
+   "hash": "44e8a2ecc28177e6"
+  },
+  {
+   "case": "crates",
+   "engine": "rapier",
+   "version": "0.36.1",
+   "inner_steps": 16,
+   "kind": "run",
+   "blew_up": false,
+   "measured": {
+    "slide_mm": 2.169938677753842,
+    "sink_mm": 8.538770675659002
+   },
+   "fails": [],
+   "ms_per_frame": 0.1573,
+   "same_bits_twice": true,
+   "hash": "eb7cfda0500a9271"
+  },
+  {
+   "case": "crates",
+   "engine": "box3d",
+   "version": "box3d-wasm 0.2.0",
+   "inner_steps": 16,
+   "kind": "run",
+   "blew_up": false,
+   "measured": {
+    "slide_mm": 0.6473097389634714,
+    "sink_mm": 8.695411682128729
+   },
+   "fails": [],
+   "ms_per_frame": 0.06,
+   "same_bits_twice": true,
+   "hash": "da70c45b6f42d57c"
+  },
+  {
+   "case": "crates",
+   "engine": "bullet",
+   "version": "3.2.7",
+   "inner_steps": 16,
+   "kind": "run",
+   "blew_up": false,
+   "measured": {
+    "slide_mm": 0.7097583680363101,
+    "sink_mm": 0.06702921720336263
+   },
+   "fails": [],
+   "ms_per_frame": 1.4285,
+   "same_bits_twice": true,
+   "hash": "5d34c7906e527a24"
+  },
+  {
+   "case": "crates",
+   "engine": "jolt",
+   "version": "jolt-physics 1.1.2",
+   "inner_steps": 16,
+   "kind": "run",
+   "blew_up": false,
+   "measured": {
+    "slide_mm": 0.0808423773418553,
+    "sink_mm": 0.014829635619939552
+   },
+   "fails": [],
+   "ms_per_frame": 0.2456,
+   "same_bits_twice": true,
+   "hash": "1140cac36a0f440e"
+  },
+  {
+   "case": "crates",
+   "engine": "floplab",
+   "version": "flop-lab-3d solver.js",
+   "inner_steps": 16,
+   "kind": "run",
+   "blew_up": false,
+   "measured": {
+    "slide_mm": 4077.9100440213742,
+    "sink_mm": 3002.0
+   },
+   "fails": [
+    "slide_mm",
+    "sink_mm"
+   ],
+   "ms_per_frame": 0.2468,
+   "same_bits_twice": true,
+   "hash": "0c8bff8d955260e5"
+  },
+  {
+   "case": "bungee",
+   "engine": "mujoco",
+   "version": "4.2.0",
+   "inner_steps": 4,
+   "kind": "run",
+   "blew_up": false,
+   "measured": {
+    "height_mm": 16.43467492934292,
+    "last_top_pct": 100.00077133453989
+   },
+   "fails": [],
+   "ms_per_frame": 0.0071,
+   "same_bits_twice": true,
+   "hash": "7a4124ba978772df"
+  },
+  {
+   "case": "bungee",
+   "engine": "mujoco-rk4",
+   "version": "4.2.0",
+   "inner_steps": 4,
+   "kind": "run",
+   "blew_up": false,
+   "measured": {
+    "height_mm": 0.19226556371521042,
+    "last_top_pct": 100.0005742062809
+   },
+   "fails": [],
+   "ms_per_frame": 0.0218,
+   "same_bits_twice": true,
+   "hash": "fc836a2818a10e75"
+  },
+  {
+   "case": "bungee",
+   "engine": "rapier",
+   "version": "0.36.1",
+   "inner_steps": 4,
+   "kind": "run",
+   "blew_up": false,
+   "measured": {
+    "height_mm": 868.07294344759,
+    "last_top_pct": 95.09464634484397
+   },
+   "fails": [
+    "height_mm",
+    "last_top_pct_off"
+   ],
+   "ms_per_frame": 0.1655,
+   "same_bits_twice": true,
+   "hash": "5e94a7df1c1f0575"
+  },
+  {
+   "case": "bungee",
+   "engine": "box3d",
+   "version": "box3d-wasm 0.2.0",
+   "inner_steps": 4,
+   "kind": "run",
+   "blew_up": false,
+   "measured": {
+    "height_mm": 3987.249687187912,
+    "last_top_pct": 68.6150415700298
+   },
+   "fails": [
+    "height_mm",
+    "last_top_pct_off"
+   ],
+   "ms_per_frame": 0.0204,
+   "same_bits_twice": true,
+   "hash": "ae63650351674bc0"
+  },
+  {
+   "case": "bungee",
+   "engine": "bullet",
+   "version": "3.2.7",
+   "inner_steps": 4,
+   "kind": "run",
+   "blew_up": false,
+   "measured": {
+    "height_mm": 16.434674929271864,
+    "last_top_pct": 100.00077133454081
+   },
+   "fails": [],
+   "ms_per_frame": 0.2011,
+   "same_bits_twice": true,
+   "hash": "1f339a9c0ac45fca"
+  },
+  {
+   "case": "bungee",
+   "engine": "jolt",
+   "version": "jolt-physics 1.1.2",
+   "inner_steps": 4,
+   "kind": "run",
+   "blew_up": false,
+   "measured": {
+    "height_mm": 2792.6323910913134,
+    "last_top_pct": 82.36002694795216
+   },
+   "fails": [
+    "height_mm",
+    "last_top_pct_off"
+   ],
+   "ms_per_frame": 0.0145,
+   "same_bits_twice": true,
+   "hash": "e7390b4ddc748eb5"
+  },
+  {
+   "case": "bungee",
+   "engine": "floplab",
+   "version": "flop-lab-3d solver.js",
+   "inner_steps": 4,
+   "kind": "run",
+   "blew_up": false,
+   "measured": {
+    "height_mm": 1137.6538291483555,
+    "last_top_pct": 93.52665167901841
+   },
+   "fails": [
+    "height_mm",
+    "last_top_pct_off"
+   ],
+   "ms_per_frame": 0.0188,
+   "same_bits_twice": true,
+   "hash": "7c34ee639b6c5a27"
+  },
+  {
+   "case": "bungee",
+   "engine": "mujoco",
+   "version": "4.2.0",
+   "inner_steps": 16,
+   "kind": "run",
+   "blew_up": false,
+   "measured": {
+    "height_mm": 4.091855424235291,
+    "last_top_pct": 99.99971366284431
+   },
+   "fails": [],
+   "ms_per_frame": 0.0261,
+   "same_bits_twice": true,
+   "hash": "0a811b5b067e3eac"
+  },
+  {
+   "case": "bungee",
+   "engine": "mujoco-rk4",
+   "version": "4.2.0",
+   "inner_steps": 16,
+   "kind": "run",
+   "blew_up": false,
+   "measured": {
+    "height_mm": 0.009593413299313625,
+    "last_top_pct": 99.9995152172758
+   },
+   "fails": [],
+   "ms_per_frame": 0.085,
+   "same_bits_twice": true,
+   "hash": "4f308b854fc4fb3b"
+  },
+  {
+   "case": "bungee",
+   "engine": "rapier",
+   "version": "0.36.1",
+   "inner_steps": 16,
+   "kind": "run",
+   "blew_up": false,
+   "measured": {
+    "height_mm": 227.70496694938558,
+    "last_top_pct": 98.73401778707053
+   },
+   "fails": [
+    "height_mm"
+   ],
+   "ms_per_frame": 0.7235,
+   "same_bits_twice": true,
+   "hash": "a30045246fa304d0"
+  },
+  {
+   "case": "bungee",
+   "engine": "box3d",
+   "version": "box3d-wasm 0.2.0",
+   "inner_steps": 16,
+   "kind": "run",
+   "blew_up": false,
+   "measured": {
+    "height_mm": 1627.8597296454045,
+    "last_top_pct": 90.49708822722009
+   },
+   "fails": [
+    "height_mm",
+    "last_top_pct_off"
+   ],
+   "ms_per_frame": 0.0247,
+   "same_bits_twice": true,
+   "hash": "745636829cfbe37d"
+  },
+  {
+   "case": "bungee",
+   "engine": "bullet",
+   "version": "3.2.7",
+   "inner_steps": 16,
+   "kind": "run",
+   "blew_up": false,
+   "measured": {
+    "height_mm": 4.091855424235291,
+    "last_top_pct": 99.99971366284431
+   },
+   "fails": [],
+   "ms_per_frame": 0.7608,
+   "same_bits_twice": true,
+   "hash": "0a811b5b067e3eac"
+  },
+  {
+   "case": "bungee",
+   "engine": "jolt",
+   "version": "jolt-physics 1.1.2",
+   "inner_steps": 16,
+   "kind": "run",
+   "blew_up": false,
+   "measured": {
+    "height_mm": 869.2917392239572,
+    "last_top_pct": 95.09855459562446
+   },
+   "fails": [
+    "height_mm",
+    "last_top_pct_off"
+   ],
+   "ms_per_frame": 0.0425,
+   "same_bits_twice": true,
+   "hash": "d763a3564472dcbf"
+  },
+  {
+   "case": "bungee",
+   "engine": "floplab",
+   "version": "flop-lab-3d solver.js",
+   "inner_steps": 16,
+   "kind": "run",
+   "blew_up": false,
+   "measured": {
+    "height_mm": 870.8644473567731,
+    "last_top_pct": 95.08826177034071
+   },
+   "fails": [
+    "height_mm",
+    "last_top_pct_off"
+   ],
+   "ms_per_frame": 0.0126,
+   "same_bits_twice": true,
+   "hash": "bfdae2cae32e9fd2"
+  },
+  {
+   "case": "tower-soft",
+   "engine": "mujoco",
+   "version": "4.2.0",
+   "inner_steps": 4,
+   "kind": "run",
+   "blew_up": true,
+   "measured": null,
+   "fails": [
+    "blew up"
+   ],
+   "ms_per_frame": 0.0483,
+   "same_bits_twice": true,
+   "hash": "a6268a3323f435df"
+  },
+  {
+   "case": "tower-soft",
+   "engine": "mujoco-rk4",
+   "version": "4.2.0",
+   "inner_steps": 4,
+   "kind": "run",
+   "blew_up": false,
+   "measured": {
+    "tension_pct": 0.0005825440275753929,
+    "slack": 0.0,
+    "moved_mm": 0.8013324072377138,
+    "shiver_mm": 0.3727514593852766
+   },
+   "fails": [],
+   "ms_per_frame": 0.1882,
+   "same_bits_twice": true,
+   "hash": "871a3264e255833d"
+  },
+  {
+   "case": "tower-soft",
+   "engine": "rapier",
+   "version": "0.36.1",
+   "inner_steps": 4,
+   "kind": "run",
+   "blew_up": false,
+   "measured": {
+    "tension_pct": 1.7950403546748939,
+    "slack": 0.0,
+    "moved_mm": 87.70201457308066,
+    "shiver_mm": 58.23115047979434
+   },
+   "fails": [
+    "shiver_mm"
+   ],
+   "ms_per_frame": 9.3408,
+   "same_bits_twice": true,
+   "hash": "3cfd07929e6cc2ad"
+  },
+  {
+   "case": "tower-soft",
+   "engine": "box3d",
+   "version": "box3d-wasm 0.2.0",
+   "inner_steps": 4,
+   "kind": "run",
+   "blew_up": false,
+   "measured": {
+    "tension_pct": 0.0051368749026990635,
+    "slack": 0.0,
+    "moved_mm": 0.6815986651197573,
+    "shiver_mm": 0.3212828675360413
+   },
+   "fails": [],
+   "ms_per_frame": 0.1204,
+   "same_bits_twice": true,
+   "hash": "5b628b646c81d9f8"
+  },
+  {
+   "case": "tower-soft",
+   "engine": "bullet",
+   "version": "3.2.7",
+   "inner_steps": 4,
+   "kind": "run",
+   "blew_up": false,
+   "measured": {
+    "tension_pct": 1528.7859222070697,
+    "slack": 39.0,
+    "moved_mm": 10695.053614891278,
+    "shiver_mm": 6707.51003221983
+   },
+   "fails": [
+    "tension_pct",
+    "slack",
+    "shiver_mm"
+   ],
+   "ms_per_frame": 15.0609,
+   "same_bits_twice": true,
+   "hash": "d84e085769c81526"
+  },
+  {
+   "case": "tower-soft",
+   "engine": "jolt",
+   "version": "jolt-physics 1.1.2",
+   "inner_steps": 4,
+   "kind": "run",
+   "blew_up": false,
+   "measured": {
+    "tension_pct": 0.00497759635097678,
+    "slack": 0.0,
+    "moved_mm": 59.34957056482955,
+    "shiver_mm": 26.205032458236538
+   },
+   "fails": [
+    "shiver_mm"
+   ],
+   "ms_per_frame": 0.1097,
+   "same_bits_twice": true,
+   "hash": "427d9d942e1fe19e"
+  },
+  {
+   "case": "tower-soft",
+   "engine": "floplab",
+   "version": "flop-lab-3d solver.js",
+   "inner_steps": 4,
+   "kind": "run",
+   "blew_up": false,
+   "measured": {
+    "tension_pct": 11.921026870016297,
+    "slack": 0.0,
+    "moved_mm": 207.5595307869454,
+    "shiver_mm": 294.12015019598533
+   },
+   "fails": [
+    "tension_pct",
+    "shiver_mm"
+   ],
+   "ms_per_frame": 0.1994,
+   "same_bits_twice": true,
+   "hash": "ef146fc1d708017a"
+  },
+  {
+   "case": "tower-soft",
+   "engine": "mujoco",
+   "version": "4.2.0",
+   "inner_steps": 16,
+   "kind": "run",
+   "blew_up": false,
+   "measured": {
+    "tension_pct": 0.00036655795489792673,
+    "slack": 0.0,
+    "moved_mm": 0.7554909713549888,
+    "shiver_mm": 0.21101618129497368
+   },
+   "fails": [],
+   "ms_per_frame": 0.2172,
+   "same_bits_twice": true,
+   "hash": "e9564cee484ffbbb"
+  },
+  {
+   "case": "tower-soft",
+   "engine": "mujoco-rk4",
+   "version": "4.2.0",
+   "inner_steps": 16,
+   "kind": "run",
+   "blew_up": false,
+   "measured": {
+    "tension_pct": 0.0002070156976129045,
+    "slack": 0.0,
+    "moved_mm": 0.7461543791191309,
+    "shiver_mm": 0.1829847390303891
+   },
+   "fails": [],
+   "ms_per_frame": 0.7557,
+   "same_bits_twice": true,
+   "hash": "c4af5682bbe9b6df"
+  },
+  {
+   "case": "tower-soft",
+   "engine": "rapier",
+   "version": "0.36.1",
+   "inner_steps": 16,
+   "kind": "run",
+   "blew_up": false,
+   "measured": {
+    "tension_pct": 0.014531322719737842,
+    "slack": 0.0,
+    "moved_mm": 1.1836561685105318,
+    "shiver_mm": 0.9798426797804796
+   },
+   "fails": [],
+   "ms_per_frame": 36.808,
+   "same_bits_twice": true,
+   "hash": "b7f4902cb4b0574c"
+  },
+  {
+   "case": "tower-soft",
+   "engine": "box3d",
+   "version": "box3d-wasm 0.2.0",
+   "inner_steps": 16,
+   "kind": "run",
+   "blew_up": false,
+   "measured": {
+    "tension_pct": 0.005999218674748131,
+    "slack": 0.0,
+    "moved_mm": 0.6932404356949392,
+    "shiver_mm": 0.49329195850018653
+   },
+   "fails": [],
+   "ms_per_frame": 0.1921,
+   "same_bits_twice": true,
+   "hash": "06847752abaed5a2"
+  },
+  {
+   "case": "tower-soft",
+   "engine": "bullet",
+   "version": "3.2.7",
+   "inner_steps": 16,
+   "kind": "run",
+   "blew_up": false,
+   "measured": {
+    "tension_pct": 1.4935695784015156e-05,
+    "slack": 0.0,
+    "moved_mm": 0.011044903893854662,
+    "shiver_mm": 0.0046867073684471825
+   },
+   "fails": [],
+   "ms_per_frame": 61.101,
+   "same_bits_twice": true,
+   "hash": "eb49f62f5a0f7588"
+  },
+  {
+   "case": "tower-soft",
+   "engine": "jolt",
+   "version": "jolt-physics 1.1.2",
+   "inner_steps": 16,
+   "kind": "run",
+   "blew_up": false,
+   "measured": {
+    "tension_pct": 0.004845599564855067,
+    "slack": 0.0,
+    "moved_mm": 42.77149503647948,
+    "shiver_mm": 19.150635298057473
+   },
+   "fails": [
+    "shiver_mm"
+   ],
+   "ms_per_frame": 0.3618,
+   "same_bits_twice": true,
+   "hash": "d4b4f919ce39b74f"
+  },
+  {
+   "case": "tower-soft",
+   "engine": "floplab",
+   "version": "flop-lab-3d solver.js",
+   "inner_steps": 16,
+   "kind": "run",
+   "blew_up": false,
+   "measured": {
+    "tension_pct": 6.917300418250844,
+    "slack": 0.0,
+    "moved_mm": 162.80836569397118,
+    "shiver_mm": 260.6480615030937
+   },
+   "fails": [
+    "tension_pct",
+    "shiver_mm"
+   ],
+   "ms_per_frame": 0.2714,
+   "same_bits_twice": true,
+   "hash": "2bf6b6c7e59bdbff"
+  },
+  {
+   "case": "tower-steel",
+   "engine": "mujoco",
+   "version": "4.2.0",
+   "inner_steps": 4,
+   "kind": "run",
+   "blew_up": true,
+   "measured": null,
+   "fails": [
+    "blew up"
+   ],
+   "ms_per_frame": 0.0552,
+   "same_bits_twice": true,
+   "hash": "b983734e8acacba5"
+  },
+  {
+   "case": "tower-steel",
+   "engine": "mujoco-rk4",
+   "version": "4.2.0",
+   "inner_steps": 4,
+   "kind": "run",
+   "blew_up": false,
+   "measured": {
+    "tension_pct": 62000182.24141272,
+    "slack": 36.0,
+    "moved_mm": 5337782.669793092,
+    "shiver_mm": 5338089.276384036
+   },
+   "fails": [
+    "tension_pct",
+    "slack",
+    "shiver_mm"
+   ],
+   "ms_per_frame": 0.1681,
+   "same_bits_twice": true,
+   "hash": "65b19fc88c2d59e5"
+  },
+  {
+   "case": "tower-steel",
+   "engine": "rapier",
+   "version": "0.36.1",
+   "inner_steps": 4,
+   "kind": "run",
+   "blew_up": false,
+   "measured": {
+    "tension_pct": 37.802076831572414,
+    "slack": 0.0,
+    "moved_mm": 29.63746953216741,
+    "shiver_mm": 17.400247101322947
+   },
+   "fails": [
+    "tension_pct",
+    "shiver_mm"
+   ],
+   "ms_per_frame": 9.1791,
+   "same_bits_twice": true,
+   "hash": "ad7b4add0febd67a"
+  },
+  {
+   "case": "tower-steel",
+   "engine": "box3d",
+   "version": "box3d-wasm 0.2.0",
+   "inner_steps": 4,
+   "kind": "run",
+   "blew_up": false,
+   "measured": {
+    "tension_pct": 156.05912691262782,
+    "slack": 35.0,
+    "moved_mm": 59.574792015098254,
+    "shiver_mm": 48.82029098191281
+   },
+   "fails": [
+    "tension_pct",
+    "slack",
+    "shiver_mm"
+   ],
+   "ms_per_frame": 0.163,
+   "same_bits_twice": true,
+   "hash": "ba6e71f6329265e0"
+  },
+  {
+   "case": "tower-steel",
+   "engine": "bullet",
+   "version": "3.2.7",
+   "inner_steps": 4,
+   "kind": "run",
+   "blew_up": false,
+   "measured": {
+    "tension_pct": 63749.690442477986,
+    "slack": 11.0,
+    "moved_mm": 2175.7479903181047,
+    "shiver_mm": 0.0
+   },
+   "fails": [
+    "tension_pct",
+    "slack"
+   ],
+   "ms_per_frame": 15.3883,
+   "same_bits_twice": true,
+   "hash": "e9d8be82b70bd0f1"
+  },
+  {
+   "case": "tower-steel",
+   "engine": "jolt",
+   "version": "jolt-physics 1.1.2",
+   "inner_steps": 4,
+   "kind": "run",
+   "blew_up": false,
+   "measured": {
+    "tension_pct": 0.009087884539426308,
+    "slack": 0.0,
+    "moved_mm": 58.85113790751387,
+    "shiver_mm": 24.74060153066897
+   },
+   "fails": [
+    "shiver_mm"
+   ],
+   "ms_per_frame": 0.1199,
+   "same_bits_twice": true,
+   "hash": "08db3a9cd9fd0f3a"
+  },
+  {
+   "case": "tower-steel",
+   "engine": "floplab",
+   "version": "flop-lab-3d solver.js",
+   "inner_steps": 4,
+   "kind": "run",
+   "blew_up": false,
+   "measured": {
+    "tension_pct": 66.97086873773983,
+    "slack": 0.0,
+    "moved_mm": 206.7384267155357,
+    "shiver_mm": 167.07842546148555
+   },
+   "fails": [
+    "tension_pct",
+    "shiver_mm"
+   ],
+   "ms_per_frame": 0.2222,
+   "same_bits_twice": true,
+   "hash": "698bcf09aa2e1341"
+  },
+  {
+   "case": "tower-steel",
+   "engine": "mujoco",
+   "version": "4.2.0",
+   "inner_steps": 16,
+   "kind": "run",
+   "blew_up": false,
+   "measured": {
+    "tension_pct": 0.00026001857967650427,
+    "slack": 0.0,
+    "moved_mm": 0.7449215708585275,
+    "shiver_mm": 0.17064685301467036
+   },
+   "fails": [],
+   "ms_per_frame": 0.216,
+   "same_bits_twice": true,
+   "hash": "63084cd18018f63d"
+  },
+  {
+   "case": "tower-steel",
+   "engine": "mujoco-rk4",
+   "version": "4.2.0",
+   "inner_steps": 16,
+   "kind": "run",
+   "blew_up": false,
+   "measured": {
+    "tension_pct": 0.00021234006665576607,
+    "slack": 0.0,
+    "moved_mm": 0.7434762544967913,
+    "shiver_mm": 0.1618804842418857
+   },
+   "fails": [],
+   "ms_per_frame": 0.7783,
+   "same_bits_twice": true,
+   "hash": "6e75dca0becb7931"
+  },
+  {
+   "case": "tower-steel",
+   "engine": "rapier",
+   "version": "0.36.1",
+   "inner_steps": 16,
+   "kind": "run",
+   "blew_up": false,
+   "measured": {
+    "tension_pct": 0.786504852353266,
+    "slack": 0.0,
+    "moved_mm": 3.2754581463490204,
+    "shiver_mm": 2.1930266543497243
+   },
+   "fails": [
+    "shiver_mm"
+   ],
+   "ms_per_frame": 36.4356,
+   "same_bits_twice": true,
+   "hash": "cd032edd617b428e"
+  },
+  {
+   "case": "tower-steel",
+   "engine": "box3d",
+   "version": "box3d-wasm 0.2.0",
+   "inner_steps": 16,
+   "kind": "run",
+   "blew_up": false,
+   "measured": {
+    "tension_pct": 0.013178878980028173,
+    "slack": 0.0,
+    "moved_mm": 0.7147744617126038,
+    "shiver_mm": 0.5221446010654138
+   },
+   "fails": [],
+   "ms_per_frame": 0.2445,
+   "same_bits_twice": true,
+   "hash": "5f9733800daad33d"
+  },
+  {
+   "case": "tower-steel",
+   "engine": "bullet",
+   "version": "3.2.7",
+   "inner_steps": 16,
+   "kind": "run",
+   "blew_up": false,
+   "measured": {
+    "tension_pct": 1.094382075216444e-05,
+    "slack": 0.0,
+    "moved_mm": 0.010794508039643411,
+    "shiver_mm": 0.003286533383087037
+   },
+   "fails": [],
+   "ms_per_frame": 61.1911,
+   "same_bits_twice": true,
+   "hash": "40f00067d437134f"
+  },
+  {
+   "case": "tower-steel",
+   "engine": "jolt",
+   "version": "jolt-physics 1.1.2",
+   "inner_steps": 16,
+   "kind": "run",
+   "blew_up": false,
+   "measured": {
+    "tension_pct": 0.009275755663216284,
+    "slack": 0.0,
+    "moved_mm": 56.07456381809622,
+    "shiver_mm": 23.426649933858297
+   },
+   "fails": [
+    "shiver_mm"
+   ],
+   "ms_per_frame": 0.3795,
+   "same_bits_twice": true,
+   "hash": "50076a91ca2414d4"
+  },
+  {
+   "case": "tower-steel",
+   "engine": "floplab",
+   "version": "flop-lab-3d solver.js",
+   "inner_steps": 16,
+   "kind": "run",
+   "blew_up": false,
+   "measured": {
+    "tension_pct": 47.37551947011435,
+    "slack": 0.0,
+    "moved_mm": 206.71097687810195,
+    "shiver_mm": 153.5249055567167
+   },
+   "fails": [
+    "tension_pct",
+    "shiver_mm"
+   ],
+   "ms_per_frame": 0.2665,
+   "same_bits_twice": true,
+   "hash": "d1fdc8a8526416cd"
+  },
+  {
+   "case": "chain",
+   "engine": "mujoco-rk4",
+   "version": "4.2.0",
+   "inner_steps": 16,
+   "kind": "wrong",
+   "blew_up": false,
+   "measured": {
+    "gap_mm": 0.007660875166893695,
+    "path_mm": 280.1780069463115,
+    "load_pct": 4.83941396185088
+   },
+   "fails": [
+    "path_mm",
+    "load_pct"
+   ],
+   "ms_per_frame": 0.3883,
+   "same_bits_twice": null,
+   "hash": "f76b5405f1bbbc68"
+  },
+  {
+   "case": "crates",
+   "engine": "mujoco-rk4",
+   "version": "4.2.0",
+   "inner_steps": 16,
+   "kind": "wrong",
+   "blew_up": false,
+   "measured": {
+    "slide_mm": 2225.6839293717358,
+    "sink_mm": 3003.1411631532424
+   },
+   "fails": [
+    "slide_mm",
+    "sink_mm"
+   ],
+   "ms_per_frame": 0.882,
+   "same_bits_twice": null,
+   "hash": "459cec9cc84453c4"
+  },
+  {
+   "case": "bungee",
+   "engine": "mujoco-rk4",
+   "version": "4.2.0",
+   "inner_steps": 16,
+   "kind": "wrong",
+   "blew_up": false,
+   "measured": {
+    "height_mm": 1107.2649943979584,
+    "last_top_pct": 99.99585859498588
+   },
+   "fails": [
+    "height_mm"
+   ],
+   "ms_per_frame": 0.0852,
+   "same_bits_twice": null,
+   "hash": "6890a79516621c5f"
+  },
+  {
+   "case": "tower-soft",
+   "engine": "mujoco-rk4",
+   "version": "4.2.0",
+   "inner_steps": 16,
+   "kind": "wrong",
+   "blew_up": false,
+   "measured": {
+    "tension_pct": 73.60623392630562,
+    "slack": 0.0,
+    "moved_mm": 26.22401205081523,
+    "shiver_mm": 2.244858136770052
+   },
+   "fails": [
+    "tension_pct",
+    "shiver_mm"
+   ],
+   "ms_per_frame": 0.7819,
+   "same_bits_twice": null,
+   "hash": "5037df8b6ca3db4a"
+  },
+  {
+   "case": "tower-steel",
+   "engine": "mujoco-rk4",
+   "version": "4.2.0",
+   "inner_steps": 16,
+   "kind": "wrong",
+   "blew_up": false,
+   "measured": {
+    "tension_pct": 885.173507764505,
+    "slack": 1.0,
+    "moved_mm": 38.40910373641846,
+    "shiver_mm": 5.769979733493726
+   },
+   "fails": [
+    "tension_pct",
+    "slack",
+    "shiver_mm"
+   ],
+   "ms_per_frame": 0.7798,
+   "same_bits_twice": null,
+   "hash": "9f9ce5e8569cd5c7"
+  }
+ ]
+}

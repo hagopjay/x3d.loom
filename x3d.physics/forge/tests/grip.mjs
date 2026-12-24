@@ -1,0 +1,10 @@
+// A grip against exact answers. node tests/grip.mjs prints JSON; test_forge.py holds it to limits.
+import { readFileSync } from "node:fs"; import { createRequire } from "node:module"; import { pathToFileURL } from "node:url"; import { RopeWorld, gripLoad } from "../kit/rope-world.js";
+const B = (await import(pathToFileURL(createRequire(new URL("../js/run.mjs", import.meta.url)).resolve("box3d-wasm/standard")))).default, b3 = await B(), out = {};
+const hang = (limit) => { const w = new RopeWorld(b3, { gravity: -9.81, h: 1 / 60, substeps: 4, joints: [], cables: [], events: [], bodies: [{ id: "m", shape: "box", size: [.2, 2, .2], mass: 80, p: [0, -1, 0], q: [0, 0, 0, 1], v: [0, 0, 0], w: [0, 0, 0], fixed: false, friction: .5, bounce: 0 }], grips: [{ id: "g", a: null, b: "m", pa: [0, 0, 0], pb: [0, 1, 0], limit }] }); for (let i = 0; i < 60; i++) w.step(); return w.grip("g"); };
+out.held = hang(900); out.slips = hang(700); out.slips_exact_m = .5 * (9.81 - 700 / 80);
+const sc = JSON.parse(readFileSync(new URL("../scenes/human-chain.json", import.meta.url))), swing = (limit) => {
+  const w = new RopeWorld(b3, { ...sc, joints: [], grips: sc.joints.map((j) => ({ ...j, limit })) }), ref = new RopeWorld(b3, sc), top = sc.joints[0].id; let slid = 0, off = 0, peak = 0, own = 0, P, V;
+  for (let i = 0; i < sc.steps; i++) { w.step(); ref.step(); const p = sc.bodies.map((b) => w.pose(b.id).slice(0, 3)), v = P && p.map((q, k) => ({ mass: sc.bodies[k].mass, v: q.map((x, a) => (x - P[k][a]) / sc.h) })); if (V && v) own = Math.max(own, gripLoad(v, V, sc.h)); P = p; V = v; slid = Math.max(slid, ...sc.joints.map((j) => w.grip(j.id).slid)); peak = Math.max(peak, w.grip(top).load); off = Math.max(off, ...sc.bodies.map((b) => Math.hypot(...w.pose(b.id).slice(0, 3).map((x, k) => x - ref.pose(b.id)[k])))); }
+  return { slid_mm: 1000 * slid, off_joint_run_mm: 1000 * off, top_load_N: peak, from_motion_N: own }; };
+out.chain_strong = swing(1e5); out.chain_weak = swing(5500); console.log(JSON.stringify(out));
