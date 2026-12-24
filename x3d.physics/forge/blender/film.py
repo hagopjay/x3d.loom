@@ -15,7 +15,7 @@ def show(seconds=14.0): return C.tower("soft", seconds=seconds, substeps=16, spa
 
 
 def stage(sc, r):
-    bpy.ops.wm.read_factory_settings(use_empty=True); F.register(); O = F.build(sc); F.bake(sc, r.pose, r.tension()); s = bpy.context.scene
+    bpy.ops.wm.read_factory_settings(use_empty=True); F.register(); O = F.build(sc); F.bake(sc, r.pose, r.tension()); s = bpy.context.scene; s.rigidbody_world.enabled = False              # the motion is baked; do not solve it again behind the picture
     fl = O["floor"]; m = F.material("Stage", (.105, .115, .14), .55); fl.data.materials.clear(); fl.data.materials.append(m); fl.scale = (30, 30, 1)
     for o in s.objects:
         if o.forge.is_rope: o.forge.radius = .011

@@ -22,9 +22,9 @@ export function inertia(b) {
 export class RopeWorld {
   constructor(b3, scene) {
     this.scene = scene; this.time = 0; this.h = scene.h; this.substeps = scene.substeps; this.world = new b3.World({ gravity: v3([0, scene.gravity, 0]), enableSleep: false, enableContinuous: true });
-    this.bodies = {}; this.ropes = {}; this.joints = {}; this.ground = this.world.createBody({ type: "static" });
+    this.bodies = {}; this.ropes = {}; this.grips = {}; this.joints = {}; this.ground = this.world.createBody({ type: "static" });
     for (const b of scene.bodies) this.addBody(b); for (const j of scene.joints) this.joints[j.id] = this.world[j.type === "hinge" ? "createRevoluteJoint" : "createSphericalJoint"](this.body(j.a), this.body(j.b), { localFrameA: { position: v3(j.pa), ...(j.type === "hinge" ? { rotation: zTo(j.axis) } : {}) }, localFrameB: { position: v3(j.pb), ...(j.type === "hinge" ? { rotation: zTo(j.axis) } : {}) } });
-    for (const c of scene.cables) this.addRope(c); this.events = [...(scene.events || [])].sort((a, b) => a.t - b.t);
+    for (const c of scene.cables) this.addRope(c); for (const g of scene.grips || []) this.addGrip(g); this.events = [...(scene.events || [])].sort((a, b) => a.t - b.t);
   }
   body(id) { return id ? this.bodies[id].h : this.ground; }
   addBody(b) {
@@ -52,6 +52,12 @@ export class RopeWorld {
     let w = 0; for (const [id, e] of [[c.a, A], [c.b, B]]) { const o = id && this.bodies[id]; if (!o || o.b.fixed) continue; const t = rot(inv(o.q), cross(e.map((x, i) => x - o.p[i]), n)); w += 1 / o.b.mass + t.reduce((q, x, i) => q + x * x / o.I[i], 0); }
     return { hertz: Math.sqrt(c.k * w) / 2 / Math.PI, dampingRatio: c.c / 2 * Math.sqrt(w / c.k) };
   }
+  // A hand: {id, a, b, pa, pb, limit N}. It holds like a ball joint up to its limit, then slides while still pulling with that limit,
+  // as a real grip does. limit can change while it runs: tired = less.
+  addGrip(g) { this.grips[g.id] = { g: { ...g }, j: this.world.createMotorJoint(this.body(g.a), this.body(g.b), { localFrameA: { position: v3(g.pa) }, localFrameB: { position: v3(g.pb) }, linearVelocity: v3([0, 0, 0]), maxVelocityForce: g.limit, maxVelocityTorque: 0, collideConnected: false }) }; }
+  setGrip(id, limit) { const o = this.grips[id]; o.g.limit = limit; if (o.j) o.j.setMaxVelocityForce(limit); }
+  letGo(id) { const o = this.grips[id]; if (!o || !o.j) return false; o.j.destroy(); o.j = null; return true; }
+  grip(id) { const { g, j } = this.grips[id], slid = this.span(g).l; if (!j) return { load: 0, slid, holding: false }; const f = j.getConstraintForce(), load = Math.hypot(f.x, f.y, f.z); return { load, slid, holding: load < .999 * g.limit }; }
   // Newtons in a rope, from its stretch. 0 when it is slack or cut.
   tension(id) { const r = this.ropes[id]; return r && r.j ? Math.max(0, r.c.k * (this.span(r.c).l - r.c.rest)) : 0; }
   ends(id) { const { A, B } = this.span(this.ropes[id].c); return [A, B]; }

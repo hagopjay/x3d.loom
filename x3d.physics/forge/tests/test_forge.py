@@ -36,3 +36,11 @@ def test_textbook_answers():
 
 
 def test_colour_ramp_ends(): assert np.allclose(x3d.colour(0), x3d.RAMP[0][1]) and np.allclose(x3d.colour(2), x3d.RAMP[-1][1])
+
+
+def test_a_grip_holds_then_slides_at_its_limit():
+    import subprocess
+    r = json.loads(subprocess.run(["node", str(HERE / "tests/grip.mjs")], capture_output=True, text=True, check=True).stdout)
+    assert abs(r["held"]["load"] - 784.8) < 1 and r["held"]["slid"] < 1e-3; assert abs(r["slips"]["slid"] / r["slips_exact_m"] - 1) < .01 and abs(r["slips"]["load"] - 700) < 1
+    s = r["chain_strong"]; assert s["slid_mm"] < 10 and abs(s["top_load_N"] / s["from_motion_N"] - 1) < .01                       # the engine's own number against the motion
+    assert r["chain_weak"]["slid_mm"] > 500 and r["chain_weak"]["top_load_N"] < 5501
