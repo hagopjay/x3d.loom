@@ -51,14 +51,16 @@ This is a study, not a certified design. Wind, people climbing, rope termination
 ## Use it
 
 ```bash
-pip install mujoco==4.2.0 rapier3d==0.36.1 pybullet==3.2.7 scikit-fem==12.0.2 gmsh==5.0.0 pyamg scipy
+pip install mujoco==4.2.0 rapier3d==0.36.1 pybullet==3.2.7 scikit-fem==12.0.2 gmsh==5.0.0 pyamg scipy pytest
 (cd js && npm install)
 python bench.py                      # 70 runs and 5 planted faults, about 75 s
 python study.py all                  # finite elements, every cut, the jump: about 70 s
 python -m forge x3d scenes/trampoline.json out.x3d box3d
 python scout.py                      # has any engine moved?
-python -m pytest tests -q
+python -m pytest tests -q             # the Blender tests skip unless bpy is installed too
 ```
+
+On a bare Linux machine Gmsh also needs `libglu1-mesa libxcursor1 libxinerama1 libxft2`. Tests and tools need Node 22.
 
 **In Blender 5:** install `blender/x3d_forge.py` as an add-on and open the Forge tab in the sidebar. Set this folder and a Python with the engines. Then add a tower, or select two rigid bodies and press *Rope between two bodies*. Choose an engine and press *Solve and bake*. The motion arrives as keyframes and each rope wears its tension as a colour. *Solve and export X3D* writes the file. It is tested in the bpy 5.3.1 module, not yet by hand in Blender's window.
 
