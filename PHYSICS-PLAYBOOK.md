@@ -179,6 +179,8 @@ A pass says: these hashes replayed unchanged in these hosts on this machine; thi
 - `MeshBasicMaterial`'s vertex stage has no `objectNormal`; use `normal` in `onBeforeCompile`.
 - `build/` has `three.module.js` and `three.core.js` and no minified files.
 
+**Box3D through box3d-wasm 0.2.0** (C, [x3d.physics/forge](x3d.physics/forge/)): a distance joint's spring takes a frequency, so its real stiffness follows the mass it feels along the line; retune it every step or a rope loses its pull as the bodies turn (827 N where four engines said 1,615 N); `upperSpringForce: 0` makes it pull-only; creating bodies in another order changes the trace hash. A structure that only stands does not show the first fault: add a case whose geometry changes.
+
 **Process** (C): `Object.assign` of functions onto page state overwrote the page's own methods, twice (guard `expose()`); an import sanitiser can change the model; clocks must follow physics when it lags; a 60 fps claim needs a measurement (52.6 median under load).
 
 ## 7. Where each pattern runs in [x3d.physics/](x3d.physics/)

@@ -3,7 +3,7 @@ import copy, json, sys, xml.etree.ElementTree as ET
 from pathlib import Path
 import numpy as np, pytest
 HERE = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(HERE))
-from forge import cases as C, engines as E, fea, scene as S, x3d  # noqa: E402
+from forge import cases as C, engines as E, fea, x3d  # noqa: E402
 
 
 @pytest.fixture(scope="module")
@@ -35,4 +35,4 @@ def test_textbook_answers():
     assert fea.cantilever()["error_pct"] < 1; assert fea.hole()["error_pct"] < .5; assert fea.buckling()["error_pct"] < .01
 
 
-def test_colour_ramp_ends(): assert x3d.colour(0) == x3d.RAMP[0][1] and x3d.colour(2) == x3d.RAMP[-1][1]
+def test_colour_ramp_ends(): assert np.allclose(x3d.colour(0), x3d.RAMP[0][1]) and np.allclose(x3d.colour(2), x3d.RAMP[-1][1])

@@ -4,7 +4,7 @@
 fe    finite elements and buckling against three textbook answers, then the tower's most loaded joint: CAD, mesh, stress
 cut   cut every cable of the pinned tower in turn, in two engines that share no code, with and without spare cables
 jump  a 75 kg jumper on the crown: what each engine says the ropes, struts and that joint carry at the worst moment"""
-import json, math, sys, time
+import json, sys, time
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -55,7 +55,7 @@ def jump(ex):
     sc = C.tower("soft", seconds=6, substeps=16, spare=1, feet="pinned", jumper=75.0); out = {"jumper_kg": 75.0, "engines": {}}; names = [c["id"] for c in sc["cables"]]
     for e, r in ex.map(jump_one, ("mujoco-rk4", "mujoco", "box3d", "bullet", "rapier")):
         if not r.ok: out["engines"][e] = {"ok": False}; continue
-        T = r.tension(); P, st = strut_push(sc, r.pose, T); f, k = np.unravel_index(P.argmax(), P.shape); fj = int(T[:, -3:].sum(1).argmax()); y = r.pose[:, -1, 1]
+        T = r.tension(); P, st = strut_push(sc, r.pose, T); f, k = np.unravel_index(P.argmax(), P.shape); y = r.pose[:, -1, 1]
         out["engines"][e] = {"ok": True, "peak_strut_N": float(P.max()), "strut": st[k], "at_s": float(f * sc["h"]), "peak_cable_N": float(T[:, :-3].max()), "cable": names[int(T[:, :-3].max(0).argmax())], "peak_bungee_N": float(T[:, -3:].max()), "lowest_m": float(y.min()), "bounce_back_m": float(y[int(y.argmin()):].max()), "slack_cables": int((T[:, :-3].min(0) <= 0).sum()), "row": {c: float(x) for c, x in zip(names, T[f])}}
     top = out["engines"]["mujoco-rk4"]["peak_strut_N"]; b = fea.buckling(ALU["E"], *ALU["tube"], L=max(x["size"][1] for x in sc["bodies"] if x["shape"] == "capsule")); out["strut_limit_N"] = 1000 * b["got_kN"]; out["times_below_buckling"] = out["strut_limit_N"] / top
     return out
