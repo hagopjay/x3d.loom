@@ -62,7 +62,7 @@ python -m pytest tests -q
 
 **In Blender 5:** install `blender/x3d_forge.py` as an add-on and open the Forge tab in the sidebar. Set this folder and a Python with the engines. Then add a tower, or select two rigid bodies and press *Rope between two bodies*. Choose an engine and press *Solve and bake*. The motion arrives as keyframes and each rope wears its tension as a colour. *Solve and export X3D* writes the file. It is tested in the bpy 5.3.1 module, not yet by hand in Blender's window.
 
-**In a game:** [kit/](kit/) has the Box3D module, the scenes and the rules.
+**In a game:** [kit/](kit/) has the Box3D module, the scenes, hands that slip at a set load, and the rules.
 
 **In X3D:** bodies, colliders and ball joints are standard RigidBodyPhysics. X3D 4.0 has no rope or spring joint, so ropes and cuts travel as metadata, and the collection is switched off so that a viewer does not drop the tower. The motion plays through ordinary interpolators. Read back, the scene is identical and solves to the same hash.
 
@@ -79,7 +79,7 @@ python -m pytest tests -q
 
 - Speed on a phone, and anything on a GPU.
 - [Blender's experimental XPBD solver node](https://developer.blender.org/docs/features/nodes/xpbd_solver/): it documents edge lengths and rods but no pull-only rope, so it has not been tried here.
-- Rapier's new soft bodies, and grips that slip at a set load.
+- Rapier's new soft bodies, and a whole ragdoll with limited joints and motors in Box3D.
 - Fluids, cloth and contact between flexible parts.
 
 Engines' licences: MuJoCo, Rapier (Apache-2.0); Box3D, Jolt (MIT); Bullet (zlib). Check OpenSees' own terms before shipping it: it is not under a standard open licence.
