@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Exact gear maker</title>
+<meta name="claude:search" content="A planetary gear maker that runs a CAD kernel in the browser. Sliders set the teeth, size and play; a moving 3D gear train rebuilds with true curves and no triangles, and downloads as X3D or STEP. Yellow workshop look. Also: epicyclic gearbox designer, parametric CAD, monsterTruck, NURBS.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15171b);--ink:light-dark(#14161a,#f2f1ec);--soft:light-dark(#555b64,#aab0b9);--line:light-dark(#d9dbdf,#343941);--sun:light-dark(#ffcc33,#5a4308);--red:light-dark(#c23a17,#ff8a66);--card:light-dark(#fff,#1d2026)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1{font-size:clamp(32px,4.6vw,52px);line-height:1.05;font-stretch:88%;font-weight:750;margin:0;max-width:19ch;text-wrap:balance}
+h2{font-size:clamp(24px,2.6vw,32px);line-height:1.1;font-stretch:90%;margin:0 0 12px}
+p{margin:0 0 12px;max-width:66ch}
+.wide{max-width:1240px;margin:auto;padding-inline:16px}
+.maker{background:var(--sun)}
+.maker .wide{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:8px 28px;padding-block:28px 32px;align-items:start}
+.see{position:relative;grid-row:2}
+x3d-canvas{display:block;width:100%;height:min(68vh,620px);min-height:340px;touch-action:none}
+header{grid-column:1/-1}
+header p{margin:10px 0 0;font-size:17px}
+form{background:var(--card);border-radius:10px;padding:18px 20px;display:grid;gap:12px}
+.row{display:grid;grid-template-columns:1fr auto;gap:0 12px;align-items:baseline}
+.row output{font-weight:700;font-variant-numeric:tabular-nums}
+.row input{grid-column:1/-1}
+input[type=range]{width:100%;height:32px;accent-color:var(--red);margin:0;cursor:pointer}
+button{font:inherit;font-weight:650;min-height:44px;padding:8px 16px;border-radius:8px;border:1.5px solid var(--ink);background:transparent;color:inherit;cursor:pointer}
+button.main{background:var(--ink);color:var(--bg)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;gap:8px}
+#say{min-height:3.1em;margin:0;font-size:15px;color:var(--soft)}
+.over{position:absolute;inset:auto 0 0 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.over label{display:flex;align-items:center;gap:8px;flex:1 1 170px;max-width:300px;white-space:nowrap}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 28px;padding-block:30px}
+.figs b{display:block;font-size:clamp(28px,3.6vw,44px);line-height:1.05;font-stretch:85%;font-variant-numeric:tabular-nums}
+.figs span{color:var(--soft);font-size:15px;display:block;margin-top:6px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px 44px;padding-block:36px;border-top:1px solid var(--line)}
+svg{width:100%;height:auto;display:block;background:var(--sun);border-radius:10px}
+pre{margin:0;padding:16px;border-radius:10px;background:light-dark(#f3f3f1,#1d2026);overflow:auto;max-height:340px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace}
+dl{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 44px}.next{padding-block:36px;border-top:1px solid var(--line)}dt{font-weight:700}dd{margin:2px 0 0;max-width:62ch}
+footer{padding-block:20px 40px;color:var(--soft);font-size:15px}
+a{color:inherit}
+@media(max-width:820px){.maker .wide,.two{grid-template-columns:minmax(0,1fr)}.see{grid-row:auto}x3d-canvas{height:52vh}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}dl{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<section class="maker"><div class="wide">
+<header><h1>Gears with true curves, made in your browser</h1>
+<p>A CAD kernel called monsterTruck is running in this page. Move a slider and it cuts new gears, writes them as X3D with no triangles, and sets them turning.</p></header>
+<div class="see"><x3d-canvas id="view" notifications="false" splashscreen="false" contextmenu="false" antialiased="true"></x3d-canvas>
+<div class="over"><button type="button" id="play" aria-pressed="true">Pause</button><label for="lift">Pull apart<input type="range" id="lift" min="0" max="1" step="0.01" value="0"></label></div></div>
+<form id="form" autocomplete="off">
+<div class="row"><label for="sun">Sun teeth (red)</label><output id="sun-o"></output><input type="range" id="sun" min="12" max="36" step="1" value="18"></div>
+<div class="row"><label for="planet">Planet teeth (white)</label><output id="planet-o"></output><input type="range" id="planet" min="12" max="30" step="1" value="18"></div>
+<div class="row"><label for="planets">Planets</label><output id="planets-o"></output><input type="range" id="planets" min="2" max="5" step="1" value="3"></div>
+<div class="row"><label for="module">Tooth size (module)</label><output id="module-o"></output><input type="range" id="module" min="0.5" max="4" step="0.25" value="1.5"></div>
+<div class="row"><label for="width">Gear width</label><output id="width-o"></output><input type="range" id="width" min="3" max="40" step="1" value="12"></div>
+<div class="row"><label for="room">Play between teeth</label><output id="room-o"></output><input type="range" id="room" min="0.1" max="0.3" step="0.01" value="0.13"></div>
+<p id="say" role="status">Starting the kernel…</p>
+<div class="bar"><button class="main" type="button" id="x3d" disabled>Save X3D</button><button type="button" id="step" disabled>Save STEP</button><button type="button" id="copy" disabled>Copy X3D</button></div>
+</form></div></section>
+
+<section class="wide figs" aria-live="off">
+<div><b id="ratio">–</b><span>turns of the sun for one turn of the blue carrier</span></div>
+<div><b id="faces">–</b><span>exact faces in the four parts, and no triangles</span></div>
+<div><b id="ms">–</b><span>for the kernel to cut all four parts here</span></div>
+<div><b id="mass">–</b><span>printed in nylon (PA12, 1.01 g/cm³)</span></div>
+</section>
+
+<section class="wide two"><div><h2>Triangles only pretend to be round</h2>
+<p>Most 3D files store a gear as flat triangles. The shape is right only at their corners. This is one tooth of your sun gear. The filled shape is the tooth in the X3D file. The red line is the same tooth cut into flat pieces.</p>
+<div class="row"><label for="cuts">Flat pieces along each side</label><output id="cuts-o"></output><input type="range" id="cuts" min="1" max="12" step="1" value="2"></div>
+<p id="miss"></p></div>
+<svg id="tooth" viewBox="0 0 640 400" role="img" aria-label="One gear tooth: the true curve and the flat pieces"></svg></section>
+
+<section class="wide two"><div><h2>One side of one tooth, as the file holds it</h2>
+<p>Ten control points carry the curve, and a second row of ten gives it width. The loop called Contour2D says where the face ends. The small block on top numbers its edges, so any CAD program can sew the faces back into a solid.</p>
+<p><button type="button" id="judge" disabled>Read the file back and weigh it</button></p><p id="verdict" role="status"></p></div>
+<pre id="code" tabindex="0">The kernel is starting.</pre></section>
+
+<section class="wide next"><h2>What to do with it</h2><dl>
+<div><dt>Open the STEP file in your CAD program</dt><dd>It arrives as solids with real faces, in millimetres. Each STEP file holds one part, so the button saves four.</dd></div>
+<div><dt>Open the X3D file in any X3D 4 browser that draws NURBS</dt><dd>The gears turn there too, because the clock and the turning are in the file.</dd></div>
+<div><dt>Print one sun and one planet before you print the set</dt><dd>Printers swell or shrink a part by a few tenths of a millimetre. If the pair binds, give it more play.</dd></div>
+<div><dt>What this page does not check</dt><dd>It does not know your load, so it says nothing about strength. Every tooth count the sliders allow was tested for teeth running into each other, at the least play.</dd></div>
+</dl></section>
+<footer class="wide">Kernel: monsterTruck 0.4.3 (Apache-2.0), compiled to WebAssembly. Drawing: X_ITE 16.9.3 (MIT). Nothing you do here leaves the page.</footer>
+<script src="kernel.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/x_ite@16.9.3/dist/x_ite.min.js"></script>
+<script type="module">
+import { kernel, scene, refusal, ratio, ringTeeth, PARTS } from "./train.mjs";
+const $ = id => document.getElementById(id), n = id => +$(id).value;
+const night = () => getComputedStyle(document.documentElement).colorScheme === "dark" || (getComputedStyle(document.documentElement).colorScheme !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+const SKY = { false: "1 0.8 0.2", true: "0.353 0.263 0.031" };
+const fmt = (x, d = 0) => x.toLocaleString("en", { minimumFractionDigits: d, maximumFractionDigits: d });
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let truck, train, parts, text = "", browser, playing = !calm, seat = null, due = 0;
+
+const read = () => ({ sun: n("sun"), planet: n("planet"), planets: n("planets"), module: n("module"), width: n("width"), thin: n("room") * n("module") });
+
+/** Move the other gear's teeth to the nearest count that lets the planets sit evenly. Says what it moved. */
+function settle(moved) {
+  const t = read(), why = refusal(t);
+  if (!why) return "";
+  const order = moved === "planet" ? ["sun", "planet"] : ["planet", "sun"];
+  for (const id of order) for (let d = 1; d < 25; d++) for (const v of [t[id] + d, t[id] - d]) {
+    if (v < +$(id).min || v > +$(id).max || refusal({ ...t, [id]: v })) continue;
+    $(id).value = v;
+    return `${id === "sun" ? "Sun" : "Planet"} moved to ${v} teeth, because ${why} otherwise. `;
+  }
+  for (let k = t.planets - 1; k > 1; k--) if (!refusal({ ...t, planets: k })) { $("planets").value = k; return `Set to ${k} planets, because ${why} otherwise. `; }
+  return "";
+}
+
+function labels() {
+  const t = read();
+  $("sun-o").value = t.sun; $("planet-o").value = t.planet; $("planets-o").value = t.planets;
+  $("module-o").value = `${fmt(t.module, 2)} mm`; $("width-o").value = `${t.width} mm`; $("room-o").value = `${fmt(t.thin, 2)} mm`;
+  $("ratio").textContent = fmt(ratio(t), 2);
+  tooth(t);
+}
+
+const volume = part => +/name='volume' value='([^']*)'/.exec(part)[1];
+
+async function build(note = "") {
+  const t = read(), a = performance.now();
+  try { parts = Object.fromEntries(PARTS.map(p => [p, truck.part(t, p)])); } catch (e) { $("say").textContent = `The kernel refused: ${e.message}.`; return; }
+  const ms = performance.now() - a;
+  train = t; text = scene(t, parts, { sky: SKY[night()] });
+  const grams = PARTS.reduce((g, p) => g + volume(parts[p]) * (p === "planet" ? t.planets : 1), 0) / 1000 * 1.01;
+  $("ms").textContent = `${fmt(ms / 1000, 2)} s`;
+  $("faces").textContent = PARTS.reduce((k, p) => k + parts[p].split("<CADFace ").length - 1, 0);
+  $("mass").textContent = `${fmt(grams, grams < 10 ? 1 : 0)} g`;
+  $("say").textContent = `${note}The ring has ${ringTeeth(t)} teeth inside and is ${fmt(t.module * (ringTeeth(t) + 7.5), 0)} mm across.`;
+  $("verdict").textContent = "";
+  $("code").textContent = flank(parts.sun);
+  for (const id of ["x3d", "step", "copy", "judge"]) $(id).disabled = false;
+  if (browser) await show();
+}
+
+const flank = part => { const all = part.split(/(?= <CADFace )/).find(f => /uOrder='10'/.test(f)); return all.replace("</CADPart>\n", "").replace(/-?\d+\.\d{6,}/g, v => `${+(+v).toFixed(5)}`); };
+
+async function show() {
+  const world = await browser.createX3DFromString(text);
+  await browser.replaceWorld(world);
+  if (seat) { const v = node("View"), k = train.module * (ringTeeth(train) / 2 + 3.75) / seat.size; v.position = new X3D.SFVec3f(seat.at.x * k, seat.at.y * k, seat.at.z * k); v.orientation = seat.way; }
+  const where = world.createNode("ProximitySensor");
+  where.size = new X3D.SFVec3f(100, 100, 100);
+  where.addFieldCallback("seat", "position_changed", p => { seat = { at: p.copy(), way: where.orientation_changed.copy(), size: train.module * (ringTeeth(train) / 2 + 3.75) }; });
+  world.addRootNode ? world.addRootNode(where) : world.rootNodes.push(where);
+  apart(); run();
+}
+const node = name => browser.currentScene.getNamedNode(name);
+function apart() {
+  if (!browser || !train) return;
+  const w = train.width * 1.15 * n("lift");
+  node("SunLift").translation = new X3D.SFVec3f(0, 0, 2.6 * w); node("PlanetLift").translation = new X3D.SFVec3f(0, 0, 1.3 * w); node("CarrierLift").translation = new X3D.SFVec3f(0, 0, -1.2 * w);
+}
+function run() {
+  $("play").textContent = playing ? "Pause" : "Turn"; $("play").setAttribute("aria-pressed", playing);
+  if (browser && train) node("Clock").enabled = playing;
+}
+
+/** One tooth, drawn from the involute itself; the red line joins `cuts` + 1 points of each side. */
+function tooth(t) {
+  const deg = Math.PI / 180, inv = a => Math.tan(a) - a, m = 1, z = t.sun, r = z / 2, b = r * Math.cos(20 * deg), tip = r + 1, foot = Math.max(b * 1.002, r - 1.25), k = n("cuts");
+  const lean = q => Math.PI / (2 * z) - (t.thin / t.module) / (2 * r) + inv(20 * deg) - inv(Math.acos(Math.min(1, b / q)));
+  const roll = q => Math.sqrt((q / b) ** 2 - 1), side = (s, i, of) => { const u = roll(foot) + (roll(tip) - roll(foot)) * i / of, q = b * Math.hypot(1, u); return [s * q * Math.sin(lean(q)), q * Math.cos(lean(q))]; };
+  const S = 168, px = ([x, y]) => `${(320 + S * x).toFixed(2)},${(38 + S * (tip - y)).toFixed(2)}`, run = (s, of) => Array.from({ length: of + 1 }, (_, i) => side(s, i, of));
+  const outline = of => [...run(-1, of), ...(of > 20 ? Array.from({ length: 9 }, (_, i) => { const a = lean(tip) * (i - 4) / 4; return [tip * Math.sin(a), tip * Math.cos(a)]; }) : []), ...run(1, of).reverse()];
+  const base = r - 1.7, exact = [[-3, base], [-3, foot - .02], ...outline(60), [3, foot - .02], [3, base]];
+  $("tooth").innerHTML = `<polygon points="${exact.map(px).join(" ")}" fill="var(--ink)"/><polyline points="${outline(k).map(px).join(" ")}" fill="none" stroke="var(--red)" stroke-width="3"/>${outline(k).map(p => { const [x, y] = px(p).split(","); return `<circle cx="${x}" cy="${y}" r="5" fill="var(--red)" stroke="var(--bg)" stroke-width="1.5"/>`; }).join("")}`;
+  // the widest gap between the curve and its flat pieces
+  let worst = 0;
+  const p = run(1, k);
+  for (let i = 0; i < k; i++) for (let j = 1; j < 20; j++) { const [x, y] = side(1, i + j / 20, k), [q, w] = p[i], [e, f] = p[i + 1]; worst = Math.max(worst, Math.abs((e - q) * (w - y) - (q - x) * (f - w)) / Math.hypot(e - q, f - w)); }
+  $("cuts-o").value = k;
+  $("miss").textContent = `At this setting the flat pieces miss the true side by up to ${fmt(worst * t.module * 1000, worst * t.module < .01 ? 1 : 0)} thousandths of a millimetre. The curve in the file misses by none that a workshop could measure.`;
+}
+
+let saver = null;
+globalThis.claude?.use?.("downloads").then(d => { saver = d; }).catch(() => {});
+async function save(filename, data) {
+  if (saver) return saver.save({ filename, data });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([data])); a.download = filename; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}
+const tag = () => `gears-${train.sun}-${train.planet}x${train.planets}-${ringTeeth(train)}`;
+const tell = async (work, done) => { try { await work(); $("say").textContent = done; } catch (e) { $("say").textContent = "That was not saved. Copy X3D still works."; } };
+$("x3d").onclick = () => tell(() => save(`${tag()}.x3d`, text), "Saved the X3D file.");
+$("step").onclick = () => tell(async () => { for (const p of PARTS) await save(`${tag()}-${p}.step`, truck.part(train, p, true)); }, "Saved four STEP files, one for each part.");
+$("copy").onclick = () => navigator.clipboard.writeText(text).then(() => { $("say").textContent = "Copied the whole X3D file."; }, () => { $("say").textContent = "The browser did not allow copying."; });
+$("judge").onclick = () => {
+  $("verdict").textContent = "Reading…";
+  setTimeout(() => {
+    const rows = truck.weigh(text, train.module / 20), off = rows.map(r => Math.abs(r.volume / volume(parts[r.part]) - 1));
+    $("verdict").textContent = `The kernel read ${rows.length} parts back from the X3D text. ${rows.every(r => r.closed) ? "All of them close without a gap" : "Not all of them close"}, and their volumes agree with the gear formula to ${fmt(Math.max(...off) * 100, 2)} %. That last bit is the kernel's own measuring, which does use triangles.`;
+  }, 30);
+};
+$("play").onclick = () => { playing = !playing; run(); };
+$("lift").oninput = apart;
+$("cuts").oninput = () => tooth(read());
+$("form").addEventListener("input", e => {
+  const note = settle(e.target.id);
+  labels(); clearTimeout(due); due = setTimeout(() => truck && build(note), 140);
+});
+$("form").onsubmit = e => e.preventDefault();
+const reSky = () => { if (browser && train) node("Sky").skyColor = new X3D.MFColor(new X3D.SFColor(...SKY[night()].split(" ").map(Number))); };
+new MutationObserver(reSky).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", reSky);
+
+labels();
+truck = await kernel(Uint8Array.from(atob(KERNEL), c => c.charCodeAt(0)));
+await build();
+if (globalThis.X3D) { await X3D(); browser = X3D.getBrowser($("view")); await show(); }
+else $("say").textContent += " The 3D view could not load here, but the files can still be saved.";
+document.body.dataset.ready = "yes";
+</script>
+HOT
+</body></html>
