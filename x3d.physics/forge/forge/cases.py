@@ -76,14 +76,17 @@ def judge_bungee(r):
 ROPES = {"soft": 6e4, "steel": 6e5}            # EA in newtons: a stretchy climbing rope; a 4 to 5 mm steel wire
 
 
-def tower(rope="soft", stages=3, seconds=6.0, tube=(.03, 1.45), damping=.02, cut=None, **kw):
-    """Balanced shape with gravity, then handed to the engine. Struts are aluminium tube: radius m, kg per metre."""
+def tower(rope="soft", stages=3, seconds=6.0, tube=(.03, 1.45), damping=.02, cut=None, spare=0, feet="slide", jumper=0.0, **kw):
+    """Balanced shape with gravity, then handed to the engine. Struts are aluminium tube: radius m, kg per metre.
+
+    jumper: a ball of so many kg on three bungees inside the crown, let go above it. The tower becomes a trampoline."""
     EA = ROPES[rope]; X, M, ids = W.mast(stages, overlap=.3); r, rho = tube; strut = [m for m in M if m["kind"] == "strut"]
     F = np.zeros(3 * len(X))
     for m in strut:
         w = rho * np.linalg.norm(X[m["i"]] - X[m["j"]]) * G / 2; F[3 * m["i"] + 1] -= w; F[3 * m["j"] + 1] -= w
+    if spare: M = M + W.spares(X, M, ids, spare)
     # one balanced shape for every rope
-    Y, t, _, _ = W.settle(X, M, load=F); Y = Y - [Y[:3, 0].mean(), 0, Y[:3, 2].mean()]
+    Y, t, _, _ = W.settle(X, M, load=F, groups={"X": .012}); Y = Y - [Y[:3, 0].mean(), 0, Y[:3, 2].mean()]
     L0 = W.T.lengths(Y, M) / (1 + t / EA)                          # cut every rope so that it pulls exactly as hard, whatever it is made of
     sc = S.new(f"tower-{rope}", seconds, **kw); S.floor(sc, friction=0.0); own = {}
     for m in strut:
@@ -92,6 +95,12 @@ def tower(rope="soft", stages=3, seconds=6.0, tube=(.03, 1.45), damping=.02, cut
         if m["kind"] == "strut": continue
         K = EA / L0[k]; mu = rho * 1.65 / 4; sc["cables"].append({"id": m["id"], "a": own[m["i"]][0], "b": own[m["j"]][0], "pa": own[m["i"]][1], "pb": own[m["j"]][1], "rest": float(L0[k]), "k": float(K), "c": float(2 * damping * math.sqrt(K * mu)), "group": m["group"]})
     sc["statics"] = {"tension": {m["id"]: float(t[k]) for k, m in enumerate(M)}, "height": float(Y[:, 1].max()), "joints": Y.tolist(), "members": M}
+    if feet == "pinned":                                                       # three ball joints in the ground; the floor stays for whatever falls
+        for i in range(3): b, p = own[i]; sc["joints"].append({"id": f"foot{i}", "type": "ball", "a": None, "b": b, "pa": [float(x) for x in Y[i] + [0, r, 0]], "pb": p})
+        for b in sc["bodies"]: b["friction"] = .6
+    if jumper:
+        top = np.argsort(Y[:, 1])[-3:]; mid = Y[top].mean(0) + [0, r, 0]; S.body(sc, "jumper", "sphere", (.14,), jumper, mid + [0, .45, 0], ghost=True)
+        for i, k in enumerate(top): b, p = own[int(k)]; sc["cables"].append({"id": f"J{i}", "a": "jumper", "b": b, "pa": [0, 0, 0], "pb": p, "rest": .70, "k": 4000.0, "c": 40.0, "group": "J"})
     if cut: sc["events"] = [{"t": T, "cut": c} for T, c in cut]
     return sc
 

@@ -38,6 +38,22 @@ def mast(stages=3, R=0.75, H=1.55, overlap=0.32, turn=math.radians(-150), n=3, t
     return P, M, ids
 
 
+def spares(X, M, ids, rings=1):
+    """Cables the mast does not need. A classic mast has one way to be tight, so one cut lets all of it go; these let it lose some.
+    1: a triangle round every waist, on both layers. 2: also a second pair of guys from each foot to the stage above."""
+    have = {tuple(sorted((m["i"], m["j"]))) for m in M}; new = []; P = np.asarray(X)
+    def add(i, j):
+        k = tuple(sorted((i, j)))
+        if k not in have: have.add(k); new.append({"id": f"X{len(new)}", "kind": "cable", "group": "X", "i": i, "j": j})
+    for (l1, t1, _), (l2, t2, _) in zip(ids, ids[1:]):
+        for ring in (t1, l2):
+            for a in range(len(ring)): add(ring[a], ring[(a + 1) % len(ring)])
+        if rings > 1:
+            for i in l1: [add(i, j) for j in sorted(l2, key=lambda j: np.linalg.norm(P[i] - P[j]))[:2]]
+            for i in t1: [add(i, j) for j in sorted(t2, key=lambda j: np.linalg.norm(P[i] - P[j]))[:2]]
+    return new
+
+
 def settle(X, M, EA_strut=5e8, EA=6e4, cut=0.03, load=None, support=None, groups=None, tol=1e-4):
     """Cut each cable `cut` short of its drawn length and let the frame balance. Returns the shape and every member's tension.
 

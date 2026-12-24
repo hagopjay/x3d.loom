@@ -38,10 +38,11 @@ def one(job):
 
 
 if __name__ == "__main__":
-    a = argparse.ArgumentParser(); a.add_argument("--jobs", type=int, default=4); a = a.parse_args()
+    a = argparse.ArgumentParser(); a.add_argument("--jobs", type=int, default=4); a.add_argument("--only", help="measure one engine again and keep the other rows"); a = a.parse_args()
     slow = lambda j: -(j[2] * (j[1] in ("rapier", "bullet")) * j[0].startswith("tower"))
-    jobs = sorted([(c, e, s, "run") for c in C.CASES for e in E.ENGINES for s in (4, 16)] + [(c, "mujoco-rk4", 16, "wrong") for c in C.CASES], key=slow)
+    jobs = sorted([(c, e, s, "run") for c in C.CASES for e in E.ENGINES if a.only in (None, e) for s in (4, 16)] + [(c, "mujoco-rk4", 16, "wrong") for c in C.CASES], key=slow)
     with ProcessPoolExecutor(a.jobs) as ex: R = list(ex.map(one, jobs))
+    if a.only: R += [r for r in json.load(open(HERE / "results/bench.json"))["runs"] if r["kind"] == "run" and r["engine"] != a.only]
     R.sort(key=lambda r: (r["kind"], list(C.CASES).index(r["case"]), r["inner_steps"], list(E.ENGINES).index(r["engine"])))
     (HERE / "results").mkdir(exist_ok=True); json.dump({"schema": "x3d.forge-bench/1", "machine": f"{platform.machine()}, {platform.system()}, 4 cores, no GPU, Python {platform.python_version()}", "cables": E.CABLE, "runs": R}, open(HERE / "results/bench.json", "w"), indent=1)
     for r in R: print(f"{r['kind']:5} {r['case']:11} x{r['inner_steps']:<2} {r['engine']:10} {'PASS' if not r['fails'] else 'fail ' + ','.join(r['fails']):32} {'same bits' if r.get('same_bits_twice') else '' if r['kind'] == 'wrong' else 'DIFFERENT BITS'} {r.get('ms_per_frame')} {({k: round(v, 2) for k, v in (r.get('measured') or {}).items()}) or r.get('error', '')}")

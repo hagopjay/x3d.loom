@@ -43,24 +43,8 @@ async function floplab() {
   for (const c of sc.cables) { const o = { la: c.pa, lb: c.pb, rope: c.rest, comp: 1 / c.k }; if (c.a) { o.a = H[c.a]; if (c.b) o.b = H[c.b]; } else { o.a = H[c.b]; o.la = c.pb; o.lb = c.pa; } C[c.id] = w.join(o); }
   const ids = sc.bodies.map((b) => H[b.id]); return { version: "flop-lab-3d solver.js", ...loop(() => w.step(sc.h), () => ids.map((b) => [b.x, b.y, b.z, b.qx, b.qy, b.qz, b.qw]), (c) => w.unjoin(C[c])) };
 }
-// Inverse mass felt along a cable at the start: 1/m plus what turning adds, both ends. Box3D asks for a frequency, not a stiffness.
-function feel(c, at) {
-  const X = (s) => { const b = at[c[s]]; if (!b) return c["p" + s]; const r = rot(b.q, c["p" + s]); return b.p.map((x, i) => x + r[i]); }, A = X("a"), B = X("b"), d = B.map((x, i) => x - A[i]), l = Math.hypot(...d), n = l > 1e-6 ? d.map((x) => x / l) : [0, 1, 0]; let w = 0;
-  for (const [s, e] of [["a", A], ["b", B]]) { const b = at[c[s]]; if (!b || b.fixed) continue; const r = e.map((x, i) => x - b.p[i]), t = rot([-b.q[0], -b.q[1], -b.q[2], b.q[3]], [r[1] * n[2] - r[2] * n[1], r[2] * n[0] - r[0] * n[2], r[0] * n[1] - r[1] * n[0]]), I = inertia(b); w += 1 / b.mass + t.reduce((q, x, i) => q + x * x / I[i], 0); }
-  return w;
-}
-async function box3d() {
-  const b3 = await (await import("box3d-wasm/standard")).default(), v = ([x, y, z]) => ({ x, y, z }), w = new b3.World({ gravity: v([0, sc.gravity, 0]), enableSleep: false, enableContinuous: true }), H = {}, C = {}, at = Object.fromEntries(sc.bodies.map((b) => [b.id, b]));
-  for (const b of sc.bodies) {
-    const s = b.size, B = H[b.id] = w.createBody({ type: b.fixed ? "static" : "dynamic", position: v(b.p), rotation: { x: b.q[0], y: b.q[1], z: b.q[2], w: b.q[3] }, linearVelocity: v(b.v), angularVelocity: v(b.w), linearDamping: 0, angularDamping: 0, enableSleep: false });
-    const vol = b.shape === "box" ? s[0] * s[1] * s[2] : b.shape === "sphere" ? 4 / 3 * Math.PI * s[0] ** 3 : Math.PI * s[0] ** 2 * s[1] + (b.shape === "capsule" ? 4 / 3 * Math.PI * s[0] ** 3 : 0), m = { density: b.fixed ? 0 : b.mass / vol, friction: b.friction, restitution: b.bounce, ...(b.ghost ? { filter: { categoryBits: 2, maskBits: 0 } } : {}) };
-    if (b.shape === "box") B.createBox({ halfExtents: v(s.map((x) => x / 2)), ...m }); else if (b.shape === "sphere") B.createSphere({ radius: s[0], ...m }); else if (b.shape === "capsule") B.createCapsule({ point1: v([0, -s[1] / 2, 0]), point2: v([0, s[1] / 2, 0]), height: s[1], radius: s[0], ...m });
-    else B.createHull({ points: Array.from({ length: 32 }, (_, i) => v([s[0] * Math.cos(i * Math.PI / 8), (i < 16 ? -1 : 1) * s[1] / 2, s[0] * Math.sin(i * Math.PI / 8)])), ...m });
-  }
-  const world = w.createBody({ type: "static" }), g = (id) => id ? H[id] : world, F = (j) => ({ localFrameA: { position: v(j.pa) }, localFrameB: { position: v(j.pb) } });
-  for (const j of sc.joints) w.createSphericalJoint(g(j.a), g(j.b), F(j));
-  for (const c of sc.cables) { const q = feel(c, at); C[c.id] = w.createDistanceJoint(g(c.a), g(c.b), { ...F(c), length: c.rest, collideConnected: true, enableSpring: true, hertz: Math.sqrt(c.k * q) / 2 / Math.PI, dampingRatio: c.c / 2 * Math.sqrt(q / c.k), upperSpringForce: 0 }); }        // no push: a rope
-  const ids = sc.bodies.map((b) => H[b.id]), mass = Math.max(...sc.bodies.filter((b) => !b.fixed).map((b) => Math.abs(H[b.id].getMass() / b.mass - 1))); if (mass > 1e-3) throw Error("mass was not taken over: " + mass);
-  return { version: "box3d-wasm 0.2.0", ...loop(() => w.step(sc.h, sc.substeps), () => ids.map((b) => { const p = b.getPosition(), q = b.getRotation(); return [p.x, p.y, p.z, q.x, q.y, q.z, q.w]; }), (c) => C[c].destroy()) };
+async function box3d() {                                                  // the game kit itself, so what is measured is what is handed out
+  const { RopeWorld } = await import("../kit/rope-world.js"), w = new RopeWorld(await (await import("box3d-wasm/standard")).default(), { ...sc, events: [] }), ids = sc.bodies.map((b) => b.id);
+  return { version: "box3d-wasm 0.2.0", ...loop(() => w.step(), () => ids.map((i) => w.pose(i)), (c) => w.cut(c)) };
 }
 writeFileSync(dst, JSON.stringify(await ({ jolt, box3d, floplab })[name]()));
