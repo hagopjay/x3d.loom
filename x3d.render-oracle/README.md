@@ -227,6 +227,8 @@ Object-pixel MAE against X_ITE, AGREE / NEAR / FAR (one node scene is BLANK in e
 ### x3d-cpp as a sibling
 x3d-cpp is a separate project with its own reading of the standard, so its disagreements are worth having. `siblings/x3d-cpp.pin` names the commit these results were read against. `tools/sync_x3dcpp.sh` builds that commit and upstream's newest on the same machine, draws the 272 scenes kept here with both, and lists the ones that changed; `--accept` moves the pin. It is one judge among several, and no engine here is the truth by itself: where x3d-cpp and X_ITE agree against one of ours, read the standard first.
 
+Sync of 25 Dec 2026, 857c4c8 to 60e4639 (289 commits): 257 of the 272 pictures changed, 250 of them only because a world without a Background is now black instead of dark blue, as in X_ITE, three.js and x3d.wgpu. GeneratedCubeMapTexture went from FAR (14.5 from X_ITE) to AGREE (2.0). Four of the six volume style pictures that changed moved further from X_ITE (IsoSurfaceVolumeData 60 to 74, BoundaryEnhancementVolumeStyle 153 to 164, OpacityMapVolumeStyle 111 to 116, BlendedVolumeStyle 30 to 33); nobody has checked yet which reading the standard supports. No new case where X_ITE and x3d-cpp agree against one of our engines.
+
 ## Limits (say them before anyone else does)
 * The 29 scenes collapse to **10 distinct X_ITE pictures, 10 wgpu, 2 three.js**: they are furnace probes, built to test one thing. They cannot reveal geometry, texture or light-model differences. Widening the scene set is the next step, not a detail.
 * Software rendering only (SwiftShader both sides). No real-GPU claim.
