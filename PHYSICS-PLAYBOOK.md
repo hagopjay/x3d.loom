@@ -197,6 +197,7 @@ A pass says: these hashes replayed unchanged in these hosts on this machine; thi
 | Gate 0 (10) | `mujoco-bridge/GATE-0.md`, `THREAT-MODEL.md` |
 | Checks that can fail, limits by commit, second-reader review (11 to 14, 18) | `x3d.physics/ten-minute-physics/` (README, `ERRATA-v1-v4.md`, `witness-scripts/`); the scenes and records are in `hagopjay/x3d.demo` `docs/demos/ten-minute-physics/v1` to `v6` |
 | Integrators, broad phase, BVH (16, 17) | `witness-scripts/tmp6.py`, `limits6.json`; x3d.demo v6 |
+| The question travels with the file: probe, expected value, tolerance, formula and source as X3D metadata, and any engine or a recorded run can be marked against it | `x3d.engineering/proving-ground/` (`exam/`, `prove.py`, nine planted faults in `results/faults.json`) |
 | The records and controls | `x3d.physics/runs/`, `x3d.physics/tools/`, `runs/physics-20261113/` |
 | Portable math, model before hashes, the contact ladder, controls re-counted, real input (20 to 24) | `x3d.physics/flop-lab/` (`test/gates.test.mjs` with `limits.json`, `test/browser.mjs`, `test/math-sweep.mjs`, `receipts/`, `runs/`, NOTES.md); the witness records are in `runs/flop-lab-20261116/` |
 
