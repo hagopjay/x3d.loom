@@ -102,6 +102,18 @@
       const eye = V.TransformCoordinates(cam.globalPosition, inv), fw = V.TransformNormal(cam.getForwardRay(1).direction, inv).normalize();
       return { ray: rl, scr, cam: { pos: [eye.x, eye.y, eye.z], back: [-fw.x, -fw.y, -fw.z] } };
     };
+    /* TouchSensor (19775-1 20.4.4): isActive is TRUE from the press to the release, and touchTime goes out at the release when the pointer is still on the sensor's geometry */
+    let touch = null; const touching = (e) => { const h = body.pickMesh(e.clientX, e.clientY); return h && h.hit ? body.sensorsFor(h.pickedMesh).filter((s) => s.node.type === 'TouchSensor').map((s) => ({ ...s, hit: h })) : []; };
+    cv.addEventListener('pointerdown', (e) => {
+      body.touchTold = false; if (e.button !== 0) return;
+      touch = touching(e); for (const s of touch) { R.hooks.fire(s.node, 'hitPoint_changed', body.localPoint(s.group, s.hit.pickedPoint)); R.hooks.fire(s.node, 'isActive', true); }
+    }, true);
+    const letGo = (e) => {
+      if (!touch) return; const here = e.type === 'pointerup' ? touching(e).map((s) => s.node) : [], now = (performance.timeOrigin + performance.now()) / 1000;
+      for (const s of touch) { if (here.includes(s.node)) R.hooks.fire(s.node, 'hitPoint_changed', body.localPoint(s.group, s.hit.pickedPoint)); R.hooks.fire(s.node, 'isActive', false); if (here.includes(s.node)) R.hooks.fire(s.node, 'touchTime', now); }
+      body.touchTold = touch.length > 0; touch = null;
+    };
+    cv.addEventListener('pointerup', letGo, true); cv.addEventListener('pointercancel', letGo, true);
     cv.addEventListener('pointerdown', (e) => {
       if (e.button !== 0) return;
       const hit = body.pickMesh(e.clientX, e.clientY); if (!hit || !hit.hit) return;

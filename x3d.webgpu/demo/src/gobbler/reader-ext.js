@@ -15,6 +15,7 @@ Object.assign(DEFS, {
   BooleanFilter: { set_boolean: ['SFBool', IN, false], inputTrue: ['SFBool', OUT, false], inputFalse: ['SFBool', OUT, false], inputNegate: ['SFBool', OUT, false] },
   BooleanSequencer: { key: ['MFFloat', IO, []], keyValue: ['MFBool', IO, []], set_fraction: ['SFFloat', IN, 0], value_changed: ['SFBool', OUT, false], next: ['SFBool', IN, false], previous: ['SFBool', IN, false] },
 });
+Object.assign(DEFS.IntegerSequencer, { next: ['SFBool', IN, false], previous: ['SFBool', IN, false] });
 // a Coordinate inside a VolumeEmitter is the emitter's own, and ColorRGBA inside a ParticleSystem is its colour ramp
 Object.assign(CONTAINER, { PointSet: 'geometry', TextureCoordinate3D: 'texCoord', PixelTexture: 'texture', VolumeEmitter: 'emitter' });
 DEFS.Appearance.alphaMode = ['SFString', IO, 'AUTO']; DEFS.Appearance.metadata = ['SFNode', IO, null];
@@ -28,10 +29,11 @@ receive = function (node, field, value) {
     node.f.inputNegate = !v; events.emit(node, 'inputNegate', !v);
     return;
   }
-  if (node.type === 'BooleanSequencer' && (field === 'set_fraction' || field === 'next' || field === 'previous')) {
+  if ((node.type === 'BooleanSequencer' || node.type === 'IntegerSequencer') && (field === 'set_fraction' || field === 'next' || field === 'previous')) {
     const k = node.f.key, kv = node.f.keyValue, N = Math.min(k.length, kv.length);
     if (!N) return;
     let i;
+    if (field !== 'set_fraction' && !value) return;                               // next and previous listen to TRUE only
     if (field === 'set_fraction') { const fr = value; i = 0; if (fr >= k[N - 1]) i = N - 1; else if (fr > k[0]) { while (i < N - 1 && fr >= k[i + 1]) i++; } }
     else { const cur = node.state && node.state.i != null ? node.state.i : -1; i = field === 'next' ? (cur + 1) % N : (cur - 1 + N) % N; }
     node.state = node.state || {}; node.state.i = i;

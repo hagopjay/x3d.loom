@@ -187,7 +187,7 @@ class Body {
   allNodes() { const out = this.world ? this.world.nodes.slice() : []; for (const r of this.inlines || []) if (r.world) for (const x of r.world.nodes) out.push(x); return out; }
   buildGroup(n, parent, chain) {
     const o = new THREE.Group(); o.name = n.def || n.type; parent.add(o);
-    const r = { node: n, tn: o, kids: [], chain: [n, ...chain] }; this.rec.set(n.id, r); o.userData.node = n;   // the pointer layer finds the object of a group from its node
+    const r = { node: n, tn: o, kids: [], chain: [n, ...chain] }; this.rec.set(n.id, r); this.addUse(n, r); o.userData.node = n;   // the pointer layer finds the object of a group from its node
     if (n.type === 'Transform') this.applyTransform(n, o);
     if (n.type === 'Billboard') (this.billboards ||= []).push(r);   // turned toward the eye every frame (updateView)
     if (n.type === 'LOD') { (this.lods ||= []).push(r); r.level = -1; }
@@ -204,7 +204,10 @@ class Body {
     const m = new M().multiplyMatrices(t(f.translation), t(c)).multiply(q(f.rotation)).multiply(q(sr)).multiply(new M().makeScale(f.scale[0], f.scale[1], f.scale[2])).multiply(q(srInv)).multiply(t([-c[0], -c[1], -c[2]]));
     o.matrixAutoUpdate = false; o.matrix.copy(m); o.matrixWorldNeedsUpdate = true;
   }
-  applySwitch(n) { const r = this.rec.get(n.id); if (r) r.kids.forEach((k, i) => { if (k && k.tn && k.node.type !== 'Viewpoint' && k.node.type !== 'OrthoViewpoint') k.tn.visible = i === n.f.whichChoice && k.node.f.visible !== false; }); }   // a Viewpoint child's object is its parent's: leave it alone
+  /* a node with DEF and USE is drawn once for each use: a change reaches all of them (19775-1 4.4.3). `rec` holds the last use, `uses` every one that is still drawn */
+  addUse(n, r) { this.uses ||= new Map(); const s = this.uses.get(n.id) || []; this.uses.set(n.id, [...s.filter((x) => x.node === n && !x.dead && x.tn.parent), r]); }
+  usesOf(n) { const s = ((this.uses && this.uses.get(n.id)) || []).filter((x) => x.node === n && !x.dead), r = this.rec.get(n.id); return r && !s.includes(r) ? [...s, r] : s; }
+  applySwitch(n) { for (const r of this.usesOf(n)) r.kids.forEach((k, i) => { if (k && k.tn && k.node.type !== 'Viewpoint' && k.node.type !== 'OrthoViewpoint') k.tn.visible = i === n.f.whichChoice && k.node.f.visible !== false; }); }   // a Viewpoint child's object is its parent's: leave it alone
 
   /* ---------------------------------------------------------------- shapes */
   buildShape(n, parent, chain) {
@@ -569,7 +572,7 @@ class Body {
       return;
     }
     if (t === 'Switch' && field === 'whichChoice') this.applySwitch(node);
-    else if (t === 'Transform' && field !== 'children') { const r = this.rec.get(node.id); if (r && r.tn) { this.applyTransform(node, r.tn); } }
+    else if (t === 'Transform' && field !== 'children') { for (const r of this.usesOf(node)) if (r.tn) this.applyTransform(node, r.tn); }
     else if (field === 'children' && this.rec.get(node.id) && this.rec.get(node.id).kids) this.rebuildGroup(node);   // Group, Switch, Transform, Billboard, LOD, Anchor, Collision, StaticGroup
     else if (t === 'Material') for (const m of this.matMeshes(node)) { if (this.isPlain(m)) this.refreshPlain(m.material, node, !!m.geometry.attributes.color); else this.refreshPhong(m.material, node); }
     else if (t === 'PhysicalMaterial') for (const m of this.matMeshes(node)) { if (this.isPlain(m)) this.refreshPlain(m.material, node, !!m.geometry.attributes.color); else this.refreshPBR(m.material, node); }
@@ -614,10 +617,12 @@ class Body {
   }
   disposeObj(o) { o.removeFromParent(); o.traverse((x) => { if (x.geometry) x.geometry.dispose(); if (x.material) { R.bridge.three.cube.drop(this, x.material); x.material.dispose(); } }); }
   rebuildGroup(node) {
-    const r = this.rec.get(node.id); if (!r) return;
-    for (const k of r.kids) this.disposeRec(k);
-    this.clips = (this.clips || []).filter((cl) => cl.parent !== r.tn);   // the ClipPlanes of this group are built again below
-    r.kids = node.f.children.map((c) => this.build(c, r.tn, r.chain)); if (node.type === 'Switch') this.applySwitch(node); if (node.type === 'LOD') r.level = -1; this.clipDirty = true;
+    for (const r of this.usesOf(node)) {
+      for (const k of r.kids) this.disposeRec(k);
+      this.clips = (this.clips || []).filter((cl) => cl.parent !== r.tn);   // the ClipPlanes of this group are built again below
+      r.kids = node.f.children.map((c) => this.build(c, r.tn, r.chain));
+    }
+    const r = this.rec.get(node.id); if (!r) return; if (node.type === 'Switch') this.applySwitch(node); if (node.type === 'LOD') r.level = -1; this.clipDirty = true;
   }
   disposeRec(k) {
     if (!k) return; k.dead = true; (k.kids || []).forEach((x) => this.disposeRec(x)); if (k.gltf) { this.disposeGltf(k.gltf); k.gltf = null; } if (k.world) { this.releaseWorld(k.world); k.world = null; } if (this.inlines) this.inlines.delete(k);

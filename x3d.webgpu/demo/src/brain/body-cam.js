@@ -157,8 +157,9 @@ Object.assign(Body.prototype, {
   },
   click(x, y) {
     const hit = this.pickMesh(x, y); if (!hit || !hit.hit) return;
-    const sens = this.sensorsFor(hit.pickedMesh), now = (performance.timeOrigin + performance.now()) / 1000;
+    const sens = this.sensorsFor(hit.pickedMesh), now = (performance.timeOrigin + performance.now()) / 1000, told = this.touchTold; this.touchTold = false;
     for (const s of sens) {
+      if (told && s.node.type === 'TouchSensor') continue;                          // the press and the release were reported when they happened (pointerInit)
       R.hooks.fire(s.node, 'hitPoint_changed', this.localPoint(s.group, hit.pickedPoint));
       R.hooks.fire(s.node, 'isActive', true); R.hooks.fire(s.node, 'isActive', false); R.hooks.fire(s.node, 'touchTime', now);
     }

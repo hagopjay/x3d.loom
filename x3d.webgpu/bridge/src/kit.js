@@ -319,7 +319,11 @@ BR.TR = { toA: (r) => BR.q.fromRot(r), fromA: (q) => BR.q.toRot(q), lerp: (a, b,
     receive(n, field, v) {
       const st = n._fl; if (!st) return false;
       if (field === 'set_value') { const a = T.toA(v); for (let i = 1; i < st.buf.length; i++) st.buf[i] = cp(a); if (!st.active) st.last = events.ts; out(T, n, a); setActive(n, true); return true; }
-      if (field === 'set_destination') { const a = T.toA(v); fit(st, a.length); st.buf[0] = a; if (!st.active) st.last = events.ts; setActive(n, true); return true; }
+      if (field === 'set_destination') {
+        const a = T.toA(v); fit(st, a.length); st.buf[0] = a; if (!st.active) st.last = events.ts;
+        if (!n.f.tau) { for (let i = 1; i < st.buf.length; i++) st.buf[i] = cp(a); out(T, n, a); return true; }   // tau 0: the value goes straight through, in the same timestamp
+        setActive(n, true); return true;
+      }
       return false;
     },
     tick(n, now) {

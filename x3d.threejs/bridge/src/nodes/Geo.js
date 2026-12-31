@@ -120,7 +120,7 @@ R.bridge.three = R.bridge.three || { build: {}, geometry: {}, changed: {} };
     return out;
   };
   /* GeoProximitySensor: the viewer's position, orientation and centre of rotation in the frame of the group it sits in (nodes/GeoProximitySensor.js, with three.js matrices) */
-  T3.build.GeoProximitySensor = (body, n, parent) => { n._tn = parent; return null; };
+  T3.build.GeoProximitySensor = T3.build.ProximitySensor = (body, n, parent) => { n._tn = parent; return null; };
   const ps = BR.specs.get('GeoProximitySensor');
   if (ps) ps.tick = (n, now) => {
     const body = BR.body, f = n.f; if (!body || !n._tn || !body.pose) return;
@@ -137,7 +137,7 @@ R.bridge.three = R.bridge.three || { build: {}, geometry: {}, changed: {} };
     }
     const same = (a, b) => a && b && a.length === b.length && a.every((x, i) => Math.abs(x - b[i]) < 1e-9);
     const out = (all) => {
-      if (all || !same(n._pos, pos)) { BR.fire(n, 'geoCoord_changed', Array.from(G.geoOf(n, pos))); BR.fire(n, 'position_changed', pos); }
+      if (all || !same(n._pos, pos)) { if (n.type === 'GeoProximitySensor') BR.fire(n, 'geoCoord_changed', Array.from(G.geoOf(n, pos))); BR.fire(n, 'position_changed', pos); }
       if (all || !same(n._ori, ori)) BR.fire(n, 'orientation_changed', ori);
       if (all || !same(n._cor, cor)) BR.fire(n, 'centerOfRotation_changed', cor);
       n._pos = pos; n._ori = ori; n._cor = cor;
