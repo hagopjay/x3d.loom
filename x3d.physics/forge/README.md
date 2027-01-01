@@ -51,7 +51,7 @@ This is a study, not a certified design. Wind, people climbing, rope termination
 ## Use it
 
 ```bash
-pip install mujoco==4.2.0 rapier3d==0.36.1 pybullet==3.2.7 scikit-fem==12.0.2 gmsh==5.0.0 pyamg scipy pytest
+pip install mujoco==4.2.0 rapier3d==0.36.1 pybullet==3.2.7 scikit-fem==13.0.0 gmsh==5.0.0 pyamg scipy pytest
 (cd js && npm install)
 python bench.py                      # 70 runs and 5 planted faults, about 75 s
 python study.py all                  # finite elements, every cut, the jump: about 70 s
