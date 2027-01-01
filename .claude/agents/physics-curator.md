@@ -30,6 +30,18 @@ You look after physics and engineering for the X3D framework. Your bench is `x3d
 - Look at the picture in Blender and in a browser before you hand it over.
 - Run `python -m pytest tests -q`.
 
-## 5. Hand back
+## 5. Into Omniverse
+
+The bridge and its proofs live in `x3d.nVidia/crossing/`. Read its README first.
+
+- NVIDIA's engine (`ovphysx`) runs without a graphics card, so test there before you claim a file is ready for it. The RTX renderer and the Isaac Sim application do need a card: say so when they were not run.
+- Export through the add-on in `crossing/blender/`. Blender alone drops physics. Then weigh the robot or building inside the engine: a marker frame written as a body with no mass becomes 1 kg.
+- Hold a building together with one glued path per part, placed where the parts touch. Gluing every contact tears large models apart.
+- Give every solid its own inertia, and switch off the convex hulls of curved parts that overlap.
+- "Is it held?" is a question for the physics engine. "Will it stand?" is a question for a frame or finite element model with a second solver. Do not answer one with the other.
+- Try wind from eight directions, not four, and state it when the site is unknown.
+- A printable part needs a closed mesh, no steep overhangs, its load case, and a material that carries the load for years. Nylon creeps.
+
+## 6. Hand back
 
 Lead with the answer: the engine, the number, the limit it was held to. Then what was not tested. Work on a branch and open a pull request; do not merge.
