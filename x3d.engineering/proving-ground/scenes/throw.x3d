@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE X3D PUBLIC "ISO//Web3D//DTD X3D 4.0//EN" "https://www.web3d.org/specifications/x3d-4.0.dtd">
+<X3D profile="Interchange" version="4.0" xmlns:xsd="http://www.w3.org/2001/XMLSchema-instance" xsd:noNamespaceSchemaLocation="https://www.web3d.org/specifications/x3d-4.0.xsd">
+  <head>
+    <component name="RigidBodyPhysics" level="2"/>
+    <meta name="title" content="throw: a physics question with its answer inside"/>
+    <meta name="description" content="The throw a robot arm plans, from the moment it lets go."/>
+    <meta name="generator" content="x3d.engineering/proving-ground"/>
+    <meta name="recorded-by" content="MuJoCo 4.2.0, step 0.001 s"/>
+  </head>
+  <Scene>
+    <Viewpoint description="Whole scene" position="2.6 2.2 6.4" orientation="-1 0 0 0.06242" centerOfRotation="2.6 1.8 0"/>
+    <NavigationInfo type='"EXAMINE" "ANY"'/>
+    <Background skyColor="0.86 0.9 0.95"/>
+    <DirectionalLight direction="-0.5 -1 -0.6" intensity="0.8" ambientIntensity="0.4"/>
+    <TimeSensor DEF="Clock" cycleInterval="1.60000" loop="true"/>
+    <Transform DEF="floor" translation="0 0 0" rotation="0 1 0 0">
+      <Transform translation="2.5 -0.05 0.0" rotation="0.0 1.0 0.0 0.0"><Shape><Appearance><Material diffuseColor="0.84 0.86 0.89" specularColor="0.3 0.3 0.3" shininess="0.4"/></Appearance><Box size="8.0 0.1 4.0"/></Shape></Transform>
+    </Transform>
+    <Transform DEF="hoop" translation="4.6 2.6 0" rotation="0 1 0 0">
+      <Transform translation="0.23700000000000002 0.0 -0.0" rotation="0.0 1.0 0.0 0.0"><Shape><Appearance><Material diffuseColor="0.96 0.45 0.19" specularColor="0.3 0.3 0.3" shininess="0.4"/></Appearance><Box size="0.018 0.018 0.06365134953355414"/></Shape></Transform>
+      <Transform translation="0.2289244208305092 0.0 -0.06134011368929742" rotation="0.0 1.0 0.0 0.2617993877991494"><Shape><Appearance><Material diffuseColor="0.96 0.45 0.19" specularColor="0.3 0.3 0.3" shininess="0.4"/></Appearance><Box size="0.018 0.018 0.06365134953355414"/></Shape></Transform>
+      <Transform translation="0.20524802069691198 0.0 -0.1185" rotation="0.0 1.0 0.0 0.5235987755982988"><Shape><Appearance><Material diffuseColor="0.96 0.45 0.19" specularColor="0.3 0.3 0.3" shininess="0.4"/></Appearance><Box size="0.018 0.018 0.06365134953355414"/></Shape></Transform>
+      <Transform translation="0.16758430714121178 0.0 -0.16758430714121175" rotation="0.0 1.0 0.0 0.7853981633974484"><Shape><Appearance><Material diffuseColor="0.96 0.45 0.19" specularColor="0.3 0.3 0.3" shininess="0.4"/></Appearance><Box size="0.018 0.018 0.06365134953355414"/></Shape></Transform>
+      <Transform translation="0.11850000000000004 0.0 -0.20524802069691195" rotation="0.0 1.0 0.0 1.0471975511965976"><Shape><Appearance><Material diffuseColor="0.96 0.45 0.19" specularColor="0.3 0.3 0.3" shininess="0.4"/></Appearance><Box size="0.018 0.018 0.06365134953355414"/></Shape></Transform>
+      <Transform translation="0.06134011368929742 0.0 -0.2289244208305092" rotation="0.0 1.0 0.0 1.3089969389957472"><Shape><Appearance><Material diffuseColor="0.96 0.45 0.19" specularColor="0.3 0.3 0.3" shininess="0.4"/></Appearance><Box size="0.018 0.018 0.06365134953355414"/></Shape></Transform>
+      <Transform translation="1.4512064569896137e-17 0.0 -0.23700000000000002" rotation="0.0 1.0 0.0 1.5707963267948966"><Shape><Appearance><Material diffuseColor="0.96 0.45 0.19" specularColor="0.3 0.3 0.3" shininess="0.4"/></Appearance><Box size="0.018 0.018 0.06365134953355414"/></Shape></Transform>
+      <Transform translation="-0.06134011368929739 0.0 -0.2289244208305092" rotation="0.0 1.0 0.0 1.8325957145940461"><Shape><Appearance><Material diffuseColor="0.96 0.45 0.19" specularColor="0.3 0.3 0.3" shininess="0.4"/></Appearance><Box size="0.018 0.018 0.06365134953355414"/></Shape></Transform>
+      <Transform translation="-0.11849999999999995 0.0 -0.20524802069691198" rotation="0.0 1.0 0.0 2.0943951023931953"><Shape><Appearance><Material diffuseColor="0.96 0.45 0.19" specularColor="0.3 0.3 0.3" shininess="0.4"/></Appearance><Box size="0.018 0.018 0.06365134953355414"/></Shape></Transform>
+      <Transform translation="-0.16758430714121175 0.0 -0.16758430714121178" rotation="0.0 1.0 0.0 2.356194490192345"><Shape><Appearance><Material diffuseColor="0.96 0.45 0.19" specularColor="0.3 0.3 0.3" shininess="0.4"/></Appearance><Box size="0.018 0.018 0.06365134953355414"/></Shape></Transform>
+      <Transform translation="-0.20524802069691198 0.0 -0.1185" rotation="0.0 1.0 0.0 2.6179938779914944"><Shape><Appearance><Material diffuseColor="0.96 0.45 0.19" specularColor="0.3 0.3 0.3" shininess="0.4"/></Appearance><Box size="0.018 0.018 0.06365134953355414"/></Shape></Transform>
+      <Transform translation="-0.22892442083050918 0.0 -0.06134011368929748" rotation="0.0 1.0 0.0 2.8797932657906435"><Shape><Appearance><Material diffuseColor="0.96 0.45 0.19" specularColor="0.3 0.3 0.3" shininess="0.4"/></Appearance><Box size="0.018 0.018 0.06365134953355414"/></Shape></Transform>
+      <Transform translation="-0.23700000000000002 0.0 -2.9024129139792275e-17" rotation="0.0 1.0 0.0 3.141592653589793"><Shape><Appearance><Material diffuseColor="0.96 0.45 0.19" specularColor="0.3 0.3 0.3" shininess="0.4"/></Appearance><Box size="0.018 0.018 0.06365134953355414"/></Shape></Transform>
+      <Transform translation="-0.2289244208305092 0.0 0.06134011368929743" rotation="-0.0 -1.0 -0.0 2.879793265790644"><Shape><Appearance><Material diffuseColor="0.96 0.45 0.19" specularColor="0.3 0.3 0.3" shininess="0.4"/></Appearance><Box size="0.018 0.018 0.06365134953355414"/></Shape></Transform>
+      <Transform translation="-0.205248020696912 0.0 0.11849999999999994" rotation="-0.0 -1.0 -0.0 2.617993877991495"><Shape><Appearance><Material diffuseColor="0.96 0.45 0.19" specularColor="0.3 0.3 0.3" shininess="0.4"/></Appearance><Box size="0.018 0.018 0.06365134953355414"/></Shape></Transform>
+      <Transform translation="-0.16758430714121186 0.0 0.16758430714121167" rotation="-0.0 -1.0 -0.0 2.3561944901923457"><Shape><Appearance><Material diffuseColor="0.96 0.45 0.19" specularColor="0.3 0.3 0.3" shininess="0.4"/></Appearance><Box size="0.018 0.018 0.06365134953355414"/></Shape></Transform>
+      <Transform translation="-0.11850000000000012 0.0 0.20524802069691192" rotation="-0.0 -1.0 -0.0 2.0943951023931957"><Shape><Appearance><Material diffuseColor="0.96 0.45 0.19" specularColor="0.3 0.3 0.3" shininess="0.4"/></Appearance><Box size="0.018 0.018 0.06365134953355414"/></Shape></Transform>
+      <Transform translation="-0.06134011368929739 0.0 0.2289244208305092" rotation="-0.0 -1.0 -0.0 1.8325957145940461"><Shape><Appearance><Material diffuseColor="0.96 0.45 0.19" specularColor="0.3 0.3 0.3" shininess="0.4"/></Appearance><Box size="0.018 0.018 0.06365134953355414"/></Shape></Transform>
+      <Transform translation="-4.353619370968841e-17 0.0 0.23700000000000002" rotation="-0.0 -1.0 -0.0 1.5707963267948968"><Shape><Appearance><Material diffuseColor="0.96 0.45 0.19" specularColor="0.3 0.3 0.3" shininess="0.4"/></Appearance><Box size="0.018 0.018 0.06365134953355414"/></Shape></Transform>
+      <Transform translation="0.061340113689297315 0.0 0.22892442083050923" rotation="-0.0 -1.0 -0.0 1.3089969389957476"><Shape><Appearance><Material diffuseColor="0.96 0.45 0.19" specularColor="0.3 0.3 0.3" shininess="0.4"/></Appearance><Box size="0.018 0.018 0.06365134953355414"/></Shape></Transform>
+      <Transform translation="0.11850000000000004 0.0 0.20524802069691195" rotation="-0.0 -1.0 -0.0 1.0471975511965976"><Shape><Appearance><Material diffuseColor="0.96 0.45 0.19" specularColor="0.3 0.3 0.3" shininess="0.4"/></Appearance><Box size="0.018 0.018 0.06365134953355414"/></Shape></Transform>
+      <Transform translation="0.16758430714121172 0.0 0.1675843071412118" rotation="-0.0 -1.0 -0.0 0.7853981633974485"><Shape><Appearance><Material diffuseColor="0.96 0.45 0.19" specularColor="0.3 0.3 0.3" shininess="0.4"/></Appearance><Box size="0.018 0.018 0.06365134953355414"/></Shape></Transform>
+      <Transform translation="0.20524802069691192 0.0 0.11850000000000012" rotation="-0.0 -1.0 -0.0 0.5235987755982994"><Shape><Appearance><Material diffuseColor="0.96 0.45 0.19" specularColor="0.3 0.3 0.3" shininess="0.4"/></Appearance><Box size="0.018 0.018 0.06365134953355414"/></Shape></Transform>
+      <Transform translation="0.22892442083050915 0.0 0.061340113689297614" rotation="-0.0 -1.0 -0.0 0.26179938779915024"><Shape><Appearance><Material diffuseColor="0.96 0.45 0.19" specularColor="0.3 0.3 0.3" shininess="0.4"/></Appearance><Box size="0.018 0.018 0.06365134953355414"/></Shape></Transform>
+    </Transform>
+    <Transform DEF="ball" translation="0.55 1.95 0" rotation="0 1 0 0">
+      <Transform translation="0.0 0.0 0.0" rotation="0.0 1.0 0.0 0.0"><Shape><Appearance><Material diffuseColor="0.98 0.75 0.14" specularColor="0.3 0.3 0.3" shininess="0.4"/></Appearance><Sphere radius="0.09"/></Shape></Transform>
+    </Transform>
+    <PositionInterpolator DEF="ball-p" key="0 0.010625 0.02125 0.03125 0.041875 0.0525 0.0625 0.073125 0.08375 0.09375 0.104375 0.115 0.125 0.135625 0.14625 0.15625 0.166875 0.1775 0.1875 0.198125 0.20875 0.21875 0.229375 0.24 0.25 0.260625 0.27125 0.28125 0.291875 0.3025 0.3125 0.323125 0.33375 0.34375 0.354375 0.365 0.375 0.385625 0.39625 0.40625 0.416875 0.4275 0.4375 0.448125 0.45875 0.46875 0.479375 0.49 0.5 0.510625 0.52125 0.53125 0.541875 0.5525 0.5625 0.573125 0.58375 0.59375 0.604375 0.615 0.625 0.635625 0.64625 0.65625 0.666875 0.6775 0.6875 0.698125 0.70875 0.71875 0.729375 0.74 0.75 0.760625 0.77125 0.78125 0.791875 0.8025 0.8125 0.823125 0.83375 0.84375 0.854375 0.865 0.875 0.885625 0.89625 0.90625 0.916875 0.9275 0.9375 0.948125 0.95875 0.96875 0.979375 0.99 1" keyValue="0.55 1.95 0 0.61314 2.04955 0 0.67629 2.14627 0 0.73572 2.23471 0 0.79887 2.32592 0 0.86201 2.4143 0 0.92144 2.49489 0 0.98459 2.57776 0 1.04773 2.6578 0 1.10716 2.73055 0 1.17031 2.80508 0 1.23345 2.87678 0 1.29288 2.94168 0 1.35603 3.00788 0 1.41917 3.07124 0 1.4786 3.12829 0 1.54175 3.18615 0 1.60489 3.24117 0 1.66432 3.29037 0 1.72747 3.33989 0 1.79061 3.38658 0 1.85004 3.42793 0 1.91319 3.46911 0 1.97633 3.50746 0 2.03576 3.54096 0 2.09891 3.5738 0 2.16205 3.60381 0 2.22148 3.62946 0 2.28463 3.65397 0 2.34777 3.67564 0 2.4072 3.69345 0 2.47035 3.70961 0 2.53349 3.72295 0 2.59293 3.7329 0 2.65607 3.74073 0 2.71922 3.74573 0 2.77865 3.74784 0 2.84179 3.74733 0 2.90494 3.74398 0 2.96437 3.73824 0 3.02751 3.72939 0 3.09066 3.71771 0 3.15009 3.70413 0 3.21323 3.68694 0 3.27638 3.66692 0 3.33581 3.64548 0 3.39895 3.61996 0 3.4621 3.5916 0 3.52153 3.56231 0 3.58467 3.52845 0 3.64782 3.49175 0 3.70725 3.45462 0 3.77039 3.41242 0 3.83354 3.36738 0 3.89297 3.3224 0 3.95611 3.27186 0 4.01926 3.21849 0 4.07869 3.16566 0 4.14183 3.10678 0 4.20498 3.04507 0 4.26441 2.98439 0 4.32755 2.91718 0 4.3907 2.84712 0 4.45013 2.7786 0 4.51328 2.70304 0 4.57642 2.62465 0 4.63585 2.54828 0 4.699 2.46439 0 4.76214 2.37766 0 4.82157 2.29344 0 4.88472 2.20121 0 4.94786 2.10614 0 5.00729 2.01407 0 5.07044 1.9135 0 5.13358 1.81009 0 5.19301 1.71018 0 5.25616 1.60127 0 5.3193 1.48952 0 5.37873 1.38176 0 5.44188 1.26451 0 5.50502 1.14443 0 5.56445 1.02882 0 5.6276 0.90323 0 5.69074 0.77481 0 5.75017 0.65135 0 5.81332 0.51742 0 5.87646 0.38066 0 5.93589 0.24936 0 5.99904 0.10709 0 6.04638 0.109 0 6.08775 0.13784 0 6.13171 0.16574 0 6.17566 0.19081 0 6.21703 0.21181 0 6.26099 0.23137 0 6.30494 0.24809 0 6.34631 0.26125 0"/>
+    <OrientationInterpolator DEF="ball-r" key="0 0.010625 0.02125 0.03125 0.041875 0.0525 0.0625 0.073125 0.08375 0.09375 0.104375 0.115 0.125 0.135625 0.14625 0.15625 0.166875 0.1775 0.1875 0.198125 0.20875 0.21875 0.229375 0.24 0.25 0.260625 0.27125 0.28125 0.291875 0.3025 0.3125 0.323125 0.33375 0.34375 0.354375 0.365 0.375 0.385625 0.39625 0.40625 0.416875 0.4275 0.4375 0.448125 0.45875 0.46875 0.479375 0.49 0.5 0.510625 0.52125 0.53125 0.541875 0.5525 0.5625 0.573125 0.58375 0.59375 0.604375 0.615 0.625 0.635625 0.64625 0.65625 0.666875 0.6775 0.6875 0.698125 0.70875 0.71875 0.729375 0.74 0.75 0.760625 0.77125 0.78125 0.791875 0.8025 0.8125 0.823125 0.83375 0.84375 0.854375 0.865 0.875 0.885625 0.89625 0.90625 0.916875 0.9275 0.9375 0.948125 0.95875 0.96875 0.979375 0.99 1" keyValue="0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 0 -1 0.41871 0 0 -1 0.89724 0 0 -1 1.40568 0 0 -1 1.91412 0 0 -1 2.39265 0 0 -1 2.90109 0 0 1 2.87366 0 0 1 2.39513"/>
+    <RigidBodyCollection DEF="Physics" enabled="false" gravity="0.0 -9.81 0.0">
+      <MetadataSet containerField="metadata" name="exam" reference="x3d-exam/1">
+        <MetadataDouble containerField="value" name="step" reference="s" value="0.001"/>
+        <MetadataDouble containerField="value" name="seconds" reference="s" value="1.6"/>
+        <MetadataSet containerField="value" name="goes through the middle of the hoop" reference="question">
+          <MetadataString containerField="value" name="probe" value="&quot;near&quot; &quot;ball&quot; &quot;4.6&quot; &quot;2.6&quot; &quot;0.0&quot;"/>
+          <MetadataDouble containerField="value" name="expected" reference="m" value="0.0"/>
+          <MetadataDouble containerField="value" name="tolerance" reference="m" value="0.01"/>
+          <MetadataString containerField="value" name="rule" value="&quot;below&quot;"/>
+          <MetadataString containerField="value" name="formula" value="&quot;v^2 = g x^2 / (2 cos^2 b (x tan b - y))&quot;"/>
+          <MetadataString containerField="value" name="source" value="&quot;Galileo 1638&quot;"/>
+        </MetadataSet>
+        <MetadataSet containerField="value" name="comes down to the hoop on time" reference="question">
+          <MetadataString containerField="value" name="probe" value="&quot;passes&quot; &quot;ball&quot; &quot;y&quot; &quot;2.6&quot; &quot;2&quot;"/>
+          <MetadataDouble containerField="value" name="expected" reference="s" value="1.09034824488818"/>
+          <MetadataDouble containerField="value" name="tolerance" reference="s" value="0.005"/>
+          <MetadataString containerField="value" name="rule" value="&quot;within&quot;"/>
+          <MetadataString containerField="value" name="formula" value="&quot;t = (v sin b + sqrt(v^2 sin^2 b - 2 g y)) / g&quot;"/>
+          <MetadataString containerField="value" name="source" value="&quot;Galileo 1638&quot;"/>
+        </MetadataSet>
+      </MetadataSet>
+      <CollisionCollection DEF="Contacts" containerField="collider" bounce="0" frictionCoefficients="0.6 0.6">
+        <CollidableShape DEF="floor-c0" containerField="collidables" translation="2.5 -0.05 0.0" rotation="0.0 1.0 0.0 0.0"><Shape containerField="shape"><Box size="8.0 0.1 4.0"/></Shape></CollidableShape>
+        <CollidableShape DEF="hoop-c0" containerField="collidables" translation="0.23700000000000002 0.0 -0.0" rotation="0.0 1.0 0.0 0.0"><Shape containerField="shape"><Box size="0.018 0.018 0.06365134953355414"/></Shape></CollidableShape>
+        <CollidableShape DEF="hoop-c1" containerField="collidables" translation="0.2289244208305092 0.0 -0.06134011368929742" rotation="0.0 1.0 0.0 0.2617993877991494"><Shape containerField="shape"><Box size="0.018 0.018 0.06365134953355414"/></Shape></CollidableShape>
+        <CollidableShape DEF="hoop-c2" containerField="collidables" translation="0.20524802069691198 0.0 -0.1185" rotation="0.0 1.0 0.0 0.5235987755982988"><Shape containerField="shape"><Box size="0.018 0.018 0.06365134953355414"/></Shape></CollidableShape>
+        <CollidableShape DEF="hoop-c3" containerField="collidables" translation="0.16758430714121178 0.0 -0.16758430714121175" rotation="0.0 1.0 0.0 0.7853981633974484"><Shape containerField="shape"><Box size="0.018 0.018 0.06365134953355414"/></Shape></CollidableShape>
+        <CollidableShape DEF="hoop-c4" containerField="collidables" translation="0.11850000000000004 0.0 -0.20524802069691195" rotation="0.0 1.0 0.0 1.0471975511965976"><Shape containerField="shape"><Box size="0.018 0.018 0.06365134953355414"/></Shape></CollidableShape>
+        <CollidableShape DEF="hoop-c5" containerField="collidables" translation="0.06134011368929742 0.0 -0.2289244208305092" rotation="0.0 1.0 0.0 1.3089969389957472"><Shape containerField="shape"><Box size="0.018 0.018 0.06365134953355414"/></Shape></CollidableShape>
+        <CollidableShape DEF="hoop-c6" containerField="collidables" translation="1.4512064569896137e-17 0.0 -0.23700000000000002" rotation="0.0 1.0 0.0 1.5707963267948966"><Shape containerField="shape"><Box size="0.018 0.018 0.06365134953355414"/></Shape></CollidableShape>
+        <CollidableShape DEF="hoop-c7" containerField="collidables" translation="-0.06134011368929739 0.0 -0.2289244208305092" rotation="0.0 1.0 0.0 1.8325957145940461"><Shape containerField="shape"><Box size="0.018 0.018 0.06365134953355414"/></Shape></CollidableShape>
+        <CollidableShape DEF="hoop-c8" containerField="collidables" translation="-0.11849999999999995 0.0 -0.20524802069691198" rotation="0.0 1.0 0.0 2.0943951023931953"><Shape containerField="shape"><Box size="0.018 0.018 0.06365134953355414"/></Shape></CollidableShape>
+        <CollidableShape DEF="hoop-c9" containerField="collidables" translation="-0.16758430714121175 0.0 -0.16758430714121178" rotation="0.0 1.0 0.0 2.356194490192345"><Shape containerField="shape"><Box size="0.018 0.018 0.06365134953355414"/></Shape></CollidableShape>
+        <CollidableShape DEF="hoop-c10" containerField="collidables" translation="-0.20524802069691198 0.0 -0.1185" rotation="0.0 1.0 0.0 2.6179938779914944"><Shape containerField="shape"><Box size="0.018 0.018 0.06365134953355414"/></Shape></CollidableShape>
+        <CollidableShape DEF="hoop-c11" containerField="collidables" translation="-0.22892442083050918 0.0 -0.06134011368929748" rotation="0.0 1.0 0.0 2.8797932657906435"><Shape containerField="shape"><Box size="0.018 0.018 0.06365134953355414"/></Shape></CollidableShape>
+        <CollidableShape DEF="hoop-c12" containerField="collidables" translation="-0.23700000000000002 0.0 -2.9024129139792275e-17" rotation="0.0 1.0 0.0 3.141592653589793"><Shape containerField="shape"><Box size="0.018 0.018 0.06365134953355414"/></Shape></CollidableShape>
+        <CollidableShape DEF="hoop-c13" containerField="collidables" translation="-0.2289244208305092 0.0 0.06134011368929743" rotation="-0.0 -1.0 -0.0 2.879793265790644"><Shape containerField="shape"><Box size="0.018 0.018 0.06365134953355414"/></Shape></CollidableShape>
+        <CollidableShape DEF="hoop-c14" containerField="collidables" translation="-0.205248020696912 0.0 0.11849999999999994" rotation="-0.0 -1.0 -0.0 2.617993877991495"><Shape containerField="shape"><Box size="0.018 0.018 0.06365134953355414"/></Shape></CollidableShape>
+        <CollidableShape DEF="hoop-c15" containerField="collidables" translation="-0.16758430714121186 0.0 0.16758430714121167" rotation="-0.0 -1.0 -0.0 2.3561944901923457"><Shape containerField="shape"><Box size="0.018 0.018 0.06365134953355414"/></Shape></CollidableShape>
+        <CollidableShape DEF="hoop-c16" containerField="collidables" translation="-0.11850000000000012 0.0 0.20524802069691192" rotation="-0.0 -1.0 -0.0 2.0943951023931957"><Shape containerField="shape"><Box size="0.018 0.018 0.06365134953355414"/></Shape></CollidableShape>
+        <CollidableShape DEF="hoop-c17" containerField="collidables" translation="-0.06134011368929739 0.0 0.2289244208305092" rotation="-0.0 -1.0 -0.0 1.8325957145940461"><Shape containerField="shape"><Box size="0.018 0.018 0.06365134953355414"/></Shape></CollidableShape>
+        <CollidableShape DEF="hoop-c18" containerField="collidables" translation="-4.353619370968841e-17 0.0 0.23700000000000002" rotation="-0.0 -1.0 -0.0 1.5707963267948968"><Shape containerField="shape"><Box size="0.018 0.018 0.06365134953355414"/></Shape></CollidableShape>
+        <CollidableShape DEF="hoop-c19" containerField="collidables" translation="0.061340113689297315 0.0 0.22892442083050923" rotation="-0.0 -1.0 -0.0 1.3089969389957476"><Shape containerField="shape"><Box size="0.018 0.018 0.06365134953355414"/></Shape></CollidableShape>
+        <CollidableShape DEF="hoop-c20" containerField="collidables" translation="0.11850000000000004 0.0 0.20524802069691195" rotation="-0.0 -1.0 -0.0 1.0471975511965976"><Shape containerField="shape"><Box size="0.018 0.018 0.06365134953355414"/></Shape></CollidableShape>
+        <CollidableShape DEF="hoop-c21" containerField="collidables" translation="0.16758430714121172 0.0 0.1675843071412118" rotation="-0.0 -1.0 -0.0 0.7853981633974485"><Shape containerField="shape"><Box size="0.018 0.018 0.06365134953355414"/></Shape></CollidableShape>
+        <CollidableShape DEF="hoop-c22" containerField="collidables" translation="0.20524802069691192 0.0 0.11850000000000012" rotation="-0.0 -1.0 -0.0 0.5235987755982994"><Shape containerField="shape"><Box size="0.018 0.018 0.06365134953355414"/></Shape></CollidableShape>
+        <CollidableShape DEF="hoop-c23" containerField="collidables" translation="0.22892442083050915 0.0 0.061340113689297614" rotation="-0.0 -1.0 -0.0 0.26179938779915024"><Shape containerField="shape"><Box size="0.018 0.018 0.06365134953355414"/></Shape></CollidableShape>
+        <CollidableShape DEF="ball-c0" containerField="collidables" translation="0.0 0.0 0.0" rotation="0.0 1.0 0.0 0.0"><Shape containerField="shape"><Sphere radius="0.09"/></Shape></CollidableShape>
+      </CollisionCollection>
+      <RigidBody DEF="floor-body" containerField="bodies" fixed="true" mass="1.0" inertia="1.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 1.0" position="0.0 0.0 0.0" orientation="0.0 1.0 0.0 0.0" linearVelocity="0.0 0.0 0.0" angularVelocity="0.0 0.0 0.0">
+        <CollidableShape USE="floor-c0" containerField="geometry"/>
+      </RigidBody>
+      <RigidBody DEF="hoop-body" containerField="bodies" fixed="true" mass="1.0" inertia="1.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 1.0" position="4.6 2.6 0.0" orientation="0.0 1.0 0.0 0.0" linearVelocity="0.0 0.0 0.0" angularVelocity="0.0 0.0 0.0">
+        <CollidableShape USE="hoop-c0" containerField="geometry"/>
+        <CollidableShape USE="hoop-c1" containerField="geometry"/>
+        <CollidableShape USE="hoop-c2" containerField="geometry"/>
+        <CollidableShape USE="hoop-c3" containerField="geometry"/>
+        <CollidableShape USE="hoop-c4" containerField="geometry"/>
+        <CollidableShape USE="hoop-c5" containerField="geometry"/>
+        <CollidableShape USE="hoop-c6" containerField="geometry"/>
+        <CollidableShape USE="hoop-c7" containerField="geometry"/>
+        <CollidableShape USE="hoop-c8" containerField="geometry"/>
+        <CollidableShape USE="hoop-c9" containerField="geometry"/>
+        <CollidableShape USE="hoop-c10" containerField="geometry"/>
+        <CollidableShape USE="hoop-c11" containerField="geometry"/>
+        <CollidableShape USE="hoop-c12" containerField="geometry"/>
+        <CollidableShape USE="hoop-c13" containerField="geometry"/>
+        <CollidableShape USE="hoop-c14" containerField="geometry"/>
+        <CollidableShape USE="hoop-c15" containerField="geometry"/>
+        <CollidableShape USE="hoop-c16" containerField="geometry"/>
+        <CollidableShape USE="hoop-c17" containerField="geometry"/>
+        <CollidableShape USE="hoop-c18" containerField="geometry"/>
+        <CollidableShape USE="hoop-c19" containerField="geometry"/>
+        <CollidableShape USE="hoop-c20" containerField="geometry"/>
+        <CollidableShape USE="hoop-c21" containerField="geometry"/>
+        <CollidableShape USE="hoop-c22" containerField="geometry"/>
+        <CollidableShape USE="hoop-c23" containerField="geometry"/>
+      </RigidBody>
+      <RigidBody DEF="ball-body" containerField="bodies" fixed="false" mass="0.6" inertia="0.0019439999999999998 0.0 0.0 0.0 0.0019439999999999998 0.0 0.0 0.0 0.0019439999999999998" position="0.55 1.95 0.0" orientation="0.0 1.0 0.0 0.0" linearVelocity="3.714409610862761 5.944297955265609 -0.0" angularVelocity="0.0 0.0 0.0">
+        <CollidableShape USE="ball-c0" containerField="geometry"/>
+      </RigidBody>
+    </RigidBodyCollection>
+    <ROUTE fromNode="Clock" fromField="fraction_changed" toNode="ball-p" toField="set_fraction"/>
+    <ROUTE fromNode="Clock" fromField="fraction_changed" toNode="ball-r" toField="set_fraction"/>
+    <ROUTE fromNode="ball-p" fromField="value_changed" toNode="ball" toField="translation"/>
+    <ROUTE fromNode="ball-r" fromField="value_changed" toNode="ball" toField="rotation"/>
+  </Scene>
+</X3D>
