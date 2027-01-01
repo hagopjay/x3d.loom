@@ -1,0 +1,18 @@
+[package]
+name = "x3d-truck"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+description = "monsterTruck solids to exact X3D (CADPart, CADFace, NurbsTrimmedSurface) and back"
+
+[lib]
+crate-type = ["rlib", "cdylib"]
+
+[dependencies]
+monstertruck = { version = "=0.4.3", features = ["modeling", "meshing", "solid", "step"] }
+roxmltree = "0.20"
+
+[profile.release]
+opt-level = 3
+debug = false
+strip = true
