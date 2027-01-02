@@ -1,0 +1,67 @@
+{
+ "id": "turn-004",
+ "origin": "x3d-blender-io",
+ "signal": {
+  "what": "Lists of X3D nodes still come from an object model that x3d_mcp replaced on 1 January 2027, and the tests that compare them were skipping",
+  "intent": "A generated list matches the object model it says it came from",
+  "cmd": [
+   "{PY}",
+   "probe_stale_list.py",
+   "{REPOS}/x3d-blender-io",
+   "{REPOS}/x3d_mcp"
+  ],
+  "says": "SIGNAL_REPRODUCED"
+ },
+ "guard": {
+  "file": "guards/object_model_pins.py",
+  "cmd": [
+   "{PY}",
+   "-I",
+   "{HERE}/guards/object_model_pins.py",
+   "{case}",
+   "{REPOS}/x3d_mcp"
+  ],
+  "reject": [
+   {
+    "path": "fixtures/model/reject",
+    "code": "STALE_MODEL"
+   }
+  ],
+  "twin": [
+   {
+    "path": "fixtures/model/twin"
+   }
+  ],
+  "decoy": [
+   {
+    "path": "fixtures/model/decoy"
+   }
+  ]
+ },
+ "consumers": [
+  {
+   "repo": "x3d.loom"
+  },
+  {
+   "repo": "x3d.STEM"
+  },
+  {
+   "repo": "x3d.nVidia"
+  },
+  {
+   "repo": "x3d.babylonjs"
+  },
+  {
+   "repo": "x3d.threejs"
+  },
+  {
+   "repo": "x3d.wgpu"
+  },
+  {
+   "repo": "x3d.gamedev"
+  },
+  {
+   "repo": "x3dsure"
+  }
+ ]
+}

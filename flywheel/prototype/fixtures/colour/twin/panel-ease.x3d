@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<X3D profile='Immersive' version='4.0'>
+  <head>
+    <component name='Followers' level='1'/>
+    <meta name='description' content="A wall panel that starts blue and eases smoothly to orange during the first two seconds after the scene loads."/>
+  </head>
+  <Scene>
+    <Viewpoint description='Front' position='0 0 6'/>
+    <Shape>
+      <Appearance>
+        <Material DEF='PanelMaterial' diffuseColor='0 0 1'/>
+      </Appearance>
+      <Box size='3 2 0.1'/>
+    </Shape>
+    <ScalarChaser DEF='PanelEase' duration='2' initialValue='0' initialDestination='1'/>
+    <ColorInterpolator DEF='PanelBlend' key='0 0.125 0.25 0.375 0.5 0.625 0.75 0.875 1' keyValue='0 0 1  0.125 0.0625 0.875  0.25 0.125 0.75  0.375 0.1875 0.625  0.5 0.25 0.5  0.625 0.3125 0.375  0.75 0.375 0.25  0.875 0.4375 0.125  1 0.5 0'/>
+    <ROUTE fromNode='PanelEase' fromField='value_changed' toNode='PanelBlend' toField='set_fraction'/>
+    <ROUTE fromNode='PanelBlend' fromField='value_changed' toNode='PanelMaterial' toField='set_diffuseColor'/>
+  </Scene>
+</X3D>

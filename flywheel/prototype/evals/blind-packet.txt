@@ -1,0 +1,297 @@
+##### 1
+WISH: A three-level LOD: sphere when close (under 5 m), box between 5 m and 15 m, cone beyond 15 m. The viewer stands 8 m away, so the box is expected.
+<Scene>
+    <Viewpoint position='0 0 8' description='Front'/>
+    <Transform translation='0 0 0'>
+      <LOD range='0 5 15'>
+        <Shape DEF='NearDetail'><Appearance><Material diffuseColor='0.9 0.1 0.1'/></Appearance><Sphere radius='1.5'/></Shape>
+        <Shape DEF='MidDetail'><Appearance><Material diffuseColor='0.1 0.8 0.1'/></Appearance><Box size='2 2 2'/></Shape>
+        <Shape DEF='FarDetail'><Appearance><Material diffuseColor='0.1 0.1 0.9'/></Appearance><Cone/></Shape>
+      </LOD>
+    </Transform>
+  </Scene>
+</X3D>
+
+##### 2
+WISH: A grey sphere lit from straight above by a sun, with the headlight off.
+<Scene>
+    <Viewpoint position='0 0 8' description='Front'/>
+    <NavigationInfo headlight='false'/>
+    <DirectionalLight DEF='Sun' direction='0 0 0' intensity='1'/>
+    <Transform><Shape><Appearance><Material diffuseColor='0.8 0.8 0.8'/></Appearance><Sphere radius='1.5'/></Shape></Transform>
+  </Scene>
+</X3D>
+
+##### 3
+WISH: A LOD node named Detail shows a detailed cylinder when the viewer is closer than 5 units, a sphere between 5 and 20 units and a simple box beyond 20 units; the viewer sits 10 units away so the sphere is the expected level.
+<Scene>
+    <Viewpoint DEF='Cam' description='Front' position='0 0 10'/>
+    <LOD DEF='Detail' range='5 20'>
+      <Shape><Appearance><Material diffuseColor='1 0 0'/></Appearance><Cylinder/></Shape>
+      <Shape><Appearance><Material diffuseColor='0 1 0'/></Appearance><Sphere/></Shape>
+      <Shape><Appearance><Material diffuseColor='0 0 1'/></Appearance><Box/></Shape>
+    </LOD>
+  </Scene>
+</X3D>
+
+##### 4
+WISH: A three-frame sign that shows a red cube, then a green ball, then a blue cone, one second each, over and over.
+<Scene>
+    <Viewpoint description='Front' position='0 0 8'/>
+    <Switch DEF='Frames' whichChoice='0'>
+      <Shape DEF='RedCube'>
+        <Appearance>
+          <Material diffuseColor='1 0 0'/>
+        </Appearance>
+        <Box/>
+      </Shape>
+      <Shape DEF='GreenBall'>
+        <Appearance>
+          <Material diffuseColor='0 1 0'/>
+        </Appearance>
+        <Sphere/>
+      </Shape>
+      <Shape DEF='BlueCone'>
+        <Appearance>
+          <Material diffuseColor='0 0 1'/>
+        </Appearance>
+        <Cone/>
+      </Shape>
+    </Switch>
+    <TimeSensor DEF='FrameClock' cycleInterval='3' loop='true'/>
+    <IntegerSequencer DEF='FramePicker' key='0 0.3333 0.6667' keyValue='0 1 2'/>
+    <ROUTE fromNode='FrameClock' fromField='fraction_changed' toNode='FramePicker' toField='set_fraction'/>
+    <ROUTE fromNode='FramePicker' fromField='value_changed' toNode='Frames' toField='set_whichChoice'/>
+  </Scene>
+</X3D>
+
+##### 5
+WISH: A label named Echo shows the typed word only after Enter is pressed: a StringSensor finalText feeds the label, so partial typing is not displayed.
+<Scene>
+    <Viewpoint DEF='Cam' description='Front' position='0 0 10'/>
+    <StringSensor DEF='Typed' deletionAllowed='true'/>
+    <Shape><Appearance><Material diffuseColor='1 1 1'/></Appearance>
+      <Text DEF='Echo' string='""'><FontStyle justify='"MIDDLE"'/></Text>
+    </Shape>
+    <ROUTE fromNode='Typed' fromField='finalText' toNode='Echo' toField='set_string'/>
+  </Scene>
+</X3D>
+
+##### 6
+WISH: Clicking the blue box (an Anchor) jumps the view to the Viewpoint DEF named CloseUp.
+<Scene>
+    <Viewpoint DEF='Cam2' description='Wide' position='0 0 12'/>
+    <Viewpoint DEF='CloseUp' description='Close up' position='0 0 3'/>
+    <Anchor url='"#Closeup"' description='Go close'><Shape><Appearance><Material diffuseColor='0 0 1'/></Appearance><Box/></Shape></Anchor>
+  </Scene>
+</X3D>
+
+##### 7
+WISH: A wall panel that starts blue and eases smoothly to orange during the first two seconds after the scene loads.
+<Scene>
+    <Viewpoint description='Front' position='0 0 6'/>
+    <Shape>
+      <Appearance>
+        <Material DEF='PanelMaterial' diffuseColor='0 0 1'/>
+      </Appearance>
+      <Box size='3 2 0.1'/>
+    </Shape>
+    <ColorChaser DEF='PanelEase' duration='2' initialValue='0 0 1' initialDestination='1 0.5 0'/>
+    <ROUTE fromNode='PanelEase' fromField='value_changed' toNode='PanelMaterial' toField='set_diffuseColor'/>
+  </Scene>
+</X3D>
+
+##### 8
+WISH: Drag the green puck across the table: wherever you grab it, it moves by exactly as much as the pointer moves, without jumping.
+<Scene>
+    <Viewpoint description='Front' position='0 0 10'/>
+    <Group>
+      <PlaneSensor DEF='PuckDrag' description='drag the puck'/>
+      <Transform DEF='Puck'>
+        <Shape>
+          <Appearance>
+            <Material diffuseColor='0.1 0.7 0.2'/>
+          </Appearance>
+          <Box size='3 3 0.2'/>
+        </Shape>
+      </Transform>
+    </Group>
+    <ROUTE fromNode='PuckDrag' fromField='translation_changed' toNode='Puck' toField='set_translation'/>
+  </Scene>
+</X3D>
+
+##### 9
+WISH: A bee that flies from left to right across the view every four seconds and, at the same time, bobs up and down four times per crossing.
+<Scene>
+    <Viewpoint description='Front' position='0 0 12'/>
+    <Transform DEF='BeePath'>
+      <Transform DEF='Bee'>
+        <Shape>
+          <Appearance>
+            <Material diffuseColor='1 0.8 0'/>
+          </Appearance>
+          <Sphere radius='0.3'/>
+        </Shape>
+      </Transform>
+    </Transform>
+    <TimeSensor DEF='FlightClock' cycleInterval='4' loop='true'/>
+    <PositionInterpolator DEF='Crossing' key='0 1' keyValue='-4 0 0 4 0 0'/>
+    <PositionInterpolator DEF='Bobbing' key='0 0.125 0.25 0.375 0.5 0.625 0.75 0.875 1' keyValue='0 0 0 0 0.5 0 0 0 0 0 0.5 0 0 0 0 0 0.5 0 0 0 0 0 0.5 0 0 0 0'/>
+    <ROUTE fromNode='FlightClock' fromField='fraction_changed' toNode='Crossing' toField='set_fraction'/>
+    <ROUTE fromNode='FlightClock' fromField='fraction_changed' toNode='Bobbing' toField='set_fraction'/>
+    <ROUTE fromNode='Crossing' fromField='value_changed' toNode='BeePath' toField='set_translation'/>
+    <ROUTE fromNode='Bobbing' fromField='value_changed' toNode='Bee' toField='set_translation'/>
+  </Scene>
+</X3D>
+
+##### 10
+WISH: Press the right-arrow key to nudge the cart one metre to the right, and the left-arrow key to nudge it one metre to the left.
+<Scene>
+    <Viewpoint description='Front' position='0 0 12'/>
+    <Transform DEF='Cart'>
+      <Shape>
+        <Appearance>
+          <Material diffuseColor='0.7 0.2 0.7'/>
+        </Appearance>
+        <Box size='1 0.6 0.6'/>
+      </Shape>
+    </Transform>
+    <KeySensor DEF='ArrowKeys'/>
+    <Script DEF='Nudge'>
+      <field name='set_arrow' type='SFInt32' accessType='inputOnly'/>
+      <field name='x' type='SFFloat' accessType='initializeOnly' value='0'/>
+      <field name='position_changed' type='SFVec3f' accessType='outputOnly'/>
+<![CDATA[ecmascript:
+function set_arrow (code)
+{
+   if (code == 20) x += 1; // right arrow
+   if (code == 19) x -= 1; // left arrow
+   position_changed = new SFVec3f (x, 0, 0);
+}
+]]>
+    </Script>
+    <ROUTE fromNode='ArrowKeys' fromField='actionKeyPress' toNode='Nudge' toField='set_arrow'/>
+    <ROUTE fromNode='Nudge' fromField='position_changed' toNode='Cart' toField='set_translation'/>
+  </Scene>
+</X3D>
+
+##### 11
+WISH: A pulsing indicator named Pulse grows and shrinks forever, one pulse every 1.5 seconds.
+<Scene>
+    <Viewpoint DEF='Cam' description='Front' position='0 0 10'/>
+    <Transform DEF='Pulse'><Shape><Appearance><Material diffuseColor='1 0.5 0'/></Appearance><Sphere/></Shape></Transform>
+    <TimeSensor DEF='Clock' cycleInterval='1.5' loop='false' startTime='1'/>
+    <PositionInterpolator DEF='Grow' key='0 0.5 1' keyValue='1 1 1  2 2 2  1 1 1'/>
+    <ROUTE fromNode='Clock' fromField='fraction_changed' toNode='Grow' toField='set_fraction'/>
+    <ROUTE fromNode='Grow' fromField='value_changed' toNode='Pulse' toField='set_scale'/>
+  </Scene>
+</X3D>
+
+##### 12
+WISH: A shaded, shiny red ball.
+<Scene>
+    <WorldInfo title='Red ball'/>
+    <Viewpoint DEF='FrontView' description='Front view' position='0 0 6'/>
+    <Shape DEF='RedBall'>
+      <Appearance>
+        <Material DEF='RedPaint' diffuseColor='0.8 0.1 0.1' specularColor='0.3 0.3 0.3'/>
+      </Appearance>
+      <Sphere radius='1.2'/>
+    </Shape>
+  </Scene>
+</X3D>
+
+##### 13
+WISH: A lift platform on a four-second loop: it rises three metres, waits at the top, then comes back down.
+<Scene>
+    <Viewpoint description='Front' position='0 1.5 12'/>
+    <Transform DEF='Platform'>
+      <Shape>
+        <Appearance>
+          <Material diffuseColor='0.3 0.5 0.8'/>
+        </Appearance>
+        <Box size='2 0.2 2'/>
+      </Shape>
+    </Transform>
+    <TimeSensor DEF='LiftClock' cycleInterval='4' loop='true'/>
+    <PositionInterpolator DEF='LiftPath' key='0 0.4 0.6 1' keyValue='0 0 0 0 3 0 0 3 0 0 0 0'/>
+    <ROUTE fromNode='LiftClock' fromField='fraction_changed' toNode='LiftPath' toField='set_fraction'/>
+    <ROUTE fromNode='LiftPath' fromField='value_changed' toNode='Platform' toField='set_translation'/>
+  </Scene>
+</X3D>
+
+##### 14
+WISH: 8 by 8 checker squares across the panel.
+<Scene>
+    <Viewpoint DEF='PanelView' description='Panel from the front' position='0 0 6'/>
+    <Shape DEF='TiledPanel'>
+      <Appearance>
+        <PixelTexture DEF='CheckerTile' image='2 2 3 0xE0E0E0 0x303030 0x303030 0xE0E0E0' repeatS='true' repeatT='true'/>
+        <TextureTransform DEF='RepeatFourTimes' scale='0.25 0.25'/>
+      </Appearance>
+      <IndexedFaceSet DEF='PanelQuad' solid='false' coordIndex='0 1 2 3 -1' texCoordIndex='0 1 2 3 -1'>
+        <Coordinate point='-2 -2 0, 2 -2 0, 2 2 0, -2 2 0'/>
+        <TextureCoordinate point='0 0, 1 0, 1 1, 0 1'/>
+      </IndexedFaceSet>
+    </Shape>
+  </Scene>
+</X3D>
+
+##### 15
+WISH: Ground and top of the ball brightly lit from overhead.
+<Scene>
+    <NavigationInfo headlight='false'/>
+    <Background skyColor='0.45 0.6 0.8'/>
+    <Viewpoint DEF='HighCorner' description='From a high corner' position='5 6 8' orientation='-0.67286 0.71415 0.19297 0.76375'/>
+    <DirectionalLight DEF='NoonSunOverhead' global='true' direction='0 -1 0' intensity='1' ambientIntensity='0'/>
+    <Transform DEF='Ground' translation='0 -0.1 0'>
+      <Shape>
+        <Appearance>
+          <Material diffuseColor='0.5 0.7 0.4'/>
+        </Appearance>
+        <Box size='8 0.2 8'/>
+      </Shape>
+    </Transform>
+    <Transform DEF='Ball' translation='0 1 0'>
+      <Shape>
+        <Appearance>
+          <Material diffuseColor='0.9 0.9 0.9'/>
+        </Appearance>
+        <Sphere radius='1'/>
+      </Shape>
+    </Transform>
+  </Scene>
+</X3D>
+
+##### 16
+WISH: A marker that glides smoothly, never jumping, to whichever of two posts is the current target. The target swaps between the left and the right post every two seconds.
+<Scene>
+    <Viewpoint description='Front' position='0 0 10'/>
+    <Transform DEF='LeftPost' translation='-2 -1 0'>
+      <Shape DEF='Post'>
+        <Appearance>
+          <Material diffuseColor='0.5 0.5 0.5'/>
+        </Appearance>
+        <Cylinder height='1' radius='0.1'/>
+      </Shape>
+    </Transform>
+    <Transform DEF='RightPost' translation='2 -1 0'>
+      <Shape USE='Post'/>
+    </Transform>
+    <Transform DEF='Marker' translation='-2 0 0'>
+      <Shape>
+        <Appearance>
+          <Material diffuseColor='0.9 0.1 0.1'/>
+        </Appearance>
+        <Sphere radius='0.3'/>
+      </Shape>
+    </Transform>
+    <TimeSensor DEF='SwapClock' cycleInterval='4' loop='true'/>
+    <PositionInterpolator DEF='Target' key='0 0.5 0.5 1' keyValue='-2 0 0 -2 0 0 2 0 0 2 0 0'/>
+    <PositionDamper DEF='Glide' tau='0.15' initialValue='-2 0 0' initialDestination='-2 0 0'/>
+    <ROUTE fromNode='SwapClock' fromField='fraction_changed' toNode='Target' toField='set_fraction'/>
+    <ROUTE fromNode='Target' fromField='value_changed' toNode='Glide' toField='set_destination'/>
+    <ROUTE fromNode='Glide' fromField='value_changed' toNode='Marker' toField='set_translation'/>
+  </Scene>
+</X3D>
+

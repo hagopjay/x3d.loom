@@ -1,0 +1,114 @@
+{
+ "schema": "proposal/flywheel-receipt-0",
+ "turn": "turn-003",
+ "state": "reused",
+ "stopped_because": [
+  "x3d.STEM: the guard ran and changed nothing there",
+  "x3d.babylonjs: the guard ran and changed nothing there",
+  "x3d.threejs: the guard ran and changed nothing there",
+  "x3d.wgpu: the guard ran and changed nothing there",
+  "x3d.gamedev: the guard ran and changed nothing there",
+  "x3dsure: the guard ran and changed nothing there"
+ ],
+ "adopted": "not_observed",
+ "guard_sha256": "608f9bac02a22765a6b5a06f4ebb3eddf8c6fdc1db049c6be08445eeee9c3d5d",
+ "steps": [
+  {
+   "step": "signal",
+   "exit": 1,
+   "out": "SIGNAL_REPRODUCED: after 1.0s: PanelMaterial.diffuseColor[0] < 0.95\n",
+   "seconds": 3.985
+  },
+  {
+   "step": "reject",
+   "case": "fixtures/colour/reject",
+   "exit": 1,
+   "out": "COLOUR_DETOUR panel-ease.x3d  ColorChaser PanelEase: blue to orange passes through magenta\n    way out: add keys along the straight blend, or ease a fraction into a ColorInterpolator with close keys\nread 1 scenes, 0 not well-formed, 1 findings in 1 files\n",
+   "seconds": 0.024
+  },
+  {
+   "step": "twin",
+   "case": "fixtures/colour/twin",
+   "exit": 0,
+   "out": "read 1 scenes, 0 not well-formed, 0 findings in 0 files\n",
+   "seconds": 0.025
+  },
+  {
+   "step": "decoy",
+   "case": "fixtures/colour/decoy",
+   "exit": 0,
+   "out": "read 2 scenes, 0 not well-formed, 0 findings in 0 files\n",
+   "seconds": 0.023
+  },
+  {
+   "step": "consumer",
+   "repo": "x3d-blender-io",
+   "commit": "f07a823dd1bc3386f450c69e8ad5cb9aaa588720",
+   "exit": 1,
+   "out": "garden.x3d  ColorInterpolator Bloom0: green to red passes through yellow\n    way out: add keys along the straight blend, or ease a fraction into a ColorInterpolator with close keys\nCOLOUR_DETOUR tests/behaviour/demos/gallery-20-living-garden/gallery-20-living-garden.x3d  ColorInterpolator Bloom2: green to rose passes through orange\n    way out: add keys along the straight blend, or ease a fraction into a ColorInterpolator with close keys\nCOLOUR_DETOUR tests/behaviour/demos/gallery-20-living-garden/gallery-20-living-garden.x3d  ColorInterpolator Bloom3: green to violet passes through cyan\n    way out: add keys along the straight blend, or ease a fraction into a ColorInterpolator with close keys\nCOLOUR_DETOUR tests/behaviour/demos/gallery-22-lava-lamp/gallery-22-lava-lamp.x3d  ColorInterpolator Mix3_0: blue to rose passes through violet\n    way out: add keys along the straight blend, or ease a fraction into a ColorInterpolator with close keys\nCOLOUR_DETOUR tests/behaviour/demos/gallery-22-lava-lamp/gallery-22-lava-lamp.x3d  ColorInterpolator Mix3_1: blue to rose passes through violet\n    way out: add keys along the straight blend, or ease a fraction into a ColorInterpolator with close keys\nCOLOUR_DETOUR tests/behaviour/demos/gallery-22-lava-lamp/gallery-22-lava-lamp.x3d  ColorInterpolator Mix3_2: blue to rose passes through violet\n    way out: add keys along the straight blend, or ease a fraction into a ColorInterpolator with close keys\nCOLOUR_DETOUR tests/behaviour/demos/gallery-22-lava-lamp/gallery-22-lava-lamp.x3d  ColorInterpolator Mix3_3: blue to rose passes through violet\n    way out: add keys along the straight blend, or ease a fraction into a ColorInterpolator with close keys\nCOLOUR_DETOUR tests/behaviour/demos/gallery-22-lava-lamp/gallery-22-lava-lamp.x3d  ColorInterpolator Mix3_4: blue to rose passes through violet\n    way out: add keys along the straight blend, or ease a fraction into a ColorInterpolator with close keys\nCOLOUR_DETOUR tests/behaviour/demos/gallery-22-lava-lamp/gallery-22-lava-lamp.x3d  ColorInterpolator Mix3_5: blue to rose passes through violet\n    way out: add keys along the straight blend, or ease a fraction into a ColorInterpolator with close keys\nCOLOUR_DETOUR tests/behaviour/demos/gallery-22-lava-lamp/gallery-22-lava-lamp.x3d  ColorInterpolator Mix3_6: blue to rose passes through violet\n    way out: add keys along the straight blend, or ease a fraction into a ColorInterpolator with close keys\nCOLOUR_DETOUR tests/behaviour/demos/gallery-22-lava-lamp/gallery-22-lava-lamp.x3d  ColorInterpolator Tone3: rose to blue passes through violet\n    way out: add keys along the straight blend, or ease a fraction into a ColorInterpolator with close keys\nCOLOUR_DETOUR tests/behaviour/demos/gallery-27-x3d-learn/gallery-27-x3d-learn.x3d  ColorInterpolator CubeColour: magenta to yellow passes through red (and 1 more)\n    way out: add keys along the straight blend, or ease a fraction into a ColorInterpolator with close keys\nCOLOUR_DETOUR tests/behaviour/demos/gallery-27-x3d-learn/gallery-27-x3d-learn.x3d  ColorInterpolator PlateKeys: yellow to magenta passes through red (and 1 more)\n    way out: add keys along the straight blend, or ease a fraction into a ColorInterpolator with close keys\nCOLOUR_DETOUR tests/behaviour/demos/workbench/workbench.x3d  ColorInterpolator Colours: rose to cyan passes through violet\n    way out: add keys along the straight blend, or ease a fraction into a ColorInterpolator with close keys\nCOLOUR_DETOUR tests/behaviour/probe-shader.x3d  ColorInterpolator Tint: red to green passes through yellow (and 1 more)\n    way out: add keys along the straight blend, or ease a fraction into a ColorInterpolator with close keys\nCOLOUR_DETOUR tests/behaviour/probe.x3d  ColorInterpolator Colour: red to green passes through yellow (and 1 more)\n    way out: add keys along the straight blend, or ease a fraction into a ColorInterpolator with close keys\nread 168 scenes, 0 not well-formed, 21 findings in 9 files\n",
+   "seconds": 0.11
+  },
+  {
+   "step": "consumer",
+   "repo": "x3d.STEM",
+   "commit": "f06736667cc9cc363846fc8c80634cc424dfab32",
+   "exit": 0,
+   "out": "read 131 scenes, 0 not well-formed, 0 findings in 0 files\n",
+   "seconds": 0.399
+  },
+  {
+   "step": "consumer",
+   "repo": "x3d.nVidia",
+   "commit": "96b18c2804a2cccbe59f32a72dca1c7c23ae9e6c",
+   "exit": 1,
+   "out": "COLOUR_DETOUR conformance/cases/behaviour-color-diffuse-hsv.x3d  ColorInterpolator Fade: red to blue passes through magenta\n    way out: add keys along the straight blend, or ease a fraction into a ColorInterpolator with close keys\nCOLOUR_DETOUR conformance/cases/behaviour-color-shared-material.x3d  ColorInterpolator Fade: red to blue passes through magenta\n    way out: add keys along the straight blend, or ease a fraction into a ColorInterpolator with close keys\nread 109 scenes, 0 not well-formed, 2 findings in 2 files\n",
+   "seconds": 0.062
+  },
+  {
+   "step": "consumer",
+   "repo": "x3d.babylonjs",
+   "commit": "95e45320c4a44f82cb7805d1e8c49983b9f7dfa7",
+   "exit": 0,
+   "out": "read 207 scenes, 0 not well-formed, 0 findings in 0 files\n",
+   "seconds": 0.059
+  },
+  {
+   "step": "consumer",
+   "repo": "x3d.threejs",
+   "commit": "edccd302a08ce0a455d4729c5227fcc505adb6bd",
+   "exit": 0,
+   "out": "read 253 scenes, 1 not well-formed, 0 findings in 0 files\n",
+   "seconds": 0.075
+  },
+  {
+   "step": "consumer",
+   "repo": "x3d.wgpu",
+   "commit": "bdeb7bf01170ce031e69f65922edf35718229c53",
+   "exit": 0,
+   "out": "read 131 scenes, 0 not well-formed, 0 findings in 0 files\n",
+   "seconds": 0.054
+  },
+  {
+   "step": "consumer",
+   "repo": "x3d.gamedev",
+   "commit": "863f9d303631b3e1cb851643b1529f5e50d8db48",
+   "exit": 0,
+   "out": "read 19 scenes, 0 not well-formed, 0 findings in 0 files\n",
+   "seconds": 0.2
+  },
+  {
+   "step": "consumer",
+   "repo": "x3dsure",
+   "commit": "f1ded6a03cb8ac8d3adee9cb0ae6d0997767c2ac",
+   "exit": 0,
+   "out": "read 3 scenes, 0 not well-formed, 0 findings in 0 files\n",
+   "seconds": 0.029
+  }
+ ],
+ "seconds": 5.04,
+ "reused_by": [
+  "x3d-blender-io",
+  "x3d.nVidia"
+ ],
+ "reuses": 2
+}

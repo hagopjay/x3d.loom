@@ -1,0 +1,66 @@
+{
+ "id": "turn-002",
+ "origin": "x3d.loom",
+ "signal": {
+  "what": "Water in a night scene glows bright blue. The file is legal and six file checkers say nothing",
+  "intent": "At night, under a dim moon, the patterned water is about as dark as the rock beside it",
+  "cmd": [
+   "{PY}",
+   "probe_play.py",
+   "{XITE}",
+   "signals/turn-002"
+  ],
+  "says": "SIGNAL_REPRODUCED"
+ },
+ "guard": {
+  "file": "guards/texture_ignores_light.py",
+  "cmd": [
+   "{PY}",
+   "-I",
+   "{HERE}/guards/texture_ignores_light.py",
+   "{case}"
+  ],
+  "reject": [
+   {
+    "path": "fixtures/texture/reject",
+    "code": "UNLIT_TEXTURE"
+   }
+  ],
+  "twin": [
+   {
+    "path": "fixtures/texture/twin"
+   }
+  ],
+  "decoy": [
+   {
+    "path": "fixtures/texture/decoy"
+   }
+  ]
+ },
+ "consumers": [
+  {
+   "repo": "x3d-blender-io"
+  },
+  {
+   "repo": "x3d.STEM"
+  },
+  {
+   "repo": "x3d.nVidia"
+  },
+  {
+   "repo": "x3d.babylonjs"
+  },
+  {
+   "repo": "x3d.threejs"
+  },
+  {
+   "repo": "x3d.wgpu"
+  },
+  {
+   "repo": "x3d.gamedev"
+  },
+  {
+   "repo": "x3dsure"
+  }
+ ]
+}
