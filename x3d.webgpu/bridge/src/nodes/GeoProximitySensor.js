@@ -43,7 +43,7 @@ BR.node('GeoProximitySensor', {
     }
     const same = (a, b) => a && b && a.length === b.length && a.every((x, i) => Math.abs(x - b[i]) < 1e-9);
     const out = (all) => {
-      if (all || !same(n._pos, pos)) { BR.fire(n, 'geoCoord_changed', Array.from(BR.geo.geoOf(n, pos))); BR.fire(n, 'position_changed', pos); }
+      if (all || !same(n._pos, pos)) { if (n.type === 'GeoProximitySensor') BR.fire(n, 'geoCoord_changed', Array.from(BR.geo.geoOf(n, pos))); BR.fire(n, 'position_changed', pos); }
       if (all || !same(n._ori, ori)) BR.fire(n, 'orientation_changed', ori);
       if (all || !same(n._cor, cor)) BR.fire(n, 'centerOfRotation_changed', cor);
       n._pos = pos; n._ori = ori; n._cor = cor;
@@ -56,3 +56,6 @@ BR.node('GeoProximitySensor', {
     }
   },
 });
+
+/* ProximitySensor (EnvironmentalSensor level 1): the box test of the sensor above, without the geographic output. Its fields are in the reader's own table. */
+BR.node('ProximitySensor', { build(body, n, parent) { n._tn = parent; return null; }, tick(n, now) { BR.specs.get('GeoProximitySensor').tick(n, now); } });

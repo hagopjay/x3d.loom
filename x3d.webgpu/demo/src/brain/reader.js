@@ -185,6 +185,7 @@ function parseX3D(text) {
     if (ta !== tb) { ctx.warnings.push(`ROUTE ${label}: ${ta} cannot feed ${tb}.`); continue; }
     const r = { from: a, fromField: from, to: b, toField: to, label, discrete: /^(SFBool|SFTime|SFInt32|SFString)$/.test(ta) };
     (a.out ||= {})[from] ||= [];
+    if (a.out[from].some((q) => q.to === b && q.toField === to)) continue;        // the same ROUTE written twice is one ROUTE (19775-1 4.4.8.2)
     a.out[from].push(r);
     routes.push(r);
   }
@@ -281,13 +282,26 @@ function receive(node, field, value) {
     return;
   }
   if (node.type === 'TimeSensor' && node.state && node.state.active) {
-    if (field === 'startTime' || field === 'cycleInterval') return;               // ignored while active
+    if (field === 'startTime') return;                                            // ignored while active; a new cycleInterval is taken at the next tick, which keeps the place in the cycle
     if (field === 'stopTime' && value <= node.f.startTime) return;
   }
-  node.f[field] = clone(value);
+  node.f[field] = fitValue(node, field, value);
   node.version = (node.version || 0) + 1;
   if (R.hooks.changed) { R.rx = true; try { R.hooks.changed(node, field); } finally { R.rx = false; } }     // R.rx: the callbacks of this field are raised once, by emit below (an inputOutput echo is one event, as in X_ITE)
   events.emit(node, field, value);
+  // a TimeSensor answers an event in the timestamp in which it came, not one frame later (unless its isActive has already gone out in this timestamp: 4.4.8.3)
+  if (node.type === 'TimeSensor' && CLOCK_INPUTS.has(field) && events.ts && !events.firedOut.has(node.id + '.isActive')) R.tickTimeSensor(node, events.ts);
+}
+const CLOCK_INPUTS = new Set(['startTime', 'enabled', 'loop', 'pauseTime', 'resumeTime']);
+/* The reader keeps some lists flat (typed arrays) and others as lists of vectors, by field. An event carries the shape of the field it left, so it is turned into the shape of the field it enters. */
+const WIDTH = { MFVec2f: 2, MFVec3f: 3, MFColor: 3, MFVec4f: 4, MFRotation: 4, MFColorRGBA: 4 };
+function fitValue(node, field, value) {
+  const T = FLAT[node.type + '.' + field], w = WIDTH[fieldType(node, field)];
+  if (!w) return clone(value);
+  if (T) return ArrayBuffer.isView(value) ? value : Array.isArray(value) && Array.isArray(value[0]) ? T.from(value.flat()) : clone(value);
+  if (!ArrayBuffer.isView(value)) return clone(value);
+  const out = []; for (let i = 0; i + w <= value.length; i += w) out.push(Array.from(value.subarray(i, i + w)));
+  return out;
 }
 function rgb2hsv([r, g, b]) {
   const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn; let h = 0;
@@ -331,20 +345,23 @@ function tickTimeSensor(n, now) {
   if (!st.active) {
     if (now >= f.startTime && !(stopValid && now >= f.stopTime) && (f.loop || now < f.startTime + ci)) {
       st.active = true; f.isActive = true; events.emit(n, 'isActive', true);
+      st.origin = f.startTime; st.ci = ci;
       st.cycle = Math.floor((now - f.startTime) / ci);
-      f.cycleTime = now; events.emit(n, 'cycleTime', now);
+      f.cycleTime = st.origin + st.cycle * ci; events.emit(n, 'cycleTime', f.cycleTime);      // the moment the cycle began, not the moment of the frame that sees it (8.4.1)
     } else return;
   }
-  const elapsed = now - f.startTime;
-  let frac, ending = false;
-  if (stopValid && now >= f.stopTime) { ending = true; const e = f.stopTime - f.startTime, k = e / ci; frac = k - Math.floor(k); if (frac === 0 && e > 0) frac = 1; }
-  else if (!f.loop && elapsed >= ci) { ending = true; frac = 1; }
+  if (st.ci !== ci) { st.origin = st.last - (st.last - st.origin) / st.ci * ci; st.ci = ci; }   // a new cycleInterval: go on from the same place in the cycle (8.4.1)
+  st.last = now;
+  const elapsed = now - f.startTime, k = (now - st.origin) / ci, c = Math.floor(k);
+  let frac, ending = false, t = now;
+  if (stopValid && now >= f.stopTime) { ending = true; t = f.stopTime; const e = (t - st.origin) / ci; frac = e - Math.floor(e); if (frac === 0 && e > 0) frac = 1; }
+  else if (!f.loop && c > st.cycle) { ending = true; t = st.origin + (st.cycle + 1) * ci; frac = 1; }   // without loop it ends with the cycle it is in, which need not be the first
   else {
-    const k = elapsed / ci; frac = k - Math.floor(k); if (frac === 0 && elapsed > 0) frac = 1;
-    const c = Math.floor(k); if (c !== st.cycle) { st.cycle = c; f.cycleTime = now; events.emit(n, 'cycleTime', now); }
+    frac = k - c; if (frac === 0 && elapsed > 0) frac = 1;
+    if (c !== st.cycle) { st.cycle = c; f.cycleTime = st.origin + c * ci; events.emit(n, 'cycleTime', f.cycleTime); }
   }
   f.fraction_changed = frac; events.emit(n, 'fraction_changed', frac);
-  f.time = now; events.emit(n, 'time', now);
+  f.time = t; events.emit(n, 'time', t);
   f.elapsedTime = elapsed; events.emit(n, 'elapsedTime', elapsed);
   if (ending) { st.active = false; f.isActive = false; events.emit(n, 'isActive', false); }
 }
