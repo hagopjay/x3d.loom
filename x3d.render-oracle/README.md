@@ -229,6 +229,25 @@ x3d-cpp is a separate project with its own reading of the standard, so its disag
 
 Sync of 25 Dec 2026, 857c4c8 to 60e4639 (289 commits): 257 of the 272 pictures changed, 250 of them only because a world without a Background is now black instead of dark blue, as in X_ITE, three.js and x3d.wgpu. GeneratedCubeMapTexture went from FAR (14.5 from X_ITE) to AGREE (2.0). Four of the six volume style pictures that changed moved further from X_ITE (IsoSurfaceVolumeData 60 to 74, BoundaryEnhancementVolumeStyle 153 to 164, OpacityMapVolumeStyle 111 to 116, BlendedVolumeStyle 30 to 33); nobody has checked yet which reading the standard supports. No new case where X_ITE and x3d-cpp agree against one of our engines.
 
+## Result 15: all 260 nodes again, with one command (2 Jan 2027)
+`tools/scenes260_all.sh RUN` draws the visible nodes of scenes-260 in X_ITE, three.js, Babylon and x3d.wgpu and grades them. The results are in `results/2027-01-02-scenes260/`, and `results/scenes260-latest.txt` names the folder that the [node coverage board](https://hagopjay.github.io/x3d.demo/demos/x3d-coverage/) reads. Rig: 4 CPU cores, Chromium 159 with SwiftShader, X_ITE 16.6.0, three.js 0.187.0, Babylon.js 9.32.0, x3d.wgpu bdeb7bf on Mesa 25.2.8 llvmpipe.
+
+Object-pixel MAE against X_ITE, 122 visible nodes (one is BLANK in every engine):
+
+| engine | AGREE | NEAR | FAR | no render | before |
+|---|---|---|---|---|---|
+| three.js | 99 | 6 | 16 | 0 | 99 / 6 / 16 on 22 Dec |
+| Babylon.js | 37 | 54 | 29 | 1 | 34 / 53 / 33 on 28 Nov |
+| x3d.wgpu | 52 | 38 | 31 | 0 | 53 / 38 / 30 on 22 Dec |
+
+- **The run repeats.** Drawn twice, every picture of every engine came out the same.
+- **The yardstick has not moved.** X_ITE 16.9.3 draws all 122 scenes exactly as 16.6.0 does.
+- **Viewpoint is not a fault of ours.** x3d.wgpu went from AGREE to FAR when it learned to roll the camera (x3d.wgpu PR 76), and three.js and Babylon were FAR all along. X_ITE levels the horizon of a rolled Viewpoint while its browser option `StraightenHorizon` is on, which is the default. With the option off, the three engines are at 0.24, 1.08 and 0.44. The rig keeps X_ITE's defaults, so the grade stays FAR.
+- **Babylon draws an ImageTexture upside down** on a Box (102 from X_ITE), while PixelTexture is right. It draws nothing at all for LOD, Text and ElevationGrid in these scenes. Babylon's MovieTexture waits for a film that is not there and never gives a picture.
+- **three.js does not use the Viewpoint inside a ViewpointGroup** (78 from X_ITE; Babylon and x3d.wgpu do).
+- **x3d.wgpu lists 19 nodes as drawn that it skips when they stand alone in a scene**, most of them sound nodes (`wgpu-coverage.json`, `static` against `observed`).
+- x3d.wgpu needs about a second for a volume style on llvmpipe. On SwiftShader eleven of them were not done after a minute.
+
 ## Limits (say them before anyone else does)
 * The 29 scenes collapse to **10 distinct X_ITE pictures, 10 wgpu, 2 three.js**: they are furnace probes, built to test one thing. They cannot reveal geometry, texture or light-model differences. Widening the scene set is the next step, not a detail.
 * Software rendering only (SwiftShader both sides). No real-GPU claim.
