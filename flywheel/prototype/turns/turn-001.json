@@ -1,0 +1,8 @@
+{"id": "turn-001", "origin": "x3d.loom",
+ "signal": {"what": "x3d.loom's grammar gate and flywheel/turn.py stop with ModuleNotFoundError against current x3d_mcp, while both repositories' own tests pass",
+            "intent": "A repository that uses x3d_mcp can still load its validator after x3d_mcp moves files, or is told at once that it cannot",
+            "cmd": ["{PY}", "probe_old_import.py", "{REPOS}/x3d_mcp"], "says": "SIGNAL_REPRODUCED"},
+ "guard": {"file": "guards/x3d_mcp_paths.py", "cmd": ["{PY}", "-I", "{HERE}/guards/x3d_mcp_paths.py", "{case}", "{REPOS}/x3d_mcp"],
+           "reject": [{"path": "fixtures/reject", "code": "STALE_IMPORT"}, {"path": "fixtures/reject-path", "code": "STALE_PATH"}, {"path": "fixtures/reject-joined", "code": "STALE_PATH"}],
+           "twin": [{"path": "fixtures/twin"}], "decoy": [{"path": "fixtures/decoy"}]},
+ "consumers": [{"repo": "x3d-blender-io"}, {"repo": "x3d.STEM"}, {"repo": "x3d.nVidia"}, {"repo": "x3dsure"}]}

@@ -1,0 +1,92 @@
+{
+ "schema": "proposal/flywheel-receipt-0",
+ "turn": "turn-001",
+ "state": "reused",
+ "stopped_because": [
+  "x3dsure: the guard ran and changed nothing there"
+ ],
+ "adopted": "not_observed",
+ "guard_sha256": "ac66b7b336b044b1a83ea123f0453b8fa301a5e27aa59f736a3ebccb67a76aad",
+ "steps": [
+  {
+   "step": "signal",
+   "exit": 1,
+   "out": "SIGNAL_REPRODUCED: No module named 'validation'\n",
+   "seconds": 0.017
+  },
+  {
+   "step": "reject",
+   "case": "fixtures/reject",
+   "exit": 1,
+   "out": "STALE_IMPORT gate.py:3  from validation.validate import validate_xml\n    way out: x3d_mcp.validation.validate\nread 1 files, 1 findings in 1 files\n",
+   "seconds": 0.022
+  },
+  {
+   "step": "reject",
+   "case": "fixtures/reject-path",
+   "exit": 1,
+   "out": "STALE_PATH where.py:1  XSD = \"../x3d_mcp/src/validation/schemas/x3d-4.0.xsd\"\n    way out: src/x3d_mcp/validation/schemas/x3d-4.0.xsd\nread 1 files, 1 findings in 1 files\n",
+   "seconds": 0.02
+  },
+  {
+   "step": "reject",
+   "case": "fixtures/reject-joined",
+   "exit": 1,
+   "out": "STALE_PATH where.py:1  SCHEMA = ROOT / \"x3d_mcp\" / \"src\" / \"validation\" / \"schemas\" / \"x3d-4.0.xsd\"\n    way out: src/x3d_mcp/validation/schemas/x3d-4.0.xsd\nread 1 files, 1 findings in 1 files\n",
+   "seconds": 0.021
+  },
+  {
+   "step": "twin",
+   "case": "fixtures/twin",
+   "exit": 0,
+   "out": "read 1 files, 0 findings in 0 files\n",
+   "seconds": 0.02
+  },
+  {
+   "step": "decoy",
+   "case": "fixtures/decoy",
+   "exit": 0,
+   "out": "read 4 files, 0 findings in 0 files\n",
+   "seconds": 0.023
+  },
+  {
+   "step": "consumer",
+   "repo": "x3d-blender-io",
+   "commit": "f07a823dd1bc3386f450c69e8ad5cb9aaa588720",
+   "exit": 1,
+   "out": "STALE_PATH tests/test_behaviour_graph.py:68  model = ROOT.parent / \"x3d_mcp\" / \"src\" / \"validation\" / \"schemas\" / \"X3dUnifiedObjectModel-4.0.xml\"\n    way out: src/x3d_mcp/validation/schemas/X3dUnifiedObjectModel-4.0.xml\nSTALE_PATH tests/test_node_board.py:25  X3DUOM = Path(\"/home/user/x3d_mcp/src/validation/schemas/X3dUnifiedObjectModel-4.0.xml\")\n    way out: src/x3d_mcp/validation/schemas/X3dUnifiedObjectModel-4.0.xml\nSTALE_PATH tests/test_node_board_batch_bpy.py:38  XSD = Path(os.environ.get(\"X3D_XSD\", \"/home/user/x3d_mcp/src/validation/schemas/x3d-4.0.xsd\"))\n    way out: src/x3d_mcp/validation/schemas/x3d-4.0.xsd\nSTALE_PATH tests/test_springbone_bpy.py:30  XSD = os.environ.get(\"X3D_XSD\", \"/home/user/x3d_mcp/src/validation/schemas/x3d-4.0.xsd\")\n    way out: src/x3d_mcp/validation/schemas/x3d-4.0.xsd\nSTALE_PATH tools/node_board_probe.py:42  XSD = Path(os.environ.get(\"X3D_XSD\", \"/home/user/x3d_mcp/src/validation/schemas/x3d-4.0.xsd\"))\n    way out: src/x3d_mcp/validation/schemas/x3d-4.0.xsd\nSTALE_IMPORT tools/showcase_verdicts.py:35  from validation.profile import check_profile\n    way out: x3d_mcp.validation.profile\nSTALE_IMPORT tools/showcase_verdicts.py:36  from validation.semantic import validate_semantic\n    way out: x3d_mcp.validation.semantic\nSTALE_IMPORT tools/showcase_verdicts.py:37  from validation.validate import validate_xml\n    way out: x3d_mcp.validation.validate\nread 465 files, 8 findings in 6 files\n",
+   "seconds": 0.089
+  },
+  {
+   "step": "consumer",
+   "repo": "x3d.STEM",
+   "commit": "f06736667cc9cc363846fc8c80634cc424dfab32",
+   "exit": 1,
+   "out": "STALE_IMPORT studies/obrian/v1/build/validate_scenes.py:6  from validation.validate import validate_xml\n    way out: x3d_mcp.validation.validate\nSTALE_IMPORT studies/obrian/v1/build/validate_scenes.py:7  from validation.semantic import semantic_diagnostics\n    way out: x3d_mcp.validation.semantic\nread 158 files, 2 findings in 1 files\n",
+   "seconds": 0.078
+  },
+  {
+   "step": "consumer",
+   "repo": "x3d.nVidia",
+   "commit": "96b18c2804a2cccbe59f32a72dca1c7c23ae9e6c",
+   "exit": 1,
+   "out": "STALE_IMPORT q12/real_assets.py:42  from validation.semantic import semantic_diagnostics_with_files  # noqa: E402\n    way out: x3d_mcp.validation.semantic\nSTALE_IMPORT q12/real_assets.py:43  from validation.validate import validate_xml  # noqa: E402\n    way out: x3d_mcp.validation.validate\nSTALE_IMPORT q12/x3d_views.py:25  from validation import semantic\n    way out: x3d_mcp.validation\nSTALE_IMPORT q12/x3d_views.py:26  from validation.validate import validate_xml\n    way out: x3d_mcp.validation.validate\nread 65 files, 4 findings in 2 files\n",
+   "seconds": 0.044
+  },
+  {
+   "step": "consumer",
+   "repo": "x3dsure",
+   "commit": "f1ded6a03cb8ac8d3adee9cb0ae6d0997767c2ac",
+   "exit": 0,
+   "out": "read 144 files, 0 findings in 0 files\n",
+   "seconds": 0.039
+  }
+ ],
+ "seconds": 0.37,
+ "reused_by": [
+  "x3d-blender-io",
+  "x3d.STEM",
+  "x3d.nVidia"
+ ],
+ "reuses": 3
+}

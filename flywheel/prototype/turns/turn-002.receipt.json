@@ -1,0 +1,113 @@
+{
+ "schema": "proposal/flywheel-receipt-0",
+ "turn": "turn-002",
+ "state": "guarded",
+ "stopped_because": [
+  "x3d-blender-io: the guard ran and changed nothing there",
+  "x3d.STEM: the guard ran and changed nothing there",
+  "x3d.nVidia: the guard ran and changed nothing there",
+  "x3d.babylonjs: the guard ran and changed nothing there",
+  "x3d.threejs: the guard ran and changed nothing there",
+  "x3d.wgpu: the guard ran and changed nothing there",
+  "x3d.gamedev: the guard ran and changed nothing there",
+  "x3dsure: the guard ran and changed nothing there"
+ ],
+ "adopted": "not_observed",
+ "guard_sha256": "dd21170d861fbf82f24047389642ce8776b6b592fdf81ea8a0edf46b2e09fb10",
+ "steps": [
+  {
+   "step": "signal",
+   "exit": 1,
+   "out": "SIGNAL_REPRODUCED: at load: pixel 0.75 0.75 == 0.1 0.15 0.25 tol 0.12\n",
+   "seconds": 5.372
+  },
+  {
+   "step": "reject",
+   "case": "fixtures/texture/reject",
+   "exit": 1,
+   "out": "UNLIT_TEXTURE night-shore.x3d  an Appearance has PixelTexture and no Material\n    way out: add a Material, or an UnlitMaterial if the glow is meant\nread 1 scenes, 0 not well-formed, 1 findings in 1 files\n",
+   "seconds": 0.024
+  },
+  {
+   "step": "twin",
+   "case": "fixtures/texture/twin",
+   "exit": 0,
+   "out": "read 1 scenes, 0 not well-formed, 0 findings in 0 files\n",
+   "seconds": 0.033
+  },
+  {
+   "step": "decoy",
+   "case": "fixtures/texture/decoy",
+   "exit": 0,
+   "out": "read 2 scenes, 0 not well-formed, 0 findings in 0 files\n",
+   "seconds": 0.023
+  },
+  {
+   "step": "consumer",
+   "repo": "x3d-blender-io",
+   "commit": "f07a823dd1bc3386f450c69e8ad5cb9aaa588720",
+   "exit": 0,
+   "out": "read 168 scenes, 0 not well-formed, 0 findings in 0 files\n",
+   "seconds": 0.106
+  },
+  {
+   "step": "consumer",
+   "repo": "x3d.STEM",
+   "commit": "f06736667cc9cc363846fc8c80634cc424dfab32",
+   "exit": 0,
+   "out": "read 131 scenes, 0 not well-formed, 0 findings in 0 files\n",
+   "seconds": 0.397
+  },
+  {
+   "step": "consumer",
+   "repo": "x3d.nVidia",
+   "commit": "96b18c2804a2cccbe59f32a72dca1c7c23ae9e6c",
+   "exit": 0,
+   "out": "read 109 scenes, 0 not well-formed, 0 findings in 0 files\n",
+   "seconds": 0.061
+  },
+  {
+   "step": "consumer",
+   "repo": "x3d.babylonjs",
+   "commit": "95e45320c4a44f82cb7805d1e8c49983b9f7dfa7",
+   "exit": 0,
+   "out": "read 207 scenes, 0 not well-formed, 0 findings in 0 files\n",
+   "seconds": 0.057
+  },
+  {
+   "step": "consumer",
+   "repo": "x3d.threejs",
+   "commit": "edccd302a08ce0a455d4729c5227fcc505adb6bd",
+   "exit": 0,
+   "out": "read 253 scenes, 1 not well-formed, 0 findings in 0 files\n",
+   "seconds": 0.074
+  },
+  {
+   "step": "consumer",
+   "repo": "x3d.wgpu",
+   "commit": "bdeb7bf01170ce031e69f65922edf35718229c53",
+   "exit": 0,
+   "out": "read 131 scenes, 0 not well-formed, 0 findings in 0 files\n",
+   "seconds": 0.053
+  },
+  {
+   "step": "consumer",
+   "repo": "x3d.gamedev",
+   "commit": "863f9d303631b3e1cb851643b1529f5e50d8db48",
+   "exit": 0,
+   "out": "read 19 scenes, 0 not well-formed, 0 findings in 0 files\n",
+   "seconds": 0.201
+  },
+  {
+   "step": "consumer",
+   "repo": "x3dsure",
+   "commit": "f1ded6a03cb8ac8d3adee9cb0ae6d0997767c2ac",
+   "exit": 0,
+   "out": "read 3 scenes, 0 not well-formed, 0 findings in 0 files\n",
+   "seconds": 0.028
+  }
+ ],
+ "seconds": 6.43,
+ "reused_by": [],
+ "reuses": 0
+}

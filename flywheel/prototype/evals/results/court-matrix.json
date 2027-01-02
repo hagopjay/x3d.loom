@@ -1,0 +1,410 @@
+{
+ "scenes": 352,
+ "faults": 156,
+ "legal": 196,
+ "rule": "Score witnesses, choose a cascade on courts 3 and 4, test it on court 5. Catch rule, fixed here:\na witness CATCHES a fault when one of its checks fires more often on the fault than on its corrected twin.\nIt ALARMS on a legal file (twin or decoy) when it reports anything at error or warning level (info is not counted).",
+ "witnesses": {
+  "schema": {
+   "c3": "5/40",
+   "c4": "3/40",
+   "c5": "8/76",
+   "only_this_one_c5": 0,
+   "alarms_on_legal": "0/196",
+   "seconds_per_scene": 0.00026
+  },
+  "semantic": {
+   "c3": "38/40",
+   "c4": "30/40",
+   "c5": "31/76",
+   "only_this_one_c5": 1,
+   "alarms_on_legal": "18/196",
+   "seconds_per_scene": 0.00179
+  },
+  "loom_traps": {
+   "c3": "2/40",
+   "c4": "2/40",
+   "c5": "3/76",
+   "only_this_one_c5": 0,
+   "alarms_on_legal": "14/196",
+   "seconds_per_scene": 6e-05
+  },
+  "go_lint": {
+   "c3": "6/40",
+   "c4": "6/40",
+   "c5": "7/76",
+   "only_this_one_c5": 0,
+   "alarms_on_legal": "2/196",
+   "seconds_per_scene": 0.06639
+  },
+  "wgpu_load": {
+   "c3": "11/40",
+   "c4": "9/40",
+   "c5": "10/76",
+   "only_this_one_c5": 0,
+   "alarms_on_legal": "6/196",
+   "seconds_per_scene": 0.00323
+  },
+  "x3dsure": {
+   "c3": "2/40",
+   "c4": "3/40",
+   "c5": "6/76",
+   "only_this_one_c5": 0,
+   "alarms_on_legal": "1/196",
+   "seconds_per_scene": 0.00102
+  },
+  "motion": {
+   "c3": "7/40",
+   "c4": "10/40",
+   "c5": "6/76",
+   "only_this_one_c5": 0,
+   "alarms_on_legal": "n/a",
+   "seconds_per_scene": 0.00666
+  },
+  "picture": {
+   "c3": "22/40",
+   "c4": "19/40",
+   "c5": "46/76",
+   "only_this_one_c5": 0,
+   "alarms_on_legal": "n/a",
+   "seconds_per_scene": 2.3
+  },
+  "intent": {
+   "c3": "not_run",
+   "c4": "not_run",
+   "c5": "69/76",
+   "only_this_one_c5": 13,
+   "alarms_on_legal": "n/a",
+   "seconds_per_scene": 10
+  }
+ },
+ "picture_control": {
+  "pairs": 156,
+  "cannot_judge_moving": 30
+ },
+ "cascade": {
+  "chosen_on": "courts 3 and 4",
+  "order": [
+   "loom_traps",
+   "semantic",
+   "x3dsure"
+  ],
+  "tested_on_court_5": {
+   "caught": 38,
+   "of": 76,
+   "ci95": [
+    0.39,
+    0.61
+   ],
+   "seconds_per_fault": 0.0024,
+   "steps": [
+    {
+     "step": "loom_traps",
+     "new": 3,
+     "caught_so_far": 3
+    },
+    {
+     "step": "semantic",
+     "new": 30,
+     "caught_so_far": 33
+    },
+    {
+     "step": "x3dsure",
+     "new": 5,
+     "caught_so_far": 38
+    }
+   ]
+  },
+  "every_file_only_witness_on_court_5": {
+   "caught": 39,
+   "of": 76,
+   "ci95": [
+    0.403,
+    0.622
+   ],
+   "seconds_per_fault": 0.0409,
+   "steps": [
+    {
+     "step": "schema",
+     "new": 8,
+     "caught_so_far": 8
+    },
+    {
+     "step": "semantic",
+     "new": 24,
+     "caught_so_far": 32
+    },
+    {
+     "step": "loom_traps",
+     "new": 2,
+     "caught_so_far": 34
+    },
+    {
+     "step": "go_lint",
+     "new": 1,
+     "caught_so_far": 35
+    },
+    {
+     "step": "wgpu_load",
+     "new": 0,
+     "caught_so_far": 35
+    },
+    {
+     "step": "x3dsure",
+     "new": 4,
+     "caught_so_far": 39
+    }
+   ]
+  },
+  "legal_files_alarmed_by_order": "32/196"
+ },
+ "combinations_on_court_5": {
+  "file only": {
+   "caught": 39,
+   "of": 76,
+   "ci95": [
+    0.403,
+    0.622
+   ]
+  },
+  "file + motion": {
+   "caught": 40,
+   "of": 76,
+   "ci95": [
+    0.416,
+    0.635
+   ]
+  },
+  "file + picture": {
+   "caught": 61,
+   "of": 76,
+   "ci95": [
+    0.7,
+    0.877
+   ]
+  },
+  "file + motion + picture": {
+   "caught": 62,
+   "of": 76,
+   "ci95": [
+    0.714,
+    0.887
+   ]
+  },
+  "file + intent": {
+   "caught": 75,
+   "of": 76,
+   "ci95": [
+    0.929,
+    0.998
+   ]
+  },
+  "everything": {
+   "caught": 75,
+   "of": 76,
+   "ci95": [
+    0.929,
+    0.998
+   ]
+  }
+ },
+ "noisiest_checks": [
+  {
+   "witness": "loom_traps",
+   "check": "loop-seam",
+   "alarms": 10,
+   "catches": 2,
+   "catches_nobody_else": 2
+  },
+  {
+   "witness": "semantic",
+   "check": "profile-component",
+   "alarms": 7,
+   "catches": 4,
+   "catches_nobody_else": 0
+  },
+  {
+   "witness": "semantic",
+   "check": "rotation-axis-not-unit",
+   "alarms": 5,
+   "catches": 0,
+   "catches_nobody_else": 0
+  },
+  {
+   "witness": "loom_traps",
+   "check": "color-keys-sparse",
+   "alarms": 3,
+   "catches": 0,
+   "catches_nobody_else": 0
+  },
+  {
+   "witness": "wgpu_load",
+   "check": "ignored (interaction, and ROUTEs not followed yet):",
+   "alarms": 3,
+   "catches": 2,
+   "catches_nobody_else": 0
+  },
+  {
+   "witness": "semantic",
+   "check": "route-type-mismatch",
+   "alarms": 2,
+   "catches": 3,
+   "catches_nobody_else": 0
+  },
+  {
+   "witness": "semantic",
+   "check": "timesensor-never-starts",
+   "alarms": 2,
+   "catches": 2,
+   "catches_nobody_else": 1
+  },
+  {
+   "witness": "go_lint",
+   "check": "route-type",
+   "alarms": 2,
+   "catches": 3,
+   "catches_nobody_else": 0
+  },
+  {
+   "witness": "semantic",
+   "check": "mesh-inside-out",
+   "alarms": 1,
+   "catches": 1,
+   "catches_nobody_else": 0
+  },
+  {
+   "witness": "semantic",
+   "check": "containerfield-unknown",
+   "alarms": 1,
+   "catches": 3,
+   "catches_nobody_else": 0
+  },
+  {
+   "witness": "loom_traps",
+   "check": "route-undefined",
+   "alarms": 1,
+   "catches": 2,
+   "catches_nobody_else": 0
+  },
+  {
+   "witness": "wgpu_load",
+   "check": "warnings:",
+   "alarms": 1,
+   "catches": 25,
+   "catches_nobody_else": 0
+  }
+ ],
+ "smoke_set": {
+  "size": 74,
+  "of": 156,
+  "distinct_checks_exercised": 107,
+  "scenes": [
+   "c5/b/fault-08",
+   "c5/a/fault-15",
+   "c4/a/fault-08",
+   "c5/s/fault-02",
+   "c5/b/fault-19",
+   "c5/b/fault-16",
+   "c4/b/fault-04",
+   "c5/s/fault-14",
+   "c5/c/fault-11",
+   "c5/b/fault-13",
+   "c5/a/fault-07",
+   "c5/a/fault-02",
+   "c4/b/fault-10",
+   "c4/a/fault-10",
+   "c4/a/fault-07",
+   "c4/a/fault-06",
+   "c3/b/fault-07",
+   "c3/b/fault-02",
+   "c3/a/fault-13",
+   "c5/s/fault-15",
+   "c5/s/fault-12",
+   "c5/s/fault-11",
+   "c5/s/fault-08",
+   "c5/s/fault-07",
+   "c5/s/fault-04",
+   "c5/s/fault-03",
+   "c5/c/fault-16",
+   "c5/c/fault-10",
+   "c5/c/fault-05",
+   "c5/c/fault-03",
+   "c5/b/fault-18",
+   "c5/b/fault-15",
+   "c5/b/fault-11",
+   "c5/b/fault-09",
+   "c5/b/fault-07",
+   "c5/a/fault-20",
+   "c5/a/fault-18",
+   "c5/a/fault-11",
+   "c5/a/fault-06",
+   "c4/b/fault-19",
+   "c4/b/fault-18",
+   "c4/b/fault-16",
+   "c4/b/fault-15",
+   "c4/b/fault-14",
+   "c4/b/fault-11",
+   "c4/b/fault-09",
+   "c4/b/fault-03",
+   "c4/b/fault-02",
+   "c4/b/fault-01",
+   "c4/a/fault-20",
+   "c4/a/fault-19",
+   "c4/a/fault-18",
+   "c4/a/fault-16",
+   "c4/a/fault-15",
+   "c4/a/fault-14",
+   "c4/a/fault-13",
+   "c4/a/fault-05",
+   "c3/b/fault-20",
+   "c3/b/fault-17",
+   "c3/b/fault-10",
+   "c3/b/fault-09",
+   "c3/b/fault-08",
+   "c3/b/fault-04",
+   "c3/b/fault-03",
+   "c3/b/fault-01",
+   "c3/a/fault-20",
+   "c3/a/fault-19",
+   "c3/a/fault-18",
+   "c3/a/fault-11",
+   "c3/a/fault-10",
+   "c3/a/fault-09",
+   "c3/a/fault-08",
+   "c3/a/fault-07",
+   "c3/a/fault-04"
+  ]
+ },
+ "overlap_jaccard": {
+  "schema+semantic": 0.15,
+  "schema+loom_traps": 0.1,
+  "schema+go_lint": 0.09,
+  "schema+wgpu_load": 0.18,
+  "schema+x3dsure": 0.0,
+  "schema+motion": 0.03,
+  "schema+picture": 0.14,
+  "semantic+loom_traps": 0.05,
+  "semantic+go_lint": 0.17,
+  "semantic+wgpu_load": 0.29,
+  "semantic+x3dsure": 0.05,
+  "semantic+motion": 0.2,
+  "semantic+picture": 0.38,
+  "loom_traps+go_lint": 0.08,
+  "loom_traps+wgpu_load": 0.06,
+  "loom_traps+x3dsure": 0.0,
+  "loom_traps+motion": 0.15,
+  "loom_traps+picture": 0.03,
+  "go_lint+wgpu_load": 0.32,
+  "go_lint+x3dsure": 0.03,
+  "go_lint+motion": 0.2,
+  "go_lint+picture": 0.05,
+  "wgpu_load+x3dsure": 0.08,
+  "wgpu_load+motion": 0.13,
+  "wgpu_load+picture": 0.22,
+  "x3dsure+motion": 0.06,
+  "x3dsure+picture": 0.09,
+  "motion+picture": 0.02
+ },
+ "still_missed_on_court_5": [
+  "c5/a/fault-09"
+ ]
+}

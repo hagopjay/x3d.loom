@@ -1,0 +1,66 @@
+{
+ "id": "turn-003",
+ "origin": "x3d.loom",
+ "signal": {
+  "what": "A panel that should ease from blue to orange turns violet, then red on the way. A reviewer ruled it wrong",
+  "intent": "A wall panel starts blue and eases smoothly to orange in two seconds",
+  "cmd": [
+   "{PY}",
+   "probe_play.py",
+   "{XITE}",
+   "signals/turn-003"
+  ],
+  "says": "SIGNAL_REPRODUCED"
+ },
+ "guard": {
+  "file": "guards/colour_detour.py",
+  "cmd": [
+   "{PY}",
+   "-I",
+   "{HERE}/guards/colour_detour.py",
+   "{case}"
+  ],
+  "reject": [
+   {
+    "path": "fixtures/colour/reject",
+    "code": "COLOUR_DETOUR"
+   }
+  ],
+  "twin": [
+   {
+    "path": "fixtures/colour/twin"
+   }
+  ],
+  "decoy": [
+   {
+    "path": "fixtures/colour/decoy"
+   }
+  ]
+ },
+ "consumers": [
+  {
+   "repo": "x3d-blender-io"
+  },
+  {
+   "repo": "x3d.STEM"
+  },
+  {
+   "repo": "x3d.nVidia"
+  },
+  {
+   "repo": "x3d.babylonjs"
+  },
+  {
+   "repo": "x3d.threejs"
+  },
+  {
+   "repo": "x3d.wgpu"
+  },
+  {
+   "repo": "x3d.gamedev"
+  },
+  {
+   "repo": "x3dsure"
+  }
+ ]
+}

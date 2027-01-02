@@ -1,0 +1,114 @@
+{
+ "schema": "proposal/flywheel-receipt-0",
+ "turn": "turn-004",
+ "state": "reused",
+ "stopped_because": [
+  "x3d.STEM: the guard ran and changed nothing there",
+  "x3d.nVidia: the guard ran and changed nothing there",
+  "x3d.babylonjs: the guard ran and changed nothing there",
+  "x3d.threejs: the guard ran and changed nothing there",
+  "x3d.wgpu: the guard ran and changed nothing there",
+  "x3d.gamedev: the guard ran and changed nothing there",
+  "x3dsure: the guard ran and changed nothing there"
+ ],
+ "adopted": "not_observed",
+ "guard_sha256": "6ab18cb9ff74e38c4e8558594ad2bc321d676bd74512852dc7466b6ce1c7ac98",
+ "steps": [
+  {
+   "step": "signal",
+   "exit": 1,
+   "out": "SIGNAL_REPRODUCED: the committed catalogue differs from what the current model gives\n",
+   "seconds": 0.082
+  },
+  {
+   "step": "reject",
+   "case": "fixtures/model/reject",
+   "exit": 1,
+   "out": "STALE_MODEL nodes.json  made from object model 7e426a238656\n    way out: regenerate it, and read what changed\nread 1 files, 1 findings in 1 files\n",
+   "seconds": 0.026
+  },
+  {
+   "step": "twin",
+   "case": "fixtures/model/twin",
+   "exit": 0,
+   "out": "read 1 files, 0 findings in 0 files\n",
+   "seconds": 0.027
+  },
+  {
+   "step": "decoy",
+   "case": "fixtures/model/decoy",
+   "exit": 0,
+   "out": "read 1 files, 0 findings in 0 files\n",
+   "seconds": 0.036
+  },
+  {
+   "step": "consumer",
+   "repo": "x3d.loom",
+   "commit": "b5205bc76b8a49c8335fb43a2c0c422204bc8d2a",
+   "exit": 1,
+   "out": "STALE_MODEL kit/loomkit/r2r/data/uom-facts.json  made from object model 4fc10e8e15c0\n    way out: regenerate it, and read what changed\nSTALE_MODEL kit/loomkit/r2r/data/uom-facts.json  made from object model 7e426a238656\n    way out: regenerate it, and read what changed\nread 1032 files, 2 findings in 1 files\n",
+   "seconds": 1.013
+  },
+  {
+   "step": "consumer",
+   "repo": "x3d.STEM",
+   "commit": "f06736667cc9cc363846fc8c80634cc424dfab32",
+   "exit": 0,
+   "out": "read 268 files, 0 findings in 0 files\n",
+   "seconds": 3.512
+  },
+  {
+   "step": "consumer",
+   "repo": "x3d.nVidia",
+   "commit": "96b18c2804a2cccbe59f32a72dca1c7c23ae9e6c",
+   "exit": 0,
+   "out": "read 71 files, 0 findings in 0 files\n",
+   "seconds": 0.068
+  },
+  {
+   "step": "consumer",
+   "repo": "x3d.babylonjs",
+   "commit": "95e45320c4a44f82cb7805d1e8c49983b9f7dfa7",
+   "exit": 0,
+   "out": "read 4 files, 0 findings in 0 files\n",
+   "seconds": 0.4
+  },
+  {
+   "step": "consumer",
+   "repo": "x3d.threejs",
+   "commit": "edccd302a08ce0a455d4729c5227fcc505adb6bd",
+   "exit": 0,
+   "out": "read 4 files, 0 findings in 0 files\n",
+   "seconds": 0.542
+  },
+  {
+   "step": "consumer",
+   "repo": "x3d.wgpu",
+   "commit": "bdeb7bf01170ce031e69f65922edf35718229c53",
+   "exit": 0,
+   "out": "read 438 files, 0 findings in 0 files\n",
+   "seconds": 0.201
+  },
+  {
+   "step": "consumer",
+   "repo": "x3d.gamedev",
+   "commit": "863f9d303631b3e1cb851643b1529f5e50d8db48",
+   "exit": 0,
+   "out": "read 69 files, 0 findings in 0 files\n",
+   "seconds": 6.744
+  },
+  {
+   "step": "consumer",
+   "repo": "x3dsure",
+   "commit": "f1ded6a03cb8ac8d3adee9cb0ae6d0997767c2ac",
+   "exit": 0,
+   "out": "read 142 files, 0 findings in 0 files\n",
+   "seconds": 0.08
+  }
+ ],
+ "seconds": 12.73,
+ "reused_by": [
+  "x3d.loom"
+ ],
+ "reuses": 1
+}
