@@ -54,7 +54,7 @@ def measure_court(mcp: Path) -> dict:
 import json, sys, tempfile
 from pathlib import Path
 court_dir, mcp = sys.argv[1], sys.argv[2]
-sys.path.insert(0, court_dir); sys.path.insert(0, mcp + "/src")
+sys.path.insert(0, court_dir); sys.path.insert(0, mcp + "/src"); sys.path.insert(0, mcp + "/src/x3d_mcp")
 import run
 from validation.validate import validate_xml
 from validation import semantic
