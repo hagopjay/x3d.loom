@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>X3D in CesiumJS</title><link rel="icon" href="data:,">
+<script>window.CESIUM_BASE_URL = '/node_modules/cesium/Build/Cesium/';</script>
+<script src="/node_modules/cesium/Build/Cesium/Cesium.js"></script>
+<link rel="stylesheet" href="/node_modules/cesium/Build/Cesium/Widgets/widgets.css">
+<style>
+:root{--ink:#e9eef0;--dim:#93a3ab;--line:#2b3940;--bg:#10181cf2;--hot:#ffb648}
+*{box-sizing:border-box}[hidden]{display:none!important}html,body,#c{margin:0;height:100%;overflow:hidden;background:#0a1013;color:var(--ink);font:14px/1.45 system-ui,sans-serif}
+.p{position:absolute;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:12px 14px;max-height:calc(100% - 24px);overflow:auto}
+#l{left:12px;top:12px;width:270px}#r{right:12px;top:12px;width:320px}#b{left:12px;bottom:12px;max-width:calc(100% - 24px)}
+h1{font-size:16px;margin:0 0 2px}h2{font-size:12px;margin:14px 0 6px;color:var(--dim);font-weight:600}p{margin:0;color:var(--dim)}
+button,input{font:inherit;color:inherit;background:#1a262c;border:1px solid var(--line);border-radius:4px;padding:5px 9px}button{cursor:pointer}button:hover,button:focus-visible{border-color:var(--hot)}button[aria-pressed=true]{background:var(--hot);color:#20160a;border-color:var(--hot)}
+input[type=search]{width:100%}.row{display:flex;gap:6px;flex-wrap:wrap}ol{list-style:none;margin:6px 0 0;padding:0;max-height:180px;overflow:auto}li button{width:100%;text-align:left;border-color:transparent;background:none;padding:3px 4px;overflow-wrap:anywhere}
+dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:0}dt{color:var(--dim)}dd{margin:0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{padding:2px 14px 2px 0;text-align:right;font-weight:400}th{color:var(--dim)}
+.cesium-widget-credits{display:none!important}@media(max-width:760px){#r{top:auto;bottom:12px;left:12px;width:auto;max-height:38%}#b{display:none}#l{width:auto;right:12px;max-height:34%}}
+</style></head><body><div id="c"></div>
+<section class="p" id="l"><h1 id="t">Loading</h1><p id="s"></p><h2>Viewpoints</h2><div class="row" id="v"></div><h2>Find by DEF name</h2><input type="search" id="q" aria-label="Find by DEF name" placeholder="Spire"><ol id="f"></ol>
+<h2>Show</h2><div class="row"><button id="k" aria-pressed="false">Colour by level of detail</button><button id="g" aria-pressed="false">Tile boxes</button><button id="z">Clear</button></div></section>
+<section class="p" id="r" aria-live="polite"><p id="h">Click anything. It answers with its name from the X3D file.</p><dl id="i"></dl><div class="row" id="a" style="margin-top:10px" hidden><button data-do="fly">Fly to</button><button data-do="only">Show only this</button><button data-do="hide">Hide</button></div></section>
+<section class="p" id="b"><table><thead><tr><th>Level</th><th>Tiles</th><th>Drawn</th><th>Refines within</th></tr></thead><tbody id="m"></tbody></table></section>
+<script type="module">
+import { openX3D } from '/src/x3d-cesium.js';
+const $ = (id) => document.getElementById(id), q = new URLSearchParams(location.search);
+Cesium.Ion.defaultAccessToken = undefined;                                        // offline: nothing leaves this page
+const viewer = new Cesium.Viewer('c', { baseLayer: Cesium.ImageryLayer.fromProviderAsync(Cesium.TileMapServiceImageryProvider.fromUrl(Cesium.buildModuleUrl('Assets/Textures/NaturalEarthII'))),
+  baseLayerPicker: false, geocoder: false, homeButton: false, sceneModePicker: false, navigationHelpButton: false, animation: false, timeline: false, fullscreenButton: false, infoBox: false, selectionIndicator: false });
+viewer.scene.light = new Cesium.DirectionalLight({ direction: new Cesium.Cartesian3(1, 0, 0), intensity: 2.6 });
+const x = await openX3D(Cesium, viewer, q.get('tileset') ?? '/out/quarter/tileset.json');
+const up = Cesium.Cartesian3.normalize(x.toEarth([0, 1, 0]), new Cesium.Cartesian3());
+{ const a = x.toEarth([0, 0, 0]), b = x.toEarth([0.45, -1, -0.75]); viewer.scene.light.direction = Cesium.Cartesian3.normalize(Cesium.Cartesian3.subtract(b, a, new Cesium.Cartesian3()), new Cesium.Cartesian3()); }
+$('t').textContent = x.scene.title || x.scene.source; document.title = `${$('t').textContent} in CesiumJS`;
+$('s').textContent = `${x.rows.size.toLocaleString('en')} named parts, ${x.scene.sensors.length} touch sensors, at ${x.scene.place.lat}, ${x.scene.place.lon}`;
+for (const v of x.scene.viewpoints.slice(0, 8)) { const b = document.createElement('button'); b.textContent = v.name || v.def; b.onclick = () => x.bindViewpoint(v.def); $('v').append(b); }
+let at = null;
+function tell(e) {
+  if (at) x.highlight(at.key, null);
+  at = e.key ? e : null; $('a').hidden = !at; $('i').replaceChildren();
+  if (!at) { $('h').textContent = 'Nothing of this scene is there.'; return; }
+  x.highlight(at.key, '#ffb648'); $('h').textContent = e.sensor ? (e.sensor.description || e.sensor.def) : '';
+  const rows = { ...e.properties, ...(e.sensor ? { sensor: e.sensor.def } : {}), ...(e.hitPoint ? { 'hit point': e.hitPoint.map((v) => v.toFixed(2)).join(', ') } : {}) };
+  for (const [k, v] of Object.entries(rows)) { const a = document.createElement('dt'), b = document.createElement('dd'); a.textContent = k; b.textContent = v; $('i').append(a, b); }
+}
+x.on('touch', tell);
+$('a').onclick = (e) => { const d = e.target.dataset.do; if (!at || !d) return; if (d === 'fly') x.flyTo(at.key); if (d === 'only') x.isolate(at.path.split('/').slice(0, -1).join('/') || at.key); if (d === 'hide') x.hide(at.key); };
+$('q').oninput = () => { $('f').replaceChildren(...($('q').value ? x.search($('q').value, 40) : []).map((r) => { const li = document.createElement('li'), b = document.createElement('button');
+  b.textContent = r.path + (r.occurrence ? ` #${r.occurrence}` : ''); b.onclick = () => { tell({ ...r, properties: { defPath: r.path, def: r.def, occurrence: r.occurrence } }); x.flyTo(r.key); }; li.append(b); return li; })); };
+const level = ['#e4572e', '#f3a712', '#a8c256', '#4aa3a2', '#5b7db1', '#8a5a9e'];
+$('k').onclick = () => { const on = $('k').getAttribute('aria-pressed') !== 'true'; $('k').setAttribute('aria-pressed', on); x.tileset.debugColorizeTiles = false; x.lod = on;
+  for (const t of x.drawn) paint(t); if (!on) x.refresh(); };
+const paint = (t) => { if (!x.lod || !t.content) return; for (let i = 0; i < t.content.featuresLength; i++) t.content.getFeature(i).color = Cesium.Color.fromCssColorString(level[t._depth ?? 0]); };
+x.tileset.tileVisible.addEventListener(paint);
+$('g').onclick = () => { const on = $('g').getAttribute('aria-pressed') !== 'true'; $('g').setAttribute('aria-pressed', on); x.tileset.debugShowContentBoundingVolume = on; };
+$('z').onclick = () => { x.reset(); tell({ key: null }); $('h').textContent = 'Click anything. It answers with its name from the X3D file.'; };
+setInterval(() => { $('m').replaceChildren(...x.levels().map((l) => { const r = document.createElement('tr'); for (const c of [l.depth, l.tiles, l.drawn, l.refinesAt ? `${Math.round(l.refinesAt)} m` : 'finest']) { const d = document.createElement('td'); d.textContent = c; r.append(d); } return r; })); }, 400);
+await (x.scene.viewpoints.length ? x.bindViewpoint(x.scene.viewpoints[0].def, 0) : viewer.zoomTo(x.tileset));
+window.x3d = x; window.viewer = viewer; window.__ready = true;
+</script></body></html>
