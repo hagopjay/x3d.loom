@@ -91,9 +91,20 @@ def aa_mat(t):
                        tx[0], tx[1], tx[2], 1.0)
 
 
-def mat_tr(m):
-    """Row-vector Gf.Matrix4d (no scale) -> X3D translation, rotation text."""
+def mat_trs(m):
+    """Row-vector Gf.Matrix4d -> X3D translation, rotation, scale text (None where it is the default)."""
     r = [[m[j][i] for j in range(3)] for i in range(3)]
+    k = [math.sqrt(sum(r[i][j] ** 2 for i in range(3))) for j in range(3)]
+    if min(k) == 0:
+        raise SystemExit("a flat Transform (scale 0) has no rotation to read back")
+    det = sum(r[0][i] * (r[1][(i + 1) % 3] * r[2][(i + 2) % 3] - r[1][(i + 2) % 3] * r[2][(i + 1) % 3]) for i in range(3))
+    k = [1.0 if abs(v - 1) < 1e-12 else v for v in k]
+    if det < 0:                                     # a mirror: which axis is lost in the matrix, so x carries it
+        k[0] = -k[0]
+    if k != [1.0, 1.0, 1.0]:
+        r = [[r[i][j] / k[j] for j in range(3)] for i in range(3)]
+        if max(abs(sum(r[i][a] * r[i][b] for i in range(3))) for a, b in ((0, 1), (0, 2), (1, 2))) > 1e-9:
+            raise SystemExit("a sheared matrix is not one X3D Transform")
     tr = (r[0][0] + r[1][1] + r[2][2] - 1) / 2
     ang = math.acos(max(-1.0, min(1.0, tr)))
     if ang < 1e-12:
@@ -110,7 +121,8 @@ def mat_tr(m):
         ax = ((r[2][1] - r[1][2]) / s, (r[0][2] - r[2][0]) / s, (r[1][0] - r[0][1]) / s, ang)
     t = (m[3][0], m[3][1], m[3][2])
     return (" ".join(repr(v) for v in t) if any(t) else None,
-            " ".join(repr(v) for v in ax) if ax[3] else None)
+            " ".join(repr(v) for v in ax) if ax[3] else None,
+            " ".join(repr(round(v, 12)) for v in k) if k != [1.0, 1.0, 1.0] else None)
 
 
 def extrusion_mesh(ext):
@@ -326,9 +338,10 @@ def to_x3d(src: Path, out: Path):
             if kind == "Transform":
                 ops = UsdGeom.Xformable(p).GetOrderedXformOps()
                 if ops:
-                    t, r = mat_tr(ops[0].Get())
+                    t, r, s = mat_trs(ops[0].Get())
                     if t: e.set("translation", t)
                     if r: e.set("rotation", r)
+                    if s: e.set("scale", s)
             for m in read_meta(p):
                 e.append(m)
             for c in p.GetChildren():
