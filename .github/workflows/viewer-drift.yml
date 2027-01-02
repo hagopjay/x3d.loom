@@ -22,11 +22,16 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-24.04
-    timeout-minutes: 60   # the Babylon browser tests alone take about 25 minutes on a GitHub runner
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
-        viewer: [x3d.threejs, x3d.babylonjs]
+        include:   # the Babylon browser tests take about 40 minutes on one GitHub runner, so four share them
+          - { viewer: x3d.threejs, shard: 1/1, part: 1 }
+          - { viewer: x3d.babylonjs, shard: 1/4, part: 1 }
+          - { viewer: x3d.babylonjs, shard: 2/4, part: 2 }
+          - { viewer: x3d.babylonjs, shard: 3/4, part: 3 }
+          - { viewer: x3d.babylonjs, shard: 4/4, part: 4 }
     steps:
       - uses: actions/checkout@v4
         with: { path: x3d.loom }
@@ -41,10 +46,11 @@ jobs:
         env:
           VIEWERS: ${{ matrix.viewer }}
           E2E: '1'
+          PW_SHARD: ${{ matrix.shard }}
         run: bash x3d.loom/viewer-sync/sync-viewers.sh "$GITHUB_WORKSPACE"
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: drift-${{ matrix.viewer }}
+          name: drift-${{ matrix.viewer }}-${{ matrix.part }}
           path: ${{ matrix.viewer }}/test-results/
           if-no-files-found: ignore
