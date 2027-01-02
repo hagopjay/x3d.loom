@@ -19,8 +19,12 @@ import json, sys
 sys.path.insert(0, sys.argv[1])
 # the fork (39c6e94 on) imports its own packages as top-level "validation": its src folder must be on the path too
 sys.path.insert(1, sys.argv[1] + "/src")
-from src.validation.validate import validate_xml
-from src.validation.semantic import semantic_diagnostics
+try:
+    from x3d_mcp.validation.validate import validate_xml
+    from x3d_mcp.validation.semantic import semantic_diagnostics
+except ModuleNotFoundError:
+    from src.validation.validate import validate_xml
+    from src.validation.semantic import semantic_diagnostics
 out = {}
 for path in sys.argv[2:]:
     text = open(path, encoding="utf-8").read()
